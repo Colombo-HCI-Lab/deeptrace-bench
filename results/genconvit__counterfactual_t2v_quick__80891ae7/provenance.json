@@ -1,0 +1,25 @@
+{
+  "run_id": "genconvit__counterfactual_t2v_quick__80891ae7",
+  "model_id": "genconvit",
+  "evalset_id": "counterfactual_t2v_quick",
+  "upstream_commit": "2c1d0bd7eecea94926595781a744e3f4b8b55290",
+  "weights_sha256": {
+    "genconvit_ed_inference.pth": "86f0c2e875016435def7d031b357bda5dc0061367290d73de121186df3f03f8c",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "b463c54daa2b037914d3ec44203cfe0b9cfde6fb5c4770e12f191988358b42db",
+    "model": "855175e548c87b54ff26c135a09259b63f5a949a3ac83a7ec9b9c79700dfaf46"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-11-28T12:43:56+00:00",
+  "last_started_utc": "2026-11-28T12:43:56+00:00",
+  "repo_commits": [
+    "a605bbdda23ce8938180aa4e09572debdfcd11a3"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

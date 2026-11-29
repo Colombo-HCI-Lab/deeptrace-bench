@@ -1,0 +1,25 @@
+{
+  "run_id": "srm__counterfactual_t2v_quick__26ccc734",
+  "model_id": "srm",
+  "evalset_id": "counterfactual_t2v_quick",
+  "upstream_commit": "f188b1c105465e2e5377eb536a95022ae0e4522d",
+  "weights_sha256": {
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+    "srm_best.pth": "666e8fc7f9938f541a7f5cea7b11d975cc749ec1c8ba6b350ae3eb3d2d34a1e8"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "b463c54daa2b037914d3ec44203cfe0b9cfde6fb5c4770e12f191988358b42db",
+    "model": "644d3cfd1d18bd8c02dd45925f2ec7be8154b64b94bcee55b96935f7c909147a"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-11-28T14:12:50+00:00",
+  "last_started_utc": "2026-11-28T14:12:50+00:00",
+  "repo_commits": [
+    "a605bbdda23ce8938180aa4e09572debdfcd11a3"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

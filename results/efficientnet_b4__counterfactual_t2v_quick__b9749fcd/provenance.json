@@ -1,0 +1,25 @@
+{
+  "run_id": "efficientnet_b4__counterfactual_t2v_quick__b9749fcd",
+  "model_id": "efficientnet_b4",
+  "evalset_id": "counterfactual_t2v_quick",
+  "upstream_commit": "f188b1c105465e2e5377eb536a95022ae0e4522d",
+  "weights_sha256": {
+    "effnb4_best.pth": "74cbd82d7be1bf5e6adec717824274a95b4509b02e1e78401608d32b3cbeaf0f",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "b463c54daa2b037914d3ec44203cfe0b9cfde6fb5c4770e12f191988358b42db",
+    "model": "dffcfe703c844e4fff8033ff6c968170c1e147d5ae2abcfc8866f299af688c7f"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-11-28T13:08:21+00:00",
+  "last_started_utc": "2026-11-28T13:08:21+00:00",
+  "repo_commits": [
+    "a605bbdda23ce8938180aa4e09572debdfcd11a3"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}
