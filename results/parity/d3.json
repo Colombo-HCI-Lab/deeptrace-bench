@@ -1,0 +1,30 @@
+{
+  "model": "d3",
+  "checked_utc": "2026-11-29T05:46:06+00:00",
+  "evalset": "genvideo_val",
+  "namespace": null,
+  "items": 199,
+  "n": 199,
+  "max_abs_diff": 5.841255187988281e-06,
+  "mean_abs_diff": 2.949905754932806e-07,
+  "tolerance": 0.001,
+  "passed": true,
+  "upstream": {
+    "host": "github",
+    "repo": "Zig-HS/D3",
+    "commit": "c798fbc57fe0c4198d63a73732c2c0f9e4b4816c"
+  },
+  "weights_sha256": {
+    "xclip-base-patch16/config.json": "43d49d757dc8a3ef3dfd242d7ebe0c2effcfa0404f9343864e50c45245f99d3a",
+    "xclip-base-patch16/model.safetensors": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+  },
+  "adapter_env": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128"
+  },
+  "reference_env": {
+    "python": "3.11.18",
+    "torch": "2.8.0+cpu"
+  },
+  "reference": "upstream D3_model (XCLIP-16, l2) and data/datasets.py's set_preprocessing on BGR frames; 1 / (1 + std)"
+}

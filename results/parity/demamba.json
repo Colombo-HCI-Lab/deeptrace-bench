@@ -1,0 +1,29 @@
+{
+  "model": "demamba",
+  "checked_utc": "2026-11-29T05:00:39+00:00",
+  "evalset": "genvideo_val",
+  "namespace": null,
+  "items": 200,
+  "n": 200,
+  "max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0,
+  "tolerance": 0.001,
+  "passed": true,
+  "upstream": {
+    "host": "hf",
+    "repo": "Ahsanz/DeMamba-GenVideo100K",
+    "commit": "08664b1ea90a1de2bbc1f9a77e3ba0dd1dd4846e"
+  },
+  "weights_sha256": {
+    "best_acc.pth": "f89897c72b595aa85a524e59083919cebb0b92161d2a694a2cbffbdd8456ce17"
+  },
+  "adapter_env": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128"
+  },
+  "reference_env": {
+    "python": "3.11.18",
+    "torch": "2.8.0+cpu"
+  },
+  "reference": "eval_demamba_standalone.py's XCLIP_DeMamba and load_checkpoint, its normalisation and make_clips, fp32"
+}

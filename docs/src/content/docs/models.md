@@ -7,7 +7,7 @@ The configs (`configs/models/<id>.yaml`) are the source of truth, and `uv run sc
 
 ## Status
 
-Checked on 2026-11-28 against the configs and the published runs. All 35 models with an adapter pass [parity](#parity), except DeMamba and D3, added that day, whose parity job is queued on SPARK.
+Checked on 2026-11-29 against the configs and the published runs. All 35 models with an adapter pass [parity](#parity).
 
 | Models | Modality | Status | Score direction |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Checked on 2026-11-28 against the configs and the published runs. All 35 models 
 | AASIST, AASIST-L | audio | ready, wave 1 | settled |
 | XLS-R + AASIST | audio | workable, wave 1 | settled |
 | XLS-R + SLS, XLSR-Mamba, AASIST3, AntiDeepfake MMS-300M and w2v2 small, DF Arena 500M and 1B | audio | workable | settled |
-| DeMamba (GenVideo-100K checkpoint), D3 | video | workable, parity pending | not yet: reproduction on GenVideo-Val |
+| DeMamba (GenVideo-100K checkpoint), D3 | video | workable, parity passed | not yet: reproduction on GenVideo-Val |
 | AltFreezing, TALL | video | blocked, no adapter | |
 
 A score direction is settled once the model scores above chance on a reproduction evalset. The video models' were settled on 2026-11-27 on Celeb-DF v2's official test list, where the 20 scored there score 0.68 to 0.98 ([Results](results.md#reproductions)). GenConViT trained on Celeb-DF v2, FF++ and DFDC, so the guard refuses it on all of them. The four audio-visual models' wait on an audio-visual reproduction set: FakeAVCeleb is on request ([Datasets](datasets.md#requests-to-send)), and HAVIC, trained on part of it, is refused there.
@@ -69,6 +69,7 @@ Passed, each against upstream run in its original environment (`scripts/parity.p
 | LipForensics 0 (200 clips of 50 MAVOS-DD videos)                                                                                  | 2026-11-13 | upstream `get_model` and `lipforensics_ff.pth` strict, `evaluate.py`'s transform (torch 1.9.0, torchvision 0.10, CPU) |
 | HAVIC 1.3e-8 (444 windows of 30 MAVOS-DD audio-visual videos)                                                                    | 2026-11-13 | upstream `HAVIC_FT` and `best_ft_model.pth` as `sliding_window_infer.py` loads them, its resize and audio windows (torch 2.3.1, timm 0.4.5, CPU) |
 | Effort 2.0e-6 (1,596 crops of 50 MAVOS-DD videos)                                                                                 | 2026-11-13 | upstream detector, release `.pth`, DeepfakeBench test transform (torch 1.13.1, CPU); CLIP's fixed `position_ids` buffer, absent from the checkpoint, filled in |
+| DeMamba 0, D3 5.8e-6 (200 and 199 whole-frame clips of GenVideo-Val) | 2026-11-29 | DeMamba: the checkpoint's `eval_demamba_standalone.py` `XCLIP_DeMamba` and `load_checkpoint`, fp32 (torch 2.8, CPU). D3: upstream `D3_model` (XCLIP-16, L2) and `set_preprocessing` on BGR frames (torch 2.8, CPU) |
 
 DeepfakeBench's reference shares the adapter's import stand-ins (and RECCE's and FFD's build stand-ins), so a pass there covers weights, numerics and transform, not upstream's imports; the strict load covers the architecture.
 
