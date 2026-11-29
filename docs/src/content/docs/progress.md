@@ -19,7 +19,7 @@ As of 2026-11-29:
 
 Wave `s11_fully_generated`, run 46105258607 in [deeptrace-experiments](https://github.com/UNIL-DESI/deeptrace-experiments) (commit `091c104`, harness pinned at `a605bbd`).
 
-- Counterfactual-Deepfake-Bench, text-to-video talking heads from four generators with the requested race, gender, age and lighting held as cells, is the first fully generated set: `counterfactual_t2v_quick` puts 1,400 of its clips against 350 MAVOS-DD Hindi reals. 18 of the 21 video models with weights scored it in 23 hours, and FTCN, RealForensics and LipForensics go to the next wave. GitHub cancelled the job 23 h 05 min in, under its 24 h limit, but the job finished and committed its report anyway; the wave stage now plans on 23 hours.
+- Counterfactual-Deepfake-Bench, text-to-video talking heads from four generators with the requested race, gender, age and lighting held as cells, is the first fully generated set: `counterfactual_t2v_quick` puts 1,400 of its clips against 350 MAVOS-DD Hindi reals. 18 of the 21 video models with weights scored it in 23 hours, and FTCN, RealForensics and LipForensics go to the next wave. GitHub's side of the job ended 23 h 05 min in on an internal error, but the job on SPARK finished and committed its report anyway.
 - The Indian cell is caught at least as often as the other six for most models, age band and generator move detection far more, and the overall AUC reflects the cross-corpus pairing ([Results](results.md#fully-generated-video-counterfactual-deepfake-bench)).
 - DeMamba and D3, built for generated video, have adapters (`e117d5c`) and wait on parity, with GenVideo-Val as their reproduction set.
 
