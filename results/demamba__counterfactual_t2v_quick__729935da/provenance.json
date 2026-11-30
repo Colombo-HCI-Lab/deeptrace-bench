@@ -1,0 +1,24 @@
+{
+  "run_id": "demamba__counterfactual_t2v_quick__729935da",
+  "model_id": "demamba",
+  "evalset_id": "counterfactual_t2v_quick",
+  "upstream_commit": "08664b1ea90a1de2bbc1f9a77e3ba0dd1dd4846e",
+  "weights_sha256": {
+    "best_acc.pth": "f89897c72b595aa85a524e59083919cebb0b92161d2a694a2cbffbdd8456ce17"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "b463c54daa2b037914d3ec44203cfe0b9cfde6fb5c4770e12f191988358b42db",
+    "model": "c477d82bd94c06f4dca7f2e5a1c4d2520431ccbfc3278de353c950fd0bc89cd1"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-11-29T13:21:15+00:00",
+  "last_started_utc": "2026-11-29T13:21:15+00:00",
+  "repo_commits": [
+    "da3f3a3b22adf052a2371b5aea745d999d0939ad"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

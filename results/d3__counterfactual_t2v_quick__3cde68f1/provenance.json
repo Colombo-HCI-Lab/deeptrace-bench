@@ -1,0 +1,25 @@
+{
+  "run_id": "d3__counterfactual_t2v_quick__3cde68f1",
+  "model_id": "d3",
+  "evalset_id": "counterfactual_t2v_quick",
+  "upstream_commit": "c798fbc57fe0c4198d63a73732c2c0f9e4b4816c",
+  "weights_sha256": {
+    "xclip-base-patch16/config.json": "43d49d757dc8a3ef3dfd242d7ebe0c2effcfa0404f9343864e50c45245f99d3a",
+    "xclip-base-patch16/model.safetensors": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "b463c54daa2b037914d3ec44203cfe0b9cfde6fb5c4770e12f191988358b42db",
+    "model": "fd8d25aa5304cb610cc91968949f2e2ea0461b6aea997190f827016f8caec835"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-11-29T13:28:12+00:00",
+  "last_started_utc": "2026-11-29T13:28:12+00:00",
+  "repo_commits": [
+    "da3f3a3b22adf052a2371b5aea745d999d0939ad"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

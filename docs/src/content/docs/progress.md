@@ -5,15 +5,22 @@ description: "Where the benchmark stands, what each round of work added, and wha
 
 ## Where things stand
 
-As of 2026-11-29:
+As of 2026-11-30:
 
 - **Models.** 35 detectors have adapters and weights, and all 35 pass parity against upstream code ([Models](models.md#parity)). AltFreezing and TALL are blocked on weights ([Models](models.md#status)).
 - **Data.** Builders cover every open South Asian set, the reproduction sets and HiDF. Celeb-DF v2 arrived on 2026-11-26 and is scored. The other request-only sets (FakeAVCeleb, InDeepFake, DeePhy, DF-Platter, FF++ and others) wait on requests ([datasets.md](datasets.md#requests-to-send)).
-- **Runs.** All 21 video models with weights are scored on HiDF, MAVOS-DD Hindi and the MAVOS-DD German language control (all but GenConViT on Celeb-DF v2's official test list too), the four audio-visual models on MAVOS-DD Hindi, and every audio model on its reproductions and on every South Asian and cross-corpus set the guard allows ([Results](results.md)). Every video model has its HiDF quick share and every audio-visual model its MAVOS-DD Hindi one. All 42 pairs of the 21 video models and all 20 pairs of the 10 audio models on the audio-visual MAVOS-DD sets are scored. On the first fully generated set, Counterfactual-Deepfake-Bench, 18 video models are scored and FTCN, RealForensics, LipForensics, DeMamba and D3 are queued on SPARK; every other empty cell waits on data access or weights. The shortcut probe separates every cross-corpus audio set by trivial features, so which of those numbers count waits on the team ([Results](results.md#the-shortcut-probe)). Every audio and video model has a settled score direction, the video models' from Celeb-DF v2 since 2026-11-27, except GenConViT, which trained on every reproduction set; the four audio-visual models' wait on an audio-visual reproduction set ([Models](models.md#status)).
+- **Runs.** All 21 video models with weights are scored on HiDF, MAVOS-DD Hindi and the MAVOS-DD German language control (all but GenConViT on Celeb-DF v2's official test list too), the four audio-visual models on MAVOS-DD Hindi, and every audio model on its reproductions and on every South Asian and cross-corpus set the guard allows ([Results](results.md)). Every video model has its HiDF quick share and every audio-visual model its MAVOS-DD Hindi one. All 42 pairs of the 21 video models and all 20 pairs of the 10 audio models on the audio-visual MAVOS-DD sets are scored. On the first fully generated set, Counterfactual-Deepfake-Bench, 19 video models and DeMamba and D3 (built for generated video) are scored, and RealForensics, LipForensics and DeMamba's and D3's GenVideo-Val reproductions are running on SPARK; every other empty cell waits on data access or weights. The shortcut probe separates every cross-corpus audio set by trivial features, so which of those numbers count waits on the team ([Results](results.md#the-shortcut-probe)). Every audio and video model has a settled score direction, the video models' from Celeb-DF v2 since 2026-11-27, except GenConViT, which trained on every reproduction set; the four audio-visual models' wait on an audio-visual reproduction set ([Models](models.md#status)).
 - **Compute.** The DESI lab's SPARK cluster runs the harness and scores any pair or a whole wave of them, ordered with one command; the same wave stage runs on any other GPU too ([Where to run](spark.md)). The two 24 GB GPUs outside SPARK that ran most of the round are switched off; SPARK scores the rest of it.
 - **Rules.** The evaluation setup is still `proposed` (decision 5, below), so every number can still move.
 
 ## Timeline
+
+### 2026-11-30: detectors built for generated video
+
+Wave `s12_generated_video_detectors`, run 46230672422 in [deeptrace-experiments](https://github.com/UNIL-DESI/deeptrace-experiments) (commit `370ceab`, harness pinned at `da3f3a3`), after their parity job (run 46222258329: DeMamba identical to its evaluator, D3 within 6e-6, both on GenVideo-Val).
+
+- On `counterfactual_t2v_quick`, DeMamba reaches AUC 0.950, the best on the set, and catches the Indian cell as often as the rest; it misses the East and Southeast Asian cells more. D3 scores 0.444 and FTCN 0.572 ([Results](results.md#fully-generated-video-counterfactual-deepfake-bench)).
+- The GenVideo-Val reproductions didn't start: the stage runs a wave's pairs grouped by dataset in the order the wave first names each one, so they waited behind FTCN (0.03 it/s on these clips) and RealForensics, which the budget then cut. Wave `s13_genvideo_reproduction` (run 46357410053) names GenVideo-Val first.
 
 ### 2026-11-29: fully generated video
 
@@ -21,7 +28,7 @@ Wave `s11_fully_generated`, run 46105258607 in [deeptrace-experiments](https://g
 
 - Counterfactual-Deepfake-Bench, text-to-video talking heads from four generators with the requested race, gender, age and lighting held as cells, is the first fully generated set: `counterfactual_t2v_quick` puts 1,400 of its clips against 350 MAVOS-DD Hindi reals. 18 of the 21 video models with weights scored it in 23 hours, and FTCN, RealForensics and LipForensics go to the next wave. GitHub's side of the job ended 23 h 05 min in on an internal error, but the job on SPARK finished and committed its report anyway.
 - The Indian cell is caught at least as often as the other six for most models, age band and generator move detection far more, and the overall AUC reflects the cross-corpus pairing ([Results](results.md#fully-generated-video-counterfactual-deepfake-bench)).
-- DeMamba and D3, built for generated video, have adapters (`e117d5c`) and wait on parity, with GenVideo-Val as their reproduction set.
+- DeMamba and D3, built for generated video, have adapters (`e117d5c`), with GenVideo-Val as their reproduction set.
 
 ### 2026-11-27: video models on Celeb-DF v2
 
