@@ -290,9 +290,9 @@ D3 (Zheng et al., ICCV 2025) needs no training data. Its score has no official t
 | Paper | [D3: Training-Free AI-Generated Video Detection Using Second-Order Features](https://arxiv.org/abs/2508.00701), ICCV 2025 · 58 citations |
 | Training | pretrained on OpenAI CLIP pretraining data; pretrained on Kinetics-400 |
 | Reported by the authors | GenVideo (mean per generator): AUC 0.977 (paper) |
-| Our runs | `counterfactual_t2v_quick`: AUC 0.444, EER 54.6% |
+| Our runs | `counterfactual_t2v_quick`: AUC 0.444, EER 54.6%; `genvideo_val`: AUC 0.937, EER 13.3% |
 | Licence | MIT (code); X-CLIP weights MIT |
-| Status here | adapter written, parity checked, scored on 1 evalset |
+| Status here | adapter written, parity checked, scored on 2 evalsets |
 
 <a id="model-demamba"></a>
 
@@ -310,9 +310,9 @@ DeMamba (Chen et al., 2024) introduced GenVideo and reads spatio-temporal incons
 | Paper | [DeMamba: AI-Generated Video Detection on Million-Scale GenVideo Benchmark](https://arxiv.org/abs/2405.19707), arXiv 2024 · 125 citations |
 | Training | pretrained on OpenAI CLIP pretraining data; pretrained on Kinetics-400; trained on GenVideo-100K |
 | Reported by the authors | GenVideo-Val (all): AUC 0.967 (model card) |
-| Our runs | `counterfactual_t2v_quick`: AUC 0.950, EER 12.3% |
+| Our runs | `counterfactual_t2v_quick`: AUC 0.950, EER 12.3%; `genvideo_val`: AUC 0.969, EER 8.7% |
 | Licence | Apache-2.0 (checkpoint and evaluator); DeMamba's code is the authors' |
-| Status here | adapter written, parity checked, scored on 1 evalset |
+| Status here | adapter written, parity checked, scored on 2 evalsets |
 
 <a id="model-dfdc_b7"></a>
 
@@ -558,11 +558,11 @@ LipForensics (Haliassos et al., CVPR 2021) is pretrained for lipreading on LRW, 
 | Paper | [Lips Don't Lie: A Generalisable and Robust Approach to Face Forgery Detection](https://arxiv.org/abs/2012.07657), CVPR 2021 · 713 citations |
 | Training | pretrained on LRW; trained on FaceForensics++ (train split) |
 | Reported by the authors | FF++, unseen manipulations: AUC 0.971 (paper); Celeb-DF v2: AUC 0.824 (paper); DFDC: AUC 0.735 (paper) |
-| Our runs | `celeb_df_v2_test`: AUC 0.720, EER 34.3%; `hidf_video`: AUC 0.870, EER 21.6%; `hidf_video_quick`: AUC 0.885, EER 20.8%; `mavos_dd_de_video_quick`: AUC 0.556, EER 46.4%; `mavos_dd_hi_av`: AUC 0.664, EER 38.3%; `mavos_dd_hi_av_quick`: AUC 0.634, EER 40.5%; `mavos_dd_hi_video`: AUC 0.703, EER 35.4%; `mavos_dd_hi_video_quick`: AUC 0.661, EER 38.7% |
+| Our runs | `celeb_df_v2_test`: AUC 0.720, EER 34.3%; `counterfactual_t2v_quick`: AUC 0.272, EER 64.4%; `hidf_video`: AUC 0.870, EER 21.6%; `hidf_video_quick`: AUC 0.885, EER 20.8%; `mavos_dd_de_video_quick`: AUC 0.556, EER 46.4%; `mavos_dd_hi_av`: AUC 0.664, EER 38.3%; `mavos_dd_hi_av_quick`: AUC 0.634, EER 40.5%; `mavos_dd_hi_video`: AUC 0.703, EER 35.4%; `mavos_dd_hi_video_quick`: AUC 0.661, EER 38.7% |
 | Size | 36 M parameters |
 | Cost | 17.8 GFLOPs and 5.7 ms per mouth clip on a 24 GB GPU (fp32) |
 | Licence | MIT (FAN landmarks from face-alignment, BSD-3) |
-| Status here | adapter written, parity checked, scored on 8 evalsets |
+| Status here | adapter written, parity checked, scored on 9 evalsets |
 
 <a id="model-realforensics"></a>
 
@@ -580,9 +580,9 @@ RealForensics (Haliassos et al., CVPR 2022) first learns from real talking faces
 | Paper | [Leveraging Real Talking Faces via Self-Supervision for Robust Forgery Detection](https://arxiv.org/abs/2201.07131), CVPR 2022 · 250 citations |
 | Training | pretrained on LRW; trained on FaceForensics++ (train split) |
 | Reported by the authors | Celeb-DF v2: AUC 0.869 (paper) |
-| Our runs | `celeb_df_v2_test`: AUC 0.813, EER 25.3%; `hidf_video`: AUC 0.931, EER 14.5%; `hidf_video_quick`: AUC 0.941, EER 12.8%; `mavos_dd_de_video_quick`: AUC 0.642, EER 41.7%; `mavos_dd_hi_av`: AUC 0.724, EER 34.5%; `mavos_dd_hi_av_quick`: AUC 0.690, EER 37.1%; `mavos_dd_hi_video`: AUC 0.779, EER 29.3%; `mavos_dd_hi_video_quick`: AUC 0.733, EER 33.3% |
+| Our runs | `celeb_df_v2_test`: AUC 0.813, EER 25.3%; `counterfactual_t2v_quick`: AUC 0.609, EER 43.7%; `hidf_video`: AUC 0.931, EER 14.5%; `hidf_video_quick`: AUC 0.941, EER 12.8%; `mavos_dd_de_video_quick`: AUC 0.642, EER 41.7%; `mavos_dd_hi_av`: AUC 0.724, EER 34.5%; `mavos_dd_hi_av_quick`: AUC 0.690, EER 37.1%; `mavos_dd_hi_video`: AUC 0.779, EER 29.3%; `mavos_dd_hi_video_quick`: AUC 0.733, EER 33.3% |
 | Licence | MIT (FAN landmarks from face-alignment, BSD-3) |
-| Status here | adapter written, parity checked, scored on 8 evalsets |
+| Status here | adapter written, parity checked, scored on 9 evalsets |
 
 <a id="model-recce"></a>
 

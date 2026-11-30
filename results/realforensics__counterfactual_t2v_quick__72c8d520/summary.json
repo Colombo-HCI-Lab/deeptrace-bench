@@ -1,0 +1,88 @@
+{
+  "run_id": "realforensics__counterfactual_t2v_quick__72c8d520",
+  "model": "realforensics",
+  "evalset": "counterfactual_t2v_quick",
+  "role": "south_asian",
+  "namespace": null,
+  "pairing": "cross_corpus",
+  "verdict": "clean",
+  "verdict_reasons": [],
+  "score_direction_ok": true,
+  "eval_config_status": "proposed",
+  "parity_passed": true,
+  "overall": {
+    "n": 1750,
+    "n_real": 350,
+    "n_fake": 1400,
+    "n_failed": 8,
+    "auc": 0.6087021758565573,
+    "eer": 0.43731778425655976,
+    "threshold": 0.1652043891372159,
+    "auc_lo": 0.5749223206080146,
+    "auc_hi": 0.6386994458765841,
+    "eer_lo": 0.40814867762687634,
+    "eer_hi": 0.46033662111837487,
+    "fpr": 0.43731778425655976,
+    "fnr": 0.43173695496783415,
+    "acc": 0.5671641791044776,
+    "bal_acc": 0.565472630387803,
+    "ap": 0.8599414104736784,
+    "tpr_at_fpr01": 0.032880629020729094,
+    "tpr_at_fpr05": 0.11079342387419586
+  },
+  "unscored_items": 0,
+  "failures": {
+    "no_face": 8
+  },
+  "compute": {
+    "measured": true,
+    "sessions": 2,
+    "sessions_completed": 1,
+    "wall_s": 10888.0,
+    "phases_s": {
+      "build_loader": 0.067,
+      "load_model": 2.665,
+      "score": 10885.261
+    },
+    "items_timed": 1750,
+    "items_per_s": 0.161,
+    "load_ms": {
+      "mean": 6057.46,
+      "p50": 4716.79,
+      "p95": 6548.74
+    },
+    "infer_ms": {
+      "mean": 72.94,
+      "p50": 72.62,
+      "p95": 73.27
+    },
+    "windows": 6968,
+    "window_unit": "face frame",
+    "windows_per_s": 54.84,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": 4.59,
+    "cuda_max_reserved_gb": 4.593,
+    "gpu_mem_used_max_gb": 2.431,
+    "peak_rss_gb": 4.813,
+    "gpu_util_mean": 13.0,
+    "power_mean_w": 141.0,
+    "temp_max_c": 74.0,
+    "energy_wh": 425.008,
+    "energy_wh_per_1k_items": 242.862,
+    "env": {
+      "device": "cuda",
+      "python": "3.12.3",
+      "torch": "2.8.0+cu128",
+      "cuda_runtime": "12.8",
+      "cudnn": 91002,
+      "arch": "x86_64",
+      "cpu": "AMD Ryzen 9 3900X 12-Core Processor",
+      "cpu_count": 24,
+      "ram_gb": 135.1,
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "gpu_memory_gb": 25.3,
+      "driver": "575.57.08",
+      "compute_capability": "8.6"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "run_id": "demamba__genvideo_val__adb298c0",
+  "model_id": "demamba",
+  "evalset_id": "genvideo_val",
+  "upstream_commit": "08664b1ea90a1de2bbc1f9a77e3ba0dd1dd4846e",
+  "weights_sha256": {
+    "best_acc.pth": "f89897c72b595aa85a524e59083919cebb0b92161d2a694a2cbffbdd8456ce17"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "4670130b50a2849f27b97c27408bc0da796ff37a47b5c0149323148371ce3240",
+    "model": "c477d82bd94c06f4dca7f2e5a1c4d2520431ccbfc3278de353c950fd0bc89cd1"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-11-30T05:17:39+00:00",
+  "last_started_utc": "2026-11-30T05:17:39+00:00",
+  "repo_commits": [
+    "da3f3a3b22adf052a2371b5aea745d999d0939ad"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

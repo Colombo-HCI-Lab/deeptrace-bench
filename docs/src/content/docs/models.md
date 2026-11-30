@@ -18,10 +18,10 @@ Checked on 2026-11-29 against the configs and the published runs. All 35 models 
 | AASIST, AASIST-L | audio | ready, wave 1 | settled |
 | XLS-R + AASIST | audio | workable, wave 1 | settled |
 | XLS-R + SLS, XLSR-Mamba, AASIST3, AntiDeepfake MMS-300M and w2v2 small, DF Arena 500M and 1B | audio | workable | settled |
-| DeMamba (GenVideo-100K checkpoint), D3 | video | workable, parity passed | not yet: reproduction on GenVideo-Val |
+| DeMamba (GenVideo-100K checkpoint), D3 | video | workable | settled (GenVideo-Val) |
 | AltFreezing, TALL | video | blocked, no adapter | |
 
-A score direction is settled once the model scores above chance on a reproduction evalset. The video models' were settled on 2026-11-27 on Celeb-DF v2's official test list, where the 20 scored there score 0.68 to 0.98 ([Results](results.md#reproductions)). GenConViT trained on Celeb-DF v2, FF++ and DFDC, so the guard refuses it on all of them. The four audio-visual models' wait on an audio-visual reproduction set: FakeAVCeleb is on request ([Datasets](datasets.md#requests-to-send)), and HAVIC, trained on part of it, is refused there.
+A score direction is settled once the model scores above chance on a reproduction evalset. The video models' were settled on 2026-11-27 on Celeb-DF v2's official test list, where the 20 scored there score 0.68 to 0.98 ([Results](results.md#reproductions)). DeMamba's and D3's, which read whole frames of generated video, were settled on 2026-11-30 on GenVideo-Val (0.969 and 0.937). GenConViT trained on Celeb-DF v2, FF++ and DFDC, so the guard refuses it on all of them. The four audio-visual models' wait on an audio-visual reproduction set: FakeAVCeleb is on request ([Datasets](datasets.md#requests-to-send)), and HAVIC, trained on part of it, is refused there.
 
 Both blocked models wait on weights. AltFreezing's are only on RecDrive and Baidu (password `altf`), and issues #7 and #8 report the file gone, with no reply or other mirror (rechecked 2026-10-05); someone with a working session has to fetch them. TALL has released none.
 

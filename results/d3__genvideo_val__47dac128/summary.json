@@ -1,0 +1,88 @@
+{
+  "run_id": "d3__genvideo_val__47dac128",
+  "model": "d3",
+  "evalset": "genvideo_val",
+  "role": "reproduction",
+  "namespace": null,
+  "pairing": "same_corpus",
+  "verdict": "clean",
+  "verdict_reasons": [],
+  "score_direction_ok": true,
+  "eval_config_status": "proposed",
+  "parity_passed": false,
+  "overall": {
+    "n": 18584,
+    "n_real": 10000,
+    "n_fake": 8584,
+    "n_failed": 15,
+    "auc": 0.9370764733341115,
+    "eer": 0.13315439374489435,
+    "threshold": 0.2532103657722473,
+    "auc_lo": 0.9338978050239234,
+    "auc_hi": 0.9403123857801378,
+    "eer_lo": 0.1284864044812697,
+    "eer_hi": 0.13840588166647216,
+    "fpr": 0.1333,
+    "fnr": 0.13315439374489438,
+    "acc": 0.8667671926328827,
+    "bal_acc": 0.8667728031275528,
+    "ap": 0.8990757431549016,
+    "tpr_at_fpr01": 0.22791457579647567,
+    "tpr_at_fpr05": 0.6486171081806512
+  },
+  "unscored_items": 0,
+  "failures": {
+    "too_short": 15
+  },
+  "compute": {
+    "measured": true,
+    "sessions": 1,
+    "sessions_completed": 1,
+    "wall_s": 1478.8,
+    "phases_s": {
+      "build_loader": 0.022,
+      "load_model": 3.248,
+      "score": 1475.544
+    },
+    "items_timed": 18584,
+    "items_per_s": 12.595,
+    "load_ms": {
+      "mean": 43.36,
+      "p50": 14.28,
+      "p95": 159.12
+    },
+    "infer_ms": {
+      "mean": 35.93,
+      "p50": 30.41,
+      "p95": 51.06
+    },
+    "windows": 18569,
+    "window_unit": "face frame",
+    "windows_per_s": 27.83,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": 0.755,
+    "cuda_max_reserved_gb": 0.78,
+    "gpu_mem_used_max_gb": 1.601,
+    "peak_rss_gb": 1.605,
+    "gpu_util_mean": 40.1,
+    "power_mean_w": 242.0,
+    "temp_max_c": 89.0,
+    "energy_wh": 99.548,
+    "energy_wh_per_1k_items": 5.357,
+    "env": {
+      "device": "cuda",
+      "python": "3.12.3",
+      "torch": "2.8.0+cu128",
+      "cuda_runtime": "12.8",
+      "cudnn": 91002,
+      "arch": "x86_64",
+      "cpu": "AMD Ryzen 9 3900X 12-Core Processor",
+      "cpu_count": 24,
+      "ram_gb": 135.1,
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "gpu_memory_gb": 25.3,
+      "driver": "575.57.08",
+      "compute_capability": "8.6"
+    }
+  }
+}
