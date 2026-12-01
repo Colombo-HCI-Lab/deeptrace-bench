@@ -250,7 +250,7 @@ Commits `6ae9dd1` to `5327e2f` here; the runs themselves are in [deeptrace-exper
 - Runs on the DESI lab's SPARK cluster go through `UNIL-DESI/deeptrace-experiments`, which pins a commit of this repo ([Where to run](spark.md)).
 - On its x86 worker (an RTX 3090), the full test suite and the GenD and AASIST smoke tests passed in this repo's locked environment.
 - The first scoring run there repeated AASIST on Urdu CSALT and matched the 2026-10-12 round: same manifest, same 6,794 items and 19 failures, AUC within 1.2e-5 and EER within 2.0e-4. The small EER shift fits the eval config's move from TF32 to fp32 on CUDA since then.
-- Nine setup failures came before that, all fixed on our side; deeptrace-experiments' `CLAUDE.md` lists them.
+- Nine setup failures came before that, all fixed on our side; deeptrace-experiments' `AGENTS.md` lists them.
 
 ### 2026-10-12: first zero-shot round
 

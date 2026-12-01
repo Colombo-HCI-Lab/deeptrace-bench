@@ -1,7 +1,7 @@
 <!-- instruction-subtraction-20261109 -->
-> Technical reference and historical context. Current global and project `CLAUDE.md` files govern. Older planning, delegation, review and testing checklists here are historical, not a required agent workflow; consult relevant technical details as needed.
+> Technical reference and historical context. Current global and project `AGENTS.md` files govern. Older planning, delegation, review and testing checklists here are historical, not a required agent workflow; consult relevant technical details as needed.
 
-# CLAUDE.md
+# AGENTS.md
 
 Guidance for Claude Code when working in this repo.
 
@@ -31,7 +31,7 @@ uv run scripts/archive.py --to <archive> [--from <store>]   # copy per-item resu
 cd docs && npm ci && npm run dev           # the site locally; npm run build fails on a broken doc link
 ```
 
-GPU runs on the DESI lab's SPARK cluster go through a separate private repo, [UNIL-DESI/deeptrace-experiments](https://github.com/UNIL-DESI/deeptrace-experiments) (cloned at `~/workspace/UNIL-DESI/deeptrace-experiments/`, its own `CLAUDE.md`), because Cluster-CI only runs repos in that org. It pins a commit of this repo in `params.yaml` and runs these scripts as DVC stages in this repo's own locked venv, so code changes land here first and then the pin moves. Its `scripts/exp.py` places, watches and reads runs; `spark.md` walks through it, so change the two together. Since 2026-10-16 the tests and smoke test pass there on the x86 worker (an RTX 3090), and a scoring run (AASIST on Urdu CSALT) reproduced the 2026-10-12 numbers within 2e-4. `docs/src/content/docs/spark.md` is the team's how-to for running there.
+GPU runs on the DESI lab's SPARK cluster go through a separate private repo, [UNIL-DESI/deeptrace-experiments](https://github.com/UNIL-DESI/deeptrace-experiments) (cloned at `~/workspace/UNIL-DESI/deeptrace-experiments/`, its own `AGENTS.md`), because Cluster-CI only runs repos in that org. It pins a commit of this repo in `params.yaml` and runs these scripts as DVC stages in this repo's own locked venv, so code changes land here first and then the pin moves. Its `scripts/exp.py` places, watches and reads runs; `spark.md` walks through it, so change the two together. Since 2026-10-16 the tests and smoke test pass there on the x86 worker (an RTX 3090), and a scoring run (AASIST on Urdu CSALT) reproduced the 2026-10-12 numbers within 2e-4. `docs/src/content/docs/spark.md` is the team's how-to for running there.
 
 Paths come from `DTB_ROOT` and `DTB_CACHE` (`.env`, see `.env.example`); `docs/src/content/docs/store_layout.md` maps the tree. `DTB_NAMESPACE=smoke` (set by `--smoke`, `--sample` and `smoke.py`, never in `.env`) moves everything item-level under `DTB_ROOT/smoke/`.
 

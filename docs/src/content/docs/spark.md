@@ -206,7 +206,7 @@ gh run view <run id> --log -R UNIL-DESI/deeptrace-experiments > run.log
 - **Every job stops at 24 hours.** `score.py` resumes, so a long run can be restarted.
 - **The GB10s have more memory, not more speed.** They matter for models that don't fit in 24 GB, once the lock supports ARM.
 
-deeptrace-experiments' own `CLAUDE.md` covers how a run works inside and every trap from the first runs. Cluster-CI's documentation, with every `.cluster-ci` key, is at <https://unil-desi.github.io/cluster-ci/>.
+deeptrace-experiments' own `AGENTS.md` covers how a run works inside and every trap from the first runs. Cluster-CI's documentation, with every `.cluster-ci` key, is at <https://unil-desi.github.io/cluster-ci/>.
 
 ## Any Linux GPU machine
 
