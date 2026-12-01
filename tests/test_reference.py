@@ -83,3 +83,16 @@ def test_render_sets_published_numbers_beside_ours():
     assert "| Reported by the authors | In-the-Wild: EER 1.76% (paper) |" in text
     assert "| Our runs | `in_the_wild`: AUC 0.999, EER 1.5% |" in text
     assert "scored on 1 evalset" in text
+
+
+def test_render_marks_a_partial_run():
+    model = {
+        "id": "m", "name": "M", "modality": "video", "licence": "MIT", "blocked": False,
+        "training": [], "parity": None, "published": [],
+    }  # fmt: skip
+    run = {
+        "model": "m", "evalset": "e", "auc": 0.2719, "eer": 0.6443, "n": 726,
+        "flags": ["cross-corpus", "1024 unscored"],
+    }  # fmt: skip
+    text = render({"built": "2026-12-01", "models": [model], "datasets": [], "runs": [run]})
+    assert "`e`: AUC 0.272, EER 64.4% (partial: 726 scored, 1024 unscored)" in text

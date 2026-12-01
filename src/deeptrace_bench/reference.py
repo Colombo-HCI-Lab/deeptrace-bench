@@ -173,9 +173,13 @@ def _published(rows: list[dict[str, Any]]) -> str:
 
 
 def _ours(runs: list[dict[str, Any]]) -> str:
-    return "; ".join(
-        f"`{r['evalset']}`: AUC {r['auc']:.3f}, EER {100 * r['eer']:.1f}%" for r in runs
-    )
+    def one(r: dict[str, Any]) -> str:
+        # A run cut short (its budget ran out) says so, since its numbers cover part of the set.
+        partial = [f for f in r.get("flags", []) if f.endswith(" unscored")]
+        note = f" (partial: {r['n']:,} scored, {partial[0]})" if partial else ""
+        return f"`{r['evalset']}`: AUC {r['auc']:.3f}, EER {100 * r['eer']:.1f}%{note}"
+
+    return "; ".join(one(r) for r in runs)
 
 
 def _kinds(ids: list[str] | None, kinds: dict[str, str]) -> str:
