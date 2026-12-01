@@ -1,0 +1,28 @@
+{
+  "by_label": {
+    "fake": 21044,
+    "real": 500
+  },
+  "content_hash": "c51dce75d9d4fc92116cf3b32b9e3c50ec62f2944575bd40ae5c076ff7e00e7d",
+  "groups": {
+    "g_ethnicity": {
+      "african|fake": 3989,
+      "african|real": 100,
+      "caucasian_american|fake": 4764,
+      "caucasian_american|real": 100,
+      "caucasian_european|fake": 4593,
+      "caucasian_european|real": 100,
+      "east_asian|fake": 3384,
+      "east_asian|real": 100,
+      "south_asian|fake": 4314,
+      "south_asian|real": 100
+    },
+    "g_gender": {
+      "female|fake": 10201,
+      "female|real": 250,
+      "male|fake": 10843,
+      "male|real": 250
+    }
+  },
+  "rows": 21544
+}

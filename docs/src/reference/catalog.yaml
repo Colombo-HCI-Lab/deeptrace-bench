@@ -1276,7 +1276,7 @@ datasets:
     summary: >-
       VoxCeleb2 celebrity videos with fake video, fake audio or both, across five ethnic groups including
       100 South Asian real videos.
-    scale: 500 real and 19,500 fake videos
+    scale: 21,544 videos, 500 real and 500 with only the voice cloned
     generators:
     - FaceSwap (video)
     - FSGAN (video)
@@ -1337,7 +1337,9 @@ datasets:
     annotations:
     - which track is fake (audio, video, both)
     format: MP4, 1080p, 15 s
-    notes: On request by email; the released size is unverified.
+    notes: >-
+      On request through a form; the project's copy (v1.2, 6.4 GB zip) arrived on 2026-11-30.
+      Every fake swaps or lip-syncs within one ethnicity and gender.
   hidf:
     fakes: [face_swap]
     why: >-

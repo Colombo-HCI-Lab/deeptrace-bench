@@ -4,15 +4,22 @@ modality: audio_video
 role: south_asian
 status: request
 access:
-  kind: manual
+  # Since 2026-12-01 the project's copy (granted 2026-11-30, extracted v1.2) is a private mirror
+  # under Oshan's Hugging Face account, so SPARK jobs can fetch it with the HF_TOKEN secret (the
+  # terms allow research use, not redistribution, so it isn't public). Anyone else requests it
+  # from the authors and links it in with --from.
+  kind: hf
   page: https://sites.google.com/view/fakeavcelebdash-lab/
-  request: Submit the FakeAVCeleb request form linked from the site; expect to show ethics (IRB) approval. The authors email a download script. Replies have taken from days to months. Do not use the unofficial Hugging Face mirrors.
+  repo: ivantha/fakeavceleb
+  revision: 4ec7ec85a2aeadb2e25b13f828cd02f55a9b7098
+  request: Submit the FakeAVCeleb request form linked from the site; expect to show ethics (IRB) approval. Access comes as a one-week Google Drive share of the zip. Replies have taken from days to months. Do not use the unofficial public Hugging Face mirrors.
+  expect: [RealVideo-RealAudio, RealVideo-FakeAudio, FakeVideo-RealAudio, FakeVideo-FakeAudio, meta_data.csv]
 licence: non-commercial research and education (site says CC BY 4.0; the GitHub README defers to the request form)
 licence_terms:
   - Non-commercial research and education only.
 contains: [real, fake]
 languages: [en]
-size_gb: null
+size_gb: 6.4
 derived_from: [voxceleb2]
 builder: deeptrace_bench.datasets.fakeavceleb:build_manifest
-notes: 500 real and 19,500 fake videos across five ethnic groups, including 100 real South Asian videos. English-speaking celebrities.
+notes: 21,544 videos of English-speaking celebrities across five ethnic groups (v1.2, checked 2026-12-01). 500 real (100 per group, so 100 South Asian), 500 with only the voice cloned (RTVC), 9,709 with a faked video over real audio and 10,835 with both faked; face swaps (FaceSwap, FSGAN) and lip-sync (Wav2Lip), within one ethnicity and gender.

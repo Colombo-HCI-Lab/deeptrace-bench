@@ -1,0 +1,16 @@
+id: fakeavceleb_av_quick
+modality: audio_video
+role: south_asian
+pairing: same_corpus
+components:
+  - dataset: fakeavceleb
+group_by: [g_ethnicity, g_gender, method]
+status: ready
+subset:
+  per_stratum: 100
+  strata: [label_video, label_audio, g_ethnicity]
+  seed: 0
+notes: >-
+  The same 2,000 videos as fakeavceleb_video_quick, labelled for audio-visual models: fake
+  when either track is, so the voice-cloned videos count as fake (100 real and 300 fake per
+  ethnicity). HAVIC is refused (fine-tuned on FakeAVCeleb).

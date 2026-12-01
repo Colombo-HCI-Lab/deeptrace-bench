@@ -632,3 +632,58 @@ def test_speechfake_manifest(tmp_path):
     assert df.loc["EdgeTTS", "subject_id"] == "bn-IN-X"
     assert df.loc["SeedVC", "method_family"] == "vc"
     assert sorted(df.label) == ["fake", "fake", "real"]
+
+
+@pytest.mark.parametrize(
+    ("path", "label"),
+    [
+        ("RealVideo-RealAudio/Asian (South)/women/id00001/00010.mp4", "real"),
+        ("RealVideo-FakeAudio/African/men/id00002/00010_fake.mp4", "fake"),
+        ("FakeVideo-RealAudio/Asian (East)/men/id00003/00010_id00004_faceswap.mp4", "fake"),
+        ("FakeVideo-FakeAudio/Asian (South)/women/id00001/00010_text.txt", None),
+        ("Other/Asian (South)/women/id00001/00010.mp4", None),
+    ],
+)
+def test_fakeavceleb_labels(path, label):
+    from deeptrace_bench.datasets import fakeavceleb
+
+    assert fakeavceleb.label_from_path(path) == label
+
+
+def test_fakeavceleb_labels_each_track_and_reads_the_shifted_metadata(tmp_path):
+    from deeptrace_bench.datasets import fakeavceleb
+
+    real = "RealVideo-RealAudio/Asian (South)/women/id07689/00028.mp4"
+    voice = "RealVideo-FakeAudio/Asian (South)/women/id07689/00028_fake.mp4"
+    both = "FakeVideo-FakeAudio/Asian (South)/women/id07689/00028_id07686_wavtolip.mp4"
+    _tree(tmp_path, [real, voice, both, real.replace(".mp4", "_text.txt")])
+    # the real file's header: "path" holds the name, the unnamed last column the folder
+    folder = "FakeAVCeleb/{}/Asian (South)/women/id07689"
+    row = "id07689,{},-,{},{},{},Asian (South),women,{},{}\n"
+    (tmp_path / "meta_data.csv").write_text(
+        "source,target1,target2,method,category,type,race,gender,path,\n"
+        + row.format("-", "real", "A", "RealVideo-RealAudio", "00028.mp4",
+                     folder.format("RealVideo-RealAudio"))
+        + row.format("id07686", "fsgan-wav2lip", "D", "FakeVideo-FakeAudio",
+                     "00028_id07686_wavtolip.mp4", folder.format("FakeVideo-FakeAudio"))
+        + row.format("id07686", "fsgan-wav2lip", "D", "FakeVideo-FakeAudio",
+                     "00028_id07686_wavtolip.mp4", folder.format("FakeVideo-FakeAudio"))
+    )
+    df = fakeavceleb.build_manifest(tmp_path)
+    validate_manifest(df, "fakeavceleb")
+    df = df.set_index("rel_path")
+    assert len(df) == 3  # the transcript is no item; the repeated row adds nothing
+    assert tuple(df.loc[voice, ["label", "label_video", "label_audio"]]) == ("fake", "real", "fake")
+    fake = df.loc[both]
+    assert (fake["method"], fake["method_family"], fake["source_subject_id"]) == (
+        "fsgan-wav2lip",
+        "face_swap",
+        "id07686",
+    )
+    assert (fake["g_ethnicity"], fake["g_gender"], fake["subject_id"]) == (
+        "south_asian",
+        "female",
+        "id07689",
+    )
+    assert pd.isna(df.loc[real, "method"]) and pd.isna(df.loc[voice, "method"])  # no metadata row
+    assert fakeavceleb.sample_stratum(both) == "FakeVideo-FakeAudio/Asian (South)"

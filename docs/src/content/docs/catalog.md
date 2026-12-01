@@ -864,6 +864,7 @@ Which features each built dataset records per clip, read from its manifest, so t
 | [BD-GRF6 (Bangladeshi real and fake speech, three genders)](#dataset-bd_grf6) |  | ✓ |  |  | ✓ |  |  |  |  |
 | [Celeb-DF (v2)](#dataset-celeb_df_v2) |  |  |  |  |  |  |  |  | ✓ |
 | [Comprehensive Deepfake Detection Dataset: Real and Synthetic Frames from Roop and Akool (Mendeley v3)](#dataset-mendeley_roop_akool) | ✓ |  |  |  |  |  |  |  |  |
+| [FakeAVCeleb](#dataset-fakeavceleb) | ✓ | ✓ | ✓ | ✓ | ✓ |  |  |  |  |
 | [HiDF (human-indistinguishable deepfakes), videos](#dataset-hidf) |  |  | ✓ | ✓ | ✓ | ✓ | ✓ |  |  |
 | [In-the-Wild (Müller et al. 2022)](#dataset-in_the_wild) |  | ✓ | ✓ |  |  |  |  |  |  |
 | [IndicSUPERB (Kathbath)](#dataset-indicsuperb) |  | ✓ | ✓ |  | ✓ |  |  |  | ✓ |
@@ -876,7 +877,7 @@ Which features each built dataset records per clip, read from its manifest, so t
 | [UniDataPro deepfake videos (free Hugging Face preview)](#dataset-unidatapro_videos) |  |  |  |  |  |  |  |  |  |
 | [Urdu Deepfake Audio (CSALT-LUMS)](#dataset-urdu_csalt) | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |
 
-Not built yet, so not in the table: AV-Deepfake1M, Casual Conversations v2, Celeb-DF++, Counterfactual-Deepfake-Bench, DF-Platter, DFDC (Deepfake Detection Challenge), DeePhy, DeepFakeX (South Asian and Urdu subset), Deepfake-Eval-2024, FaceForensics++, FakeAVCeleb, GenVideo-Val, HAV-DF (Hindi audio-video deepfakes), IAV-DF, ILLUSION, INDIFACE, InDeepFake, Indic-CodecFake, IndieFake, KoDF (Korean deepfakes), LRLspoof (low-resource language spoofs), MAVOS-DD, German subset, SEA-Spoof (Hindi and Tamil parts), Svarah (Indian-accented English), TalkingHeadBench. Their sections below list what the dataset itself provides.
+Not built yet, so not in the table: AV-Deepfake1M, Casual Conversations v2, Celeb-DF++, Counterfactual-Deepfake-Bench, DF-Platter, DFDC (Deepfake Detection Challenge), DeePhy, DeepFakeX (South Asian and Urdu subset), Deepfake-Eval-2024, FaceForensics++, GenVideo-Val, HAV-DF (Hindi audio-video deepfakes), IAV-DF, ILLUSION, INDIFACE, InDeepFake, Indic-CodecFake, IndieFake, KoDF (Korean deepfakes), LRLspoof (low-resource language spoofs), MAVOS-DD, German subset, SEA-Spoof (Hindi and Tamil parts), Svarah (Indian-accented English), TalkingHeadBench. Their sections below list what the dataset itself provides.
 
 ### South Asian (24)
 
@@ -1056,16 +1057,16 @@ VoxCeleb2 celebrity videos with fake video, fake audio or both, across five ethn
 | Why it's here | The only set with a South Asian group beside four other ethnic groups under one recording setup, so it gives the probe's South Asian against others comparison. Its speech is English. |
 | Media | Audio-visual, real and fake |
 | Languages | English |
-| Size | 500 real and 19,500 fake videos |
+| Size | 21,544 videos, 500 real and 500 with only the voice cloned |
 | Kinds of fake | Face swap, Lip-sync, Text to speech |
 | How fakes were made | FaceSwap (video); FSGAN (video); Wav2Lip (lip-sync); SV2TTS (voice cloning) |
 | Labels it ships | category: RealVideo-RealAudio, RealVideo-FakeAudio, FakeVideo-RealAudio, FakeVideo-FakeAudio (which track is fake); ethnicity: African, Asian (East), Asian (South), Caucasian (American), Caucasian (European); gender; subject id; generation method |
 | Format | MP4 from VoxCeleb2, about 7.8 s on average |
-| Features in our manifest | not built yet |
+| Features in our manifest | real or fake, generator, kind of fake, language, speaker or face id, source identity of each fake, which track was faked, gender |
 | Paper | [FakeAVCeleb: A Novel Audio-Video Multimodal Deepfake Dataset](https://arxiv.org/abs/2108.05080), NeurIPS D&B 2021 · 517 citations |
 | Licence | non-commercial research and education (site says CC BY 4.0; the GitHub README defers to the request form) |
 | Access | On request from the authors |
-| Used in evalsets | `fakeavceleb` |
+| Used in evalsets | `fakeavceleb`, `fakeavceleb_audio_quick`, `fakeavceleb_av_quick`, `fakeavceleb_video_quick` |
 
 Note: Ethnicity and gender come from the folder layout, which is unverified until a copy arrives.
 
@@ -1090,7 +1091,7 @@ Hindi videos with face swaps, lip-sync and voice cloning, split by which track i
 | Licence | not stated (on request) |
 | Access | On request from the authors |
 
-Note: On request by email; the released size is unverified.
+Note: On request through a form; the project's copy (v1.2, 6.4 GB zip) arrived on 2026-11-30. Every fake swaps or lip-syncs within one ethnicity and gender.
 
 <a id="dataset-hidf"></a>
 

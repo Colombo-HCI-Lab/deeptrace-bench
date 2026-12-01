@@ -1,0 +1,19 @@
+id: fakeavceleb_video_quick
+modality: video
+role: south_asian
+pairing: same_corpus
+components:
+  - dataset: fakeavceleb
+    label: from_video
+group_by: [g_ethnicity, g_gender, method]
+status: ready
+subset:
+  per_stratum: 100
+  strata: [label_video, label_audio, g_ethnicity]
+  seed: 0
+notes: >-
+  A quick share of fakeavceleb, 2,000 of its 21,544 videos, for scoring every video model
+  within a day (2026-12-01): 100 of each track combination (real, voice cloned only, video
+  faked over real audio, both faked) per ethnicity, so every real and voice-cloned video is in
+  and each ethnicity has 200 real and 200 fake video tracks. Fakes keep the dataset's method
+  mix within each combination. The South Asian group against the other four.

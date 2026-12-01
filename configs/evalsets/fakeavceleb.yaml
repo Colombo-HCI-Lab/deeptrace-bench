@@ -4,6 +4,11 @@ role: south_asian
 pairing: same_corpus
 components:
   - dataset: fakeavceleb
+    label: from_video
 group_by: [g_ethnicity, g_gender, method]
-status: pending_access
-notes: The South Asian group against the other four. HAVIC is refused here (fine-tuned on FakeAVCeleb).
+status: ready
+notes: >-
+  All 21,544 videos, labelled by the video track, so the 500 voice-cloned videos (rtvc, video
+  untouched) count as real beside the 500 real ones. The South Asian group against the other
+  four. HAVIC is refused here (fine-tuned on FakeAVCeleb). Too large to score every model
+  within a day; fakeavceleb_video_quick is the share for that.

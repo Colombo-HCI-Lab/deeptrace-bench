@@ -1,0 +1,17 @@
+id: fakeavceleb_audio_quick
+modality: audio
+role: south_asian
+pairing: same_corpus
+components:
+  - dataset: fakeavceleb
+    label: from_audio
+group_by: [g_ethnicity, g_gender, method]
+status: ready
+subset:
+  per_stratum: 100
+  strata: [label_video, label_audio, g_ethnicity]
+  seed: 0
+notes: >-
+  The same 2,000 videos as fakeavceleb_video_quick, labelled by the soundtrack: the real and
+  face-swapped-over-real-audio videos are real, the voice-cloned and both-faked ones fake
+  (200 each per ethnicity). English speech, cloned with RTVC (SV2TTS).
