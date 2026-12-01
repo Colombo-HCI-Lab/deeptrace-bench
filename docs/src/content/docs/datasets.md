@@ -9,9 +9,9 @@ Access checked on the live pages 2026-10-05. Terms change, so recheck before dep
 
 | Access | Datasets | How |
 | --- | --- | --- |
-| Open, one command | Urdu (CSALT), BanglaFake, Bangla voices, IndicTTS challenge, IndicSynth, IndicSUPERB, OpenSLR Sinhala, HiDF, In-the-Wild, BD-GRF6 | [Getting the open ones](#getting-the-open-ones) |
+| Open, one command | Urdu (CSALT), BanglaFake, Bangla voices, IndicTTS challenge, IndicSynth, IndicSUPERB, OpenSLR Sinhala, HiDF, In-the-Wild, BD-GRF6, Counterfactual-Deepfake-Bench, GenVideo-Val (ModelScope) | [Getting the open ones](#getting-the-open-ones) |
 | Open, with a catch | ASVspoof 2019 LA (slow server), SpeechFake (ModelScope, 125 GB at its peak), LRLspoof (one 462 GB tarball, deferred) | the table under [Getting the open ones](#getting-the-open-ones) |
-| Open on Hugging Face, not fetched yet | Counterfactual-Deepfake-Bench, TalkingHeadBench | as the open ones |
+| Open on Hugging Face, not fetched yet | TalkingHeadBench | as the open ones |
 | Accept the terms on Hugging Face (anyone) | MAVOS-DD, MLAAD, Svarah | the same table |
 | On request (a person has to ask) | FF++, Celeb-DF v2, Celeb-DF++, KoDF, DFDC, AV-Deepfake1M, FakeAVCeleb, InDeepFake, DeePhy, DF-Platter, ILLUSION, INDIFACE, HAV-DF, DeepFakeX, Deepfake-Eval-2024, Casual Conversations v2, IndieFake, SEA-Spoof | [Requests to send](#requests-to-send) |
 | Dropped (rechecked 2026-10-05) | IAV-DF (its only sample link is dead), Indic-CodecFake (no download anywhere) | |
