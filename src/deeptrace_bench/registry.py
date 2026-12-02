@@ -187,6 +187,9 @@ class Access(_Strict):
         description="Hugging Face commit to download from, so a re-upload can't change the data.",
     )
     allow_patterns: list[str] | None = None
+    # Archives in a Hugging Face snapshot to extract in place: a dataset of many small files is
+    # mirrored as one archive, since the Hub allows 1,000 API requests per 5 minutes.
+    archives: list[str] = []
     language_patterns: dict[str, list[str]] | None = None
     default_languages: list[str] | None = None
     urls: dict[str, str] | None = None
@@ -196,7 +199,7 @@ class Access(_Strict):
 
     @model_validator(mode="after")
     def _safe_paths(self) -> Access:
-        for value in [*(self.urls or {}), *self.expect, *self.sha256]:
+        for value in [*(self.urls or {}), *self.expect, *self.sha256, *self.archives]:
             _safe_relpath(value)
         unknown = set(self.sha256) - set(self.urls or {})
         if unknown:

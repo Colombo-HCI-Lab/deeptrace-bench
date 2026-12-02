@@ -378,6 +378,8 @@ def _fetch_hf_dataset(config: DatasetConfig, dest: Path, languages: list[str] | 
         )
     except GatedRepoError as exc:
         raise gated_error(config) from exc
+    for name in access.archives:
+        _extract(ensure_inside(dest, dest / name), dest)
     return dest
 
 

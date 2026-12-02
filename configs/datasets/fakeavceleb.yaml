@@ -11,8 +11,13 @@ access:
   kind: hf
   page: https://sites.google.com/view/fakeavcelebdash-lab/
   repo: ivantha/fakeavceleb
-  revision: 4ec7ec85a2aeadb2e25b13f828cd02f55a9b7098
+  revision: d24802d38fa883c496de1b5f5b0b2ca1e869cfd0
   request: Submit the FakeAVCeleb request form linked from the site; expect to show ethics (IRB) approval. Access comes as a one-week Google Drive share of the zip. Replies have taken from days to months. Do not use the unofficial public Hugging Face mirrors.
+  # The mirror also holds the files loose, but fetching 21,544 files hits the Hub's limit of
+  # 1,000 API requests per 5 minutes (s15, 2026-12-01), so jobs fetch 21 uncompressed zips (one
+  # per category and ethnicity, plus the metadata), which also upload in parallel.
+  allow_patterns: [zips/*.zip]
+  archives: [zips/fakevideo-fakeaudio__african.zip, zips/fakevideo-fakeaudio__asian_east.zip, zips/fakevideo-fakeaudio__asian_south.zip, zips/fakevideo-fakeaudio__caucasian_american.zip, zips/fakevideo-fakeaudio__caucasian_european.zip, zips/fakevideo-realaudio__african.zip, zips/fakevideo-realaudio__asian_east.zip, zips/fakevideo-realaudio__asian_south.zip, zips/fakevideo-realaudio__caucasian_american.zip, zips/fakevideo-realaudio__caucasian_european.zip, zips/metadata.zip, zips/realvideo-fakeaudio__african.zip, zips/realvideo-fakeaudio__asian_east.zip, zips/realvideo-fakeaudio__asian_south.zip, zips/realvideo-fakeaudio__caucasian_american.zip, zips/realvideo-fakeaudio__caucasian_european.zip, zips/realvideo-realaudio__african.zip, zips/realvideo-realaudio__asian_east.zip, zips/realvideo-realaudio__asian_south.zip, zips/realvideo-realaudio__caucasian_american.zip, zips/realvideo-realaudio__caucasian_european.zip]
   expect: [RealVideo-RealAudio, RealVideo-FakeAudio, FakeVideo-RealAudio, FakeVideo-FakeAudio, meta_data.csv]
 licence: non-commercial research and education (site says CC BY 4.0; the GitHub README defers to the request form)
 licence_terms:

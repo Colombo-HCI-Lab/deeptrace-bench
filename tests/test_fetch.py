@@ -214,3 +214,29 @@ def test_a_split_archive_keeps_what_the_builder_labels_and_drops_its_parts(
     fetched.clear()
     fetch.fetch_dataset(config, dest)  # extracted: the parts aren't fetched again
     assert fetched == []
+
+
+def test_an_hf_dataset_extracts_its_archives_in_place(tmp_path, registry, monkeypatch):
+    import huggingface_hub
+
+    member = "RealVideo-RealAudio/African/men/id00076/00109.mp4"
+
+    def fake_snapshot(repo_id, repo_type, revision, allow_patterns, local_dir):
+        assert allow_patterns == ["zips/*.zip"]
+        for name in archives:
+            (local_dir / name).parent.mkdir(exist_ok=True)
+            with zipfile.ZipFile(local_dir / name, "w") as zf:
+                if name == "zips/realvideo-realaudio__african.zip":
+                    zf.writestr(member, b"x")
+
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", fake_snapshot)
+    config = registry.dataset("fakeavceleb")
+    archives = config.access.archives
+    assert len(archives) == 21
+    dest = tmp_path / "fakeavceleb"
+    dest.mkdir()
+    fetch.fetch_dataset(config, dest)
+    assert (dest / member).read_bytes() == b"x"
+    fetch.fetch_dataset(config, dest)  # the marker makes a second fetch skip extraction
+    with pytest.raises(ValidationError):
+        Access(kind="hf", repo="a/b", archives=["../escape.zip"])
