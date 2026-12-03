@@ -305,7 +305,7 @@ In order:
 
 1. **Settle the evaluation setup** (decision 5). The audio question now has a concrete case: average 4-second windows or score each utterance whole, which may explain MMS-300M's In-the-Wild gap ([Models](models.md#per-model)).
 2. **Generators they haven't seen.** Per-generator numbers on MLAAD Hindi's 2026 systems, once the team agrees the guard carve-out below, or on SEA-Spoof once its request is granted. The desk check is done ([Results](results.md#generator-level-contamination-check)).
-3. **Check the audio of MAVOS-DD's face-only fakes.** The audio models flag them far more often than real clips ([Results](results.md#faces-and-talking-heads-mavos-dd-hindi)); the shortcut probe reads audio evalsets only, so extending it to `mavos_dd_hi_av`'s audio track would show whether re-encoding or another trivial feature explains it.
+3. **Check the audio of MAVOS-DD's face-only fakes.** The audio models flag them far more often than real clips ([Results](results.md#faces-and-talking-heads-mavos-dd-hindi)); since 2026-12-03 the shortcut probe also reads an audio-visual set's audio track, with each fake method against the real clips, and its run on `mavos_dd_hi_av` is queued on SPARK behind `s15b`. It will show whether re-encoding or another trivial feature explains it.
 4. **Decide which cross-corpus audio numbers count** (E5). The shortcut probe separates every cross-corpus set by trivial features; the options are in [Results](results.md#the-shortcut-probe).
 5. **Fine-tuned baselines** (E6) on [identity-safe splits](evaluation.md#fine-tuning-splits). Waits on the team choosing the models and training data (Oshan, 2026-11-14); no training code exists yet.
 6. **deeptrace's own data** (E7), once collection starts.

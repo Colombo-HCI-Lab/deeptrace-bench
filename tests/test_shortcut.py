@@ -33,3 +33,15 @@ def test_probe_finds_a_planted_shortcut_and_not_noise():
     planted[:, -1] = np.where(y == 1, 16_000, 44_100)  # fakes at another sample rate
     assert shortcut.probe_auc(planted, y) > 0.99
     assert shortcut.feature_aucs(planted, y)["original_sample_rate"] == 1.0
+
+
+def test_by_group_finds_the_one_method_with_a_shortcut():
+    rng = np.random.default_rng(0)
+    groups = np.array([None] * 200 + ["swap"] * 100 + ["vc"] * 100, dtype=object)
+    y = (groups != None).astype(int)  # noqa: E711 - element-wise
+    x = rng.normal(size=(400, len(shortcut.FEATURES)))
+    x[groups == "vc", -1] = 16_000  # only the voice-converted fakes changed sample rate
+    x[groups != "vc", -1] = 44_100
+    out = shortcut.by_group(x, y, groups)
+    assert set(out) == {"swap", "vc"} and out["vc"]["n_fake"] == 100
+    assert out["vc"]["probe_auc"] > 0.99 and abs(out["swap"]["probe_auc"] - 0.5) < 0.15

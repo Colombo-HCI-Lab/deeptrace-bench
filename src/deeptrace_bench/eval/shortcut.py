@@ -8,7 +8,9 @@ The probe fits a logistic regression on trivial features only and reports its
 cross-validated AUC next to the detectors'. If the probe alone scores high, the evalset
 measures the corpus, not fakeness, and its detector numbers need that caveat. Every
 ``cross_corpus`` evalset gets a probe result before its numbers are reported; a
-``same_corpus`` one can be probed too, as a baseline for what "low" looks like.
+``same_corpus`` one can be probed too, as a baseline for what "low" looks like. An
+audio-visual evalset is probed on its audio track, with each fake method against the real
+clips (``by_group``), to see whether a method's audio differs from the real clips' in a trivial way.
 
 Features come from the clip as every audio model hears it (16 kHz mono, ``load_audio``), plus
 the file's own sample rate, which resampling hides:
@@ -128,4 +130,23 @@ def feature_aucs(features: np.ndarray, labels: np.ndarray) -> dict[str, float]:
         column = features[:, j]
         a = auc(labels, column) if np.ptp(column) > 0 else 0.5
         out[name] = float(max(a, 1 - a))
+    return out
+
+
+def by_group(
+    features: np.ndarray, labels: np.ndarray, groups: np.ndarray, folds: int = 5, seed: int = 0
+) -> dict[str, dict]:
+    """Each fake group against every real item: its own probe AUC and per-feature AUCs."""
+    real = labels == 0
+    out = {}
+    for group in sorted(set(groups[labels == 1])):
+        keep = real | (groups == group)
+        x, y = features[keep], labels[keep]
+        n_fake, n_real = int(y.sum()), int((y == 0).sum())
+        k = min(folds, n_fake, n_real)
+        out[str(group)] = {
+            "n_fake": n_fake,
+            "probe_auc": probe_auc(x, y, k, seed) if k >= 2 else None,
+            "feature_auc": feature_aucs(x, y),
+        }
     return out

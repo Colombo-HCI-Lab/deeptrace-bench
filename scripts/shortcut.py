@@ -2,7 +2,8 @@
 
     uv run scripts/shortcut.py --evalset mlaad_hi [--workers N] [--publish] [--smoke]
 
-Reads every item of the evalset (audio evalsets only), computes the probe's features
+Reads every item of the evalset (an audio evalset, or an audio-visual one's audio track, which
+also gets each fake method against the real clips), computes the probe's features
 (``deeptrace_bench.eval.shortcut``), caches them per item under ``DTB_ROOT/shortcut/<evalset>/``
 (item-level, never in git), and fits a cross-validated logistic regression on them. Prints the
 probe's AUC, its 95% bootstrap interval and each feature's own AUC. ``--publish`` writes those
@@ -94,7 +95,8 @@ def compute(items: pd.DataFrame, cache_path, workers: int) -> pd.DataFrame:
     if len(cached):
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         cached.to_parquet(cache_path)
-    return items[["item_id", "label"]].merge(cached, on="item_id", how="left")
+    keep = ["item_id", "label"] + (["method"] if "method" in items else [])
+    return items[keep].merge(cached, on="item_id", how="left")
 
 
 def summarize(table: pd.DataFrame, evalset) -> dict:
@@ -106,7 +108,7 @@ def summarize(table: pd.DataFrame, evalset) -> dict:
     lo, hi = bootstrap_ci(y, scores, auc)
     failed = table[table["status"] != "ok"]
     means = ok.groupby("label")[shortcut.FEATURES].mean()
-    return {
+    summary = {
         "evalset": evalset.id,
         "pairing": evalset.pairing,
         "checked_utc": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -125,6 +127,9 @@ def summarize(table: pd.DataFrame, evalset) -> dict:
         "feature_auc": shortcut.feature_aucs(x, y),
         "class_means": {lab: means.loc[lab].round(4).to_dict() for lab in means.index},
     }
+    if evalset.modality == Modality.AUDIO_VIDEO and "method" in ok:
+        summary["by_method"] = shortcut.by_group(x, y, ok["method"].to_numpy(dtype=object))
+    return summary
 
 
 def main() -> int:
@@ -139,8 +144,8 @@ def main() -> int:
         use_namespace("smoke")
     registry = Registry.load()
     evalset = registry.evalset(args.evalset)
-    if evalset.modality != Modality.AUDIO:
-        print(f"{evalset.id} is {evalset.modality}; the probe reads audio evalsets only")
+    if evalset.modality not in (Modality.AUDIO, Modality.AUDIO_VIDEO):
+        print(f"{evalset.id} is {evalset.modality}; the probe reads audio tracks only")
         return 2
     items = evalsets.load_items(evalset)
     cache = store_root() / "shortcut" / evalset.id / "features.parquet"
@@ -153,6 +158,8 @@ def main() -> int:
     )
     for name, value in sorted(summary["feature_auc"].items(), key=lambda kv: -kv[1]):
         print(f"  {name:<24} {value:.3f}")
+    for method, row in summary.get("by_method", {}).items():
+        print(f"  {method}: probe AUC {row['probe_auc']}, {row['n_fake']} fake")
     (cache.parent / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     if args.publish:
         refusal = publish_refusal(evalset, namespace())
