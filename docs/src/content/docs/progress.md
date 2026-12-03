@@ -5,15 +5,23 @@ description: "Where the benchmark stands, what each round of work added, and wha
 
 ## Where things stand
 
-As of 2026-12-01:
+As of 2026-12-03:
 
 - **Models.** 35 detectors have adapters and weights, and all 35 pass parity against upstream code ([Models](models.md#parity)). AltFreezing and TALL are blocked on weights ([Models](models.md#status)).
 - **Data.** Builders cover every open South Asian set, the reproduction sets and HiDF. Celeb-DF v2 arrived on 2026-11-26 and is scored; FakeAVCeleb arrived on 2026-11-30; 24 of its 36 pairs are scored (all audio models and 14 video models, s15, 2026-12-03) and the rest run in s15b; InDeepFake arrived on 2026-12-02 and needs its builder. The other request-only sets (DeePhy, DF-Platter, FF++ and others) wait on requests ([datasets.md](datasets.md#requests-to-send)).
-- **Runs.** All 21 video models with weights are scored on HiDF, MAVOS-DD Hindi and the MAVOS-DD German language control (all but GenConViT on Celeb-DF v2's official test list too), the four audio-visual models on MAVOS-DD Hindi, and every audio model on its reproductions and on every South Asian and cross-corpus set the guard allows ([Results](results.md)). Every video model has its HiDF quick share and every audio-visual model its MAVOS-DD Hindi one. All 42 pairs of the 21 video models and all 20 pairs of the 10 audio models on the audio-visual MAVOS-DD sets are scored. On the first fully generated set, Counterfactual-Deepfake-Bench, all 21 video models and DeMamba and D3 (built for generated video) are scored; every other empty cell waits on data access or weights. The shortcut probe separates every cross-corpus audio set by trivial features, so which of those numbers count waits on the team ([Results](results.md#the-shortcut-probe)). Every audio and video model has a settled score direction, the video models' from Celeb-DF v2 since 2026-11-27 (DeMamba's and D3's from GenVideo-Val since 2026-11-30), except GenConViT, which trained on every reproduction set; the four audio-visual models' wait on an audio-visual reproduction set ([Models](models.md#status)).
+- **Runs.** All 21 video models with weights are scored on HiDF, MAVOS-DD Hindi and the MAVOS-DD German language control (all but GenConViT on Celeb-DF v2's official test list too), the four audio-visual models on MAVOS-DD Hindi, and every audio model on its reproductions and on every South Asian and cross-corpus set the guard allows ([Results](results.md)). Every video model has its HiDF quick share and every audio-visual model its MAVOS-DD Hindi one. All 42 pairs of the 21 video models and all 20 pairs of the 10 audio models on the audio-visual MAVOS-DD sets are scored. On the first fully generated set, Counterfactual-Deepfake-Bench, all 21 video models and DeMamba and D3 (built for generated video) are scored; on FakeAVCeleb, every audio model and 14 video models are scored, the rest in `s15b`; every other empty cell waits on data access or weights. The shortcut probe separates every cross-corpus audio set by trivial features, so which of those numbers count waits on the team ([Results](results.md#the-shortcut-probe)). Every audio and video model has a settled score direction, the video models' from Celeb-DF v2 since 2026-11-27 (DeMamba's and D3's from GenVideo-Val since 2026-11-30), except GenConViT, which trained on every reproduction set; the four audio-visual models' wait on an audio-visual reproduction set ([Models](models.md#status)).
 - **Compute.** The DESI lab's SPARK cluster runs the harness and scores any pair or a whole wave of them, ordered with one command; the same wave stage runs on any other GPU too ([Where to run](spark.md)). The two 24 GB GPUs outside SPARK that ran most of the round are switched off; SPARK scores the rest of it.
 - **Rules.** The evaluation setup is still `proposed` (decision 5, below), so every number can still move.
 
 ## Timeline
+
+### 2026-12-03: FakeAVCeleb, first 24 pairs
+
+Wave `s15_fakeavceleb`, run 46809457871 in [deeptrace-experiments](https://github.com/UNIL-DESI/deeptrace-experiments) (harness pinned at `037fd25`).
+
+- The first order (run 46659041522, 2026-12-01) fetched nothing usable: 21,544 loose files ran into Hugging Face's limit of 1,000 API requests per 5 minutes. The private mirror now also holds the set as 21 zip shards, which the dataset's `archives` field extracts in place.
+- The 24-hour job scored all ten audio models and 14 video models on the 2,000-video quick shares, then ran out of budget during FTCN. The other 12 pairs (the slower video readers and the three audio-visual models) run as wave `s15b_fakeavceleb` (run 47029452164).
+- South Asian AUC is in line with the other four ethnic groups, but every video model flags more real South Asian videos as fake than the others' average, as on HiDF; Wav2Lip lip-sync is what the video models miss most ([Results](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb)).
 
 ### 2026-12-01: LipForensics on the fully generated set, completed
 
