@@ -1,0 +1,24 @@
+{
+  "run_id": "aasist_l__fakeavceleb_audio_quick__4628a536",
+  "model_id": "aasist_l",
+  "evalset_id": "fakeavceleb_audio_quick",
+  "upstream_commit": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+  "weights_sha256": {
+    "AASIST-L.pth": "814331d088032bb4c3fa61cc014789eadeed464209dd094ab3a2dd6ffbdce27a"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "93f60dc586e68d6538629ac5f75e4d8ae70d8f175a67f04a2ff505945a26846d",
+    "model": "6cee8b58c40bbb34c6f5aaef34db061fe236bd5ab9e115e9ae123cb5270d8225"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-02T04:25:55+00:00",
+  "last_started_utc": "2026-12-02T04:25:55+00:00",
+  "repo_commits": [
+    "037fd25348b77f177e91d361e455eb6bec0fbca1"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

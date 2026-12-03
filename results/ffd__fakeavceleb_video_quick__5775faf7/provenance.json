@@ -1,0 +1,25 @@
+{
+  "run_id": "ffd__fakeavceleb_video_quick__5775faf7",
+  "model_id": "ffd",
+  "evalset_id": "fakeavceleb_video_quick",
+  "upstream_commit": "f188b1c105465e2e5377eb536a95022ae0e4522d",
+  "weights_sha256": {
+    "ffd_best.pth": "445f5b70f115bf777067a4bc498dd73847964dc23f90e5d516b71d0ebb4f65a7",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "1ee7479a7109fb26bcd50dd958e424fe157638efe2681f9a0b862d52151208c9",
+    "model": "838c36e6bf02396026830ce1b1c1f677eed7b82aec09728c8fb4b038038a0814"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-02T13:09:49+00:00",
+  "last_started_utc": "2026-12-02T13:09:49+00:00",
+  "repo_commits": [
+    "037fd25348b77f177e91d361e455eb6bec0fbca1"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}
