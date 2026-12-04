@@ -580,9 +580,9 @@ RealForensics (Haliassos et al., CVPR 2022) first learns from real talking faces
 | Paper | [Leveraging Real Talking Faces via Self-Supervision for Robust Forgery Detection](https://arxiv.org/abs/2201.07131), CVPR 2022 · 250 citations |
 | Training | pretrained on LRW; trained on FaceForensics++ (train split) |
 | Reported by the authors | Celeb-DF v2: AUC 0.869 (paper) |
-| Our runs | `celeb_df_v2_test`: AUC 0.813, EER 25.3%; `counterfactual_t2v_quick`: AUC 0.609, EER 43.7%; `hidf_video`: AUC 0.931, EER 14.5%; `hidf_video_quick`: AUC 0.941, EER 12.8%; `mavos_dd_de_video_quick`: AUC 0.642, EER 41.7%; `mavos_dd_hi_av`: AUC 0.724, EER 34.5%; `mavos_dd_hi_av_quick`: AUC 0.690, EER 37.1%; `mavos_dd_hi_video`: AUC 0.779, EER 29.3%; `mavos_dd_hi_video_quick`: AUC 0.733, EER 33.3% |
+| Our runs | `celeb_df_v2_test`: AUC 0.813, EER 25.3%; `counterfactual_t2v_quick`: AUC 0.609, EER 43.7%; `fakeavceleb_video_quick`: AUC 0.818, EER 26.9%; `hidf_video`: AUC 0.931, EER 14.5%; `hidf_video_quick`: AUC 0.941, EER 12.8%; `mavos_dd_de_video_quick`: AUC 0.642, EER 41.7%; `mavos_dd_hi_av`: AUC 0.724, EER 34.5%; `mavos_dd_hi_av_quick`: AUC 0.690, EER 37.1%; `mavos_dd_hi_video`: AUC 0.779, EER 29.3%; `mavos_dd_hi_video_quick`: AUC 0.733, EER 33.3% |
 | Licence | MIT (FAN landmarks from face-alignment, BSD-3) |
-| Status here | adapter written, parity checked, scored on 9 evalsets |
+| Status here | adapter written, parity checked, scored on 10 evalsets |
 
 <a id="model-recce"></a>
 
@@ -769,9 +769,9 @@ AVAD (Feng, Chen and Owens, CVPR 2023) learns only from real talking faces (LRS2
 | Input | 224 px face-box crops, 32 frames per video |
 | Paper | [Self-Supervised Video Forensics by Audio-Visual Anomaly Detection](https://arxiv.org/abs/2301.01767), CVPR 2023 · 171 citations |
 | Training | trained on LRS2 |
-| Our runs | `mavos_dd_hi_av`: AUC 0.433, EER 54.5%; `mavos_dd_hi_av_quick`: AUC 0.422, EER 56.4% |
+| Our runs | `fakeavceleb_av_quick`: AUC 0.807, EER 28.1%; `mavos_dd_hi_av`: AUC 0.433, EER 54.5%; `mavos_dd_hi_av_quick`: AUC 0.422, EER 56.4% |
 | Licence | MIT |
-| Status here | adapter written, parity checked, scored on 2 evalsets |
+| Status here | adapter written, parity checked, scored on 3 evalsets |
 
 <a id="model-avh_align"></a>
 
@@ -829,9 +829,9 @@ LipFD (Liu et al., NeurIPS 2024) compares lip motion with audio over time. Its t
 | Input | 500 px face-box crops, 32 frames per video |
 | Paper | no paper |
 | Training | trained on AVLips; trained on LRS3 |
-| Our runs | `mavos_dd_hi_av`: AUC 0.544, EER 46.9%; `mavos_dd_hi_av_quick`: AUC 0.552, EER 46.2% |
+| Our runs | `fakeavceleb_av_quick`: AUC 0.756, EER 30.3%; `mavos_dd_hi_av`: AUC 0.544, EER 46.9%; `mavos_dd_hi_av_quick`: AUC 0.552, EER 46.2% |
 | Licence | none stated; code imported from the pinned checkout, never copied |
-| Status here | adapter written, parity checked, scored on 2 evalsets |
+| Status here | adapter written, parity checked, scored on 3 evalsets |
 
 ## Datasets
 
