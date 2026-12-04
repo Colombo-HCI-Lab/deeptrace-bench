@@ -1,0 +1,148 @@
+{
+  "evalset": "mavos_dd_hi_av",
+  "pairing": "same_corpus",
+  "checked_utc": "2026-12-04T20:26:32+00:00",
+  "n": 7513,
+  "n_real": 3632,
+  "n_fake": 3881,
+  "n_failed": 0,
+  "failed_by_status": {},
+  "probe_auc": 0.7454926973950808,
+  "probe_auc_lo": 0.7340507472017181,
+  "probe_auc_hi": 0.7565956971413881,
+  "folds": 5,
+  "seed": 0,
+  "model": "standardised logistic regression, out-of-fold scores",
+  "features": [
+    "duration_s",
+    "rms_db",
+    "silence_ratio",
+    "spectral_rolloff_hz",
+    "spectral_bandwidth_hz",
+    "original_sample_rate"
+  ],
+  "feature_auc": {
+    "duration_s": 0.6470708066634354,
+    "rms_db": 0.5003792621230507,
+    "silence_ratio": 0.6561659323576852,
+    "spectral_rolloff_hz": 0.5479793189343316,
+    "spectral_bandwidth_hz": 0.5206489993609441,
+    "original_sample_rate": 0.5810358155114661
+  },
+  "class_means": {
+    "fake": {
+      "duration_s": 25.1257,
+      "rms_db": -19.6368,
+      "silence_ratio": 0.0637,
+      "spectral_rolloff_hz": 1057.558,
+      "spectral_bandwidth_hz": 567.0113,
+      "original_sample_rate": 40677.5573
+    },
+    "real": {
+      "duration_s": 11.9521,
+      "rms_db": -19.6657,
+      "silence_ratio": 0.0333,
+      "spectral_rolloff_hz": 1003.0955,
+      "spectral_bandwidth_hz": 552.5869,
+      "original_sample_rate": 44100.0
+    }
+  },
+  "by_method": {
+    "echomimic": {
+      "n_fake": 481,
+      "probe_auc": 0.9938803383186643,
+      "feature_auc": {
+        "duration_s": 0.9899830680392354,
+        "rms_db": 0.5300659648126608,
+        "silence_ratio": 0.6675039153012721,
+        "spectral_rolloff_hz": 0.5273252539221702,
+        "spectral_bandwidth_hz": 0.5567317995732093,
+        "original_sample_rate": 0.6673596673596673
+      }
+    },
+    "hififace": {
+      "n_fake": 320,
+      "probe_auc": 0.6939702643171807,
+      "feature_auc": {
+        "duration_s": 0.541797735407489,
+        "rms_db": 0.5584853386563877,
+        "silence_ratio": 0.5818363677037444,
+        "spectral_rolloff_hz": 0.5217855176211454,
+        "spectral_bandwidth_hz": 0.5059153014867841,
+        "original_sample_rate": 0.6875
+      }
+    },
+    "inswapper": {
+      "n_fake": 1051,
+      "probe_auc": 0.5195369314728577,
+      "feature_auc": {
+        "duration_s": 0.5406708316392611,
+        "rms_db": 0.5019126424592479,
+        "silence_ratio": 0.5884474666459885,
+        "spectral_rolloff_hz": 0.5054695391844143,
+        "spectral_bandwidth_hz": 0.5158570398655361,
+        "original_sample_rate": 0.5
+      }
+    },
+    "knnvc": {
+      "n_fake": 831,
+      "probe_auc": 0.8325755949257038,
+      "feature_auc": {
+        "duration_s": 0.5324217279748935,
+        "rms_db": 0.5053376325959382,
+        "silence_ratio": 0.8406039112157211,
+        "spectral_rolloff_hz": 0.6131006576122394,
+        "spectral_bandwidth_hz": 0.5316374836325853,
+        "original_sample_rate": 0.5
+      }
+    },
+    "liveportrait": {
+      "n_fake": 400,
+      "probe_auc": 0.778710077092511,
+      "feature_auc": {
+        "duration_s": 0.5127347191629956,
+        "rms_db": 0.502972191629956,
+        "silence_ratio": 0.5837727147577093,
+        "spectral_rolloff_hz": 0.5112448375550661,
+        "spectral_bandwidth_hz": 0.5192311398678414,
+        "original_sample_rate": 0.675
+      }
+    },
+    "memo": {
+      "n_fake": 208,
+      "probe_auc": 0.9873996632497459,
+      "feature_auc": {
+        "duration_s": 0.9872931050914944,
+        "rms_db": 0.5410176105557438,
+        "silence_ratio": 0.6366591833276855,
+        "spectral_rolloff_hz": 0.6498644527278887,
+        "spectral_bandwidth_hz": 0.6694367375465944,
+        "original_sample_rate": 0.5
+      }
+    },
+    "roop": {
+      "n_fake": 186,
+      "probe_auc": 0.7304382194116812,
+      "feature_auc": {
+        "duration_s": 0.5597563177964096,
+        "rms_db": 0.5116822983278859,
+        "silence_ratio": 0.5547840876794088,
+        "spectral_rolloff_hz": 0.5006069110890058,
+        "spectral_bandwidth_hz": 0.5156731088058358,
+        "original_sample_rate": 0.6720430107526882
+      }
+    },
+    "sonic": {
+      "n_fake": 404,
+      "probe_auc": 0.9931521786539889,
+      "feature_auc": {
+        "duration_s": 0.9914463569154273,
+        "rms_db": 0.500687644480307,
+        "silence_ratio": 0.6267296746194443,
+        "spectral_rolloff_hz": 0.6041389518907838,
+        "spectral_bandwidth_hz": 0.6189699917128276,
+        "original_sample_rate": 0.6782178217821782
+      }
+    }
+  }
+}

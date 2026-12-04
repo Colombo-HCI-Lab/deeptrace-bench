@@ -15,6 +15,10 @@ As of 2026-12-03:
 
 ## Timeline
 
+### 2026-12-05: shortcut probe on MAVOS-DD Hindi's audio
+
+Run 47416986130 (harness `ab9f50c`) ran the trivial-feature probe on `mavos_dd_hi_av`'s audio: AUC 0.745 overall. Clip length alone separates the talking heads (EchoMimic, MEMO, Sonic, 0.99); InSwapper's face swaps sit at chance (0.52); HifiFace, Roop and LivePortrait are partly separated by sample rate ([Results](results.md#the-shortcut-probe)).
+
 ### 2026-12-04: FakeAVCeleb finished
 
 Wave `s15c_fakeavceleb`, run 47255694058 (harness pinned at `037fd25`), resumed LipFD's saved half and scored RealForensics and AVAD, so all 36 FakeAVCeleb pairs are done.
@@ -319,7 +323,7 @@ In order:
 
 1. **Settle the evaluation setup** (decision 5). The audio question now has a concrete case: average 4-second windows or score each utterance whole, which may explain MMS-300M's In-the-Wild gap ([Models](models.md#per-model)).
 2. **Generators they haven't seen.** Per-generator numbers on MLAAD Hindi's 2026 systems, once the team agrees the guard carve-out below, or on SEA-Spoof once its request is granted. The desk check is done ([Results](results.md#generator-level-contamination-check)).
-3. **Check the audio of MAVOS-DD's face-only fakes.** The audio models flag them far more often than real clips ([Results](results.md#faces-and-talking-heads-mavos-dd-hindi)); since 2026-12-03 the shortcut probe also reads an audio-visual set's audio track, with each fake method against the real clips, and its run on `mavos_dd_hi_av` started on SPARK on 2026-12-05 (run 47416986130). It will show whether re-encoding or another trivial feature explains it.
+3. **Check the audio of MAVOS-DD's face-only fakes.** The audio models flag them far more often than real clips ([Results](results.md#faces-and-talking-heads-mavos-dd-hindi)); since 2026-12-03 the shortcut probe also reads an audio-visual set's audio track, with each fake method against the real clips, and its run on `mavos_dd_hi_av` (2026-12-05) finds a sample-rate trace for HifiFace, Roop and LivePortrait but none for InSwapper ([Results](results.md#the-shortcut-probe)). What else in InSwapper's audio the models pick up is still open; comparing its audio with the source clips' would settle it.
 4. **Decide which cross-corpus audio numbers count** (E5). The shortcut probe separates every cross-corpus set by trivial features; the options are in [Results](results.md#the-shortcut-probe).
 5. **Fine-tuned baselines** (E6) on [identity-safe splits](evaluation.md#fine-tuning-splits). Waits on the team choosing the models and training data (Oshan, 2026-11-14); no training code exists yet.
 6. **deeptrace's own data** (E7), once collection starts.
