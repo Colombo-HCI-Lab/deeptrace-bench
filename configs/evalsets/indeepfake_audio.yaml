@@ -1,0 +1,14 @@
+id: indeepfake_audio
+modality: audio
+role: south_asian
+pairing: same_corpus
+components:
+  - dataset: indeepfake
+    filter: {label_audio: [real, fake]}
+    label: from_audio
+group_by: [g_gender, g_age, method]
+status: ready
+notes: >-
+  The soundtracks whose label is known: the 407 real videos and the 2,316 lip-synced to a
+  synthetic Indian voice (E2 TTS, F5-TTS, SV2TTS). Whether the face swaps kept the original
+  audio isn't documented, so they are left out.

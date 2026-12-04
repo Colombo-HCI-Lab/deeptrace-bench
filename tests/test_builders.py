@@ -687,3 +687,42 @@ def test_fakeavceleb_labels_each_track_and_reads_the_shifted_metadata(tmp_path):
     )
     assert pd.isna(df.loc[real, "method"]) and pd.isna(df.loc[voice, "method"])  # no metadata row
     assert fakeavceleb.sample_stratum(both) == "FakeVideo-FakeAudio/Asian (South)"
+
+
+@pytest.mark.parametrize(
+    ("path", "label"),
+    [
+        ("Real/Proprietary/FEMALE/id001_F_ah.mp4", "real"),
+        ("Real/Proprietary/MALE/miscellaneous/id200_M_ah.mp4", "real"),
+        ("Real/Public/20-40/Male/PR_male_001.mp4", "real"),
+        ("Fake/FaceSwap/Public/40-60/FEMALE/PR_female_002_converted.mp4", "fake"),
+        ("Fake/DeepFaceLab/._id002_F_ah_id003_F_ah", None),
+        ("Fake/Other/Proprietary/Female/id001_F_ah_id002_F_ah.mp4", None),
+        ("Real/Public/Male/PR_male_001.mp4", None),  # Public needs its age folder
+    ],
+)
+def test_indeepfake_labels(path, label):
+    from deeptrace_bench.datasets import indeepfake
+
+    assert indeepfake.label_from_path(path) == label
+
+
+def test_indeepfake_labels_each_track_and_keeps_public_people_apart_by_age(tmp_path):
+    from deeptrace_bench.datasets import indeepfake
+
+    young = "Real/Public/20-40/Female/PR_female_001.mp4"
+    old = "Real/Public/40-60/Female/PR_female_001.mp4"
+    swap = "Fake/DeepFaceLab/Proprietary/Female/id001_F_ah_id002_F_ah.mp4"
+    tts = "Fake/F5TTS+Wav2LIP/Public/20-40/female/PR_female_001_PR_female_003_1.mp4"
+    _tree(tmp_path, [young, old, swap, tts, "Real/Proprietary/FEMALE/.DS_Store"])
+    df = indeepfake.build_manifest(tmp_path)
+    validate_manifest(df, "indeepfake")
+    df = df.set_index("rel_path")
+    assert len(df) == 4
+    assert df.loc[young, "subject_id"] != df.loc[old, "subject_id"]  # numbering restarts per age
+    assert (df.loc[young, "g_age"], df.loc[young, "g_gender"]) == ("20_40", "female")
+    assert tuple(df.loc[swap, ["label_video", "method_family"]]) == ("fake", "face_swap")
+    assert pd.isna(df.loc[swap, "label_audio"]) and pd.isna(df.loc[swap, "g_age"])
+    assert tuple(df.loc[swap, ["subject_id", "source_subject_id"]]) == ("prop_id001", "prop_id002")
+    assert tuple(df.loc[tts, ["method", "label_audio"]]) == ("f5tts_wav2lip", "fake")
+    assert df.loc[tts, "source_subject_id"] == "public_20_40_PR_female_003"

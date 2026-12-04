@@ -1419,18 +1419,21 @@ datasets:
     summary: >-
       Indian YouTube videos in seven languages with face swaps and text-to-speech plus Wav2Lip lip-sync
       fakes.
-    scale: 389 real and 4,680 fake videos
+    scale: 5,087 videos, 407 real and 4,680 fake
     generators:
     - FSGAN
     - FaceSwap
     - DeepFaceLab
-    - text-to-speech plus Wav2Lip lip-sync
+    - E2 TTS, F5-TTS and SV2TTS voices with Wav2Lip lip-sync
     annotations:
-    - 'language: English, Hindi, Bengali, Telugu, Tamil, Punjabi, Rajasthani'
+    - 'language (in the paper only): English, Hindi, Bengali, Telugu, Tamil, Punjabi, Rajasthani'
     - gender
-    - age group
+    - age group (20-40, 40-60; Public collection only)
     format: video excerpts of about 10 to 12 s from YouTube
-    notes: Access is restricted to academic institutions on request.
+    notes: >-
+      Access is restricted to academic institutions on request. The project's copy arrived on
+      2026-12-02; its files record gender and, for the Public collection, age group, but not the
+      language.
   indic_codecfake:
     fakes: [codec]
     why: >-

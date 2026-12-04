@@ -1,0 +1,24 @@
+{
+  "by_label": {
+    "fake": 4680,
+    "real": 407
+  },
+  "content_hash": "cb7e1dd1a58ce57375b35cf255c2751af507041f6d939c617ff2ef69def89652",
+  "groups": {
+    "g_age": {
+      "20_40|fake": 1209,
+      "20_40|real": 100,
+      "40_60|fake": 1200,
+      "40_60|real": 100,
+      "<null>|fake": 2271,
+      "<null>|real": 207
+    },
+    "g_gender": {
+      "female|fake": 2402,
+      "female|real": 208,
+      "male|fake": 2278,
+      "male|real": 199
+    }
+  },
+  "rows": 5087
+}

@@ -1,0 +1,16 @@
+id: indeepfake_video_quick
+modality: video
+role: south_asian
+pairing: same_corpus
+components:
+  - dataset: indeepfake
+    label: from_video
+group_by: [g_gender, g_age, method]
+status: ready
+subset:
+  per_stratum: 150
+  strata: [method, g_gender]
+  seed: 0
+notes: >-
+  A quick share of indeepfake, 2,100 of its 5,087 videos, for scoring every video model within
+  a day (2026-12-03): 150 real and 150 of each of the six methods per gender.

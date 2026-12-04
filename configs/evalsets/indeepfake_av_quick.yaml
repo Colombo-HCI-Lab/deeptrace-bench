@@ -1,0 +1,15 @@
+id: indeepfake_av_quick
+modality: audio_video
+role: south_asian
+pairing: same_corpus
+components:
+  - dataset: indeepfake
+group_by: [g_gender, g_age, method]
+status: ready
+subset:
+  per_stratum: 150
+  strata: [method, g_gender]
+  seed: 0
+notes: >-
+  The same 2,100 videos as indeepfake_video_quick, for audio-visual models: every fake has a
+  changed video track, so the labels match the video set's.

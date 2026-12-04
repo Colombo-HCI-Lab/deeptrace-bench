@@ -1,0 +1,24 @@
+{
+  "run_id": "demamba__fakeavceleb_video_quick__7892eb11",
+  "model_id": "demamba",
+  "evalset_id": "fakeavceleb_video_quick",
+  "upstream_commit": "08664b1ea90a1de2bbc1f9a77e3ba0dd1dd4846e",
+  "weights_sha256": {
+    "best_acc.pth": "f89897c72b595aa85a524e59083919cebb0b92161d2a694a2cbffbdd8456ce17"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "1ee7479a7109fb26bcd50dd958e424fe157638efe2681f9a0b862d52151208c9",
+    "model": "c477d82bd94c06f4dca7f2e5a1c4d2520431ccbfc3278de353c950fd0bc89cd1"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-03T12:38:14+00:00",
+  "last_started_utc": "2026-12-03T12:38:14+00:00",
+  "repo_commits": [
+    "037fd25348b77f177e91d361e455eb6bec0fbca1"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

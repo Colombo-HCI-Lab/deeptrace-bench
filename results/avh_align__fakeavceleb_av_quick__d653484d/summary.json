@@ -1,0 +1,91 @@
+{
+  "run_id": "avh_align__fakeavceleb_av_quick__d653484d",
+  "model": "avh_align",
+  "evalset": "fakeavceleb_av_quick",
+  "role": "south_asian",
+  "namespace": null,
+  "pairing": "same_corpus",
+  "verdict": "source_overlap",
+  "verdict_reasons": [
+    "avh_align pretrain data voxceleb2 shares ['voxceleb2'] with fakeavceleb",
+    "avh_align train data av_deepfake1m shares ['voxceleb2'] with fakeavceleb"
+  ],
+  "score_direction_ok": true,
+  "eval_config_status": "proposed",
+  "parity_passed": true,
+  "overall": {
+    "n": 2000,
+    "n_real": 500,
+    "n_fake": 1500,
+    "n_failed": 3,
+    "auc": 0.9478576645948773,
+    "eer": 0.12216288384512686,
+    "threshold": 0.09277252561946381,
+    "auc_lo": 0.9367065238621437,
+    "auc_hi": 0.9586989399359468,
+    "eer_lo": 0.1041054739652871,
+    "eer_hi": 0.14087116154873164,
+    "fpr": 0.12224448897795591,
+    "fnr": 0.12216288384512683,
+    "acc": 0.8778167250876314,
+    "bal_acc": 0.8777963135884587,
+    "ap": 0.9789792546771665,
+    "tpr_at_fpr01": 0.33444592790387184,
+    "tpr_at_fpr05": 0.7002670226969292
+  },
+  "unscored_items": 0,
+  "failures": {
+    "no_face": 3
+  },
+  "compute": {
+    "measured": true,
+    "sessions": 1,
+    "sessions_completed": 1,
+    "wall_s": 9382.2,
+    "phases_s": {
+      "build_loader": 0.031,
+      "load_model": 5.146,
+      "score": 9376.983
+    },
+    "items_timed": 2000,
+    "items_per_s": 0.213,
+    "load_ms": {
+      "mean": 4552.1,
+      "p50": 4590.72,
+      "p95": 4763.26
+    },
+    "infer_ms": {
+      "mean": 136.4,
+      "p50": 132.74,
+      "p95": 196.56
+    },
+    "windows": 1997,
+    "window_unit": "face frame",
+    "windows_per_s": 7.33,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": 5.81,
+    "cuda_max_reserved_gb": 5.826,
+    "gpu_mem_used_max_gb": 3.807,
+    "peak_rss_gb": 3.574,
+    "gpu_util_mean": 16.3,
+    "power_mean_w": 155.6,
+    "temp_max_c": 72.0,
+    "energy_wh": 405.525,
+    "energy_wh_per_1k_items": 202.762,
+    "env": {
+      "device": "cuda",
+      "python": "3.12.3",
+      "torch": "2.8.0+cu128",
+      "cuda_runtime": "12.8",
+      "cudnn": 91002,
+      "arch": "x86_64",
+      "cpu": "AMD Ryzen 9 3900X 12-Core Processor",
+      "cpu_count": 24,
+      "ram_gb": 135.1,
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "gpu_memory_gb": 25.3,
+      "driver": "575.57.08",
+      "compute_capability": "8.6"
+    }
+  }
+}

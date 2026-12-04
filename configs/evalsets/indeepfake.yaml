@@ -4,5 +4,12 @@ role: south_asian
 pairing: same_corpus
 components:
   - dataset: indeepfake
-group_by: [language, g_gender, g_age, method]
-status: pending_access
+    label: from_video
+group_by: [g_gender, g_age, method]
+status: ready
+notes: >-
+  All 5,087 videos of Indian speakers: 407 real and 4,680 fake, from three face swaps
+  (DeepFaceLab, FaceSwap, FSGAN) and three lip-syncs to a synthetic voice (E2 TTS, F5-TTS and
+  SV2TTS with Wav2Lip). The files don't record the language, so groups are gender and, for the
+  Public collection, age (20-40, 40-60). Too large to score every video model within a day;
+  indeepfake_video_quick is the share for that.
