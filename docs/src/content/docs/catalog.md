@@ -1382,7 +1382,7 @@ Real and fake speech in seven languages (Hindi and Tamil used here) from six ope
 | Size | Hindi 71,171 and Tamil 49,640 utterances |
 | Kinds of fake | Text to speech |
 | How fakes were made | VITS-MMS; FastSpeech2; Indic-TTS; F5-TTS; Tacotron2; FastPitch; HeyGen (commercial); ElevenLabs (commercial); MiniMax (commercial); GPT-4o-mini-TTS (commercial) |
-| Labels it ships | language; spoof type; source model; source dataset; speaker or voice; category: offline or online spoof; official split: train, validation, test (8:1:1) |
+| Labels it ships | language; spoof type; category: bonafide, offline or online spoof; transcript; official split: train, validation, evaluation |
 | Format | FLAC, 16 kHz, in parquet shards |
 | Features in our manifest | not built yet |
 | Paper | [SEA-Spoof: Bridging The Gap in Multilingual Audio Deepfake Detection for South-East Asian](https://arxiv.org/abs/2509.19865), arXiv 2025 · 4 citations |
@@ -1390,7 +1390,7 @@ Real and fake speech in seven languages (Hindi and Tamil used here) from six ope
 | Access | On request from the authors |
 | Used in evalsets | `sea_spoof_hi`, `sea_spoof_ta` |
 
-Note: The schema comes from the card and paper; nobody on the team has seen the files yet.
+Note: The schema is the Hugging Face card's (checked 2026-12-08): it lists no generator or speaker field, and it is unknown whether spoof_type names the generator. Nobody on the team has seen the files yet.
 
 <a id="dataset-speechfake"></a>
 

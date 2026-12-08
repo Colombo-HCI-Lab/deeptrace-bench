@@ -1723,13 +1723,14 @@ datasets:
     annotations:
     - language
     - spoof type
-    - source model
-    - source dataset
-    - speaker or voice
-    - 'category: offline or online spoof'
-    - 'official split: train, validation, test (8:1:1)'
+    - 'category: bonafide, offline or online spoof'
+    - transcript
+    - 'official split: train, validation, evaluation'
     format: FLAC, 16 kHz, in parquet shards
-    notes: The schema comes from the card and paper; nobody on the team has seen the files yet.
+    notes: >-
+      The schema is the Hugging Face card's (checked 2026-12-08): it lists no generator or speaker
+      field, and it is unknown whether spoof_type names the generator. Nobody on the team has seen
+      the files yet.
   speechfake:
     fakes: [tts, vc]
     why: >-
