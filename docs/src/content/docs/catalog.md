@@ -1291,11 +1291,11 @@ Face manipulations over Indian subjects' videos.
 | How fakes were made | two face manipulation methods (unverified) |
 | Format | video |
 | Features in our manifest | not built yet |
-| Paper | no paper |
+| Paper | [INDIFACE: Illuminating India's Deepfake Landscape with a Comprehensive Synthetic Dataset](https://doi.org/10.1109/FG59268.2024.10582046), FG 2024 · 12 citations |
 | Licence | unknown |
 | Access | On request from the authors |
 
-Note: No hosting link found; on request from the authors.
+Note: The authors' GitHub repository links a Google Drive file that needs permission; requested on 2026-12-08.
 
 <a id="dataset-lrlspoof"></a>
 

@@ -261,6 +261,11 @@
    "title": "InDeepFake: A novel multimodal multilingual indian deepfake video dataset",
    "year": 2025
   },
+  "DOI:10.1109/FG59268.2024.10582046": {
+   "citations": 12,
+   "title": "INDIFACE: Illuminating India's Deepfake Landscape with a Comprehensive Synthetic Dataset",
+   "year": 2024
+  },
   "DOI:10.1145/3664647.3681345": {
    "citations": 161,
    "title": "Audio Deepfake Detection with Self-Supervised XLS-R and SLS Classifier",

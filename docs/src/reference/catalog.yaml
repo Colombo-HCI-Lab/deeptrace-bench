@@ -1542,6 +1542,7 @@ datasets:
     fakes: [face_swap]
     why: >-
       An Indian-only face set, beside DF-Platter and DeePhy.
+    s2_id: DOI:10.1109/FG59268.2024.10582046
     venue: FG 2024
     summary: >-
       Face manipulations over Indian subjects' videos.
@@ -1550,7 +1551,7 @@ datasets:
     - two face manipulation methods (unverified)
     annotations: []
     format: video
-    notes: No hosting link found; on request from the authors.
+    notes: The authors' GitHub repository links a Google Drive file that needs permission; requested on 2026-12-08.
   kodf:
     fakes: [face_swap, reenactment, lip_sync]
     why: >-
