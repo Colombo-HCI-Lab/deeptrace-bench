@@ -6,7 +6,7 @@ status: request
 access:
   kind: manual
   page: https://ai.meta.com/datasets/dfdc/
-  request: Meta's page hands out the data through AWS with an IAM account; the Kaggle competition copy needs a Kaggle login and accepting the competition rules. Neither was tried (2026-10-28).
+  request: Meta's page hands out the data through AWS with an IAM account; the Kaggle competition copy needs a Kaggle login and accepting the competition rules. Oshan's Kaggle account joined the competition on 2026-12-08, which unlocks the training set's 50 zips (about 470 GB) on its Data tab; not downloaded yet.
 licence: DFDC data licence (research use)
 contains: [real, fake]
 languages: [en]
