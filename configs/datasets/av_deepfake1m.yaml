@@ -6,7 +6,7 @@ status: request
 access:
   kind: manual
   page: https://github.com/ControlNet/AV-Deepfake1M
-  request: Register on the challenge site and email the signed EULA to the organisers; the Hub repos (ControlNet/AV-Deepfake1M and ControlNet/AV-Deepfake1M-PlusPlus) are approved by hand afterwards.
+  request: Register on the challenge site and email the signed EULA to the organisers; the Hub repos (ControlNet/AV-Deepfake1M and ControlNet/AV-Deepfake1M-PlusPlus) are approved by hand afterwards. Oshan's account (ivantha) was approved for ControlNet/AV-Deepfake1M on 2026-12-08.
 licence: AV-Deepfake1M EULA (research only)
 contains: [real, fake]
 languages: [en]

@@ -5,9 +5,9 @@ role: south_asian
 status: request
 access:
   kind: manual
-  page: https://github.com/KjAeRsTuIsK/INDIFACE
-  request: The authors' repo links a Google Drive file that needs permission (checked 2026-12-08). Requested on 2026-12-08, both by Drive's Request access and by email to Kuckreja, Das and Dhall; awaiting a reply.
-licence: unknown
+  page: https://huggingface.co/datasets/kartik060702/INDIFACE
+  request: Fill in the gated Hugging Face repo's form; access is approved automatically. The authors moved the data there from Google Drive on 2026-12-08, and Oshan's account (ivantha) got access that day.
+licence: CC BY-NC 4.0 (gated; no redistribution)
 contains: [real, fake]
 size_gb: null
 notes: Kuckreja et al., FG 2024. Indian subjects only, 101 source videos and two manipulation methods (from search results, unverified). Kept on the roster as the one Indian-only face set besides DF-Platter and DeePhy.

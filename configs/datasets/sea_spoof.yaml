@@ -8,7 +8,7 @@ access:
   page: https://huggingface.co/datasets/Jack-ppkdczgx/SEA-Spoof
   repo: Jack-ppkdczgx/SEA-Spoof
   revision: 132f5dca9b6efe39cf1d3b54a858f167f5a421fc
-  request: Email the authors (wu_jinyang@a-star.edu.sg, imcc.sg@gmail.com) to ask for access, then submit the access form on the Hugging Face page from an academic account. Approval is by hand; academic, non-commercial use only.
+  request: Email the authors (wu_jinyang@a-star.edu.sg, imcc.sg@gmail.com) to ask for access, then submit the access form on the Hugging Face page from an academic account. Approval is by hand; academic, non-commercial use only. Oshan's account (ivantha) was approved on 2026-12-08.
 licence: other (non-commercial academic research only; the paper says CC BY-NC-ND 4.0)
 licence_terms:
   - Non-commercial academic research only; approved users at academic institutions.
