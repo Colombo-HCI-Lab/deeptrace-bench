@@ -1200,7 +1200,9 @@ datasets:
     - language
     - scenario
     format: MP4
-    notes: Fake only; an evalset needs real videos from another source. Restricted on Zenodo.
+    notes: >-
+      Fake only; an evalset needs real videos from another source. Restricted on Zenodo; requested
+      on 2026-12-08.
   deephy:
     fakes: [face_swap]
     why: >-

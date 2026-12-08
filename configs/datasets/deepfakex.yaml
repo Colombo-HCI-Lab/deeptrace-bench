@@ -6,7 +6,7 @@ status: request
 access:
   kind: manual
   page: https://zenodo.org/records/14202454
-  request: Use the Zenodo record's request-access button (restricted files) with a clear research purpose; requests may be declined. Authors at FAST-NUCES Karachi (Sonia Salman, Jawwad A. Shamsi).
+  request: Requested through the Zenodo record's request-access button on 2026-12-08 with the research purpose; no decision yet, and requests may be declined. Authors at FAST-NUCES Karachi (Sonia Salman, Jawwad A. Shamsi).
 licence: CC BY-NC 4.0
 licence_terms:
   - Non-commercial use only; cite Salman and Shamsi, Data 11(6):141, 2026.

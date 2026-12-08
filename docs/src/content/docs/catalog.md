@@ -996,7 +996,7 @@ Fake videos of public figures from face swaps, audio swaps, voice clones and the
 | Licence | CC BY-NC 4.0 |
 | Access | On request from the authors |
 
-Note: Fake only; an evalset needs real videos from another source. Restricted on Zenodo.
+Note: Fake only; an evalset needs real videos from another source. Restricted on Zenodo; requested on 2026-12-08.
 
 <a id="dataset-deephy"></a>
 
