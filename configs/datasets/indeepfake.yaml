@@ -4,8 +4,87 @@ modality: audio_video
 role: south_asian
 status: request
 access:
-  kind: manual
+  # Since 2026-12-08 the project's copy (InDeepFake.zip from the authors, 2026-12-02) is a private
+  # mirror under Oshan's Hugging Face account, so SPARK jobs can fetch it with the HF_TOKEN secret
+  # (Oshan approved this on 2026-12-03; the terms forbid redistribution, so it is never public).
+  # Anyone else requests it from the authors and links it in with --from. The mirror holds 67
+  # uncompressed zips of about 500 MB (series for real and each method), paths without the
+  # InDeepFake/ prefix, so an interrupted upload loses one shard at most. The last 40 shards were
+  # rebuilt from the Drive copy on a temporary colombo-hci-lab GCP VM and checked byte for byte.
+  kind: hf
   page: https://github.com/arnabdasphd/InDeepFake
+  repo: ivantha/indeepfake
+  revision: 38055c0c83eb6a1a7a93215345a990390d1adc2d
+  allow_patterns: [zips/*.zip]
+  archives:
+    - zips/deepfacelab_01.zip
+    - zips/deepfacelab_02.zip
+    - zips/deepfacelab_03.zip
+    - zips/deepfacelab_04.zip
+    - zips/deepfacelab_05.zip
+    - zips/deepfacelab_06.zip
+    - zips/deepfacelab_07.zip
+    - zips/deepfacelab_08.zip
+    - zips/deepfacelab_09.zip
+    - zips/deepfacelab_10.zip
+    - zips/deepfacelab_11.zip
+    - zips/deepfacelab_12.zip
+    - zips/deepfacelab_13.zip
+    - zips/deepfacelab_14.zip
+    - zips/deepfacelab_15.zip
+    - zips/deepfacelab_16.zip
+    - zips/deepfacelab_17.zip
+    - zips/deepfacelab_18.zip
+    - zips/deepfacelab_19.zip
+    - zips/deepfacelab_20.zip
+    - zips/deepfacelab_21.zip
+    - zips/deepfacelab_22.zip
+    - zips/deepfacelab_23.zip
+    - zips/deepfacelab_24.zip
+    - zips/deepfacelab_25.zip
+    - zips/deepfacelab_26.zip
+    - zips/deepfacelab_27.zip
+    - zips/deepfacelab_28.zip
+    - zips/deepfacelab_29.zip
+    - zips/deepfacelab_30.zip
+    - zips/deepfacelab_31.zip
+    - zips/deepfacelab_32.zip
+    - zips/deepfacelab_33.zip
+    - zips/deepfacelab_34.zip
+    - zips/deepfacelab_35.zip
+    - zips/e2tts_wav2lip_01.zip
+    - zips/e2tts_wav2lip_02.zip
+    - zips/f5tts_wav2lip_01.zip
+    - zips/f5tts_wav2lip_02.zip
+    - zips/faceswap_01.zip
+    - zips/faceswap_02.zip
+    - zips/faceswap_03.zip
+    - zips/faceswap_04.zip
+    - zips/faceswap_05.zip
+    - zips/faceswap_06.zip
+    - zips/faceswap_07.zip
+    - zips/faceswap_08.zip
+    - zips/faceswap_09.zip
+    - zips/faceswap_10.zip
+    - zips/faceswap_11.zip
+    - zips/faceswap_12.zip
+    - zips/fsgan_01.zip
+    - zips/fsgan_02.zip
+    - zips/fsgan_03.zip
+    - zips/fsgan_04.zip
+    - zips/fsgan_05.zip
+    - zips/fsgan_06.zip
+    - zips/fsgan_07.zip
+    - zips/fsgan_08.zip
+    - zips/fsgan_09.zip
+    - zips/real_01.zip
+    - zips/real_02.zip
+    - zips/real_03.zip
+    - zips/real_04.zip
+    - zips/real_05.zip
+    - zips/wav2lip_sv2tts_01.zip
+    - zips/wav2lip_sv2tts_02.zip
+  expect: [Real, Fake]
   request: Fill in the access request form (PDF linked from the repo README), naming the PI, and email it to the address on the form. Academic institutions only.
 licence: InDeepFake access agreement
 licence_terms:
@@ -15,4 +94,4 @@ licence_terms:
 contains: [real, fake]
 size_gb: 31
 builder: deeptrace_bench.datasets.indeepfake:build_manifest
-notes: 389 real and 4,680 fake videos, seven Indian languages, face swaps and TTS plus Wav2Lip lip-sync. The lightest request of the video sets.
+notes: 407 real and 4,680 fake videos (the paper says 389 real), seven Indian languages in the paper but none recorded in the files, face swaps and TTS plus Wav2Lip lip-sync.
