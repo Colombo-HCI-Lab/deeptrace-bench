@@ -6,7 +6,7 @@ status: request
 access:
   kind: manual
   page: https://iab-rubric.org/
-  request: Email IIT Jodhpur's IAB-RUBRIC lab (the databases address on the project page, which is printed two ways; try both) with the signed licence agreement; academic institutions only. Ask whether Set D (real-world) can be sent on its own, since the whole set is about 800 GB.
+  request: Email IIT Jodhpur's IAB-RUBRIC lab at databases@iab-rubric.org (the project page's mail link is a typo). The page publishes no licence agreement (checked 2026-12-08), so ask for it. Ask whether Set D (real-world) can be sent on its own, since the whole set is about 800 GB.
 licence: IAB-RUBRIC database licence (academic only)
 contains: [real, fake]
 languages: [en, hi, ta, kn, or, pa, gu, sa]
