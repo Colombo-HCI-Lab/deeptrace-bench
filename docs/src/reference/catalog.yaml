@@ -1293,7 +1293,8 @@ datasets:
     - generation method
     format: MP4 from VoxCeleb2, about 7.8 s on average
     notes: >-
-      Ethnicity and gender come from the folder layout, which is unverified until a copy arrives.
+      On request through a form; the project's copy (v1.2, 6.4 GB zip) arrived on 2026-11-30.
+      Every fake swaps or lip-syncs within one ethnicity and gender.
   ffpp:
     fakes: [face_swap, reenactment]
     why: >-
@@ -1337,9 +1338,7 @@ datasets:
     annotations:
     - which track is fake (audio, video, both)
     format: MP4, 1080p, 15 s
-    notes: >-
-      On request through a form; the project's copy (v1.2, 6.4 GB zip) arrived on 2026-11-30.
-      Every fake swaps or lip-syncs within one ethnicity and gender.
+    notes: Requested by email on 2026-12-08; the released size is unverified.
   hidf:
     fakes: [face_swap]
     why: >-
