@@ -3,6 +3,8 @@ title: "Data policy"
 description: "What may enter git, licence clauses that bind us, sharing data across institutions"
 ---
 
+Terms such as publish guard and evalset are defined in [How it works](method.md#key-terms).
+
 ## What may enter git
 
 | Allowed in git                                               | Never in git (lives in `DTB_ROOT`)                     |

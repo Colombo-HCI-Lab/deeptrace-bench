@@ -5,7 +5,7 @@ description: "Install the harness, run the smoke test, and read its report"
 
 ## What you need
 
-[uv](https://docs.astral.sh/uv/), and a machine the harness runs on: an Apple Silicon Mac for the tests and the smoke test, Linux x86_64 with an NVIDIA GPU for everything. [Where to run](spark.md) lists every machine; the team's GPU cluster needs none of this setup.
+[uv](https://docs.astral.sh/uv/), and a machine the harness runs on: an Apple Silicon Mac for the tests and the smoke test, Linux x86_64 with an NVIDIA GPU for everything. [Where to run](spark.md) lists every machine; the team's GPU cluster needs none of this setup. Terms such as evalset and parity are defined in [How it works](method.md#key-terms).
 
 ## Install
 
@@ -39,7 +39,7 @@ The smoke test runs the [pipeline](method.md#the-pipeline) from set-up to evalua
 
 ## The pipeline-test datasets
 
-No open audio set is a pipeline test, so audio models fall back to `urdu_csalt` (`AUDIO_FALLBACK` in `smoke.py`). Of the two UniDataPro evalsets a video model runs only `unidatapro_videos`; frame-run models (LipForensics) skip the image set. Checked 2026-10-04.
+No open audio set is a pipeline test, so audio models fall back to `urdu_csalt` (`AUDIO_FALLBACK` in `smoke.py`). Of the two UniDataPro evalsets a video model runs only `unidatapro_videos`; frame-run models (LipForensics) skip the image set.
 
 | Evalset | Modality | Items | Exercises | Source, licence |
 | --- | --- | --- | --- | --- |
@@ -65,6 +65,6 @@ It passes when every step exits 0, every item has a score row with a known statu
 
 | Command | Expect |
 | --- | --- |
-| `uv run scripts/smoke.py --device cpu`, after an MPS or CUDA run | scores agree to about 1e-3 (GenD agreed to 2e-6 between MPS and CPU on 2026-10-04) |
+| `uv run scripts/smoke.py --device cpu`, after an MPS or CUDA run | scores agree to about 1e-3 (GenD agrees to 2e-6 between MPS and CPU) |
 | `uv run scripts/score.py --model gend --evalset urdu_csalt` | exit 2 (a video model can't score audio), no run folder created |
 | `uv run scripts/evaluate.py --smoke --model gend --evalset unidatapro_videos --publish` | exit 2 |

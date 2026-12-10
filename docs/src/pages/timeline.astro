@@ -1,0 +1,80 @@
+---
+// The Timeline: progress.md laid out, and its only page. One line through time: open decisions
+// and the plan ahead of today in grey, the rounds of work below it, newest first. Where things
+// stand, the doc's first section, is on the home page.
+import { getEntry } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { buildProgress } from "../lib/guide";
+
+const base = import.meta.env.BASE_URL;
+const P = buildProgress((await getEntry("docs", "progress"))!.body ?? "");
+// The plan reads upward to today: the next step sits just above the line.
+const ahead = P.next.slice().reverse();
+---
+
+<Base
+  title="Timeline · deeptrace-bench"
+  description="What each round of work found, newest first, and what comes next."
+  current="timeline"
+>
+  <div class="stack">
+    <header class="mast">
+      <div class="kicker">Findings · as of {P.asOf}</div>
+      <h1>Timeline</h1>
+      <p class="lede">
+        What each round of work found, newest first, with the plan and open decisions above today. Where things stand is on the <a href={base}>overview</a>; numbers are on <a href={`${base}results/`}>Results</a>.
+      </p>
+    </header>
+    <section id="timeline">
+      <div id="open-decisions-that-shape-the-results">
+        {
+          P.decisions.map((d) => (
+            <article class="tl ahead decision">
+              <span class="mark" aria-hidden="true" />
+              <div class="when"><span>Open decision</span></div>
+              <div>
+                {d.code ? <code>{d.label}</code> : <h3>{d.label}</h3>}
+                <div class="snip" set:html={d.body} />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <div id="next">
+        {
+          ahead.map((n) => (
+            <article class={`tl ahead${n.now ? " now" : ""}`}>
+              <span class="mark" aria-hidden="true" />
+              <div class="when">{n.now ? <span class="chip">Now</span> : <span>Planned</span>}</div>
+              <div>
+                <h3>{n.label}</h3>
+                <div class="snip" set:html={n.body} />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <div class="tl today">
+        <span class="mark" aria-hidden="true" />
+        <span>Today</span>
+        <span>As of {P.asOf}</span>
+      </div>
+      {
+        P.timeline.map((t) => (
+          <article class="tl">
+            <span class="mark" aria-hidden="true" />
+            <div class="when">
+              <time datetime={t.date}>{t.date}</time>
+              {t.latest && <span class="tag">Latest</span>}
+            </div>
+            <div>
+              <h3>{t.title}</h3>
+              {t.commits && <div class="snip commits" set:html={t.commits} />}
+              <div class="snip" set:html={t.body} />
+            </div>
+          </article>
+        ))
+      }
+    </section>
+  </div>
+</Base>

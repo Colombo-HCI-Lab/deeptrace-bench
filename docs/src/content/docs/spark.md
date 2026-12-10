@@ -3,11 +3,11 @@ title: "Where to run"
 description: "Every machine the harness runs on, and how: your first experiment on the DESI lab's SPARK cluster step by step, any Linux GPU machine, and UNIL's Curnagl"
 ---
 
-The scripts are the same everywhere; only storage and job submission differ. As of 2026-10-19:
+The scripts are the same everywhere; only storage and job submission differ.
 
 | Machine | Status | How |
 | --- | --- | --- |
-| The DESI lab's SPARK cluster | works for any pair; its scoring runs reproduce published numbers | [SPARK](#spark), with [your first experiment](#your-first-experiment-step-by-step) step by step |
+| The DESI lab's SPARK cluster | works for any pair; its scores reproduce published numbers | [SPARK](#spark), with [your first experiment](#your-first-experiment-step-by-step) step by step |
 | Any Linux machine with an NVIDIA GPU and CUDA 12 drivers | works | [below](#any-linux-gpu-machine) |
 | UNIL's Curnagl cluster | set up, never run: the team has no compute project yet | [Curnagl](#curnagl) |
 | An Apple Silicon laptop | tests and the smoke test only | [Getting started](getting_started.md) |
@@ -15,7 +15,7 @@ The scripts are the same everywhere; only storage and job submission differ. As 
 
 ## SPARK
 
-SPARK is the DESI lab's GPU cluster at HEC Lausanne. Checked on 2026-10-19.
+SPARK is the DESI lab's GPU cluster at HEC Lausanne.
 
 ### How it works
 
@@ -52,13 +52,13 @@ An experiment here is one model scored on one evalset: "how well does AASIST-L t
 
 #### 1. Pick a model and an evalset
 
-Any model with an adapter on any evalset whose datasets are open or click-through ([catalog](catalog.md#models), [Datasets](datasets.md)). The 35 audio pairs below already have a published run (scored on another machine on 2026-10-12), so their runs are also checked against it:
+Any model with an adapter on any evalset whose datasets are open or click-through ([catalog](catalog.md#models), [Datasets](datasets.md)). The 35 audio pairs below (7 models on 5 evalsets) already have a published run from another machine, so SPARK's runs are also checked against it:
 
 | Models | Evalsets |
 | --- | --- |
 | `aasist`, `aasist_l`, `xlsr_aasist`, `antideepfake_w2v_small`, `antideepfake_mms_300m`, `df_arena_500m`, `df_arena_1b` | `urdu_csalt`, `bangla_voices`, `banglafake`, `in_the_wild`, `indictts_challenge` |
 
-Start with one of those: it teaches the loop and shows the cluster gets the published numbers. A pair with no published run reports its metrics alone, and a number counts only once the model has passed parity ([Models](models.md)).
+Start with one of those: it teaches the loop and shows the cluster gets the published numbers. A pair with no published run reports its metrics alone, and a number counts only once the model has passed [parity](method.md#key-terms) ([Models](models.md)).
 
 #### 2. Fill in the order
 
@@ -80,8 +80,8 @@ It pulls the bot's latest commit, refuses if someone else's run is queued or run
 
 | Dataset | How long |
 | --- | --- |
-| already on the worker | minutes: AntiDeepfake w2v2 small on Urdu CSALT took 3 min 44 s from tag push to the bot's commit, 169 s of it the stage (scoring 120 s, evaluation 32 s) |
-| first use | Hugging Face lets the cluster fetch about 1,000 files per 5 minutes, and one run tries 12 rounds, so at most about 12,000 files. Urdu CSALT (6,800 clips) took about 20 minutes. BanglaFake, In-the-Wild and IndicTTS (25,000 to 31,000 clips) need two or three runs: each ends with the dataset `incomplete` until the download is complete, and the next resumes it |
+| already on the worker | minutes: AntiDeepfake w2v2 small on Urdu CSALT took 3 min 44 s from tag push to the bot's commit |
+| first use | Hugging Face lets the cluster fetch about 1,000 files per 5 minutes, and one run tries 12 rounds, so at most about 12,000 files. Urdu CSALT (6,800 clips) takes about 20 minutes. BanglaFake, In-the-Wild and IndicTTS (25,000 to 31,000 clips) need two or three runs: each ends with the dataset `incomplete` until the download is complete, and the next resumes it |
 
 #### 4. Read the result
 
@@ -110,7 +110,7 @@ See [When a run fails](#when-a-run-fails).
 
 #### 6. Share what you found
 
-Post the run link and the `overall` numbers to the team. Only aggregates leave the cluster ([Rules](#rules)). Numbers reach the [Results](results.md) page when they are added after a round of runs.
+Post the run link and the `overall` numbers to the team. Only aggregates leave the cluster ([Rules](#rules)). Numbers reach the [Results](results.md) page when a round of runs is added.
 
 ### Other stages
 
@@ -139,7 +139,7 @@ The worker builds the environment from `uv.lock`: about a minute when the lock c
 
 ### Many pairs at once: waves
 
-For a whole round, a wave lists the pairs (`waves/<name>.yaml` in the experiments repo) and the `matrix` stage scores them all in one job of up to 24 hours:
+For a whole round, a wave (`waves/<name>.yaml` in the experiments repo) lists the pairs, and the `matrix` stage scores them all in one job of up to 24 hours:
 
 ```bash
 scripts/exp.py matrix w1_audio_same --hours 24
@@ -150,7 +150,7 @@ scripts/exp.py import --build-site # when it lands: the runs and their ledger ro
 
 Every pair is measured as it is scored, and the numbers land in its summary's `compute` block ([Evaluation](evaluation.md#metrics)). The job's ledger (`reports/matrix.json` there, `results/ledger.csv` here once imported) also keeps pairs the contamination guard refused, pairs whose data couldn't be fetched, and the gap to the published run where one exists. A wave that runs out of time stops cleanly and resumes when ordered again.
 
-**The same stage off the cluster.** `stages/matrix.py --commit local --out <dir>` runs a wave on any GPU with a checkout of this repo (`DTB_LOCAL_CHECKOUT` and `DTB_ROOT` set), and `scripts/exp.py import --from <dir>` brings its runs here. Their per-item scores stay in that machine's store, so after the round `scripts/archive.py` copies them into the [archive](store_layout.md#archive). The 2026-10-28 round ran this way on two 24 GB GPUs next to SPARK. Change such a queue only between pairs: a pair stopped mid-run scores again from the start. The experiments repo's README has the commands.
+**The same stage off the cluster.** `stages/matrix.py --commit local --out <dir>` runs a wave on any GPU with a checkout of this repo (`DTB_LOCAL_CHECKOUT` and `DTB_ROOT` set), and `scripts/exp.py import --from <dir>` brings its runs here. Their per-item scores stay in that machine's store, so afterwards `scripts/archive.py` copies them into the [archive](store_layout.md#archive). Change such a queue only between pairs: a pair stopped mid-run scores again from the start. The experiments repo's README has the commands.
 
 ### Bigger experiments
 
@@ -158,11 +158,11 @@ Some of these need deeptrace-bench changed before an order can name them, so tal
 
 | You want to | What's needed |
 | --- | --- |
-| score a pair with no published run | nothing: `scripts/exp.py score <model> <evalset> --no-reference`, or any pair the site has no run for. Proved on 2026-10-19 with XLS-R + SLS on Urdu CSALT; that model has passed parity since 2026-11-13 |
-| use an evalset outside the five above (IndicSynth, HiDF, MAVOS-DD) | the stage reads an evalset's datasets from deeptrace-bench's registry and fetches each, only the languages it needs. HiDF and MAVOS-DD Hindi have run in waves; request-only datasets need their files first ([Datasets](datasets.md)) |
-| run a video model | nothing: every video model with weights has run on full HiDF and MAVOS-DD Hindi in waves (2026-10-28) |
+| score a pair with no published run | nothing: `scripts/exp.py score <model> <evalset> --no-reference`, or any pair the site has no run for |
+| use an evalset outside the five above (IndicSynth, HiDF, MAVOS-DD) | the stage reads an evalset's datasets from deeptrace-bench's registry and fetches each, only the languages it needs. HiDF and MAVOS-DD Hindi have run in waves, and request-only datasets need their files first ([Datasets](datasets.md)) |
+| run a video model | nothing: the video models with released weights run on full HiDF and MAVOS-DD Hindi in waves |
 | add a model or a dataset | an adapter or builder in deeptrace-bench, and a parity check before any number counts ([Adding a model](adding_a_model.md), [Adding a dataset](adding_a_dataset.md)) |
-| fine-tune a model | not built yet; planned after the evaluation setup is settled ([Progress](progress.md#next)) |
+| fine-tune a model | not built yet; planned after the evaluation setup is settled ([Timeline](progress.md#next)) |
 
 ### Rules
 
@@ -188,7 +188,7 @@ gh run view <run id> --log -R UNIL-DESI/deeptrace-experiments > run.log
 | Passes in seconds, `reports/` unchanged | nothing changed, so DVC skipped the stage; change the setting you meant to |
 | You pushed the tag and no run starts | you tagged one of the bot's commits (they carry `[skip ci]`); make a commit of your own and tag that |
 | Queued for hours | the worker is running someone else's job (up to 24 hours); wait, or `gh run cancel <run id> -R UNIL-DESI/deeptrace-experiments` |
-| `CUDA driver initialization failed`, though Cluster-CI's GPU check passed | the job's first process can lose the GPU (2026-10-19, and twice on 2026-10-30 and 31); the next one gets it. The `matrix` stage retries once a score that dies within a minute; for a single `score`, fix the next row and run again |
+| `CUDA driver initialization failed`, though Cluster-CI's GPU check passed | the job's first process can lose the GPU; the next one gets it. The `matrix` stage retries once a score that dies within a minute; for a single `score`, fix the next row and run again |
 | "Workspace Sanitizer" aborts over `dvc.lock` hashes | the bot committed a failed run's reports without the lock. `scripts/exp.py fix-reports` puts back the versions the lock expects; then `scripts/exp.py go` again |
 | `dvc-viewer: command not found` before any stage | the worker's job volume lost a launcher (a Cluster-CI bug); ask Oshan |
 | "The NVIDIA driver on your system is too old" | keep `DOCKER_IMAGE_AMD64=nvcr.io/nvidia/pytorch:25.06-py3`; it's the only image that fits `isipol09`'s driver |
@@ -206,15 +206,27 @@ gh run view <run id> --log -R UNIL-DESI/deeptrace-experiments > run.log
 - **Every job stops at 24 hours.** `score.py` resumes, so a long run can be restarted.
 - **The GB10s have more memory, not more speed.** They matter for models that don't fit in 24 GB, once the lock supports ARM.
 
-deeptrace-experiments' own `AGENTS.md` covers how a run works inside and every trap from the first runs. Cluster-CI's documentation, with every `.cluster-ci` key, is at <https://unil-desi.github.io/cluster-ci/>.
+deeptrace-experiments' own `AGENTS.md` covers how a run works inside and its known traps. Cluster-CI's documentation, with every `.cluster-ci` key, is at <https://unil-desi.github.io/cluster-ci/>.
 
 ## Any Linux GPU machine
 
-Install as in [Getting started](getting_started.md#install), then score on the GPU. Sharding and throughput are in [Results](results.md#experiments).
+Install as in [Getting started](getting_started.md#install), then score on the GPU. Sharding and throughput are [below](#re-running-one-pair-by-hand).
 
 ```bash
 uv run scripts/score.py --model aasist --evalset urdu_csalt --device cuda
 ```
+
+### Re-running one pair by hand
+
+To run a pair again, score in shards, then evaluate. Two shards keep one GPU busy when audio is read from shared storage:
+
+```bash
+uv run scripts/score.py --model xlsr_aasist --evalset bangla_voices --device cuda --shard 0/2
+uv run scripts/score.py --model xlsr_aasist --evalset bangla_voices --device cuda --shard 1/2
+uv run scripts/evaluate.py --model xlsr_aasist --evalset bangla_voices
+```
+
+On one 24 GB GPU with two shards, XLS-R-sized audio models score about 30 clips a second, w2v2 small about 60, DF Arena 1B about 8. Video is bound by CPU face detection: the first model on HiDF took about 4.5 hours, and later ones reuse the cached detections.
 
 ## Curnagl
 

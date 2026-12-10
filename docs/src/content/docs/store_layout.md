@@ -3,7 +3,7 @@ title: "The store (`DTB_ROOT`)"
 description: "The DTB_ROOT tree: what each folder holds, naming rules, the smoke namespace, the archive, what's safe to delete"
 ---
 
-Everything large or item-level lives outside git, in the folder `DTB_ROOT` names in `.env`. Which script writes which folder: [the pipeline](method.md#the-pipeline).
+Everything large or item-level lives outside git, in the folder `DTB_ROOT` names in `.env`. Which script writes which folder: [the pipeline](method.md#the-pipeline). A pair is one model scored on one evalset ([key terms](method.md#key-terms)).
 
 ## The tree
 
@@ -55,7 +55,7 @@ $DTB_ROOT/
 
 ## Archive
 
-A store is the only copy of its per-item scores, and each machine that runs waves has its own store. After each round, `scripts/archive.py` copies every evaluated run into one archive in the project's private Google Drive folder (phase 2's `benchmark results/`), so the scores outlive any one machine and the team can reanalyse them without a GPU:
+A store is the only copy of its per-item scores, and each machine that runs [waves](method.md#key-terms) has its own store. After each round, `scripts/archive.py` copies every evaluated run into one archive in the project's private Google Drive folder (phase 2's `benchmark results/`), so the scores outlive any one machine and the team can reanalyse them without a GPU:
 
 ```bash
 uv run scripts/archive.py --to <archive> [--from <copy of another machine's store>]

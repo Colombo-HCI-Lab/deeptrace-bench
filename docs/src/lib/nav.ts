@@ -1,6 +1,6 @@
 // The one site nav: every page and doc in its group and order. The sidebar, the menu on narrow
 // screens, the previous and next links at the foot of each page and each page's kicker all read
-// it. Ids are guided pages (PAGES) or doc slugs; "timeline" is the home page.
+// it. Ids are guided pages (PAGES) or doc slugs; "overview" is the home page.
 import { docPath } from "./links.mjs";
 
 export type Leaf = { id: string; label: string };
@@ -10,7 +10,7 @@ export type Group = { label: string; items: Item[] };
 const leaf = (id: string, label: string): Leaf => ({ id, label });
 
 export const NAV: Group[] = [
-  { label: "Findings", items: [leaf("timeline", "Timeline"), leaf("results", "Results")] },
+  { label: "Findings", items: [leaf("overview", "Overview"), leaf("results", "Results"), leaf("timeline", "Timeline")] },
   {
     label: "Method",
     items: [leaf("method", "How it works"), leaf("evaluation", "Evaluation rules"), leaf("data_policy", "Data policy")],
@@ -34,10 +34,10 @@ export const NAV: Group[] = [
   },
 ];
 
-// Pages built by hand rather than from one doc. Results, Progress (the Timeline) and How it works
-// are laid out from their docs, and are those docs' only pages. The two catalogs are built
+// Pages built by hand rather than from one doc. The overview (home) draws on several docs; Results,
+// Progress (the Timeline) and How it works are laid out from their docs, and are those docs' only pages. The two catalogs are built
 // from status.json, with a page per model and per dataset under each.
-export const PAGES = ["timeline", "results", "method", "compute", "model-catalog", "dataset-catalog"];
+export const PAGES = ["overview", "timeline", "results", "method", "compute", "model-catalog", "dataset-catalog"];
 // The docs a guided page stands in for. catalog.md, generated for reading on GitHub, is the two
 // catalogs' source text there.
 export const STANDS_IN: Record<string, string> = { progress: "timeline", results: "results", method: "method", catalog: "model-catalog" };
@@ -57,7 +57,7 @@ export const ORDER: Leaf[] = NAV.flatMap((g) => leaves(g.items));
 export { isLeaf };
 
 const base = import.meta.env.BASE_URL;
-export const href = (id: string) => (id === "timeline" ? base : PAGES.includes(id) ? `${base}${id}/` : `${base}${docPath(id)}`);
+export const href = (id: string) => (id === "overview" ? base : PAGES.includes(id) ? `${base}${id}/` : `${base}${docPath(id)}`);
 export const labelOf = (id: string) => ORDER.find((l) => l.id === id)?.label ?? "";
 export const groupOf = (id: string) => NAV.find((g) => leaves(g.items).some((l) => l.id === (STANDS_IN[id] ?? id)))?.label ?? "";
 

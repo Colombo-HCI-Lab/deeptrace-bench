@@ -7,7 +7,7 @@ deeptrace-bench runs published, open deepfake detectors on South Asian audio and
 
 ## In plain words
 
-Many groups have published deepfake detectors: programs that take a clip and say how likely it is to be fake. Nearly all were trained and tested on Western, mostly English data. This benchmark asks whether they still work on South Asian faces, voices and languages, and whether they work equally well for everyone. That is only a fair question if every detector is tested the same way, so the harness works like a conveyor belt: each detector and each test set is described once in a config, and every run passes through the same stations below, from download to a published summary.
+Many groups have published deepfake detectors: programs that take a clip and say how likely it is to be fake. Nearly all were trained and tested on Western, mostly English data. This benchmark asks whether they still work on South Asian faces, voices and languages, and whether they work equally well for everyone. That is only a fair question if every detector is tested the same way, so the harness works like a conveyor belt: each detector and each test set is described once in a config, and every run passes through the same stations, from download to a published summary.
 
 A result counts only once it gets past the three checks along the pipeline below. Everything large (datasets, weights, per-clip scores) lives in a store outside git ([Data policy](data_policy.md)). The two numbers every run reports, AUC and EER, are explained under [Metrics](evaluation.md#metrics).
 
@@ -48,6 +48,8 @@ The store's full tree is in [The store](store_layout.md).
 | --- | --- |
 | Dataset | a published corpus, configured once in `configs/datasets/` |
 | Evalset | the exact slice that gets scored: which datasets, which items, which labels, how real and fake pair up. Everything is scored through evalsets |
+| Pair | one model scored on one evalset: the unit of a run, a result and a cell of the results grid |
+| Quick share (quick subset) | a fixed, smaller sample of an evalset, capped per group, so slow models finish in a day. Its id carries `_quick`; compare quick runs with each other, not with full-set runs ([Quick subsets](evaluation.md#quick-subsets)) |
 | Manifest | one table per dataset, one row per item: label, generator, speaker or face, group attributes |
 | Same corpus | real and fake items share recordings or speakers. Only these give headline numbers |
 | Cross corpus | real and fake come from different corpora, so recording differences can give the label away. Never in headline numbers |
@@ -68,8 +70,8 @@ The store's full tree is in [The store](store_layout.md).
 | Contamination guard | refuses to score a model on data it trained on; the second check |
 | Provisional | a run whose model lacks a parity check or a settled score direction |
 | Publish guard | keeps pipeline tests, the smoke namespace and per-item tables out of the repo; the third check |
-| Wave | the batch a model is scored in; wave 1 went first |
-| Decision 4, decision 5 | choices the team hasn't settled yet ([Progress](progress.md#open-decisions-that-shape-the-results)) |
+| Wave | a list of pairs scored together as one SPARK job (a `waves/<name>.yaml` file; [Many pairs at once](spark.md#many-pairs-at-once-waves)). A model's `wave:` config number is the order models were brought in |
+| Decision 4, decision 5 | choices the team hasn't settled yet ([Timeline](progress.md#open-decisions-that-shape-the-results)) |
 
 ## The repo
 

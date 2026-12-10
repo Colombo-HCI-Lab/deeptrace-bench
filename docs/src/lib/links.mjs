@@ -2,7 +2,7 @@
 //
 // The docs are written so the same Markdown also reads on GitHub:
 //   models.md#parity                  another doc       -> <base>models/#parity
-//   results.md, progress.md           a guided page     -> <base>results/, <base> (the Timeline)
+//   results.md, progress.md           a guided page     -> <base>results/, <base>timeline/
 //   catalog.md#model-<id>             a model's page    -> <base>model-catalog/<id>/
 //   catalog.md#dataset-<id>           a dataset's page  -> <base>dataset-catalog/<id>/
 //   /configs/eval/default.yaml        a file in the repo -> its page on GitHub
@@ -23,10 +23,10 @@ const GITHUB = "https://github.com/Colombo-HCI-Lab/deeptrace-bench";
 const LIVE = "https://colombo-hci-lab.github.io/deeptrace-bench/";
 
 // Every page has one address. Results, Progress and How it works are guided pages built from
-// their docs, so links to those docs land there; Progress is the Timeline, the home page. Every
+// their docs, so links to those docs land there; Progress is the Timeline. Every
 // other doc is a page at the site root. The docs/<slug>/ addresses they had until 2026-10-29
 // forward to these (pages/docs/[slug].astro).
-export const GUIDED = { results: "results/", progress: "", method: "method/" };
+export const GUIDED = { results: "results/", progress: "timeline/", method: "method/" };
 export const docPath = (slug) => (slug in GUIDED ? GUIDED[slug] : `${slug}/`);
 // catalog.md is generated for reading on GitHub; on the site its two halves are the Model and
 // Dataset catalogs, with a page per entry.

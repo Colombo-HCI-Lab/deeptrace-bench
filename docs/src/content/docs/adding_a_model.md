@@ -3,7 +3,7 @@ title: "Adding a model"
 description: "Recipe: config, pinned weights, adapter, smoke test, parity (GenD as the worked example)"
 ---
 
-Adding a model means teaching the harness to run someone else's detector exactly as its authors did; you never rewrite the model. A model is a config, a pinned upstream checkout, pinned weights and an adapter. Worked example: GenD (`configs/models/gend.yaml`, `src/deeptrace_bench/models/gend.py`). Other upstream shapes: `aasist.py` (one plain PyTorch file), `df_arena.py` (code inside a Hugging Face model repo), `deepfakebench.py` (one detector out of a training framework).
+Adding a model means teaching the harness to run someone else's detector exactly as its authors did; you never rewrite the model. Terms such as parity, score direction and evalset are defined in [How it works](method.md#key-terms). A model is a config, a pinned upstream checkout, pinned weights and an adapter. Worked example: GenD (`configs/models/gend.yaml`, `src/deeptrace_bench/models/gend.py`). Other upstream shapes: `aasist.py` (one plain PyTorch file), `df_arena.py` (code inside a Hugging Face model repo), `deepfakebench.py` (one detector out of a training framework).
 
 ## How adapters work
 

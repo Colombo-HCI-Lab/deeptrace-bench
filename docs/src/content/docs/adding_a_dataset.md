@@ -3,7 +3,7 @@ title: "Adding a dataset"
 description: "Recipe: config, builder, sampling, evalset (the two pipeline-test datasets as worked examples)"
 ---
 
-Adding a dataset means teaching the harness to find every clip and know whether it is real or fake, with nobody labelling anything by hand. A dataset is a config, a builder that turns its files into a manifest, and at least one evalset saying how it is scored. Worked examples: the [pipeline-test datasets](getting_started.md#the-pipeline-test-datasets) `mendeley_roop_akool` (a zip at a URL, image items) and `unidatapro_videos` (Hugging Face, video items).
+Adding a dataset means teaching the harness to find every clip and know whether it is real or fake, with nobody labelling anything by hand. Terms such as evalset, manifest and contamination guard are defined in [How it works](method.md#key-terms). A dataset is a config, a builder that turns its files into a manifest, and at least one evalset saying how it is scored. Worked examples: the [pipeline-test datasets](getting_started.md#the-pipeline-test-datasets) `mendeley_roop_akool` (a zip at a URL, image items) and `unidatapro_videos` (Hugging Face, video items).
 
 ## 1. Config
 

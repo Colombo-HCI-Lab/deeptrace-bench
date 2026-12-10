@@ -494,7 +494,7 @@ export function buildResults(body: string) {
   const langP = paras(langS.text).filter((p) => !p.startsWith("|"));
   const notes = audio
     .filter((s) => !/^(Three tiers|Language matters)/.test(s.title))
-    .map((s) => ({ title: plain(s.title), body: md(s.text) }));
+    .map((s) => ({ id: anchor(s.title), title: plain(s.title), body: md(s.text) }));
 
   // The audio table and its notes come first; each ### subsection after them (video) shows as markdown.
   const repAll = get(/^Reproductions/);
@@ -572,7 +572,7 @@ export function buildResults(body: string) {
     datasets,
     grids,
     insights,
-    lang: { title: plain(langS.title), ...heat(tables(langS.text)[0]), intro: md(langP[0] ?? ""), after: md(langP.slice(1).join("\n\n")) },
+    lang: { id: anchor(langS.title), title: plain(langS.title), ...heat(tables(langS.text)[0]), intro: md(langP[0] ?? ""), after: md(langP.slice(1).join("\n\n")) },
     notes,
     repro,
     reproBody: md(prose(repT)),

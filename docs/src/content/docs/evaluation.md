@@ -18,7 +18,7 @@ An evalset (`configs/evalsets/<id>.yaml`) combines one or more datasets, a filte
 
 An evalset may score a fixed share of its items through a `subset` block: `per_stratum` items from each group of the `strata` columns, so small groups stay whole and large ones are capped. Which items are kept depends only on the seed and the item ids, so every machine scores the same ones, and a larger `per_stratum` keeps every item of a smaller one. The block is part of the evalset's config, so a subset run never shares a run id with a full one.
 
-Quick evalsets carry `_quick` in their id. `hidf_video_quick` (2,011 of 8,722 items, up to 250 per label and race) and `mavos_dd_hi_video_quick` (up to 300 videos per method) were added on 2026-10-27 to score every video model within a day. Because the caps even out the groups, their overall numbers weigh races or generators more evenly than the full sets do; compare them with each other, not with full-set runs.
+A quick subset (also called a quick share) is a smaller sample of an evalset, for slow models. Quick evalsets carry `_quick` in their id. `hidf_video_quick` (2,011 of 8,722 items, up to 250 per label and race) and `mavos_dd_hi_video_quick` (up to 300 videos per method) exist so every video model finishes within a day. Because the caps even out the groups, their overall numbers weigh races or generators more evenly than the full sets do; compare them with each other, not with full-set runs.
 
 ## Preprocessing
 
@@ -92,7 +92,7 @@ Its blind spot: it compares datasets, not generators, so a model that trained (t
 
 ## Shortcut probe
 
-For every cross-corpus evalset: a cross-validated logistic regression on trivial features only, its AUC reported next to the detectors'. If the probe alone scores high, the evalset measures the corpus, not fakeness. Built 2026-11-08 (`src/deeptrace_bench/eval/shortcut.py`, `scripts/shortcut.py`); it runs on SPARK as deeptrace-experiments' `shortcut` stage.
+For every cross-corpus evalset: a cross-validated logistic regression on trivial features only, its AUC reported next to the detectors'. If the probe alone scores high, the evalset measures the corpus, not fakeness. Code: `src/deeptrace_bench/eval/shortcut.py`, `scripts/shortcut.py`; it runs on SPARK as deeptrace-experiments' `shortcut` stage.
 
 | Feature | What it is |
 | --- | --- |

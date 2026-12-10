@@ -1,30 +1,42 @@
 ---
-// The home page, the Timeline: progress.md laid out, and its only page. Where things stand comes
-// first, then one line through time: open decisions and the plan ahead of today in grey, the
-// rounds of work below it, newest first.
+// The home page: what the benchmark is (method.md's In plain words), where it stands (progress.md's
+// first section), the first three Insights of results.md, and where to go next. No text of its own
+// beyond the signposts: each part lives in its doc.
 import { getEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
-import { buildProgress } from "../lib/guide";
+import { buildMethod, buildProgress, buildResults } from "../lib/guide";
+import { href } from "../lib/nav";
 
-const base = import.meta.env.BASE_URL;
-const P = buildProgress((await getEntry("docs", "progress"))!.body ?? "");
-// The plan reads upward to today: the next step sits just above the line.
-const ahead = P.next.slice().reverse();
+const doc = async (id: string) => (await getEntry("docs", id))!.body ?? "";
+const M = buildMethod(await doc("method"));
+const P = buildProgress(await doc("progress"));
+const R = buildResults(await doc("results"));
+// The Insights' own links point within Results ("#video-hidf"); from here they must go there.
+// The first paragraph of In plain words says what the benchmark asks; the rest is about the pipeline.
+const intro = M.plain.match(/<p>[\s\S]*?<\/p>/)?.[0] ?? M.plain;
+const onResults = (html: string) => html.replaceAll('href="#', `href="${href("results")}#`);
+const go = [
+  { id: "results", label: "Results", about: "Every detector on every dataset, and what the numbers mean" },
+  { id: "timeline", label: "Timeline", about: "What each round of work found, and what comes next" },
+  { id: "method", label: "How it works", about: "The pipeline, the checks a number must pass, and the terms" },
+  { id: "model-catalog", label: "Model catalog", about: "Every detector, with a page each" },
+  { id: "dataset-catalog", label: "Dataset catalog", about: "Every dataset, with a page each" },
+  { id: "getting_started", label: "Getting started", about: "Install the harness and run the smoke test" },
+];
 ---
 
 <Base
   title="deeptrace-bench"
-  description="Open deepfake detectors on South Asian audio and video under one evaluation setup: what each round of work did, and what comes next."
-  current="timeline"
+  description="Do open deepfake detectors work on South Asian faces, voices and languages? One evaluation setup, results per group."
+  current="overview"
 >
   <div class="stack">
     <header class="mast">
-      <div class="kicker">Findings · as of {P.asOf}</div>
-      <h1>What's done, and what's next</h1>
-      <p class="lede">
-        Where things stand, each round of work, newest first, and the plan. Numbers are on <a href={`${base}results/`}>Results</a>.
-      </p>
+      <div class="kicker">Overview · as of {P.asOf}</div>
+      <h1>Do deepfake detectors work for South Asia?</h1>
+      <div class="lede" set:html={intro} />
     </header>
+
     <section id="where-things-stand" class="firstbox">
       <h2>Where things stand</h2>
       <div class="cols-2">
@@ -38,60 +50,46 @@ const ahead = P.next.slice().reverse();
         }
       </div>
     </section>
-    <section id="timeline">
+
+    <section id="findings" class="block">
       <header>
-        <h2>Timeline</h2>
-        <p>Open decisions and planned work in grey, then completed rounds newest first, with commit ranges.</p>
+        <div class="kicker">Findings so far</div>
+        <h2>What the runs show</h2>
+        <p>Zero-shot, under rules the team hasn't settled yet, so every number can still move. All of them are on <a href={href("results")}>Results</a>.</p>
       </header>
-      <div id="open-decisions-that-shape-the-results">
+      <ol class="insights">
         {
-          P.decisions.map((d) => (
-            <article class="tl ahead decision">
-              <span class="mark" aria-hidden="true" />
-              <div class="when"><span>Open decision</span></div>
+          R.insights.slice(0, 3).map((it) => (
+            <li>
+              <span class="n">{it.n}</span>
               <div>
-                {d.code ? <code>{d.label}</code> : <h3>{d.label}</h3>}
-                <div class="snip" set:html={d.body} />
+                <strong>{it.label}</strong>
+                <div class="snip" set:html={onResults(it.body)} />
               </div>
-            </article>
+            </li>
           ))
         }
+      </ol>
+    </section>
+
+    <section id="where-next" class="block">
+      <header>
+        <h2>Where to go next</h2>
+      </header>
+      <div class="prose">
+        <table>
+          <tbody>
+            {
+              go.map((g) => (
+                <tr>
+                  <td><a href={href(g.id)}>{g.label}</a></td>
+                  <td>{g.about}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
       </div>
-      <div id="next">
-        {
-          ahead.map((n) => (
-            <article class={`tl ahead${n.now ? " now" : ""}`}>
-              <span class="mark" aria-hidden="true" />
-              <div class="when">{n.now ? <span class="chip">Now</span> : <span>Planned</span>}</div>
-              <div>
-                <h3>{n.label}</h3>
-                <div class="snip" set:html={n.body} />
-              </div>
-            </article>
-          ))
-        }
-      </div>
-      <div class="tl today">
-        <span class="mark" aria-hidden="true" />
-        <span>Today</span>
-        <span>As of {P.asOf}</span>
-      </div>
-      {
-        P.timeline.map((t) => (
-          <article class="tl">
-            <span class="mark" aria-hidden="true" />
-            <div class="when">
-              <time datetime={t.date}>{t.date}</time>
-              {t.latest && <span class="tag">Latest</span>}
-            </div>
-            <div>
-              <h3>{t.title}</h3>
-              {t.commits && <div class="snip commits" set:html={t.commits} />}
-              <div class="snip" set:html={t.body} />
-            </div>
-          </article>
-        ))
-      }
     </section>
   </div>
 </Base>

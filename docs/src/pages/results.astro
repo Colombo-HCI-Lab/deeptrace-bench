@@ -212,9 +212,9 @@ const tally: [string, string][] = [
       <header>
         <div class="kicker">Detail · audio</div>
         <h2>South Asian speech, in more depth</h2>
-        <p>The breakdown behind insight 2, and what else the per-group numbers show.</p>
+        <p>The breakdowns behind the speech insights, and what else the per-group numbers show.</p>
       </header>
-      <h3 class="sub" style="margin-top: 0">{R.lang.title}</h3>
+      <h3 id={R.lang.id} class="sub" style="margin-top: 0">{R.lang.title}</h3>
       <div class="snip text muted" set:html={R.lang.intro} />
       <div class="scroll">
         <table class="heat lang">
@@ -247,7 +247,7 @@ const tally: [string, string][] = [
           <div class="cols-2" style="margin-top: 12px">
             {R.notes.map((n) => (
               <div class="card" style="font-size: 0.9rem">
-                <h3>{n.title}</h3>
+                <h3 id={n.id}>{n.title}</h3>
                 <div class="snip" set:html={n.body} />
               </div>
             ))}
