@@ -48,13 +48,13 @@ These need a person. Send them early: replies take days to months. Requests carr
 Where each request stands:
 
 - **Granted and held:** FakeAVCeleb (`FakeAVCeleb_v1.2.zip`, 6.4 GB, arrived as a one-week Drive share), InDeepFake, Celeb-DF v2, Celeb-DF++ and Casual Conversations v2 (its download links expire around 2027-01-06). InDeepFake is `InDeepFake.zip` (33.2 GB, md5 `6b1c121f7be4f037df3af5445121bb3a`, 5,088 MP4s under `InDeepFake/Real/` and `InDeepFake/Fake/`), kept as the original zip. DiffSynFace (AI-generated face images from the same lab) arrived by mistake and is kept too.
-- **Opened to Oshan's Hugging Face account `ivantha`, not downloaded yet:** AV-Deepfake1M, SEA-Spoof and INDIFACE.
+- **Opened to Oshan's Hugging Face account `ivantha`:** AV-Deepfake1M, SEA-Spoof and INDIFACE, each copied whole into the private project Drive on 2026-12-10 (hash-checked against the Hub); no builders or SPARK mirrors yet.
 - **Waiting for a reply (all requested 2026-12-08):** KoDF, Deepfake-Eval-2024, IndieFake, HAV-DF, ILLUSION and DeepFakeX.
 - **Joined, not downloaded yet:** DFDC, through Kaggle: Oshan's account accepted the competition rules, which unlocks the training set's 50 zips (about 470 GB) on its Data tab.
 - **Not yet requested:** DeePhy and DF-Platter, whose licence needs UCSC's Director or Registrar to sign.
 - **FF++:** the form was submitted for the project; no download has arrived.
 
-Where the data lives: every request-only dataset (FakeAVCeleb, InDeepFake, Celeb-DF v2, DiffSynFace) is kept in Oshan's private project Drive (`datasets/<id>/`), the project's only copy, and the Mac's store keeps no datasets. Runs happen on SPARK, which fetches private Hugging Face mirrors with the project's `HF_TOKEN` (InDeepFake: `ivantha/indeepfake`, 67 uncompressed zips of about 500 MB). Public datasets are fetched again from their source when a local run needs them.
+Where the data lives: every request-only dataset received so far (FakeAVCeleb, InDeepFake, Celeb-DF v2, DiffSynFace, and since 2026-12-10 AV-Deepfake1M, SEA-Spoof and INDIFACE) is kept in Oshan's private project Drive (`datasets/<id>/`), the project's only copy, and the Mac's store keeps no datasets. Runs happen on SPARK, which fetches private Hugging Face mirrors with the project's `HF_TOKEN` (InDeepFake: `ivantha/indeepfake`, 67 uncompressed zips of about 500 MB). Public datasets are fetched again from their source when a local run needs them.
 
 | Dataset                 | What to do                                                                                                       | Who                                                         |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
