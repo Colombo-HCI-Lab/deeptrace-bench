@@ -6,7 +6,7 @@ status: request
 access:
   kind: manual
   page: https://iab-rubric.org/deephy-database
-  request: Same process as DF-Platter, subject "License agreement for DeePhy"; one signing round can cover both.
+  request: Same process as DF-Platter, with its own licence form (https://iab-rubric.org/images/pdf/LICENSE_AGREEMENTDB.pdf) and subject "License agreement for DeePhy"; one signing round can cover both.
 licence: IAB Rubric database licence
 licence_terms:
   - Research and educational use only; cite Narayan et al., IJCB 2022.
