@@ -366,20 +366,26 @@ def _fetch_hf_dataset(config: DatasetConfig, dest: Path, languages: list[str] | 
     from huggingface_hub.errors import GatedRepoError
 
     access = config.access
-    patterns = hf_patterns(config, languages)
-    log.info("%s: snapshot of %s (%s)", config.id, access.repo, patterns or "everything")
-    try:
-        snapshot_download(
-            repo_id=access.repo,
-            repo_type="dataset",
-            revision=access.revision,
-            allow_patterns=patterns or None,
-            local_dir=dest,
-        )
-    except GatedRepoError as exc:
-        raise gated_error(config) from exc
-    for name in access.archives:
-        _extract(ensure_inside(dest, dest / name), dest)
+    archives = [ensure_inside(dest, dest / name) for name in access.archives]
+    # Each archive is deleted once unpacked, which halves a mirror's disk use (shared worker
+    # disks are small), so a dataset already unpacked skips the snapshot rather than
+    # downloading its archives again.
+    if not archives or not all((dest / f".extracted-{a.name}").exists() for a in archives):
+        patterns = hf_patterns(config, languages)
+        log.info("%s: snapshot of %s (%s)", config.id, access.repo, patterns or "everything")
+        try:
+            snapshot_download(
+                repo_id=access.repo,
+                repo_type="dataset",
+                revision=access.revision,
+                allow_patterns=patterns or None,
+                local_dir=dest,
+            )
+        except GatedRepoError as exc:
+            raise gated_error(config) from exc
+    for archive in archives:
+        _extract(archive, dest)
+        archive.unlink(missing_ok=True)
     return dest
 
 

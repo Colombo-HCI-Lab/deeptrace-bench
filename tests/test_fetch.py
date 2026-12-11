@@ -221,8 +221,11 @@ def test_an_hf_dataset_extracts_its_archives_in_place(tmp_path, registry, monkey
 
     member = "RealVideo-RealAudio/African/men/id00076/00109.mp4"
 
+    snapshots = []
+
     def fake_snapshot(repo_id, repo_type, revision, allow_patterns, local_dir):
         assert allow_patterns == ["zips/*.zip"]
+        snapshots.append(repo_id)
         for name in archives:
             (local_dir / name).parent.mkdir(exist_ok=True)
             with zipfile.ZipFile(local_dir / name, "w") as zf:
@@ -237,6 +240,8 @@ def test_an_hf_dataset_extracts_its_archives_in_place(tmp_path, registry, monkey
     dest.mkdir()
     fetch.fetch_dataset(config, dest)
     assert (dest / member).read_bytes() == b"x"
-    fetch.fetch_dataset(config, dest)  # the marker makes a second fetch skip extraction
+    assert not any((dest / name).exists() for name in archives)  # each zip goes once unpacked
+    fetch.fetch_dataset(config, dest)  # the markers make a second fetch skip the snapshot
+    assert len(snapshots) == 1 and (dest / member).read_bytes() == b"x"
     with pytest.raises(ValidationError):
         Access(kind="hf", repo="a/b", archives=["../escape.zip"])
