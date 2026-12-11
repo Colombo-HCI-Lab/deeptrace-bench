@@ -6,7 +6,7 @@ status: request
 access:
   kind: manual
   page: https://github.com/ondyari/FaceForensics
-  request: Fill in the FaceForensics++ Google Form linked from the repo README; the authors email a download script. Download c23 videos for original_sequences/youtube and the four manipulations plus FaceShifter.
+  request: Fill in the FaceForensics++ Google Form linked from the repo README; the authors email a download script. Download c23 videos for original_sequences/youtube and the four manipulations plus FaceShifter. Granted 2026-11-26 (the script came to osh@ucsc.cmb.ac.lk); only server EU2 answers, so run it with --server EU2.
   expect: [original_sequences, manipulated_sequences]
 licence: FaceForensics++ terms of use (research only)
 licence_terms:

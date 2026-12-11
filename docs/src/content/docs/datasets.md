@@ -52,7 +52,7 @@ Where each request stands:
 - **Waiting for a reply (all requested 2026-12-08):** KoDF, Deepfake-Eval-2024, IndieFake, HAV-DF, ILLUSION and DeepFakeX.
 - **Joined, not downloaded yet:** DFDC, through Kaggle: Oshan's account accepted the competition rules, which unlocks the training set's 50 zips (about 470 GB) on its Data tab.
 - **Not yet requested:** DeePhy and DF-Platter, whose licence needs UCSC's Director or Registrar to sign.
-- **FF++:** the form was submitted for the project; no download has arrived.
+- **FF++:** granted the day the form went in (2026-11-26): the authors' email with the download script (`faceforensics_download_v4.py`) went to Oshan's UCSC address and was only found on 2026-12-11. Only server EU2 works (`--server EU2`). Not downloaded yet.
 
 Where the data lives: every request-only dataset received so far (FakeAVCeleb, InDeepFake, Celeb-DF v2, DiffSynFace, and since 2026-12-10 AV-Deepfake1M, SEA-Spoof and INDIFACE) is kept in Oshan's private project Drive (`datasets/<id>/`), the project's only copy, and the Mac's store keeps no datasets. Runs happen on SPARK, which fetches private Hugging Face mirrors with the project's `HF_TOKEN` (InDeepFake: `ivantha/indeepfake`, 67 uncompressed zips of about 500 MB). Public datasets are fetched again from their source when a local run needs them.
 
