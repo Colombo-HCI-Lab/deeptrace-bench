@@ -1,0 +1,24 @@
+{
+  "run_id": "aasist__indeepfake_audio__c48c367e",
+  "model_id": "aasist",
+  "evalset_id": "indeepfake_audio",
+  "upstream_commit": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+  "weights_sha256": {
+    "AASIST.pth": "51d2d9cf0738172f61e2a384ec50a54a55363240f67c971ed55a92435bc1a1c0"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "ab31a393fc0777fafee10c26b30c21b64d58d3384c56f6d9733c5dd94ce3c806",
+    "model": "9cb92dcb528d4533ca39f95f501a8ea54291219a6e02d106cb4f4b1ddb4d84de"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-16T22:34:03+00:00",
+  "last_started_utc": "2026-12-16T22:34:03+00:00",
+  "repo_commits": [
+    "a91750c26cc7cd45e68cc4eacc749a60d939fbd9"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

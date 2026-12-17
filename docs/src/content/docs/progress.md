@@ -5,16 +5,23 @@ description: "Where the benchmark stands, what each round of work added, and wha
 
 ## Where things stand
 
-As of 2026-12-13:
+As of 2026-12-17:
 
 - **Models.** 37 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 10 audio, 21 video with released weights, 2 built for generated video and 4 audio-visual. AltFreezing and TALL wait on weights ([Models](models.md#status)).
 - **Data.** Every open South Asian set is built, plus HiDF, the reproduction sets, Celeb-DF v2, FakeAVCeleb and InDeepFake. The other request-only sets (DeePhy, DF-Platter, FF++ and others) wait on requests ([Access and requests](datasets.md#requests-to-send)).
-- **Runs.** Every pair the data and weights on hand allow is scored: speech on all South Asian and cross-corpus sets, faces on HiDF, MAVOS-DD Hindi and German, Celeb-DF v2, the fully generated Counterfactual-Deepfake-Bench and FakeAVCeleb ([Results](results.md)). InDeepFake's 37 pairs are ordered but haven't run: since 2026-12-11 SPARK's only x86 GPU worker, isipol09, can't start containers (a GPU driver fault on the host), so they wait for it to recover. The rest of the grid waits on data access or weights.
+- **Runs.** Every pair the data and weights on hand allow is scored: speech on all South Asian and cross-corpus sets, faces on HiDF, MAVOS-DD Hindi and German, Celeb-DF v2, the fully generated Counterfactual-Deepfake-Bench, FakeAVCeleb and InDeepFake's audio and 13 of its video models ([Results](results.md)). DeMamba and D3 now cover the face sets too. InDeepFake's other 14 pairs are running again on SPARK now that isipol09's GPU fault (2026-12-11 to at least 12-15) has cleared; after them come the video models on FakeAVCeleb's audio-visual share and the fast video models on all of FakeAVCeleb, InDeepFake and GenVideo-Val. The rest of the grid waits on data access or weights.
 - **Scores point the right way.** Every audio and video model has a settled [score direction](method.md#key-terms), except GenConViT, which trained on every reproduction set. The four audio-visual models still need a reproduction set ([Models](models.md#status)).
 - **Cross-corpus audio is in doubt.** A trivial classifier tells real from fake on every cross-corpus audio set, so which of those numbers count is the team's call ([Results](results.md#the-shortcut-probe)).
 - **Rules.** The evaluation setup is still proposed (decision 5, below), so every number can still move. Runs go to the DESI lab's SPARK cluster ([Where to run](spark.md)).
 
 ## Timeline
+
+### 2026-12-17: InDeepFake, and DeMamba and D3 on the face sets
+
+- InDeepFake, Indian YouTube video with face swaps and Indian-language TTS plus Wav2Lip lip-sync, is scored for all ten audio models and 13 video models. The video models are near the ceiling (0.969 to 0.999) and miss only FSGAN's face swaps often (median 21%); lip-sync, the face models' weak spot on FakeAVCeleb, is caught almost entirely here, perhaps partly through the fakes' processing ([Results](results.md#indian-face-swaps-and-cloned-voices-indeepfake)).
+- On InDeepFake's audio the post-trained models score 0.989 to 0.999, XLS-R + SLS 0.869 and the classic ASVspoof-trained models 0.52 to 0.70, the same tiers as on the other South Asian speech sets.
+- DeMamba and D3 are scored on every face set. Both sit at chance on Celeb-DF v2 and HiDF. On MAVOS-DD Hindi DeMamba (0.689) misses almost none of the talking heads that the face models miss, but about 60% of the face swaps, so the two kinds of detector cover each other ([Results](results.md#faces-and-talking-heads-mavos-dd-hindi)).
+- isipol09's GPU fault, which failed every container start from 2026-12-11, cleared by 2026-12-16; the 24-hour job scored 41 of InDeepFake's wave's 55 pairs, and the rest are ordered again.
 
 ### 2026-12-05: shortcut probe on MAVOS-DD Hindi's audio
 
