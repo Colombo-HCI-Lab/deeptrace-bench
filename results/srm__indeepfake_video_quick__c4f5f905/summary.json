@@ -34,13 +34,13 @@
   "failures": {},
   "compute": {
     "measured": true,
-    "sessions": 1,
-    "sessions_completed": 1,
-    "wall_s": 1994.2,
+    "sessions": 2,
+    "sessions_completed": 2,
+    "wall_s": 1995.7,
     "phases_s": {
-      "build_loader": 0.03,
-      "load_model": 1.437,
-      "score": 1992.736
+      "build_loader": 0.058,
+      "load_model": 2.875,
+      "score": 1992.761
     },
     "items_timed": 2100,
     "items_per_s": 1.054,
@@ -63,10 +63,10 @@
     "gpu_mem_used_max_gb": 2.473,
     "peak_rss_gb": 2.643,
     "gpu_util_mean": 15.1,
-    "power_mean_w": 185.2,
+    "power_mean_w": 185.1,
     "temp_max_c": 76.0,
-    "energy_wh": 100.902,
-    "energy_wh_per_1k_items": 48.049,
+    "energy_wh": 100.915,
+    "energy_wh_per_1k_items": 48.055,
     "env": {
       "device": "cuda",
       "python": "3.12.3",
