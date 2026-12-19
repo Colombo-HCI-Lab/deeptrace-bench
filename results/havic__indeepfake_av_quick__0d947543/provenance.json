@@ -1,0 +1,25 @@
+{
+  "run_id": "havic__indeepfake_av_quick__0d947543",
+  "model_id": "havic",
+  "evalset_id": "indeepfake_av_quick",
+  "upstream_commit": "66f4908552e1781c27a31d7dd8dfeb3cccccc69c",
+  "weights_sha256": {
+    "best_ft_model.pth": "7a0e3ddc6effd6813c81d915eb2ea57e7dc7d4711cb39798680ff477de2ca19d",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "f9eb1f9d0c180b0b7064ba2629738279109d9351d55e745d3d367930c4f1a8df",
+    "model": "1cb24dedb150c76047e8fd12e31224a7a6c55f9d7198ef5434581999e000ee55"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-19T01:28:58+00:00",
+  "last_started_utc": "2026-12-19T01:28:58+00:00",
+  "repo_commits": [
+    "a91750c26cc7cd45e68cc4eacc749a60d939fbd9"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}
