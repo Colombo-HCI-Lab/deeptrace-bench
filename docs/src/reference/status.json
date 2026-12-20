@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19",
+ "built": "2026-12-20",
  "eval_status": "proposed",
  "citations_checked": "2026-11-28",
  "fake_types": [
@@ -6986,16 +6986,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 87.7,
+   "wall_s": 88.0,
    "windows": 10860,
    "compute": {
-    "items_per_s": 31.388,
+    "items_per_s": 31.376,
     "windows_per_s": 242.89,
-    "realtime_factor": 505.43,
+    "realtime_factor": 505.23,
     "cuda_max_allocated_gb": 6.155,
-    "gpu_util_mean": 47.6,
-    "energy_wh": 6.681,
-    "energy_wh_per_1k_items": 2.454,
+    "gpu_util_mean": 47.1,
+    "energy_wh": 6.686,
+    "energy_wh_per_1k_items": 2.455,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -7853,16 +7853,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 383.5,
+   "wall_s": 408.4,
    "windows": 10860,
    "compute": {
     "items_per_s": 7.441,
     "windows_per_s": 33.1,
-    "realtime_factor": 119.82,
+    "realtime_factor": 119.81,
     "cuda_max_allocated_gb": 3.078,
-    "gpu_util_mean": 83.5,
-    "energy_wh": 32.119,
-    "energy_wh_per_1k_items": 11.795,
+    "gpu_util_mean": 78.2,
+    "energy_wh": 32.309,
+    "energy_wh_per_1k_items": 11.865,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -8609,16 +8609,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 74.7,
+   "wall_s": 75.0,
    "windows": 10860,
    "compute": {
-    "items_per_s": 36.893,
+    "items_per_s": 36.875,
     "windows_per_s": 288.92,
-    "realtime_factor": 594.07,
+    "realtime_factor": 593.78,
     "cuda_max_allocated_gb": 6.154,
-    "gpu_util_mean": 48.1,
-    "energy_wh": 5.787,
-    "energy_wh_per_1k_items": 2.125,
+    "gpu_util_mean": 47.5,
+    "energy_wh": 5.792,
+    "energy_wh_per_1k_items": 2.127,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -9444,16 +9444,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 217.4,
+   "wall_s": 223.6,
    "windows": 10860,
    "compute": {
-    "items_per_s": 14.116,
+    "items_per_s": 14.113,
     "windows_per_s": 69.68,
-    "realtime_factor": 227.3,
+    "realtime_factor": 227.26,
     "cuda_max_allocated_gb": 1.908,
-    "gpu_util_mean": 70.5,
-    "energy_wh": 17.265,
-    "energy_wh_per_1k_items": 6.34,
+    "gpu_util_mean": 68.3,
+    "energy_wh": 17.318,
+    "energy_wh_per_1k_items": 6.36,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -10168,16 +10168,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 114.5,
+   "wall_s": 118.4,
    "windows": 10860,
    "compute": {
-    "items_per_s": 26.397,
+    "items_per_s": 26.388,
     "windows_per_s": 164.38,
-    "realtime_factor": 425.06,
+    "realtime_factor": 424.92,
     "cuda_max_allocated_gb": 0.811,
-    "gpu_util_mean": 55.7,
-    "energy_wh": 8.886,
-    "energy_wh_per_1k_items": 3.263,
+    "gpu_util_mean": 53.9,
+    "energy_wh": 8.917,
+    "energy_wh_per_1k_items": 3.275,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -10719,6 +10719,44 @@
   },
   {
    "model": "avad",
+   "evalset": "indeepfake_av_quick",
+   "run_id": "avad__indeepfake_av_quick__ba445317",
+   "pairing": "same_corpus",
+   "n": 2100,
+   "n_real": 300,
+   "n_fake": 1800,
+   "n_failed": 0,
+   "auc": 0.6401722222222223,
+   "auc_lo": 0.6048922685185186,
+   "auc_hi": 0.6745691203703702,
+   "eer": 0.39555555555555555,
+   "eer_lo": 0.3610833333333334,
+   "eer_hi": 0.42333333333333334,
+   "acc": 0.6042857142857143,
+   "bal_acc": 0.6038888888888889,
+   "ap": 0.9019899484881146,
+   "tpr_at_fpr01": 0.007222222222222222,
+   "tpr_at_fpr05": 0.09277777777777778,
+   "verdict": "clean",
+   "reasons": [],
+   "flags": [
+    "score direction unchecked"
+   ],
+   "wall_s": 2324.6,
+   "windows": 2100,
+   "compute": {
+    "items_per_s": 0.904,
+    "windows_per_s": 2.0,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": 1.245,
+    "gpu_util_mean": 44.7,
+    "energy_wh": 157.455,
+    "energy_wh_per_1k_items": 74.979,
+    "gpu": "NVIDIA GeForce RTX 3090"
+   }
+  },
+  {
+   "model": "avad",
    "evalset": "mavos_dd_hi_av",
    "run_id": "avad__mavos_dd_hi_av__bd4d08a2",
    "pairing": "same_corpus",
@@ -10863,7 +10901,7 @@
     "score direction unchecked",
     "below chance"
    ],
-   "wall_s": 14902.3,
+   "wall_s": 14907.3,
    "windows": 2094,
    "compute": {
     "items_per_s": 0.141,
@@ -10871,8 +10909,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 5.81,
     "gpu_util_mean": 11.1,
-    "energy_wh": 566.785,
-    "energy_wh_per_1k_items": 269.898,
+    "energy_wh": 566.831,
+    "energy_wh_per_1k_items": 269.92,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -11157,7 +11195,7 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 1834.1,
+   "wall_s": 1835.3,
    "windows": 67049,
    "compute": {
     "items_per_s": 1.147,
@@ -11165,8 +11203,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.018,
     "gpu_util_mean": 8.2,
-    "energy_wh": 71.263,
-    "energy_wh_per_1k_items": 33.935,
+    "energy_wh": 71.273,
+    "energy_wh_per_1k_items": 33.94,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -11377,16 +11415,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 47.0,
+   "wall_s": 50.2,
    "windows": 518,
    "compute": {
-    "items_per_s": 13.928,
+    "items_per_s": 13.925,
     "windows_per_s": 20.69,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 0.755,
-    "gpu_util_mean": 42.9,
-    "energy_wh": 3.151,
-    "energy_wh_per_1k_items": 6.083,
+    "gpu_util_mean": 39.6,
+    "energy_wh": 3.178,
+    "energy_wh_per_1k_items": 6.135,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -11452,16 +11490,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 1393.1,
+   "wall_s": 1396.1,
    "windows": 21544,
    "compute": {
-    "items_per_s": 15.584,
+    "items_per_s": 15.581,
     "windows_per_s": 17.84,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 0.755,
-    "gpu_util_mean": 79.4,
-    "energy_wh": 111.665,
-    "energy_wh_per_1k_items": 5.183,
+    "gpu_util_mean": 79.2,
+    "energy_wh": 111.694,
+    "energy_wh_per_1k_items": 5.184,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -11560,16 +11598,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 710.6,
+   "wall_s": 713.4,
    "windows": 8721,
    "compute": {
-    "items_per_s": 12.419,
+    "items_per_s": 12.417,
     "windows_per_s": 19.76,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 0.755,
-    "gpu_util_mean": 55.3,
-    "energy_wh": 58.123,
-    "energy_wh_per_1k_items": 6.664,
+    "gpu_util_mean": 55.1,
+    "energy_wh": 58.149,
+    "energy_wh_per_1k_items": 6.667,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -11596,16 +11634,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 167.0,
+   "wall_s": 169.8,
    "windows": 2011,
    "compute": {
-    "items_per_s": 12.656,
+    "items_per_s": 12.654,
     "windows_per_s": 20.15,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 0.755,
-    "gpu_util_mean": 53.2,
-    "energy_wh": 13.084,
-    "energy_wh_per_1k_items": 6.506,
+    "gpu_util_mean": 52.3,
+    "energy_wh": 13.109,
+    "energy_wh_per_1k_items": 6.519,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -11634,16 +11672,16 @@
    "flags": [
     "below chance"
    ],
-   "wall_s": 470.5,
+   "wall_s": 473.2,
    "windows": 2094,
    "compute": {
     "items_per_s": 4.523,
     "windows_per_s": 20.76,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 0.755,
-    "gpu_util_mean": 18.2,
-    "energy_wh": 24.439,
-    "energy_wh_per_1k_items": 11.638,
+    "gpu_util_mean": 18.1,
+    "energy_wh": 24.463,
+    "energy_wh_per_1k_items": 11.649,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -11672,16 +11710,16 @@
    "flags": [
     "below chance"
    ],
-   "wall_s": 482.6,
+   "wall_s": 490.1,
    "windows": 2699,
    "compute": {
     "items_per_s": 5.664,
     "windows_per_s": 20.71,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 0.755,
-    "gpu_util_mean": 24.3,
-    "energy_wh": 27.001,
-    "energy_wh_per_1k_items": 9.997,
+    "gpu_util_mean": 23.9,
+    "energy_wh": 27.055,
+    "energy_wh_per_1k_items": 10.017,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -11710,16 +11748,16 @@
    "flags": [
     "below chance"
    ],
-   "wall_s": 1578.7,
+   "wall_s": 1581.5,
    "windows": 7508,
    "compute": {
-    "items_per_s": 4.784,
+    "items_per_s": 4.783,
     "windows_per_s": 20.71,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 0.755,
     "gpu_util_mean": 20.0,
-    "energy_wh": 85.382,
-    "energy_wh_per_1k_items": 11.365,
+    "energy_wh": 85.407,
+    "energy_wh_per_1k_items": 11.368,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -11748,16 +11786,16 @@
    "flags": [
     "below chance"
    ],
-   "wall_s": 465.7,
+   "wall_s": 468.4,
    "windows": 2491,
    "compute": {
-    "items_per_s": 5.451,
+    "items_per_s": 5.45,
     "windows_per_s": 20.65,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 0.755,
-    "gpu_util_mean": 23.4,
-    "energy_wh": 25.97,
-    "energy_wh_per_1k_items": 10.413,
+    "gpu_util_mean": 23.2,
+    "energy_wh": 25.994,
+    "energy_wh_per_1k_items": 10.423,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -11786,7 +11824,7 @@
    "flags": [
     "below chance"
    ],
-   "wall_s": 1579.6,
+   "wall_s": 1582.3,
    "windows": 7508,
    "compute": {
     "items_per_s": 4.781,
@@ -11794,8 +11832,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 0.755,
     "gpu_util_mean": 21.0,
-    "energy_wh": 85.557,
-    "energy_wh_per_1k_items": 11.388,
+    "energy_wh": 85.584,
+    "energy_wh_per_1k_items": 11.391,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -11824,16 +11862,16 @@
    "flags": [
     "below chance"
    ],
-   "wall_s": 470.4,
+   "wall_s": 473.1,
    "windows": 2491,
    "compute": {
     "items_per_s": 5.428,
     "windows_per_s": 20.69,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 0.755,
-    "gpu_util_mean": 22.7,
-    "energy_wh": 25.936,
-    "energy_wh_per_1k_items": 10.399,
+    "gpu_util_mean": 22.5,
+    "energy_wh": 25.961,
+    "energy_wh_per_1k_items": 10.409,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -11860,16 +11898,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 75.9,
+   "wall_s": 84.1,
    "windows": 518,
    "compute": {
-    "items_per_s": 11.712,
+    "items_per_s": 11.706,
     "windows_per_s": 29.68,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.296,
-    "gpu_util_mean": 20.8,
-    "energy_wh": 3.159,
-    "energy_wh_per_1k_items": 6.098,
+    "gpu_util_mean": 18.6,
+    "energy_wh": 3.224,
+    "energy_wh_per_1k_items": 6.224,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -11934,16 +11972,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 1029.1,
+   "wall_s": 1041.8,
    "windows": 21544,
    "compute": {
-    "items_per_s": 21.121,
+    "items_per_s": 21.116,
     "windows_per_s": 27.79,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.296,
-    "gpu_util_mean": 74.1,
-    "energy_wh": 85.538,
-    "energy_wh_per_1k_items": 3.97,
+    "gpu_util_mean": 73.1,
+    "energy_wh": 85.638,
+    "energy_wh_per_1k_items": 3.975,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -12044,16 +12082,16 @@
    "flags": [
     "below chance"
    ],
-   "wall_s": 588.8,
+   "wall_s": 593.2,
    "windows": 8722,
    "compute": {
-    "items_per_s": 15.15,
+    "items_per_s": 15.147,
     "windows_per_s": 29.14,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.297,
-    "gpu_util_mean": 48.6,
-    "energy_wh": 45.979,
-    "energy_wh_per_1k_items": 5.272,
+    "gpu_util_mean": 48.2,
+    "energy_wh": 46.018,
+    "energy_wh_per_1k_items": 5.276,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -12082,16 +12120,16 @@
    "flags": [
     "below chance"
    ],
-   "wall_s": 144.7,
+   "wall_s": 148.9,
    "windows": 2011,
    "compute": {
-    "items_per_s": 15.288,
+    "items_per_s": 15.285,
     "windows_per_s": 29.44,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.296,
-    "gpu_util_mean": 45.7,
-    "energy_wh": 10.35,
-    "energy_wh_per_1k_items": 5.147,
+    "gpu_util_mean": 44.2,
+    "energy_wh": 10.385,
+    "energy_wh_per_1k_items": 5.164,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -12120,16 +12158,16 @@
    "flags": [
     "below chance"
    ],
-   "wall_s": 1039.6,
+   "wall_s": 1044.1,
    "windows": 2100,
    "compute": {
     "items_per_s": 2.038,
     "windows_per_s": 29.08,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.3,
-    "gpu_util_mean": 7.7,
-    "energy_wh": 42.375,
-    "energy_wh_per_1k_items": 20.179,
+    "gpu_util_mean": 7.6,
+    "energy_wh": 42.409,
+    "energy_wh_per_1k_items": 20.195,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -12156,16 +12194,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 914.5,
+   "wall_s": 918.8,
    "windows": 2701,
    "compute": {
     "items_per_s": 3.0,
     "windows_per_s": 29.16,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.298,
-    "gpu_util_mean": 9.6,
-    "energy_wh": 37.068,
-    "energy_wh_per_1k_items": 13.724,
+    "gpu_util_mean": 9.5,
+    "energy_wh": 37.104,
+    "energy_wh_per_1k_items": 13.737,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -12192,7 +12230,7 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 3187.6,
+   "wall_s": 3192.0,
    "windows": 7513,
    "compute": {
     "items_per_s": 2.367,
@@ -12200,8 +12238,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.299,
     "gpu_util_mean": 8.5,
-    "energy_wh": 129.396,
-    "energy_wh_per_1k_items": 17.223,
+    "energy_wh": 129.431,
+    "energy_wh_per_1k_items": 17.228,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -12228,16 +12266,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 942.6,
+   "wall_s": 946.9,
    "windows": 2494,
    "compute": {
     "items_per_s": 2.683,
     "windows_per_s": 29.12,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.298,
-    "gpu_util_mean": 9.4,
-    "energy_wh": 38.887,
-    "energy_wh_per_1k_items": 15.592,
+    "gpu_util_mean": 9.3,
+    "energy_wh": 38.923,
+    "energy_wh_per_1k_items": 15.607,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -12264,7 +12302,7 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 3195.8,
+   "wall_s": 3200.2,
    "windows": 7513,
    "compute": {
     "items_per_s": 2.361,
@@ -12272,8 +12310,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.299,
     "gpu_util_mean": 8.3,
-    "energy_wh": 129.911,
-    "energy_wh_per_1k_items": 17.291,
+    "energy_wh": 129.952,
+    "energy_wh_per_1k_items": 17.297,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -12300,16 +12338,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 937.8,
+   "wall_s": 950.3,
    "windows": 2494,
    "compute": {
     "items_per_s": 2.687,
     "windows_per_s": 29.14,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.298,
-    "gpu_util_mean": 9.2,
-    "energy_wh": 37.291,
-    "energy_wh_per_1k_items": 14.952,
+    "gpu_util_mean": 9.0,
+    "energy_wh": 37.38,
+    "energy_wh_per_1k_items": 14.988,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -12522,16 +12560,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 684.5,
+   "wall_s": 704.3,
    "windows": 10860,
    "compute": {
-    "items_per_s": 4.35,
+    "items_per_s": 4.349,
     "windows_per_s": 18.78,
-    "realtime_factor": 70.04,
+    "realtime_factor": 70.03,
     "cuda_max_allocated_gb": 4.752,
-    "gpu_util_mean": 84.5,
-    "energy_wh": 55.75,
-    "energy_wh_per_1k_items": 20.474,
+    "gpu_util_mean": 82.2,
+    "energy_wh": 55.925,
+    "energy_wh_per_1k_items": 20.538,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -13228,16 +13266,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 325.8,
+   "wall_s": 336.3,
    "windows": 10860,
    "compute": {
-    "items_per_s": 9.261,
+    "items_per_s": 9.26,
     "windows_per_s": 42.35,
-    "realtime_factor": 149.13,
+    "realtime_factor": 149.11,
     "cuda_max_allocated_gb": 1.833,
-    "gpu_util_mean": 77.4,
-    "energy_wh": 27.189,
-    "energy_wh_per_1k_items": 9.985,
+    "gpu_util_mean": 74.9,
+    "energy_wh": 27.277,
+    "energy_wh_per_1k_items": 10.017,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -13931,16 +13969,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 6514.4,
+   "wall_s": 6522.1,
    "windows": 67049,
    "compute": {
     "items_per_s": 0.333,
     "windows_per_s": 14.69,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 3.129,
-    "gpu_util_mean": 73.1,
-    "energy_wh": 484.581,
-    "energy_wh_per_1k_items": 363.8,
+    "gpu_util_mean": 73.0,
+    "energy_wh": 484.778,
+    "energy_wh_per_1k_items": 363.947,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -14339,16 +14377,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 1859.5,
+   "wall_s": 1860.6,
    "windows": 67049,
    "compute": {
-    "items_per_s": 1.132,
+    "items_per_s": 1.131,
     "windows_per_s": 326.21,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.046,
     "gpu_util_mean": 9.0,
-    "energy_wh": 71.758,
-    "energy_wh_per_1k_items": 34.17,
+    "energy_wh": 71.768,
+    "energy_wh_per_1k_items": 34.175,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -14740,16 +14778,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 2827.3,
+   "wall_s": 2954.6,
    "windows": 67049,
    "compute": {
     "items_per_s": 0.858,
     "windows_per_s": 84.92,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.78,
-    "gpu_util_mean": 26.9,
-    "energy_wh": 152.388,
-    "energy_wh_per_1k_items": 72.566,
+    "gpu_util_mean": 25.8,
+    "energy_wh": 153.305,
+    "energy_wh_per_1k_items": 73.002,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -15138,7 +15176,7 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 1798.0,
+   "wall_s": 1799.5,
    "windows": 67049,
    "compute": {
     "items_per_s": 1.171,
@@ -15146,8 +15184,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.121,
     "gpu_util_mean": 6.5,
-    "energy_wh": 67.919,
-    "energy_wh_per_1k_items": 32.342,
+    "energy_wh": 67.933,
+    "energy_wh_per_1k_items": 32.349,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -15540,7 +15578,7 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 2378.9,
+   "wall_s": 2381.7,
    "windows": 16757,
    "compute": {
     "items_per_s": 0.454,
@@ -15548,8 +15586,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 0.73,
     "gpu_util_mean": 13.2,
-    "energy_wh": 114.061,
-    "energy_wh_per_1k_items": 106.005,
+    "energy_wh": 114.095,
+    "energy_wh_per_1k_items": 106.036,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -15938,7 +15976,7 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 1843.6,
+   "wall_s": 1845.5,
    "windows": 67049,
    "compute": {
     "items_per_s": 1.143,
@@ -15946,8 +15984,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.018,
     "gpu_util_mean": 8.4,
-    "energy_wh": 71.937,
-    "energy_wh_per_1k_items": 34.256,
+    "energy_wh": 71.958,
+    "energy_wh_per_1k_items": 34.266,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -16338,7 +16376,7 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 71757.2,
+   "wall_s": 71757.9,
    "windows": 10458,
    "compute": {
     "items_per_s": 0.029,
@@ -16346,8 +16384,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 4.686,
     "gpu_util_mean": 1.1,
-    "energy_wh": 1513.792,
-    "energy_wh_per_1k_items": 720.853,
+    "energy_wh": 1513.798,
+    "energy_wh_per_1k_items": 720.856,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -16710,7 +16748,7 @@
    "flags": [
     "score direction unchecked"
    ],
-   "wall_s": 1785.0,
+   "wall_s": 1788.8,
    "windows": 67049,
    "compute": {
     "items_per_s": 1.179,
@@ -16718,8 +16756,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 0.711,
     "gpu_util_mean": 8.8,
-    "energy_wh": 73.482,
-    "energy_wh_per_1k_items": 34.991,
+    "energy_wh": 73.51,
+    "energy_wh_per_1k_items": 35.005,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -17119,7 +17157,7 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 25262.1,
+   "wall_s": 25266.7,
    "windows": 67049,
    "compute": {
     "items_per_s": 0.083,
@@ -17127,8 +17165,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.783,
     "gpu_util_mean": 3.1,
-    "energy_wh": 944.943,
-    "energy_wh_per_1k_items": 449.973,
+    "energy_wh": 944.984,
+    "energy_wh_per_1k_items": 449.992,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -17517,16 +17555,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 3595.3,
+   "wall_s": 3605.8,
    "windows": 67049,
    "compute": {
     "items_per_s": 0.589,
     "windows_per_s": 34.85,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.697,
-    "gpu_util_mean": 22.4,
-    "energy_wh": 195.872,
-    "energy_wh_per_1k_items": 93.272,
+    "gpu_util_mean": 22.3,
+    "energy_wh": 195.96,
+    "energy_wh_per_1k_items": 93.314,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -17735,7 +17773,7 @@
    "flags": [
     "score direction unchecked"
    ],
-   "wall_s": 36579.1,
+   "wall_s": 36582.8,
    "windows": 35792,
    "compute": {
     "items_per_s": 0.057,
@@ -17743,8 +17781,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 2.055,
     "gpu_util_mean": 4.4,
-    "energy_wh": 1331.023,
-    "energy_wh_per_1k_items": 633.82,
+    "energy_wh": 1331.059,
+    "energy_wh_per_1k_items": 633.838,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -18029,7 +18067,7 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 2552.0,
+   "wall_s": 2553.5,
    "windows": 67049,
    "compute": {
     "items_per_s": 0.824,
@@ -18037,8 +18075,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 0.684,
     "gpu_util_mean": 26.4,
-    "energy_wh": 152.415,
-    "energy_wh_per_1k_items": 72.579,
+    "energy_wh": 152.446,
+    "energy_wh_per_1k_items": 72.593,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -18257,6 +18295,44 @@
     "gpu_util_mean": 2.2,
     "energy_wh": 1343.488,
     "energy_wh_per_1k_items": 1376.525,
+    "gpu": "NVIDIA GeForce RTX 3090"
+   }
+  },
+  {
+   "model": "lipfd",
+   "evalset": "indeepfake_av_quick",
+   "run_id": "lipfd__indeepfake_av_quick__2e4a1513",
+   "pairing": "same_corpus",
+   "n": 2100,
+   "n_real": 300,
+   "n_fake": 1800,
+   "n_failed": 0,
+   "auc": 0.8734962962962962,
+   "auc_lo": 0.8572435648148148,
+   "auc_hi": 0.8896928703703704,
+   "eer": 0.20333333333333334,
+   "eer_lo": 0.18500000000000005,
+   "eer_hi": 0.22444444444444445,
+   "acc": 0.7976190476190477,
+   "bal_acc": 0.7972222222222223,
+   "ap": 0.9773188710434412,
+   "tpr_at_fpr01": 0.5011111111111111,
+   "tpr_at_fpr05": 0.6666666666666666,
+   "verdict": "clean",
+   "reasons": [],
+   "flags": [
+    "score direction unchecked"
+   ],
+   "wall_s": 39228.9,
+   "windows": 21000,
+   "compute": {
+    "items_per_s": 0.047,
+    "windows_per_s": 18.16,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": 2.192,
+    "gpu_util_mean": 2.6,
+    "energy_wh": 1327.73,
+    "energy_wh_per_1k_items": 720.027,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -18542,7 +18618,7 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 16074.7,
+   "wall_s": 16075.2,
    "windows": 8367,
    "compute": {
     "items_per_s": 0.131,
@@ -18550,8 +18626,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 4.648,
     "gpu_util_mean": 10.1,
-    "energy_wh": 582.11,
-    "energy_wh_per_1k_items": 277.195,
+    "energy_wh": 582.116,
+    "energy_wh_per_1k_items": 277.198,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -18914,6 +18990,42 @@
     "gpu_util_mean": 5.8,
     "energy_wh": 904.131,
     "energy_wh_per_1k_items": 449.593,
+    "gpu": "NVIDIA GeForce RTX 3090"
+   }
+  },
+  {
+   "model": "realforensics",
+   "evalset": "indeepfake_video_quick",
+   "run_id": "realforensics__indeepfake_video_quick__dd1e0852",
+   "pairing": "same_corpus",
+   "n": 2100,
+   "n_real": 300,
+   "n_fake": 1800,
+   "n_failed": 6,
+   "auc": 0.9778994797473057,
+   "auc_lo": 0.9658523782980305,
+   "auc_hi": 0.9869926839464882,
+   "eer": 0.06020066889632103,
+   "eer_lo": 0.04905239687848384,
+   "eer_hi": 0.08333333333333333,
+   "acc": 0.938872970391595,
+   "bal_acc": 0.9365663322185062,
+   "ap": 0.9936579601291535,
+   "tpr_at_fpr01": 0.7212931995540691,
+   "tpr_at_fpr05": 0.9163879598662207,
+   "verdict": "clean",
+   "reasons": [],
+   "flags": [],
+   "wall_s": 10351.6,
+   "windows": 8374,
+   "compute": {
+    "items_per_s": 0.203,
+    "windows_per_s": 54.81,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": 4.59,
+    "gpu_util_mean": 16.7,
+    "energy_wh": 420.324,
+    "energy_wh_per_1k_items": 200.154,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -19302,7 +19414,7 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 1962.4,
+   "wall_s": 1964.8,
    "windows": 67049,
    "compute": {
     "items_per_s": 1.074,
@@ -19310,8 +19422,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.121,
     "gpu_util_mean": 10.7,
-    "energy_wh": 88.697,
-    "energy_wh_per_1k_items": 42.237,
+    "energy_wh": 88.715,
+    "energy_wh_per_1k_items": 42.245,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -19704,7 +19816,7 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 1931.0,
+   "wall_s": 1932.3,
    "windows": 67049,
    "compute": {
     "items_per_s": 1.09,
@@ -19712,8 +19824,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.161,
     "gpu_util_mean": 16.1,
-    "energy_wh": 98.618,
-    "energy_wh_per_1k_items": 46.961,
+    "energy_wh": 98.631,
+    "energy_wh_per_1k_items": 46.967,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -20102,7 +20214,7 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 1799.3,
+   "wall_s": 1800.6,
    "windows": 67049,
    "compute": {
     "items_per_s": 1.169,
@@ -20110,8 +20222,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.068,
     "gpu_util_mean": 6.4,
-    "energy_wh": 67.991,
-    "energy_wh_per_1k_items": 32.377,
+    "energy_wh": 68.003,
+    "energy_wh_per_1k_items": 32.382,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -20502,7 +20614,7 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 1997.2,
+   "wall_s": 1998.7,
    "windows": 67049,
    "compute": {
     "items_per_s": 1.054,
@@ -20510,8 +20622,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.373,
     "gpu_util_mean": 15.1,
-    "energy_wh": 100.932,
-    "energy_wh_per_1k_items": 48.063,
+    "energy_wh": 100.946,
+    "energy_wh_per_1k_items": 48.07,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -20902,7 +21014,7 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 1964.5,
+   "wall_s": 1966.0,
    "windows": 67049,
    "compute": {
     "items_per_s": 1.071,
@@ -20910,8 +21022,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.122,
     "gpu_util_mean": 15.2,
-    "energy_wh": 97.532,
-    "energy_wh_per_1k_items": 46.444,
+    "energy_wh": 97.545,
+    "energy_wh_per_1k_items": 46.45,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -21303,16 +21415,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 2405.6,
+   "wall_s": 2408.4,
    "windows": 67049,
    "compute": {
     "items_per_s": 0.875,
     "windows_per_s": 87.14,
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.787,
-    "gpu_util_mean": 33.6,
-    "energy_wh": 148.694,
-    "energy_wh_per_1k_items": 70.807,
+    "gpu_util_mean": 33.5,
+    "energy_wh": 148.722,
+    "energy_wh_per_1k_items": 70.82,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -21701,7 +21813,7 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 1847.2,
+   "wall_s": 1848.4,
    "windows": 67049,
    "compute": {
     "items_per_s": 1.139,
@@ -21709,8 +21821,8 @@
     "realtime_factor": null,
     "cuda_max_allocated_gb": 1.018,
     "gpu_util_mean": 8.7,
-    "energy_wh": 72.124,
-    "energy_wh_per_1k_items": 34.345,
+    "energy_wh": 72.133,
+    "energy_wh_per_1k_items": 34.349,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -22144,16 +22256,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 216.9,
+   "wall_s": 223.3,
    "windows": 10860,
    "compute": {
-    "items_per_s": 13.792,
+    "items_per_s": 13.79,
     "windows_per_s": 67.79,
-    "realtime_factor": 222.09,
+    "realtime_factor": 222.06,
     "cuda_max_allocated_gb": 2.548,
-    "gpu_util_mean": 73.3,
-    "energy_wh": 17.625,
-    "energy_wh_per_1k_items": 6.473,
+    "gpu_util_mean": 71.0,
+    "energy_wh": 17.679,
+    "energy_wh_per_1k_items": 6.492,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
@@ -23883,16 +23995,16 @@
    "verdict": "clean",
    "reasons": [],
    "flags": [],
-   "wall_s": 376.5,
+   "wall_s": 395.4,
    "windows": 10860,
    "compute": {
-    "items_per_s": 7.495,
+    "items_per_s": 7.494,
     "windows_per_s": 33.29,
-    "realtime_factor": 120.7,
+    "realtime_factor": 120.68,
     "cuda_max_allocated_gb": 2.653,
-    "gpu_util_mean": 84.9,
-    "energy_wh": 32.549,
-    "energy_wh_per_1k_items": 11.953,
+    "gpu_util_mean": 80.6,
+    "energy_wh": 32.689,
+    "energy_wh_per_1k_items": 12.005,
     "gpu": "NVIDIA GeForce RTX 3090"
    }
   },
