@@ -1,0 +1,25 @@
+{
+  "run_id": "genconvit__indeepfake__fafc4355",
+  "model_id": "genconvit",
+  "evalset_id": "indeepfake",
+  "upstream_commit": "2c1d0bd7eecea94926595781a744e3f4b8b55290",
+  "weights_sha256": {
+    "genconvit_ed_inference.pth": "86f0c2e875016435def7d031b357bda5dc0061367290d73de121186df3f03f8c",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "2980d2aac358bf605596bde0869bf03cfd2de4def4391d01ba0d1cb3507a1b68",
+    "model": "855175e548c87b54ff26c135a09259b63f5a949a3ac83a7ec9b9c79700dfaf46"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-21T16:56:21+00:00",
+  "last_started_utc": "2026-12-21T16:56:21+00:00",
+  "repo_commits": [
+    "3182aaa58ef33581abfe53ed644bf58b6a46818a"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

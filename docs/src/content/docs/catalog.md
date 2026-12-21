@@ -290,9 +290,9 @@ D3 (Zheng et al., ICCV 2025) needs no training data. Its score has no official t
 | Paper | [D3: Training-Free AI-Generated Video Detection Using Second-Order Features](https://arxiv.org/abs/2508.00701), ICCV 2025 · 58 citations |
 | Training | pretrained on OpenAI CLIP pretraining data; pretrained on Kinetics-400 |
 | Reported by the authors | GenVideo (mean per generator): AUC 0.977 (paper) |
-| Our runs | `celeb_df_v2_test`: AUC 0.524, EER 48.2%; `counterfactual_t2v_quick`: AUC 0.444, EER 54.6%; `fakeavceleb`: AUC 0.532, EER 47.7%; `fakeavceleb_video_quick`: AUC 0.525, EER 48.0%; `genvideo_val`: AUC 0.937, EER 13.3%; `hidf_video`: AUC 0.646, EER 39.2%; `hidf_video_quick`: AUC 0.645, EER 39.8%; `indeepfake_video_quick`: AUC 0.493, EER 51.0%; `mavos_dd_de_video_quick`: AUC 0.417, EER 56.9%; `mavos_dd_hi_av`: AUC 0.479, EER 51.4%; `mavos_dd_hi_av_quick`: AUC 0.425, EER 56.5%; `mavos_dd_hi_video`: AUC 0.473, EER 52.1%; `mavos_dd_hi_video_quick`: AUC 0.441, EER 55.4% |
+| Our runs | `celeb_df_v2_test`: AUC 0.524, EER 48.2%; `counterfactual_t2v_quick`: AUC 0.444, EER 54.6%; `fakeavceleb`: AUC 0.532, EER 47.7%; `fakeavceleb_av_quick`: AUC 0.523, EER 48.0%; `fakeavceleb_video_quick`: AUC 0.525, EER 48.0%; `genvideo_val`: AUC 0.937, EER 13.3%; `hidf_video`: AUC 0.646, EER 39.2%; `hidf_video_quick`: AUC 0.645, EER 39.8%; `indeepfake`: AUC 0.491, EER 51.1%; `indeepfake_video_quick`: AUC 0.493, EER 51.0%; `mavos_dd_de_video_quick`: AUC 0.417, EER 56.9%; `mavos_dd_hi_av`: AUC 0.479, EER 51.4%; `mavos_dd_hi_av_quick`: AUC 0.425, EER 56.5%; `mavos_dd_hi_video`: AUC 0.473, EER 52.1%; `mavos_dd_hi_video_quick`: AUC 0.441, EER 55.4% |
 | Licence | MIT (code); X-CLIP weights MIT |
-| Status here | adapter written, parity checked, scored on 13 evalsets |
+| Status here | adapter written, parity checked, scored on 15 evalsets |
 
 <a id="model-demamba"></a>
 
@@ -310,9 +310,9 @@ DeMamba (Chen et al., 2024) introduced GenVideo and reads spatio-temporal incons
 | Paper | [DeMamba: AI-Generated Video Detection on Million-Scale GenVideo Benchmark](https://arxiv.org/abs/2405.19707), arXiv 2024 · 125 citations |
 | Training | pretrained on OpenAI CLIP pretraining data; pretrained on Kinetics-400; trained on GenVideo-100K |
 | Reported by the authors | GenVideo-Val (all): AUC 0.967 (model card) |
-| Our runs | `celeb_df_v2_test`: AUC 0.510, EER 51.7%; `counterfactual_t2v_quick`: AUC 0.950, EER 12.3%; `fakeavceleb`: AUC 0.656, EER 38.4%; `fakeavceleb_av_quick`: AUC 0.586, EER 43.0%; `fakeavceleb_video_quick`: AUC 0.648, EER 39.1%; `genvideo_val`: AUC 0.969, EER 8.7%; `hidf_video`: AUC 0.486, EER 50.5%; `hidf_video_quick`: AUC 0.490, EER 50.7%; `indeepfake_video_quick`: AUC 0.367, EER 59.4%; `mavos_dd_de_video_quick`: AUC 0.696, EER 36.9%; `mavos_dd_hi_av`: AUC 0.646, EER 39.6%; `mavos_dd_hi_av_quick`: AUC 0.701, EER 35.2%; `mavos_dd_hi_video`: AUC 0.689, EER 36.1%; `mavos_dd_hi_video_quick`: AUC 0.734, EER 32.8% |
+| Our runs | `celeb_df_v2_test`: AUC 0.510, EER 51.7%; `counterfactual_t2v_quick`: AUC 0.950, EER 12.3%; `fakeavceleb`: AUC 0.656, EER 38.4%; `fakeavceleb_av_quick`: AUC 0.586, EER 43.0%; `fakeavceleb_video_quick`: AUC 0.648, EER 39.1%; `genvideo_val`: AUC 0.969, EER 8.7%; `hidf_video`: AUC 0.486, EER 50.5%; `hidf_video_quick`: AUC 0.490, EER 50.7%; `indeepfake`: AUC 0.372, EER 59.5%; `indeepfake_video_quick`: AUC 0.367, EER 59.4%; `mavos_dd_de_video_quick`: AUC 0.696, EER 36.9%; `mavos_dd_hi_av`: AUC 0.646, EER 39.6%; `mavos_dd_hi_av_quick`: AUC 0.701, EER 35.2%; `mavos_dd_hi_video`: AUC 0.689, EER 36.1%; `mavos_dd_hi_video_quick`: AUC 0.734, EER 32.8% |
 | Licence | Apache-2.0 (checkpoint and evaluator); DeMamba's code is the authors' |
-| Status here | adapter written, parity checked, scored on 14 evalsets |
+| Status here | adapter written, parity checked, scored on 15 evalsets |
 
 <a id="model-dfdc_b7"></a>
 
@@ -371,9 +371,9 @@ Effort (Yan et al., ICML 2025) splits each weight matrix by SVD, freezes the pri
 | Paper | [Orthogonal Subspace Decomposition for Generalizable AI-Generated Image Detection](https://arxiv.org/abs/2411.15633), ICML 2025 · 166 citations |
 | Training | pretrained on OpenAI CLIP pretraining data; trained on FaceForensics++ (train split) |
 | Reported by the authors | Celeb-DF v2: AUC 0.956 (paper); DFDCP: AUC 0.909 (paper); DFDC: AUC 0.843 (paper) |
-| Our runs | `celeb_df_v2_test`: AUC 0.920, EER 16.2%; `counterfactual_t2v_quick`: AUC 0.270, EER 66.2%; `fakeavceleb_video_quick`: AUC 0.921, EER 16.1%; `hidf_video`: AUC 0.919, EER 15.8%; `hidf_video_quick`: AUC 0.918, EER 15.7%; `indeepfake_video_quick`: AUC 0.998, EER 1.8%; `mavos_dd_de_video_quick`: AUC 0.587, EER 42.1%; `mavos_dd_hi_av`: AUC 0.585, EER 44.7%; `mavos_dd_hi_av_quick`: AUC 0.529, EER 49.2%; `mavos_dd_hi_video`: AUC 0.603, EER 42.7%; `mavos_dd_hi_video_quick`: AUC 0.537, EER 48.7% |
+| Our runs | `celeb_df_v2_test`: AUC 0.920, EER 16.2%; `counterfactual_t2v_quick`: AUC 0.270, EER 66.2%; `fakeavceleb_av_quick`: AUC 0.796, EER 28.5%; `fakeavceleb_video_quick`: AUC 0.921, EER 16.1%; `hidf_video`: AUC 0.919, EER 15.8%; `hidf_video_quick`: AUC 0.918, EER 15.7%; `indeepfake_video_quick`: AUC 0.998, EER 1.8%; `mavos_dd_de_video_quick`: AUC 0.587, EER 42.1%; `mavos_dd_hi_av`: AUC 0.585, EER 44.7%; `mavos_dd_hi_av_quick`: AUC 0.529, EER 49.2%; `mavos_dd_hi_video`: AUC 0.603, EER 42.7%; `mavos_dd_hi_video_quick`: AUC 0.537, EER 48.7% |
 | Licence | none published (README badge says CC BY-NC 4.0; issue 3 asks for a licence file) |
-| Status here | adapter written, parity checked, scored on 11 evalsets |
+| Status here | adapter written, parity checked, scored on 12 evalsets |
 
 <a id="model-f3net"></a>
 
@@ -391,11 +391,11 @@ F3Net (Qian et al., ECCV 2020) splits each face crop into frequency bands with a
 | Paper | [Thinking in Frequency: Face Forgery Detection by Mining Frequency-aware Clues](https://arxiv.org/abs/2007.09355), ECCV 2020 · 1,401 citations |
 | Training | pretrained on ImageNet-1k; trained on FaceForensics++ (train split) |
 | Reported by the authors | FF++ c23 test: AUC 0.964 (DeepfakeBench); Celeb-DF v2: AUC 0.735 (DeepfakeBench); DFDC: AUC 0.702 (DeepfakeBench) |
-| Our runs | `celeb_df_v2_test`: AUC 0.806, EER 25.8%; `counterfactual_t2v_quick`: AUC 0.579, EER 44.8%; `fakeavceleb_av_quick`: AUC 0.809, EER 26.3%; `fakeavceleb_video_quick`: AUC 0.911, EER 18.0%; `hidf_video`: AUC 0.761, EER 30.6%; `hidf_video_quick`: AUC 0.776, EER 29.0%; `indeepfake_video_quick`: AUC 0.980, EER 6.2%; `mavos_dd_de_video_quick`: AUC 0.414, EER 56.0%; `mavos_dd_hi_av`: AUC 0.512, EER 49.4%; `mavos_dd_hi_av_quick`: AUC 0.484, EER 51.4%; `mavos_dd_hi_video`: AUC 0.527, EER 48.1%; `mavos_dd_hi_video_quick`: AUC 0.511, EER 49.7% |
+| Our runs | `celeb_df_v2_test`: AUC 0.806, EER 25.8%; `counterfactual_t2v_quick`: AUC 0.579, EER 44.8%; `fakeavceleb_av_quick`: AUC 0.809, EER 26.3%; `fakeavceleb_video_quick`: AUC 0.911, EER 18.0%; `hidf_video`: AUC 0.761, EER 30.6%; `hidf_video_quick`: AUC 0.776, EER 29.0%; `indeepfake`: AUC 0.980, EER 6.1%; `indeepfake_video_quick`: AUC 0.980, EER 6.2%; `mavos_dd_de_video_quick`: AUC 0.414, EER 56.0%; `mavos_dd_hi_av`: AUC 0.512, EER 49.4%; `mavos_dd_hi_av_quick`: AUC 0.484, EER 51.4%; `mavos_dd_hi_video`: AUC 0.527, EER 48.1%; `mavos_dd_hi_video_quick`: AUC 0.511, EER 49.7% |
 | Size | 23 M parameters |
 | Cost | 13.0 GFLOPs and 1.7 ms per frame on a 24 GB GPU (fp32) |
 | Licence | CC BY-NC 4.0 (DeepfakeBench) |
-| Status here | adapter written, parity checked, scored on 12 evalsets |
+| Status here | adapter written, parity checked, scored on 13 evalsets |
 
 <a id="model-fakestormer"></a>
 
@@ -474,9 +474,9 @@ GenConViT (Wodajo et al., 2023) pairs a convolutional-transformer classifier wit
 | Input | 224 px face-box crops, 32 frames per video |
 | Paper | [GenConViT: Deepfake Video Detection Using Generative Convolutional Vision Transformer](https://arxiv.org/abs/2307.07036), arXiv 2023 · 79 citations |
 | Training | pretrained on ImageNet-1k; trained on DFDC; trained on FaceForensics++; trained on DeepfakeTIMIT; trained on Celeb-DF; trained on TrustedMedia |
-| Our runs | `counterfactual_t2v_quick`: AUC 0.449, EER 54.1%; `fakeavceleb_video_quick`: AUC 0.917, EER 16.5%; `hidf_video`: AUC 0.779, EER 29.1%; `hidf_video_quick`: AUC 0.791, EER 27.8%; `indeepfake_video_quick`: AUC 0.991, EER 4.7%; `mavos_dd_de_video_quick`: AUC 0.365, EER 59.3%; `mavos_dd_hi_av`: AUC 0.529, EER 49.6%; `mavos_dd_hi_av_quick`: AUC 0.537, EER 49.5%; `mavos_dd_hi_video`: AUC 0.541, EER 49.1%; `mavos_dd_hi_video_quick`: AUC 0.537, EER 49.5% |
+| Our runs | `counterfactual_t2v_quick`: AUC 0.449, EER 54.1%; `fakeavceleb`: AUC 0.924, EER 15.7%; `fakeavceleb_av_quick`: AUC 0.794, EER 28.5%; `fakeavceleb_video_quick`: AUC 0.917, EER 16.5%; `hidf_video`: AUC 0.779, EER 29.1%; `hidf_video_quick`: AUC 0.791, EER 27.8%; `indeepfake`: AUC 0.991, EER 4.4%; `indeepfake_video_quick`: AUC 0.991, EER 4.7%; `mavos_dd_de_video_quick`: AUC 0.365, EER 59.3%; `mavos_dd_hi_av`: AUC 0.529, EER 49.6%; `mavos_dd_hi_av_quick`: AUC 0.537, EER 49.5%; `mavos_dd_hi_video`: AUC 0.541, EER 49.1%; `mavos_dd_hi_video_quick`: AUC 0.537, EER 49.5% |
 | Licence | MIT code; CC BY-NC 4.0 weights (model card) |
-| Status here | adapter written, parity checked, scored on 10 evalsets |
+| Status here | adapter written, parity checked, scored on 13 evalsets |
 
 <a id="model-gend"></a>
 
@@ -644,11 +644,11 @@ SPSL (Liu et al., CVPR 2021) adds the phase spectrum as an input channel beside 
 | Paper | [Spatial-Phase Shallow Learning: Rethinking Face Forgery Detection in Frequency Domain](https://arxiv.org/abs/2103.01856), CVPR 2021 · 655 citations |
 | Training | pretrained on ImageNet-1k; trained on FaceForensics++ (train split) |
 | Reported by the authors | FF++ c23 test: AUC 0.961 (DeepfakeBench); Celeb-DF v2: AUC 0.765 (DeepfakeBench); DFDC: AUC 0.704 (DeepfakeBench) |
-| Our runs | `celeb_df_v2_test`: AUC 0.801, EER 27.9%; `counterfactual_t2v_quick`: AUC 0.568, EER 45.2%; `fakeavceleb_video_quick`: AUC 0.874, EER 21.4%; `hidf_video`: AUC 0.680, EER 36.6%; `hidf_video_quick`: AUC 0.700, EER 34.5%; `indeepfake_video_quick`: AUC 0.979, EER 6.7%; `mavos_dd_de_video_quick`: AUC 0.429, EER 54.8%; `mavos_dd_hi_av`: AUC 0.574, EER 44.8%; `mavos_dd_hi_av_quick`: AUC 0.568, EER 44.6%; `mavos_dd_hi_video`: AUC 0.598, EER 43.4%; `mavos_dd_hi_video_quick`: AUC 0.597, EER 43.2% |
+| Our runs | `celeb_df_v2_test`: AUC 0.801, EER 27.9%; `counterfactual_t2v_quick`: AUC 0.568, EER 45.2%; `fakeavceleb_av_quick`: AUC 0.783, EER 28.2%; `fakeavceleb_video_quick`: AUC 0.874, EER 21.4%; `hidf_video`: AUC 0.680, EER 36.6%; `hidf_video_quick`: AUC 0.700, EER 34.5%; `indeepfake`: AUC 0.978, EER 6.2%; `indeepfake_video_quick`: AUC 0.979, EER 6.7%; `mavos_dd_de_video_quick`: AUC 0.429, EER 54.8%; `mavos_dd_hi_av`: AUC 0.574, EER 44.8%; `mavos_dd_hi_av_quick`: AUC 0.568, EER 44.6%; `mavos_dd_hi_video`: AUC 0.598, EER 43.4%; `mavos_dd_hi_video_quick`: AUC 0.597, EER 43.2% |
 | Size | 22 M parameters |
 | Cost | 11.9 GFLOPs and 1.7 ms per frame on a 24 GB GPU (fp32) |
 | Licence | CC BY-NC 4.0 (DeepfakeBench) |
-| Status here | adapter written, parity checked, scored on 11 evalsets |
+| Status here | adapter written, parity checked, scored on 13 evalsets |
 
 <a id="model-srm"></a>
 

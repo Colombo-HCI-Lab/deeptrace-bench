@@ -5,16 +5,21 @@ description: "Where the benchmark stands, what each round of work added, and wha
 
 ## Where things stand
 
-As of 2026-12-21:
+As of 2026-12-22:
 
 - **Models.** 37 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 10 audio, 21 video with released weights, 2 built for generated video and 4 audio-visual. AltFreezing and TALL wait on weights ([Models](models.md#status)).
 - **Data.** Every open South Asian set is built, plus HiDF, the reproduction sets, Celeb-DF v2, FakeAVCeleb and InDeepFake. The other request-only sets (DeePhy, DF-Platter, FF++ and others) wait on requests ([Access and requests](datasets.md#requests-to-send)).
-- **Runs.** Every pair the data and weights on hand allow is scored: speech on all South Asian and cross-corpus sets, faces on HiDF, MAVOS-DD Hindi and German, Celeb-DF v2, the fully generated Counterfactual-Deepfake-Bench, FakeAVCeleb and InDeepFake, whose audio, video and audio-visual quick shares are all scored ([Results](results.md)). DeMamba and D3 now cover the face sets too. 15 video models are scored on FakeAVCeleb's audio-visual share. Its last eight pairs and the fast video models on all of FakeAVCeleb, InDeepFake and GenVideo-Val move from SPARK to UNIL's Curnagl cluster. The rest of the grid waits on data access or weights.
+- **Runs.** The [Results](results.md) include all ten speech detectors on the available South Asian speech sets and the quick video evaluations on FakeAVCeleb and InDeepFake. The first full-set face detector results are in for both datasets. So far, 19 of 23 video models have scored FakeAVCeleb's audio-visual subset. Full-set scoring continues on UNIL's Curnagl cluster.
 - **Scores point the right way.** Every audio and video model has a settled [score direction](method.md#key-terms), except GenConViT, which trained on every reproduction set. The four audio-visual models still need a reproduction set ([Models](models.md#status)).
 - **Cross-corpus audio is in doubt.** A trivial classifier tells real from fake on every cross-corpus audio set, so which of those numbers count is the team's call ([Results](results.md#the-shortcut-probe)).
-- **Rules.** The evaluation setup is still proposed (decision 5, below), so every number can still move. Runs go to the DESI lab's SPARK cluster ([Where to run](spark.md)).
+- **Rules.** The evaluation setup is still proposed (decision 5, below), so every number can still move. Runs use the DESI lab's SPARK cluster and UNIL's Curnagl cluster ([Where to run](spark.md)).
 
 ## Timeline
+
+### 2026-12-22: first full-set face detector results on InDeepFake and FakeAVCeleb
+
+- On all 5,087 [InDeepFake videos](results.md#indian-face-swaps-and-cloned-voices-indeepfake), GenConViT, SPSL and F3Net each score within 0.002 AUC of their quick-subset result. All three miss more FSGAN swaps than other manipulations.
+- On the full [FakeAVCeleb video set](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb), GenConViT misses nearly a third of the lip-sync clips. Four more video detectors completed the separate audio-visual subset, where a cloned voice alone makes a clip fake.
 
 ### 2026-12-21: the video models on FakeAVCeleb's audio-visual share
 
