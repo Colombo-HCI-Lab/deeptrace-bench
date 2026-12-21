@@ -1,0 +1,25 @@
+{
+  "run_id": "fakestormer__fakeavceleb_av_quick__6339d393",
+  "model_id": "fakestormer",
+  "evalset_id": "fakeavceleb_av_quick",
+  "upstream_commit": "c5b5f75100b878212a192c00013275f275f86182",
+  "weights_sha256": {
+    "fakestormer.pth": "761fe9c8fde5c1f02876ccd664fa0b6e833f96153799d8b03846bef3f8fae117",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "b4740ce2511b4aa8c6a4aeddec94aeabcdbf7846a3b4219ba1a3249ed355ee5d",
+    "model": "25d66628fc34af5ae56cd8b372daa35f4c2ed9f25002d792506e94ddb83237ad"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-20T23:10:56+00:00",
+  "last_started_utc": "2026-12-20T23:10:56+00:00",
+  "repo_commits": [
+    "a91750c26cc7cd45e68cc4eacc749a60d939fbd9"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}
