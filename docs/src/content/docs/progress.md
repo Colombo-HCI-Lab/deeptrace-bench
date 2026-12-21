@@ -18,7 +18,7 @@ As of 2026-12-22:
 
 ### 2026-12-22: first full-set face detector results on InDeepFake and FakeAVCeleb
 
-- On all 5,087 [InDeepFake videos](results.md#indian-face-swaps-and-cloned-voices-indeepfake), GenConViT, SPSL and F3Net each score within 0.002 AUC of their quick-subset result. All three miss more FSGAN swaps than other manipulations.
+- On all 5,087 [InDeepFake videos](results.md#indian-face-swaps-and-cloned-voices-indeepfake), GenConViT, SPSL, F3Net and Xception each score within 0.002 AUC of their quick-subset result. All four miss more FSGAN swaps than other manipulations.
 - On the full [FakeAVCeleb video set](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb), GenConViT and SPSL each miss about a third of the Wav2Lip-only edits but just 3% of FaceSwap edits without lip-sync. Four more video detectors completed the separate audio-visual subset, where a cloned voice alone makes a clip fake.
 
 ### 2026-12-21: the video models on FakeAVCeleb's audio-visual share

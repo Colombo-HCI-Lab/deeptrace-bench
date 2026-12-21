@@ -746,11 +746,11 @@ The face-forgery detector from the FaceForensics++ paper (Rossler et al., ICCV 2
 | Paper | [FaceForensics++: Learning to Detect Manipulated Facial Images](https://arxiv.org/abs/1901.08971), ICCV 2019 · 3,889 citations |
 | Training | pretrained on ImageNet-1k; trained on FaceForensics++ (train split) |
 | Reported by the authors | FF++ c23 test: AUC 0.964 (DeepfakeBench); Celeb-DF v2: AUC 0.737 (DeepfakeBench); DFDC: AUC 0.708 (DeepfakeBench) |
-| Our runs | `celeb_df_v2_test`: AUC 0.822, EER 24.7%; `counterfactual_t2v_quick`: AUC 0.717, EER 33.8%; `fakeavceleb_av_quick`: AUC 0.827, EER 24.6%; `fakeavceleb_video_quick`: AUC 0.938, EER 14.8%; `hidf_video`: AUC 0.804, EER 27.2%; `hidf_video_quick`: AUC 0.806, EER 26.4%; `indeepfake_video_quick`: AUC 0.980, EER 5.7%; `mavos_dd_de_video_quick`: AUC 0.435, EER 54.2%; `mavos_dd_hi_av`: AUC 0.584, EER 44.8%; `mavos_dd_hi_av_quick`: AUC 0.571, EER 45.4%; `mavos_dd_hi_video`: AUC 0.628, EER 41.5%; `mavos_dd_hi_video_quick`: AUC 0.622, EER 41.7% |
+| Our runs | `celeb_df_v2_test`: AUC 0.822, EER 24.7%; `counterfactual_t2v_quick`: AUC 0.717, EER 33.8%; `fakeavceleb_av_quick`: AUC 0.827, EER 24.6%; `fakeavceleb_video_quick`: AUC 0.938, EER 14.8%; `hidf_video`: AUC 0.804, EER 27.2%; `hidf_video_quick`: AUC 0.806, EER 26.4%; `indeepfake`: AUC 0.979, EER 6.0%; `indeepfake_video_quick`: AUC 0.980, EER 5.7%; `mavos_dd_de_video_quick`: AUC 0.435, EER 54.2%; `mavos_dd_hi_av`: AUC 0.584, EER 44.8%; `mavos_dd_hi_av_quick`: AUC 0.571, EER 45.4%; `mavos_dd_hi_video`: AUC 0.628, EER 41.5%; `mavos_dd_hi_video_quick`: AUC 0.622, EER 41.7% |
 | Size | 22 M parameters |
 | Cost | 11.9 GFLOPs and 2.3 ms per frame on a 24 GB GPU (fp32) |
 | Licence | CC BY-NC 4.0 (DeepfakeBench) |
-| Status here | adapter written, parity checked, scored on 12 evalsets |
+| Status here | adapter written, parity checked, scored on 13 evalsets |
 
 ### Audio-visual (4)
 
