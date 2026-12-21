@@ -644,11 +644,11 @@ SPSL (Liu et al., CVPR 2021) adds the phase spectrum as an input channel beside 
 | Paper | [Spatial-Phase Shallow Learning: Rethinking Face Forgery Detection in Frequency Domain](https://arxiv.org/abs/2103.01856), CVPR 2021 · 655 citations |
 | Training | pretrained on ImageNet-1k; trained on FaceForensics++ (train split) |
 | Reported by the authors | FF++ c23 test: AUC 0.961 (DeepfakeBench); Celeb-DF v2: AUC 0.765 (DeepfakeBench); DFDC: AUC 0.704 (DeepfakeBench) |
-| Our runs | `celeb_df_v2_test`: AUC 0.801, EER 27.9%; `counterfactual_t2v_quick`: AUC 0.568, EER 45.2%; `fakeavceleb_av_quick`: AUC 0.783, EER 28.2%; `fakeavceleb_video_quick`: AUC 0.874, EER 21.4%; `hidf_video`: AUC 0.680, EER 36.6%; `hidf_video_quick`: AUC 0.700, EER 34.5%; `indeepfake`: AUC 0.978, EER 6.2%; `indeepfake_video_quick`: AUC 0.979, EER 6.7%; `mavos_dd_de_video_quick`: AUC 0.429, EER 54.8%; `mavos_dd_hi_av`: AUC 0.574, EER 44.8%; `mavos_dd_hi_av_quick`: AUC 0.568, EER 44.6%; `mavos_dd_hi_video`: AUC 0.598, EER 43.4%; `mavos_dd_hi_video_quick`: AUC 0.597, EER 43.2% |
+| Our runs | `celeb_df_v2_test`: AUC 0.801, EER 27.9%; `counterfactual_t2v_quick`: AUC 0.568, EER 45.2%; `fakeavceleb`: AUC 0.879, EER 20.5%; `fakeavceleb_av_quick`: AUC 0.783, EER 28.2%; `fakeavceleb_video_quick`: AUC 0.874, EER 21.4%; `hidf_video`: AUC 0.680, EER 36.6%; `hidf_video_quick`: AUC 0.700, EER 34.5%; `indeepfake`: AUC 0.978, EER 6.2%; `indeepfake_video_quick`: AUC 0.979, EER 6.7%; `mavos_dd_de_video_quick`: AUC 0.429, EER 54.8%; `mavos_dd_hi_av`: AUC 0.574, EER 44.8%; `mavos_dd_hi_av_quick`: AUC 0.568, EER 44.6%; `mavos_dd_hi_video`: AUC 0.598, EER 43.4%; `mavos_dd_hi_video_quick`: AUC 0.597, EER 43.2% |
 | Size | 22 M parameters |
 | Cost | 11.9 GFLOPs and 1.7 ms per frame on a 24 GB GPU (fp32) |
 | Licence | CC BY-NC 4.0 (DeepfakeBench) |
-| Status here | adapter written, parity checked, scored on 13 evalsets |
+| Status here | adapter written, parity checked, scored on 14 evalsets |
 
 <a id="model-srm"></a>
 
