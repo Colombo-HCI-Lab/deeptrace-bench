@@ -202,9 +202,6 @@ nav.index a:hover { color: var(--ink); }
 /* Paper on each side fills the cell spacing, so scrolled cells don't show through beside it. */
 .heat.grid tbody th, .heat.grid thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: -2px 0 0 var(--paper), 2px 0 0 var(--paper); }
 .heat.grid .tierhead { position: sticky; left: 0; width: fit-content; max-width: 100cqw; }
-@container main (max-width: 720px) {
-  .heat.grid tbody th, .heat.grid thead th:first-child { position: static; box-shadow: none; }
-}
 .heat.grid .dname { display: block; font-weight: 600; font-size: 0.88rem; line-height: 1.25; }
 .heat.grid td { height: 28px; font-size: 12px; }
 .heat.grid td.g-run { background: var(--bg-auc); color: var(--fg-auc); }
@@ -225,6 +222,18 @@ nav.index a:hover { color: var(--ink); }
 .tally > div { display: grid; gap: 2px; padding: 12px 16px; border: 1px solid var(--rule); background: var(--card); }
 .tally b { font: 500 1.6rem/1.1 var(--sans); font-variant-numeric: tabular-nums; }
 .tally span { font: 400 12px/1.3 var(--mono); color: var(--muted); }
+/* The comparison grid keeps detector labels in view on touch screens. */
+#all-runs .heat td button { color: inherit; border: 0; padding: 0 5px; font: inherit; cursor: pointer; background: transparent; width: 100%; min-height: 34px; }
+#all-runs .heat td button:hover, #all-runs .heat td button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+#all-runs .heat.grid thead th[data-id] { min-width: 76px; }
+#all-runs .heat.grid .tierhead { white-space: normal; max-width: min(800px,95cqw); }
+#all-runs .heat.grid .tierhead span:last-child { font-size: 14px; }
+#all-runs .heat.grid .tierrow td { padding: 12px 0 5px; }
+#all-runs .heat.grid tbody th { width: 180px; min-width: 154px; white-space: normal; }
+@container main (max-width: 760px) {
+  #all-runs .heat.grid tbody th { min-width: 116px; max-width: 116px; overflow-wrap: anywhere; }
+  #all-runs .heat td button { min-height: 42px; }
+}
 .gridkey { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
 .gridkey li { display: flex; align-items: center; gap: 7px; }
 .gridkey .sw { display: inline-grid; place-items: center; width: 22px; height: 16px; font-size: 12px; }

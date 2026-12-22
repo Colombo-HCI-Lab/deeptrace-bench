@@ -106,6 +106,8 @@ export interface Run {
   auc_lo: number;
   auc_hi: number;
   eer: number;
+  eer_lo: number;
+  eer_hi: number;
   tpr_at_fpr05: number | null;
   reasons: string[];
   flags: string[];

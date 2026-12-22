@@ -207,12 +207,12 @@ By race, for GenD, SBI and Xception: AUC, and the false-positive rate (FPR) on r
 | ------ | ----------: | -------: | -------: | ------: | ------: | -----------: | -----------: |
 | Asian  | 215 / 206   | 0.963    | 13%      | 0.897   | 21%     | 0.844        | 31%          |
 | Black  | 456 / 241   | 0.966    | 6%       | 0.891   | 22%     | 0.789        | 20%          |
-| Indian | 90 / 65     | 0.940    | **28%**  | 0.865   | 21%     | 0.782        | 32%          |
+| Indian | 90 / 65     | 0.940    | **28%** (25/90) | 0.865   | 21%     | 0.782        | 32%          |
 | Latino | 194 / 365   | 0.954    | 11%      | 0.879   | 20%     | 0.851        | 21%          |
 | White  | 3,406 / 3,484 | 0.951  | 12%      | 0.876   | 20%     | 0.797        | 28%          |
 
 - **Ranking barely moves.** "Indian" has the lowest AUC for all three models, but its intervals are wide (GenD 0.901 to 0.972) and overlap the rest. Across groups GenD spreads 2.6 points and SBI 3.2, so race doesn't meet decision 4's AUC rule.
-- **False alarms do.** GenD's 28% on real Indian faces is 25 of 90, where the white group's rate would predict about 10. AUC can't show this. SBI is the most even, about 21% for every group.
+- **False alarms do.** GenD flagged 25 real Indian faces, where the white group's rate would predict about 10. AUC can't show this. SBI is the most even, about 21% for every group.
 - **The generated-video detectors don't help on face swaps.** On all of HiDF DeMamba scores 0.486, at chance, and D3 0.646.
 - **Provisional.** The group is small and HiDF isn't South Asian. It is a reason to measure false-positive rates on real South Asian faces, not a result in itself.
 

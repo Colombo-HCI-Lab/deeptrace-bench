@@ -1,95 +1,73 @@
 ---
-// The home page: what the benchmark is (method.md's In plain words), where it stands (progress.md's
-// first section), the first three Insights of results.md, and where to go next. No text of its own
-// beyond the signposts: each part lives in its doc.
 import { getEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
-import { buildMethod, buildProgress, buildResults } from "../lib/guide";
+import { buildResults } from "../lib/guide";
+import { hiDF, stories } from "../lib/report";
 import { href } from "../lib/nav";
 
-const doc = async (id: string) => (await getEntry("docs", id))!.body ?? "";
-const M = buildMethod(await doc("method"));
-const P = buildProgress(await doc("progress"));
-const R = buildResults(await doc("results"));
-// The Insights' own links point within Results ("#video-hidf"); from here they must go there.
-// The first paragraph of In plain words says what the benchmark asks; the rest is about the pipeline.
-const intro = M.plain.match(/<p>[\s\S]*?<\/p>/)?.[0] ?? M.plain;
-const onResults = (html: string) => html.replaceAll('href="#', `href="${href("results")}#`);
-const go = [
-  { id: "results", label: "Results", about: "Every detector on every dataset, and what the numbers mean" },
-  { id: "timeline", label: "Timeline", about: "What each round of work found, and what comes next" },
-  { id: "method", label: "How it works", about: "The pipeline, the checks a number must pass, and the terms" },
-  { id: "model-catalog", label: "Model catalog", about: "Every detector, with a page each" },
-  { id: "dataset-catalog", label: "Dataset catalog", about: "Every dataset, with a page each" },
-  { id: "getting_started", label: "Getting started", about: "Install the harness and run the smoke test" },
-];
+const { video } = buildResults((await getEntry("docs", "results"))!.body ?? "");
+const { indian, flagged, low, high } = hiDF(video);
+const results = href("results");
 ---
-
-<Base
-  title="deeptrace-bench"
-  description="Do open deepfake detectors work on South Asian faces, voices and languages? One evaluation setup, results per group."
-  current="overview"
->
+<Base title="deeptrace-bench" description="How well do deepfake detectors work on South Asian faces and voices?" current="overview">
   <div class="stack">
-    <header class="mast">
-      <div class="kicker">Overview · as of {P.asOf}</div>
-      <h1>Do deepfake detectors work for South Asia?</h1>
-      <div class="lede" set:html={intro} />
+    <header class="lead">
+      <div class="mast">
+        <div class="kicker">South Asia / Deepfake detection</div>
+        <h1>Do deepfake detectors work for South Asia?</h1>
+        <p class="lede">Some perform well. Others struggle with unfamiliar speech. Even a strong detector can flag genuine faces more often in one group than another.</p>
+        <a class="action" href={results}>Read the findings <span aria-hidden="true">→</span></a>
+      </div>
+      <figure>
+        <div class="kicker">01 · GenD on HiDF · False alarms</div>
+        <div class="count"><strong>{flagged}</strong> of {indian.real}</div>
+        <div class="dots" aria-hidden="true">
+          {Array.from({ length: indian.real }, (_, i) => <i class:list={[{ flagged: i < flagged }]} />)}
+        </div>
+        <figcaption>GenD flagged {indian.rates[0]}% of genuine examples in HiDF’s Indian group as fake. In the other groups, it flagged {low}% to {high}%.</figcaption>
+      </figure>
     </header>
-
-    <section id="where-things-stand" class="firstbox">
-      <h2>Where things stand</h2>
+    <section class="block" id="findings">
+      <header><h2 class="kicker">More findings</h2></header>
       <div class="cols-2">
-        {
-          P.stand.map((b) => (
-            <div class="item">
-              <strong>{b.label}</strong>
-              <div class="snip" set:html={b.body} />
-            </div>
-          ))
-        }
+        {stories.slice(1).map((story, i) => (
+          <a class="story" href={results + "#" + story.id}>
+            <span class="kicker">0{i + 2}</span><span>{story.title}</span><span aria-hidden="true">→</span>
+          </a>
+        ))}
       </div>
     </section>
-
-    <section id="findings" class="block">
-      <header>
-        <div class="kicker">Findings so far</div>
-        <h2>What the runs show</h2>
-        <p>Zero-shot, under rules the team hasn't settled yet, so every number can still move. All of them are on <a href={href("results")}>Results</a>.</p>
-      </header>
-      <ol class="insights">
-        {
-          R.insights.slice(0, 3).map((it) => (
-            <li>
-              <span class="n">{it.n}</span>
-              <div>
-                <strong>{it.label}</strong>
-                <div class="snip" set:html={onResults(it.body)} />
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
-
-    <section id="where-next" class="block">
-      <header>
-        <h2>Where to go next</h2>
-      </header>
-      <div class="prose">
-        <table>
-          <tbody>
-            {
-              go.map((g) => (
-                <tr>
-                  <td><a href={href(g.id)}>{g.label}</a></td>
-                  <td>{g.about}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <nav id="where-next" aria-label="Explore the benchmark">
+      <a href={results + "#all-runs"}>Compare detectors</a>
+      <a href={href("method")}>How we test</a>
+      <a id="where-things-stand" href={href("timeline") + "#where-things-stand"}>Project status</a>
+      <a href={href("evaluation")}>Provisional evaluation rules</a>
+    </nav>
   </div>
 </Base>
+
+<style>
+  .lead { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 6cqw; }
+  .mast h1 { font-size: clamp(2.2rem, 5.9cqw, 3.8rem); }
+  .mast .lede { color: var(--muted); }
+  .block header .kicker, .kicker { font: 500 12px/1.4 var(--mono); color: var(--accent-ink); text-transform: uppercase; letter-spacing: .03em; }
+  .action { display: flex; gap: 26px; justify-self: start; padding: 11px 18px; color: white; background: var(--accent-ink); font-size: .95rem; font-weight: 600; text-decoration: none; }
+  .action:hover { background: var(--ink); }
+  figure { display: grid; gap: 16px; margin: 0; padding: clamp(20px, 3.3cqw, 42px); background: var(--tint-2); max-width: 520px; }
+  .count { font-size: clamp(2rem, 4.3cqw, 3.25rem); font-weight: 600; line-height: 1.1; letter-spacing: -.04em; }
+  .count strong { color: var(--accent-ink); font-weight: inherit; }
+  .dots { display: grid; grid-template-columns: repeat(15, 1fr); gap: clamp(4px, .65cqw, 10px); }
+  .dots i { aspect-ratio: 1; background: var(--rule-2); border-radius: 50%; }
+  .dots .flagged { background: var(--accent-ink); }
+  figcaption { font-size: .95rem; line-height: 1.45; }
+  .cols-2 { gap: 4cqw; }
+  .story { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; color: var(--ink); text-decoration: none; font-size: clamp(1.2rem, 2.4cqw, 1.55rem); line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
+  .story span:nth-child(2) { text-wrap: balance; }
+  .story:hover { color: var(--accent-ink); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 24px; border-top: 1px solid var(--rule); padding-top: 18px; }
+  @container main (max-width: 719px) {
+    .lead { grid-template-columns: 1fr; gap: 24px; }
+    .stack { gap: 32px; }
+    .cols-2 { gap: 22px; }
+  }
+</style>

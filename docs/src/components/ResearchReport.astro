@@ -1,0 +1,125 @@
+---
+import type { buildResults } from "../lib/guide";
+import { hiDF, speechScore, stories } from "../lib/report";
+
+interface Props { video: ReturnType<typeof buildResults>["video"] }
+const { groups, indian, flagged } = hiDF(Astro.props.video);
+const faces = ["GenD", "SBI", "Xception"].map((label, i) => ({
+  label,
+  title: [stories[0].title, "SBI’s false alarm rates were similar", "Xception flagged nearly a third of two groups"][i],
+  summary: [
+    `GenD flagged ${flagged} of ${indian.real} real examples in the Indian group. At the same threshold, its false alarm rate was lower in every other group.`,
+    "SBI flagged about one in five real examples in each of the five groups.",
+    "Xception flagged genuine examples most often in the Indian and Asian groups.",
+  ][i],
+  rows: groups.map((g) => ({ label: g.name, value: g.rates[i] })),
+  note: `Each detector uses one threshold across groups. HiDF’s Indian group has only ${indian.real} real examples. The dataset does not represent South Asia as a whole.`,
+}));
+const transfer = [{
+  label: "AASIST",
+  title: "AASIST struggled on new speech",
+  summary: "AASIST nearly always ranked fakes above real speech on ASVspoof. On Bangla voices, that order was reversed in most pairs.",
+  rows: [
+    speechScore("aasist", "asvspoof2019_la_eval", "ASVspoof"),
+    speechScore("aasist", "in_the_wild", "In-the-Wild"),
+    speechScore("aasist", "bangla_voices", "Bangla voices"),
+  ],
+  note: "An AUC of 0.5 means chance. The recordings and synthesis methods also differ, so this comparison cannot isolate language.",
+}];
+const training = [["indictts_challenge", "IndicTTS"], ["banglafake", "BanglaFake"], ["urdu_csalt", "Urdu CSALT"]].map(([id, label]) => {
+  const rows = [speechScore("antideepfake_w2v_small", id, "English"), speechScore("antideepfake_mms_300m", id, "Multilingual")];
+  const overlap = rows.filter((r) => r.overlap);
+  return {
+    label, rows, title: stories[2].title,
+    summary: "Both AntiDeepfake models used the same data after pretraining. The multilingual version scored higher on all three tests.",
+    note: overlap.length
+      ? `Pretraining and evaluation share a data source for ${overlap.length === 2 ? "both models" : "the " + overlap[0].label.toLowerCase() + " model"}. This limits what we can conclude about new data.`
+      : "AUC measures how often a fake outranks a real clip. The models differ in pretraining.",
+  };
+});
+const charts = [
+  { metric: "HiDF · False alarm rate", variants: faces, detail: "#video-hidf", link: "See the HiDF breakdown" },
+  { metric: "AASIST · AUC", variants: transfer, detail: "#grid-speech", link: "Compare speech detectors" },
+  { metric: "AntiDeepfake · AUC", variants: training, detail: "#audio-south-asian-speech", link: "Explore results by language" },
+];
+---
+<section id="report" class="report">
+  <nav aria-label="Featured findings">
+    {stories.map((s, i) => <a href={"#" + s.id}><span>0{i + 1}</span>{s.label}</a>)}
+  </nav>
+  {charts.map(({ metric, variants, detail, link }, i) => (
+    <article id={stories[i].id}>
+      <div class="chart-head">
+        <span class="kicker">{metric}</span>
+        {variants.length > 1 && <div class="toggle" role="group" aria-label={i === 0 ? "Detector" : "Dataset"}>
+          {variants.map((v, j) => <button type="button" aria-pressed={j === 0}>{v.label}</button>)}
+        </div>}
+      </div>
+      {variants.map((v, j) => (
+        <div class="variant" hidden={j !== 0} aria-live="polite">
+          <div class="summary"><h2>{v.title}</h2><p>{v.summary}</p></div>
+          <figure aria-label={v.label + " · " + metric}>
+            {v.rows.map(({ label, value }) => (
+              <div class="measure">
+                <span>{label}</span>
+                <span class="track"><i style={{
+                  width: (i === 0 ? 100 * value / 35 : 100 * value) + "%",
+                  background: i === 0 ? (label === indian.name ? "var(--accent-ink)" : "var(--stone)") : (value < .5 ? "var(--bad)" : "var(--good)"),
+                }} /></span>
+                <span>{i === 0 ? value + "%" : value.toFixed(3)}</span>
+              </div>
+            ))}
+            <figcaption class="note">{v.note}</figcaption>
+          </figure>
+        </div>
+      ))}
+      <a href={detail}>{link} →</a>
+    </article>
+  ))}
+</section>
+
+<script>
+  for (const article of document.querySelectorAll("#report article")) {
+    const panels = article.querySelectorAll<HTMLElement>(".variant");
+    const buttons = article.querySelectorAll("button");
+    buttons.forEach((button, index) => button.addEventListener("click", () => {
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      panels.forEach((panel, i) => { panel.hidden = i !== index; });
+    }));
+  }
+</script>
+
+<style>
+  .report { display: grid; grid-template-columns: minmax(165px, 27%) minmax(0, 1fr); gap: 32px 5cqw; align-items: start; border-top: 2px solid var(--ink); padding-top: 28px; }
+  nav { grid-column: 1; }
+  article { grid-column: 2; }
+  nav a { display: flex; gap: 12px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--rule-2); color: var(--muted); text-decoration: none; font-weight: 500; }
+  nav span, .measure span:last-child { font: 500 12px/1.4 var(--mono); }
+  nav a:hover, nav a[aria-current] { color: var(--accent-ink); font-weight: 600; }
+  nav a[aria-current]::after { content: "→"; margin-left: auto; }
+  article { display: grid; gap: 18px; min-width: 0; }
+  .variant { display: contents; }
+  .summary { grid-row: 1; display: grid; gap: 14px; max-width: 70ch; }
+  h2 { font-size: clamp(1.55rem, 3.2cqw, 2.1rem); line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+  .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+  .kicker { color: var(--accent-ink); text-transform: uppercase; }
+  .toggle { border-color: var(--rule-2); flex-wrap: wrap; }
+  .toggle button { font: 600 14px var(--sans); border-color: var(--rule-2); padding: 10px 12px; }
+  .toggle button[aria-pressed=true] { background: var(--accent-ink); }
+  figure { margin: 0; display: grid; gap: 13px; }
+  .measure { display: grid; gap: 12px; grid-template-columns: 100px 1fr 44px; align-items: center; font-size: .9rem; }
+  .measure span:last-child { text-align: right; }
+  .track { background: var(--tint-2); height: 14px; }
+  .track i { display: block; height: 100%; }
+  figcaption { border-top: 1px solid var(--rule-2); padding-top: 12px; max-width: none; }
+  @container main (max-width: 719px) {
+    .report { grid-template-columns: minmax(0, 1fr); padding-top: 0; gap: 24px; }
+    nav { display: flex; }
+    article { grid-column: 1; }
+    nav a { flex: 1; justify-content: center; font-size: .85rem; padding: 12px 0; text-align: center; }
+    nav a[aria-current] { border-bottom: 2px solid var(--accent-ink); }
+    nav span, nav a[aria-current]::after { display: none; }
+    .toggle button { padding: 10px 8px; }
+    .measure { gap: 6px; grid-template-columns: 96px 1fr 40px; }
+  }
+</style>

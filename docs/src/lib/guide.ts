@@ -265,8 +265,8 @@ export function buildProgress(body: string) {
 export type Progress = ReturnType<typeof buildProgress>;
 
 // ---------- At a glance: every detector on every dataset ----------
-// Two grids, speech and faces, since no detector crosses between them: every detector that isn't
-// cut against every evalset, a scored quick subset right after its full set. Rows and columns come
+// Group rows by detector input. Include a test in both grids if both have results on it.
+// A scored quick subset sits right after its full set. Rows and columns come
 // from status.json, so a new detector or evalset shows up without an edit here: a detector in no
 // group lands in "Other", and an evalset outside COL_ORDER sorts after the known ones of its kind.
 // Known columns in reading order.
@@ -289,9 +289,17 @@ const COL_ORDER = [
   "mlaad_si",
   "bd_grf6",
 ];
-// Sets nobody has scored yet, which the findings don't name.
+// Extra column labels for sets outside the shared evaluation list.
 const GRID_NAMES: Record<string, [string, string]> = {
   ...EV,
+  fakeavceleb_audio: ["FakeAVCeleb audio", "English"],
+  fakeavceleb_video: ["FakeAVCeleb video", "English"],
+  fakeavceleb_av: ["FakeAVCeleb AV", "English"],
+  indeepfake_audio: ["InDeepFake audio", ""],
+  indeepfake_video: ["InDeepFake video", ""],
+  indeepfake_av: ["InDeepFake AV", ""],
+  genvideo_val: ["GenVideo-Val", ""],
+  counterfactual_t2v: ["Counterfactual", ""],
   ffpp_test: ["FF++", "Faces · training set"],
   celeb_df_v2_test: ["Celeb-DF v2", "English"],
   fakeavceleb: ["FakeAVCeleb", "English"],
@@ -388,7 +396,7 @@ function buildGrid() {
   const COL_GROUPS: Record<string, [number, string]> = {
     repro: [0, "Reproduction"],
     zero: [1, "Zero-shot"],
-    cross: [2, "Cross-corpus · not results until the shortcut probe"],
+    cross: [2, "Cross-corpus · excluded from headline findings"],
     control: [3, "Control · not South Asian"],
   };
   const scored = new Set(D.runs.map((r) => r.evalset));
@@ -401,7 +409,9 @@ function buildGrid() {
 
   return GRIDS.map((grid) => {
     const mine = (modality?: string) => (modality === "audio") === grid.audio;
-    const ids = D.evalsets.map((e) => e.id).filter((id) => mine(evalset(id)?.modality) && (!id.endsWith("_quick") || scored.has(id)));
+    const models = D.models.filter((m) => mine(m.modality) && (!m.cut || D.runs.some((r) => r.model === m.id))).map((m) => m.id);
+    const tested = new Set(D.runs.filter((r) => models.includes(r.model)).map((r) => r.evalset));
+    const ids = D.evalsets.filter((e) => tested.has(e.id) || (mine(e.modality) && !e.id.endsWith("_quick"))).map((e) => e.id);
     const scoredKinds = new Set(ids.filter((id) => scored.has(id)).map(kindOf));
     const rank = (id: string) => COL_GROUPS[kindOf(id)][0] + (scoredKinds.has(kindOf(id)) ? 0 : 9);
     const cols = ids.sort(
@@ -415,7 +425,6 @@ function buildGrid() {
       if (last?.label === label) last.span++;
       else colGroups.push({ label, span: 1 });
     }
-    const models = D.models.filter((m) => mine(m.modality) && (!m.cut || D.runs.some((r) => r.model === m.id))).map((m) => m.id);
     const grouped = new Set(grid.groups.flatMap((g) => g.models));
     const other = models.filter((id) => !grouped.has(id));
     const groups = [...grid.groups, ...(other.length ? [{ label: "Other", title: "Not grouped yet", kind: "mid" as Kind, models: other }] : [])];
@@ -423,7 +432,12 @@ function buildGrid() {
       id: grid.id,
       title: grid.title,
       colGroups,
-      cols: cols.map((ev) => ({ id: ev, name: colName(ev)[0], sub: colName(ev)[1], pending: evalset(ev)?.status !== "ready" })),
+      cols: cols.map((id) => {
+        const [name, sub] = colName(id);
+        const language = colName(full(id))[1];
+        const lang = language === "16 languages" ? "Multilingual" : language.startsWith("Faces") ? "" : language;
+        return { id, name, sub, lang, pending: evalset(id)?.status !== "ready" };
+      }),
       groups: groups
         .map((g) => ({
           label: g.label,
@@ -434,8 +448,8 @@ function buildGrid() {
             .map((id) => {
               const [type = "", built = "", trained = ""] = rowFacts(id);
               const noParity = D.runs.some((r) => r.model === id && r.flags.includes("no parity check"));
-              const off = !D.models.find((x) => x.id === id)?.adapter;
-              return { name: name(id), type, built, trained, noParity, off, cells: cols.map((ev) => cell(id, ev)) };
+              const model = D.models.find((x) => x.id === id)!;
+              return { id, modality: model.modality, name: name(id), type, built, trained, noParity, off: !model.adapter, cells: cols.map((ev) => cell(id, ev)) };
             }),
         }))
         .filter((g) => g.rows.length),
@@ -479,6 +493,18 @@ export function buildResults(body: string) {
     note: md(prose(dsT)),
   };
   const grids = buildGrid();
+  // A run can cross modalities, e.g. audio detectors on an audio-visual test.
+  const shown = new Set<string>();
+  for (const grid of grids) {
+    for (const row of grid.groups.flatMap((group) => group.rows)) {
+      row.cells.forEach((cell, i) => {
+        if (cell.kind === "run") shown.add(row.id + "|" + grid.cols[i].id);
+      });
+    }
+  }
+  for (const pair of runs.keys()) {
+    if (!shown.has(pair)) throw new Error("Missing run in Results: " + pair);
+  }
   const insights = items(get(/^Insights/))
     .map(lead)
     .map((b, i) => ({ n: i + 1, label: b.label, body: md(b.rest) }));

@@ -1,7 +1,7 @@
 ---
 // The Timeline: progress.md laid out, and its only page. One line through time: open decisions
 // and the plan ahead of today in grey, the rounds of work below it, newest first. Where things
-// stand, the doc's first section, is on the home page.
+// stand, the doc's first section, is above the timeline.
 import { getEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
 import { buildProgress } from "../lib/guide";
@@ -22,9 +22,15 @@ const ahead = P.next.slice().reverse();
       <div class="kicker">Findings · as of {P.asOf}</div>
       <h1>Timeline</h1>
       <p class="lede">
-        What each round of work found, newest first, with the plan and open decisions above today. Where things stand is on the <a href={base}>overview</a>; numbers are on <a href={`${base}results/`}>Results</a>.
+        Current coverage, open decisions and the findings from each round. <a href={base + "results/#all-runs"}>Compare detectors</a>.
       </p>
     </header>
+    <section id="where-things-stand" class="firstbox">
+      <h2>Where things stand</h2>
+      <div class="cols-2">
+        {P.stand.map(b => <div class="item"><strong>{b.label}</strong><div class="snip" set:html={b.body} /></div>)}
+      </div>
+    </section>
     <section id="timeline">
       <div id="open-decisions-that-shape-the-results">
         {

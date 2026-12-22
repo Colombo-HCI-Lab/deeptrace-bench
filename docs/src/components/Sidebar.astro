@@ -1,9 +1,9 @@
 ---
 // The one nav every page shares (lib/nav.ts): each page in its group, subsections under their
-// heading, and the docs of the Models and datasets group always open to their sections. The rail
+// heading, and section links under the active reference page. The rail
 // on wide screens and the menu on narrow ones both render it.
-import { railSections, type Section } from "../lib/docs";
-import { NAV, RAIL_GROUP, STANDS_IN, href, isLeaf, type Leaf } from "../lib/nav";
+import { railSections } from "../lib/docs";
+import { NAV, STANDS_IN, href, isLeaf, type Leaf } from "../lib/nav";
 
 interface Props {
   // The current page: a nav id, or a doc a guided page stands in for.
@@ -11,12 +11,9 @@ interface Props {
 }
 
 const here = STANDS_IN[Astro.props.current] ?? Astro.props.current;
-const secs: Record<string, Section[]> = {};
-for (const g of NAV.filter((g) => g.label === RAIL_GROUP))
-  for (const it of g.items) for (const l of isLeaf(it) ? [it] : it.items) secs[l.id] = await railSections(l.id);
+const sections = await railSections(here);
 // A section link into this page carries the id the scroll tracker watches.
-const link = (l: Leaf) => ({ ...l, href: href(l.id), secs: (secs[l.id] ?? []).length > 1 ? secs[l.id] : [] });
-const at = (l: Leaf, s: Section) => (l.id === here ? s.href : href(l.id) + s.href);
+const link = (l: Leaf) => ({ ...l, href: href(l.id), secs: l.id === here && sections.length > 1 ? sections : [] });
 ---
 
 <div class="tree">
@@ -36,7 +33,7 @@ const at = (l: Leaf, s: Section) => (l.id === here ? s.href : href(l.id) + s.hre
                   <ol class="secs" aria-label="On this page">
                     {l.secs.map((s) => (
                       <li>
-                        <a href={at(l, s)} data-sec={l.id === here ? s.href.slice(1) : undefined}>
+                        <a href={s.href} data-sec={s.href.slice(1)}>
                           {s.text}
                         </a>
                       </li>

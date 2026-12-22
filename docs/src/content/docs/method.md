@@ -3,13 +3,15 @@ title: "How it works"
 description: "From a published detector to one trusted number: the pipeline, the checks along it, the terms every doc uses, and the repo's layout"
 ---
 
-deeptrace-bench runs published, open deepfake detectors on South Asian audio and video under one evaluation setup, and reports each result overall and per group (language, generator, gender, race). Each step below is one script; three checks decide whether a number counts.
+We test open deepfake detectors on South Asian audio and video using their published weights, without retraining. We check our implementation against the original code and screen for overlap with training data.
 
 ## In plain words
 
-Many groups have published deepfake detectors: programs that take a clip and say how likely it is to be fake. Nearly all were trained and tested on Western, mostly English data. This benchmark asks whether they still work on South Asian faces, voices and languages, and whether they work equally well for everyone. That is only a fair question if every detector is tested the same way, so the harness works like a conveyor belt: each detector and each test set is described once in a config, and every run passes through the same stations, from download to a published summary.
+**Can a detector rank real and fake clips?** AUC measures how often a randomly chosen fake gets a higher fake score than a real clip. A score of 0.5 means chance. Below 0.5, the detector more often ranks the real clip higher. [How to read the scores](results.md#reading-the-numbers)
 
-A result counts only once it gets past the three checks along the pipeline below. Everything large (datasets, weights, per-clip scores) lives in a store outside git ([Data policy](data_policy.md)). The two numbers every run reports, AUC and EER, are explained under [Metrics](evaluation.md#metrics).
+**Who gets flagged by mistake?** For HiDF we use one threshold per detector and compare the share of real examples it labels fake in each group. Small groups make these estimates less precise. [See the breakdown](results.md#video-hidf)
+
+We also report results by language, generator and gender where labels are available. Three checks in the pipeline below determine which results count. Datasets, weights and individual scores stay outside Git under the [data policy](data_policy.md).
 
 ## The pipeline
 

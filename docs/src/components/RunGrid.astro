@@ -1,6 +1,6 @@
 ---
 // One detector × evalset heat table from buildGrid, on the Results page. Each run cell's title
-// carries the run's full detail for hover.
+// supplies both the tooltip and the accessible detail dialog.
 import type { buildResults } from "../lib/guide";
 
 interface Props {
@@ -20,19 +20,18 @@ const { grid, prefix } = Astro.props;
       </tr>
       <tr>
         <th>Detector</th>
-        {grid.cols.map((c) => <th class={c.pending ? "pending" : undefined} title={c.pending ? "Waiting for data access" : undefined}><span>{c.name}</span><span>{c.sub}</span></th>)}
+        {grid.cols.map((c) => <th data-lang={c.lang} data-id={c.id} class={c.pending ? "pending" : undefined} title={c.pending ? "Waiting for data access" : undefined}><span>{c.name}</span><span>{c.sub}</span></th>)}
       </tr>
     </thead>
-    <tbody>
-      {grid.groups.map((g) => (
-        <Fragment>
+    {grid.groups.map((g) => (
+        <tbody>
           <tr class="tierrow">
             <td colspan={grid.span}>
               <div class="tierhead"><span class={g.badge}>{g.label}</span><span>{g.title}</span></div>
             </td>
           </tr>
           {g.rows.map((m) => (
-            <tr>
+            <tr data-mode={m.modality} data-model={m.id}>
               <th scope="row" title={[m.type, `Backbone: ${m.built}`, `Trained on: ${m.trained}`, m.off && "No adapter yet", m.noParity && "No parity check yet, so not a result"].filter(Boolean).join("\n")}>
                 <span class={m.off ? "dname off" : "dname"}>{m.name}</span>
               </th>
@@ -44,8 +43,7 @@ const { grid, prefix } = Astro.props;
               ))}
             </tr>
           ))}
-        </Fragment>
-      ))}
-    </tbody>
+        </tbody>
+    ))}
   </table>
 </div>

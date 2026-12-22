@@ -68,7 +68,7 @@ export async function docView(slug: string) {
   };
 }
 
-// What the sidebar lists under a doc in the Models and datasets group, always open.
+// What the sidebar lists under a doc in the Models and datasets group when active.
 export async function railSections(slug: string): Promise<Section[]> {
   if (groupOf(slug) !== RAIL_GROUP || PAGES.includes(slug)) return [];
   const v = await docView(slug);

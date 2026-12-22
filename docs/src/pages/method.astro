@@ -35,8 +35,8 @@ const runDocs = await Promise.all(
 >
   <div class="stack">
     <header class="mast">
-      <div class="kicker">Method</div>
-      <h1>From a published detector to one trusted number</h1>
+      <div class="kicker">Method / Zero-shot testing</div>
+      <h1>How we test</h1>
       <p class="lede" set:html={M.lede} />
     </header>
     <nav class="index" aria-label="On this page">
@@ -48,7 +48,8 @@ const runDocs = await Promise.all(
           <header>
             <h2>In plain words</h2>
           </header>
-          <div class="snip" style="max-width: 72ch" set:html={M.plain} />
+          <div class="snip prose text" set:html={M.plain} />
+          <a class="more" href={href("results")}>See the findings →</a>
         </section>
       )
     }
