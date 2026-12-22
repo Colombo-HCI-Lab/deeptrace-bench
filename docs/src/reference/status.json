@@ -14762,6 +14762,42 @@
   },
   {
    "model": "dfdc_b7",
+   "evalset": "indeepfake",
+   "run_id": "dfdc_b7__indeepfake__692e5394",
+   "pairing": "same_corpus",
+   "n": 5087,
+   "n_real": 407,
+   "n_fake": 4680,
+   "n_failed": 0,
+   "auc": 0.9967381717381717,
+   "auc_lo": 0.9955154061404061,
+   "auc_hi": 0.9978670147420147,
+   "eer": 0.029484029484029485,
+   "eer_lo": 0.022863247863247893,
+   "eer_hi": 0.03931214431214431,
+   "acc": 0.9714959701199135,
+   "bal_acc": 0.9710485835485836,
+   "ap": 0.9997139851287804,
+   "tpr_at_fpr01": 0.9491452991452991,
+   "tpr_at_fpr05": 0.9805555555555555,
+   "verdict": "clean",
+   "reasons": [],
+   "flags": [],
+   "wall_s": 11595.0,
+   "windows": 162494,
+   "compute": {
+    "items_per_s": 0.439,
+    "windows_per_s": 19.52,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": 3.169,
+    "gpu_util_mean": 71.7,
+    "energy_wh": 630.87,
+    "energy_wh_per_1k_items": 124.016,
+    "gpu": "NVIDIA A100-PCIE-40GB"
+   }
+  },
+  {
+   "model": "dfdc_b7",
    "evalset": "indeepfake_video_quick",
    "run_id": "dfdc_b7__indeepfake_video_quick__2aa84bda",
    "pairing": "same_corpus",
@@ -27632,6 +27668,46 @@
     "energy_wh": 67.051,
     "energy_wh_per_1k_items": 5.343,
     "gpu": "NVIDIA GeForce RTX 3090"
+   }
+  },
+  {
+   "model": "xlsr_sls",
+   "evalset": "sea_spoof_hi",
+   "run_id": "xlsr_sls__sea_spoof_hi__63b73a05",
+   "pairing": "same_corpus",
+   "n": 71171,
+   "n_real": 21248,
+   "n_fake": 49923,
+   "n_failed": 33,
+   "auc": 0.8332923819647616,
+   "auc_lo": 0.8301987534330764,
+   "auc_hi": 0.8362130300098979,
+   "eer": 0.24951753353730288,
+   "eer_lo": 0.24634618082696969,
+   "eer_hi": 0.252902711803259,
+   "acc": 0.7505130872388878,
+   "bal_acc": 0.7505042961860717,
+   "ap": 0.9198760438503002,
+   "tpr_at_fpr01": 0.23494277754394405,
+   "tpr_at_fpr05": 0.4503036498105947,
+   "verdict": "source_overlap",
+   "reasons": [
+    "xlsr_sls pretrain data commonvoice shares ['commonvoice'] with sea_spoof"
+   ],
+   "flags": [
+    "source overlap"
+   ],
+   "wall_s": 4406.5,
+   "windows": 131821,
+   "compute": {
+    "items_per_s": 16.187,
+    "windows_per_s": 31.17,
+    "realtime_factor": 121.05,
+    "cuda_max_allocated_gb": 2.655,
+    "gpu_util_mean": 94.7,
+    "energy_wh": 294.187,
+    "energy_wh_per_1k_items": 4.134,
+    "gpu": "NVIDIA A100-PCIE-40GB"
    }
   },
   {

@@ -204,11 +204,11 @@ XLS-R + SLS (Zhang et al., ACM Multimedia 2024) weights every XLS-R layer with l
 | Paper | [Audio Deepfake Detection with Self-Supervised XLS-R and SLS Classifier](https://doi.org/10.1145/3664647.3681345), ACM MM 2024 · 161 citations |
 | Training | pretrained on Mozilla Common Voice; pretrained on IARPA BABEL; pretrained on Multilingual LibriSpeech; pretrained on VoxPopuli; pretrained on VoxLingua107; trained on ASVspoof 2019 Logical Access (train split) |
 | Reported by the authors | ASVspoof 2021 DF eval: EER 1.92% (repo README); ASVspoof 2021 LA eval: EER 2.87% (repo README); In-the-Wild: EER 7.46% (repo README) |
-| Our runs | `asvspoof2019_la_eval`: AUC 1.000, EER 0.2%; `bangla_voices`: AUC 0.670, EER 37.9%; `banglafake`: AUC 0.806, EER 27.4%; `bd_grf6`: AUC 0.555, EER 45.8%; `fakeavceleb_audio_quick`: AUC 0.965, EER 8.1%; `in_the_wild`: AUC 0.981, EER 6.7%; `indeepfake_audio`: AUC 0.869, EER 19.4%; `indicsynth_bn`: AUC 0.803, EER 27.1%; `indicsynth_hi`: AUC 0.947, EER 12.7%; `indicsynth_ur`: AUC 0.942, EER 13.2%; `indictts_challenge`: AUC 0.900, EER 16.2%; `mavos_dd_hi_audio`: AUC 0.994, EER 3.1%; `mavos_dd_hi_av`: AUC 0.663, EER 41.3%; `mavos_dd_hi_av_quick`: AUC 0.627, EER 46.0%; `mlaad_bn`: AUC 0.791, EER 25.3%; `mlaad_hi`: AUC 0.875, EER 18.1%; `mlaad_si`: AUC 0.997, EER 3.2%; `sea_spoof_ta`: AUC 0.860, EER 20.7%; `speechfake_bn`: AUC 0.986, EER 5.9%; `speechfake_hi`: AUC 0.847, EER 21.1%; `speechfake_ml`: AUC 0.870, EER 17.1%; `speechfake_mr`: AUC 0.917, EER 14.6%; `speechfake_ta`: AUC 0.986, EER 4.9%; `urdu_csalt`: AUC 0.855, EER 23.3% |
+| Our runs | `asvspoof2019_la_eval`: AUC 1.000, EER 0.2%; `bangla_voices`: AUC 0.670, EER 37.9%; `banglafake`: AUC 0.806, EER 27.4%; `bd_grf6`: AUC 0.555, EER 45.8%; `fakeavceleb_audio_quick`: AUC 0.965, EER 8.1%; `in_the_wild`: AUC 0.981, EER 6.7%; `indeepfake_audio`: AUC 0.869, EER 19.4%; `indicsynth_bn`: AUC 0.803, EER 27.1%; `indicsynth_hi`: AUC 0.947, EER 12.7%; `indicsynth_ur`: AUC 0.942, EER 13.2%; `indictts_challenge`: AUC 0.900, EER 16.2%; `mavos_dd_hi_audio`: AUC 0.994, EER 3.1%; `mavos_dd_hi_av`: AUC 0.663, EER 41.3%; `mavos_dd_hi_av_quick`: AUC 0.627, EER 46.0%; `mlaad_bn`: AUC 0.791, EER 25.3%; `mlaad_hi`: AUC 0.875, EER 18.1%; `mlaad_si`: AUC 0.997, EER 3.2%; `sea_spoof_hi`: AUC 0.833, EER 25.0%; `sea_spoof_ta`: AUC 0.860, EER 20.7%; `speechfake_bn`: AUC 0.986, EER 5.9%; `speechfake_hi`: AUC 0.847, EER 21.1%; `speechfake_ml`: AUC 0.870, EER 17.1%; `speechfake_mr`: AUC 0.917, EER 14.6%; `speechfake_ta`: AUC 0.986, EER 4.9%; `urdu_csalt`: AUC 0.855, EER 23.3% |
 | Size | 339 M parameters |
 | Cost | 297.6 GFLOPs and 30.0 ms per window on a 24 GB GPU (fp32) |
 | Licence | none declared (code and weights); a Hugging Face mirror re-hosts the weights as MIT |
-| Status here | adapter written, parity checked, scored on 24 evalsets |
+| Status here | adapter written, parity checked, scored on 25 evalsets |
 
 <a id="model-xlsr_mamba"></a>
 
@@ -329,9 +329,9 @@ Selim Seferbekov's winning DFDC entry averaged seven EfficientNet-B7 classifiers
 | Input | 380 px face-box crops, 32 frames per video |
 | Paper | no paper |
 | Training | pretrained on ImageNet-1k; trained on DFDC |
-| Our runs | `celeb_df_v2_test`: AUC 0.977, EER 6.7%; `counterfactual_t2v_quick`: AUC 0.208, EER 70.8%; `fakeavceleb_av_quick`: AUC 0.784, EER 29.3%; `fakeavceleb_video_quick`: AUC 0.894, EER 18.5%; `ffpp_test`: AUC 0.789, EER 29.3%; `hidf_video`: AUC 0.859, EER 21.8%; `hidf_video_quick`: AUC 0.850, EER 22.4%; `indeepfake_video_quick`: AUC 0.997, EER 2.8%; `mavos_dd_de_video_quick`: AUC 0.324, EER 64.2%; `mavos_dd_hi_av`: AUC 0.420, EER 56.3%; `mavos_dd_hi_av_quick`: AUC 0.392, EER 58.3%; `mavos_dd_hi_video`: AUC 0.390, EER 59.2%; `mavos_dd_hi_video_quick`: AUC 0.373, EER 60.1% |
+| Our runs | `celeb_df_v2_test`: AUC 0.977, EER 6.7%; `counterfactual_t2v_quick`: AUC 0.208, EER 70.8%; `fakeavceleb_av_quick`: AUC 0.784, EER 29.3%; `fakeavceleb_video_quick`: AUC 0.894, EER 18.5%; `ffpp_test`: AUC 0.789, EER 29.3%; `hidf_video`: AUC 0.859, EER 21.8%; `hidf_video_quick`: AUC 0.850, EER 22.4%; `indeepfake`: AUC 0.997, EER 2.9%; `indeepfake_video_quick`: AUC 0.997, EER 2.8%; `mavos_dd_de_video_quick`: AUC 0.324, EER 64.2%; `mavos_dd_hi_av`: AUC 0.420, EER 56.3%; `mavos_dd_hi_av_quick`: AUC 0.392, EER 58.3%; `mavos_dd_hi_video`: AUC 0.390, EER 59.2%; `mavos_dd_hi_video_quick`: AUC 0.373, EER 60.1% |
 | Licence | MIT |
-| Status here | adapter written, parity checked, scored on 13 evalsets |
+| Status here | adapter written, parity checked, scored on 14 evalsets |
 
 <a id="model-efficientnet_b4"></a>
 
