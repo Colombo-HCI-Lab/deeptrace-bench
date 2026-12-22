@@ -116,11 +116,11 @@ The smallest AntiDeepfake model (Ge et al., 2025): wav2vec 2.0 base pretrained o
 | Paper | [Post-training for Deepfake Speech Detection](https://arxiv.org/abs/2506.21090), ASRU 2025 · 37 citations |
 | Training | pretrained on LibriSpeech 960 h; trained on AISHELL-3; trained on ASVspoof 2019 Logical Access; trained on ASVspoof 2021; trained on ASVspoof 5; trained on CFAD; trained on CN-Celeb2; trained on Codecfake; trained on CodecFake; trained on CVoiceFake; trained on DECRO; trained on DFADD; trained on Diffuse or Confuse; trained on DiffSSD; trained on DSD; trained on FLEURS; trained on FLEURS-R; trained on HABLA; trained on LibriTTS; trained on LibriTTS-R; trained on LibriTTS re-vocoded; trained on LJSpeech; trained on MLAAD; trained on SpoofCeleb; trained on VoiceMOS challenge data; trained on VoxCeleb2; trained on VoxCeleb2 re-vocoded; trained on WaveFake |
 | Reported by the authors | In-the-Wild: EER 4.24% (model card); ADD 2023: EER 13.02% (model card); Deepfake-Eval-2024: EER 33.33% (model card) |
-| Our runs | `bangla_voices`: AUC 1.000, EER 0.2%; `banglafake`: AUC 0.955, EER 11.4%; `bd_grf6`: AUC 0.592, EER 43.0%; `fakeavceleb_audio_quick`: AUC 1.000, EER 0.3%; `in_the_wild`: AUC 0.993, EER 4.2%; `indeepfake_audio`: AUC 0.989, EER 5.1%; `indicsynth_bn`: AUC 0.998, EER 1.7%; `indicsynth_hi`: AUC 0.997, EER 2.5%; `indicsynth_ur`: AUC 0.996, EER 2.6%; `indictts_challenge`: AUC 0.895, EER 16.7%; `mavos_dd_hi_audio`: AUC 0.999, EER 1.3%; `mavos_dd_hi_av`: AUC 0.782, EER 29.7%; `mavos_dd_hi_av_quick`: AUC 0.792, EER 28.0%; `speechfake_bn`: AUC 0.999, EER 1.1%; `speechfake_hi`: AUC 0.992, EER 4.1%; `speechfake_ml`: AUC 0.999, EER 1.4%; `speechfake_mr`: AUC 0.997, EER 3.0%; `speechfake_ta`: AUC 1.000, EER 0.6%; `urdu_csalt`: AUC 0.969, EER 9.3% |
+| Our runs | `bangla_voices`: AUC 1.000, EER 0.2%; `banglafake`: AUC 0.955, EER 11.4%; `bd_grf6`: AUC 0.592, EER 43.0%; `fakeavceleb_audio_quick`: AUC 1.000, EER 0.3%; `in_the_wild`: AUC 0.993, EER 4.2%; `indeepfake_audio`: AUC 0.989, EER 5.1%; `indicsynth_bn`: AUC 0.998, EER 1.7%; `indicsynth_hi`: AUC 0.997, EER 2.5%; `indicsynth_ur`: AUC 0.996, EER 2.6%; `indictts_challenge`: AUC 0.895, EER 16.7%; `mavos_dd_hi_audio`: AUC 0.999, EER 1.3%; `mavos_dd_hi_av`: AUC 0.782, EER 29.7%; `mavos_dd_hi_av_quick`: AUC 0.792, EER 28.0%; `sea_spoof_ta`: AUC 0.958, EER 9.1%; `speechfake_bn`: AUC 0.999, EER 1.1%; `speechfake_hi`: AUC 0.992, EER 4.1%; `speechfake_ml`: AUC 0.999, EER 1.4%; `speechfake_mr`: AUC 0.997, EER 3.0%; `speechfake_ta`: AUC 1.000, EER 0.6%; `urdu_csalt`: AUC 0.969, EER 9.3% |
 | Size | 94 M parameters |
 | Cost | 57.5 GFLOPs and 5.5 ms per window on a 24 GB GPU (fp32) |
 | Licence | CC BY-NC-SA 4.0 (checkpoint); code BSD-3 |
-| Status here | adapter written, parity checked, scored on 19 evalsets |
+| Status here | adapter written, parity checked, scored on 20 evalsets |
 
 <a id="model-df_arena_1b"></a>
 
@@ -290,9 +290,9 @@ D3 (Zheng et al., ICCV 2025) needs no training data. Its score has no official t
 | Paper | [D3: Training-Free AI-Generated Video Detection Using Second-Order Features](https://arxiv.org/abs/2508.00701), ICCV 2025 · 58 citations |
 | Training | pretrained on OpenAI CLIP pretraining data; pretrained on Kinetics-400 |
 | Reported by the authors | GenVideo (mean per generator): AUC 0.977 (paper) |
-| Our runs | `celeb_df_v2_test`: AUC 0.524, EER 48.2%; `counterfactual_t2v_quick`: AUC 0.444, EER 54.6%; `fakeavceleb`: AUC 0.532, EER 47.7%; `fakeavceleb_av_quick`: AUC 0.523, EER 48.0%; `fakeavceleb_video_quick`: AUC 0.525, EER 48.0%; `genvideo_val`: AUC 0.937, EER 13.3%; `hidf_video`: AUC 0.646, EER 39.2%; `hidf_video_quick`: AUC 0.645, EER 39.8%; `indeepfake`: AUC 0.491, EER 51.1%; `indeepfake_video_quick`: AUC 0.493, EER 51.0%; `mavos_dd_de_video_quick`: AUC 0.417, EER 56.9%; `mavos_dd_hi_av`: AUC 0.479, EER 51.4%; `mavos_dd_hi_av_quick`: AUC 0.425, EER 56.5%; `mavos_dd_hi_video`: AUC 0.473, EER 52.1%; `mavos_dd_hi_video_quick`: AUC 0.441, EER 55.4% |
+| Our runs | `celeb_df_v2_test`: AUC 0.524, EER 48.2%; `counterfactual_t2v_quick`: AUC 0.444, EER 54.6%; `fakeavceleb`: AUC 0.532, EER 47.7%; `fakeavceleb_av_quick`: AUC 0.523, EER 48.0%; `fakeavceleb_video_quick`: AUC 0.525, EER 48.0%; `ffpp_test`: AUC 0.576, EER 45.0%; `genvideo_val`: AUC 0.937, EER 13.3%; `hidf_video`: AUC 0.646, EER 39.2%; `hidf_video_quick`: AUC 0.645, EER 39.8%; `indeepfake`: AUC 0.491, EER 51.1%; `indeepfake_video_quick`: AUC 0.493, EER 51.0%; `mavos_dd_de_video_quick`: AUC 0.417, EER 56.9%; `mavos_dd_hi_av`: AUC 0.479, EER 51.4%; `mavos_dd_hi_av_quick`: AUC 0.425, EER 56.5%; `mavos_dd_hi_video`: AUC 0.473, EER 52.1%; `mavos_dd_hi_video_quick`: AUC 0.441, EER 55.4% |
 | Licence | MIT (code); X-CLIP weights MIT |
-| Status here | adapter written, parity checked, scored on 15 evalsets |
+| Status here | adapter written, parity checked, scored on 16 evalsets |
 
 <a id="model-demamba"></a>
 
