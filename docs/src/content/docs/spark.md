@@ -9,7 +9,7 @@ The scripts are the same everywhere; only storage and job submission differ.
 | --- | --- | --- |
 | The DESI lab's SPARK cluster | works for any pair; its scores reproduce published numbers | [SPARK](#spark), with [your first experiment](#your-first-experiment-step-by-step) step by step |
 | Any Linux machine with an NVIDIA GPU and CUDA 12 drivers | works | [below](#any-linux-gpu-machine) |
-| UNIL's Curnagl cluster | scored 58 detector and dataset pairs on A100 GPUs | [Curnagl](#curnagl) |
+| UNIL's Curnagl cluster | verified for detector evaluation on A100 GPUs | [Curnagl](#curnagl) |
 | An Apple Silicon laptop | tests and the smoke test only | [Getting started](getting_started.md) |
 | ARM Linux (SPARK's GB10 workers, Curnagl's GH200) | not supported: `uv.lock` has no ARM Linux wheels | |
 
@@ -253,12 +253,16 @@ On one 24 GB GPU with two shards, XLS-R-sized audio models score about 30 clips 
 
 **Setup.** As for [any Linux GPU machine](#any-linux-gpu-machine), plus `mkdir -p logs` for SLURM's logs. Downloads need internet, which compute nodes may not have, so run `setup_models.py` and `setup_datasets.py` on the login node; jobs set `HF_HUB_OFFLINE=1`.
 
-**Jobs.** Scoring is sharded and resumable: resubmit a job that times out.
+**Jobs.** Check the queue, allocation history and saved parts before retrying a timed-out job. Include the first attempt in the compute budget. The matrix runner uses `--rescore-untimed`, which can repeat work if a job ended before writing session telemetry.
+
+To cap concurrent work across separate submissions, use `afterany` to wait for the previous job in each slot to end. Use `afterok` when the next job requires a successful output. A plain `after` dependency allows overlapping jobs. For an array, the number after `%` limits simultaneous tasks within that array only.
 
 ```bash
-sbatch slurm/prepare.sbatch urdu_csalt banglafake           # build manifests (CPU)
-sbatch --array=0-7 slurm/score.sbatch aasist urdu_csalt     # 8 shards on gpu-l40
-sbatch --dependency=afterok:<jobid> slurm/evaluate.sbatch aasist urdu_csalt
+set -e
+prep=$(sbatch --parsable slurm/prepare.sbatch urdu_csalt)
+# Eight shards, at most two at a time, after the manifest is ready.
+score=$(sbatch --parsable --dependency=afterok:"${prep%%;*}" --array=0-7%2 slurm/score.sbatch aasist urdu_csalt)
+sbatch --dependency=afterok:"${score%%;*}" slurm/evaluate.sbatch aasist urdu_csalt
 squeue -u $USER                                             # your jobs
-squeue --start -j <jobid>                                   # a job's estimated start
+squeue --start -j "${score%%;*}"                            # estimated start
 ```
