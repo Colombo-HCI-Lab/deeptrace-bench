@@ -9859,6 +9859,86 @@
   },
   {
    "model": "antideepfake_mms_300m",
+   "evalset": "sea_spoof_hi",
+   "run_id": "antideepfake_mms_300m__sea_spoof_hi__c404ef6c",
+   "pairing": "same_corpus",
+   "n": 71171,
+   "n_real": 21248,
+   "n_fake": 49923,
+   "n_failed": 33,
+   "auc": 0.971762297605414,
+   "auc_lo": 0.9707544844956203,
+   "auc_hi": 0.9728436389057332,
+   "eer": 0.07736556230332914,
+   "eer_lo": 0.07514080131481371,
+   "eer_hi": 0.0792194135412126,
+   "acc": 0.9226011414433917,
+   "bal_acc": 0.9225786921361678,
+   "ap": 0.9894163619956979,
+   "tpr_at_fpr01": 0.8594592427795482,
+   "tpr_at_fpr05": 0.9101276732206923,
+   "verdict": "source_overlap",
+   "reasons": [
+    "antideepfake_mms_300m pretrain data commonvoice shares ['commonvoice'] with sea_spoof"
+   ],
+   "flags": [
+    "source overlap"
+   ],
+   "wall_s": 2255.1,
+   "windows": 131821,
+   "compute": {
+    "items_per_s": 31.693,
+    "windows_per_s": 63.31,
+    "realtime_factor": 237.0,
+    "cuda_max_allocated_gb": 1.909,
+    "gpu_util_mean": 91.2,
+    "energy_wh": 148.996,
+    "energy_wh_per_1k_items": 2.093,
+    "gpu": "NVIDIA A100-PCIE-40GB"
+   }
+  },
+  {
+   "model": "antideepfake_mms_300m",
+   "evalset": "sea_spoof_ta",
+   "run_id": "antideepfake_mms_300m__sea_spoof_ta__57ce0eea",
+   "pairing": "same_corpus",
+   "n": 49640,
+   "n_real": 13434,
+   "n_fake": 36206,
+   "n_failed": 25,
+   "auc": 0.9732331039262231,
+   "auc_lo": 0.9720522510478299,
+   "auc_hi": 0.9743940186259039,
+   "eer": 0.07780326690804562,
+   "eer_lo": 0.07561910947735002,
+   "eer_hi": 0.08002137184713663,
+   "acc": 0.9221404817091605,
+   "bal_acc": 0.9220928581344839,
+   "ap": 0.990983297472735,
+   "tpr_at_fpr01": 0.8385340372018463,
+   "tpr_at_fpr05": 0.900610817832564,
+   "verdict": "source_overlap",
+   "reasons": [
+    "antideepfake_mms_300m pretrain data commonvoice shares ['commonvoice'] with sea_spoof"
+   ],
+   "flags": [
+    "source overlap"
+   ],
+   "wall_s": 1720.0,
+   "windows": 104800,
+   "compute": {
+    "items_per_s": 29.004,
+    "windows_per_s": 66.13,
+    "realtime_factor": 247.23,
+    "cuda_max_allocated_gb": 1.909,
+    "gpu_util_mean": 91.2,
+    "energy_wh": 113.592,
+    "energy_wh_per_1k_items": 2.288,
+    "gpu": "NVIDIA A100-PCIE-40GB"
+   }
+  },
+  {
+   "model": "antideepfake_mms_300m",
    "evalset": "speechfake_bn",
    "run_id": "antideepfake_mms_300m__speechfake_bn__8a23bed9",
    "pairing": "cross_corpus",
@@ -14106,6 +14186,46 @@
   },
   {
    "model": "df_arena_500m",
+   "evalset": "sea_spoof_ta",
+   "run_id": "df_arena_500m__sea_spoof_ta__f364ad28",
+   "pairing": "same_corpus",
+   "n": 49640,
+   "n_real": 13434,
+   "n_fake": 36206,
+   "n_failed": 25,
+   "auc": 0.924970586798397,
+   "auc_lo": 0.9225968913370343,
+   "auc_hi": 0.9274142082686704,
+   "eer": 0.15574472789585692,
+   "eer_lo": 0.15237452749074026,
+   "eer_hi": 0.1591444054355976,
+   "acc": 0.8442406530283181,
+   "bal_acc": 0.8442282762188127,
+   "ap": 0.9714382647186801,
+   "tpr_at_fpr01": 0.51853182609657,
+   "tpr_at_fpr05": 0.7238605898123325,
+   "verdict": "source_overlap",
+   "reasons": [
+    "df_arena_500m pretrain data commonvoice shares ['commonvoice'] with sea_spoof"
+   ],
+   "flags": [
+    "source overlap"
+   ],
+   "wall_s": 2986.6,
+   "windows": 104800,
+   "compute": {
+    "items_per_s": 16.694,
+    "windows_per_s": 36.85,
+    "realtime_factor": 142.3,
+    "cuda_max_allocated_gb": 1.836,
+    "gpu_util_mean": 94.2,
+    "energy_wh": 193.05,
+    "energy_wh_per_1k_items": 3.889,
+    "gpu": "NVIDIA A100-PCIE-40GB"
+   }
+  },
+  {
+   "model": "df_arena_500m",
    "evalset": "speechfake_bn",
    "run_id": "df_arena_500m__speechfake_bn__a5f0180c",
    "pairing": "cross_corpus",
@@ -14490,6 +14610,42 @@
     "energy_wh": 416.835,
     "energy_wh_per_1k_items": 208.417,
     "gpu": "NVIDIA GeForce RTX 3090"
+   }
+  },
+  {
+   "model": "dfdc_b7",
+   "evalset": "ffpp_test",
+   "run_id": "dfdc_b7__ffpp_test__a8683aec",
+   "pairing": "same_corpus",
+   "n": 840,
+   "n_real": 140,
+   "n_fake": 700,
+   "n_failed": 0,
+   "auc": 0.7888367346938776,
+   "auc_lo": 0.7494165816326531,
+   "auc_hi": 0.8242994897959184,
+   "eer": 0.2928571428571428,
+   "eer_lo": 0.2571428571428571,
+   "eer_hi": 0.32857142857142857,
+   "acc": 0.7071428571428572,
+   "bal_acc": 0.7071428571428571,
+   "ap": 0.9513160210938203,
+   "tpr_at_fpr01": 0.24428571428571427,
+   "tpr_at_fpr05": 0.45571428571428574,
+   "verdict": "clean",
+   "reasons": [],
+   "flags": [],
+   "wall_s": 1758.0,
+   "windows": 26880,
+   "compute": {
+    "items_per_s": 0.481,
+    "windows_per_s": 19.72,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": 3.169,
+    "gpu_util_mean": 75.8,
+    "energy_wh": 100.858,
+    "energy_wh_per_1k_items": 120.069,
+    "gpu": "NVIDIA A100-PCIE-40GB"
    }
   },
   {
@@ -18672,6 +18828,42 @@
     "energy_wh": 78.204,
     "energy_wh_per_1k_items": 38.888,
     "gpu": "NVIDIA GeForce RTX 3090"
+   }
+  },
+  {
+   "model": "gend",
+   "evalset": "indeepfake",
+   "run_id": "gend__indeepfake__49d9c2cb",
+   "pairing": "same_corpus",
+   "n": 5087,
+   "n_real": 407,
+   "n_fake": 4680,
+   "n_failed": 0,
+   "auc": 0.9980375480375481,
+   "auc_lo": 0.9971733971733971,
+   "auc_hi": 0.9988198644448645,
+   "eer": 0.0171990171990172,
+   "eer_lo": 0.012285012285012284,
+   "eer_hi": 0.022113022113022112,
+   "acc": 0.98388047965402,
+   "bal_acc": 0.9833876708876709,
+   "ap": 0.9998334882330353,
+   "tpr_at_fpr01": 0.9801282051282051,
+   "tpr_at_fpr05": 0.9910256410256411,
+   "verdict": "clean",
+   "reasons": [],
+   "flags": [],
+   "wall_s": 5749.2,
+   "windows": 162494,
+   "compute": {
+    "items_per_s": 0.886,
+    "windows_per_s": 61.82,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": 1.784,
+    "gpu_util_mean": 31.2,
+    "energy_wh": 186.618,
+    "energy_wh_per_1k_items": 36.685,
+    "gpu": "NVIDIA A100-PCIE-40GB"
    }
   },
   {
@@ -25583,6 +25775,86 @@
     "energy_wh": 37.01,
     "energy_wh_per_1k_items": 2.949,
     "gpu": "NVIDIA GeForce RTX 3090"
+   }
+  },
+  {
+   "model": "xlsr_aasist",
+   "evalset": "sea_spoof_hi",
+   "run_id": "xlsr_aasist__sea_spoof_hi__20d3b0aa",
+   "pairing": "same_corpus",
+   "n": 71171,
+   "n_real": 21248,
+   "n_fake": 49923,
+   "n_failed": 33,
+   "auc": 0.7083236733340345,
+   "auc_lo": 0.7042785687636546,
+   "auc_hi": 0.7124252470302922,
+   "eer": 0.3610731936926336,
+   "eer_lo": 0.357166392092257,
+   "eer_hi": 0.36458170484837554,
+   "acc": 0.6389412128538896,
+   "bal_acc": 0.6389370768153191,
+   "ap": 0.8589083414234019,
+   "tpr_at_fpr01": 0.14687431102559478,
+   "tpr_at_fpr05": 0.3103240935602189,
+   "verdict": "source_overlap",
+   "reasons": [
+    "xlsr_aasist pretrain data commonvoice shares ['commonvoice'] with sea_spoof"
+   ],
+   "flags": [
+    "source overlap"
+   ],
+   "wall_s": 2383.0,
+   "windows": 131821,
+   "compute": {
+    "items_per_s": 29.981,
+    "windows_per_s": 59.81,
+    "realtime_factor": 224.2,
+    "cuda_max_allocated_gb": 2.549,
+    "gpu_util_mean": 91.2,
+    "energy_wh": 154.692,
+    "energy_wh_per_1k_items": 2.174,
+    "gpu": "NVIDIA A100-PCIE-40GB"
+   }
+  },
+  {
+   "model": "xlsr_aasist",
+   "evalset": "sea_spoof_ta",
+   "run_id": "xlsr_aasist__sea_spoof_ta__cc20723c",
+   "pairing": "same_corpus",
+   "n": 49640,
+   "n_real": 13434,
+   "n_fake": 36206,
+   "n_failed": 25,
+   "auc": 0.7375032072979871,
+   "auc_lo": 0.7329977893586626,
+   "auc_hi": 0.7423793742412416,
+   "eer": 0.3233741466515574,
+   "eer_lo": 0.31859461068929584,
+   "eer_hi": 0.32757590570603784,
+   "acc": 0.6765695858107427,
+   "bal_acc": 0.6765219485589913,
+   "ap": 0.8865591254784065,
+   "tpr_at_fpr01": 0.15925485752190377,
+   "tpr_at_fpr05": 0.31889665846715126,
+   "verdict": "source_overlap",
+   "reasons": [
+    "xlsr_aasist pretrain data commonvoice shares ['commonvoice'] with sea_spoof"
+   ],
+   "flags": [
+    "source overlap"
+   ],
+   "wall_s": 1809.7,
+   "windows": 104800,
+   "compute": {
+    "items_per_s": 27.558,
+    "windows_per_s": 62.66,
+    "realtime_factor": 234.9,
+    "cuda_max_allocated_gb": 2.549,
+    "gpu_util_mean": 91.3,
+    "energy_wh": 117.202,
+    "energy_wh_per_1k_items": 2.361,
+    "gpu": "NVIDIA A100-PCIE-40GB"
    }
   },
   {

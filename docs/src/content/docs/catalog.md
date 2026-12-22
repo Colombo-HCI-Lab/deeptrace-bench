@@ -94,11 +94,11 @@ AntiDeepfake (Ge et al., NII Yamagishi Lab, 2025) inserts a post-training stage 
 | Paper | [Post-training for Deepfake Speech Detection](https://arxiv.org/abs/2506.21090), ASRU 2025 · 37 citations |
 | Training | pretrained on MMS-lab; pretrained on Multilingual LibriSpeech; pretrained on Mozilla Common Voice; pretrained on VoxLingua107; pretrained on IARPA BABEL; pretrained on VoxPopuli; trained on AISHELL-3; trained on ASVspoof 2019 Logical Access; trained on ASVspoof 2021; trained on ASVspoof 5; trained on CFAD; trained on CN-Celeb2; trained on Codecfake; trained on CodecFake; trained on CVoiceFake; trained on DECRO; trained on DFADD; trained on Diffuse or Confuse; trained on DiffSSD; trained on DSD; trained on FLEURS; trained on FLEURS-R; trained on HABLA; trained on LibriTTS; trained on LibriTTS-R; trained on LibriTTS re-vocoded; trained on LJSpeech; trained on MLAAD; trained on SpoofCeleb; trained on VoiceMOS challenge data; trained on VoxCeleb2; trained on VoxCeleb2 re-vocoded; trained on WaveFake |
 | Reported by the authors | In-the-Wild: EER 2.90% (model card); ADD 2023: EER 7.93% (model card); Deepfake-Eval-2024: EER 32.84% (model card) |
-| Our runs | `bangla_voices`: AUC 1.000, EER 0.5%; `banglafake`: AUC 0.999, EER 1.1%; `bd_grf6`: AUC 0.512, EER 49.0%; `fakeavceleb_audio_quick`: AUC 0.999, EER 0.3%; `in_the_wild`: AUC 0.991, EER 4.3%; `indeepfake_audio`: AUC 0.999, EER 1.0%; `indicsynth_bn`: AUC 0.999, EER 1.3%; `indicsynth_hi`: AUC 1.000, EER 0.1%; `indicsynth_ur`: AUC 1.000, EER 0.0%; `indictts_challenge`: AUC 0.997, EER 2.3%; `mavos_dd_hi_audio`: AUC 1.000, EER 0.1%; `mavos_dd_hi_av`: AUC 0.770, EER 30.5%; `mavos_dd_hi_av_quick`: AUC 0.778, EER 29.5%; `speechfake_bn`: AUC 1.000, EER 0.9%; `speechfake_hi`: AUC 0.997, EER 2.7%; `speechfake_ml`: AUC 0.999, EER 1.7%; `speechfake_mr`: AUC 0.995, EER 3.2%; `speechfake_ta`: AUC 1.000, EER 0.1%; `urdu_csalt`: AUC 0.998, EER 2.2% |
+| Our runs | `bangla_voices`: AUC 1.000, EER 0.5%; `banglafake`: AUC 0.999, EER 1.1%; `bd_grf6`: AUC 0.512, EER 49.0%; `fakeavceleb_audio_quick`: AUC 0.999, EER 0.3%; `in_the_wild`: AUC 0.991, EER 4.3%; `indeepfake_audio`: AUC 0.999, EER 1.0%; `indicsynth_bn`: AUC 0.999, EER 1.3%; `indicsynth_hi`: AUC 1.000, EER 0.1%; `indicsynth_ur`: AUC 1.000, EER 0.0%; `indictts_challenge`: AUC 0.997, EER 2.3%; `mavos_dd_hi_audio`: AUC 1.000, EER 0.1%; `mavos_dd_hi_av`: AUC 0.770, EER 30.5%; `mavos_dd_hi_av_quick`: AUC 0.778, EER 29.5%; `sea_spoof_hi`: AUC 0.972, EER 7.7%; `sea_spoof_ta`: AUC 0.973, EER 7.8%; `speechfake_bn`: AUC 1.000, EER 0.9%; `speechfake_hi`: AUC 0.997, EER 2.7%; `speechfake_ml`: AUC 0.999, EER 1.7%; `speechfake_mr`: AUC 0.995, EER 3.2%; `speechfake_ta`: AUC 1.000, EER 0.1%; `urdu_csalt`: AUC 0.998, EER 2.2% |
 | Size | 315 M parameters |
 | Cost | 148.8 GFLOPs and 14.5 ms per window on a 24 GB GPU (fp32) |
 | Licence | CC BY-NC-SA 4.0 (checkpoint); code BSD-3 |
-| Status here | adapter written, parity checked, scored on 19 evalsets |
+| Status here | adapter written, parity checked, scored on 21 evalsets |
 
 <a id="model-antideepfake_w2v_small"></a>
 
@@ -160,11 +160,11 @@ Same design and training data as DF Arena 1B (Speech-Arena-2025) with the smalle
 | Paper | [Speech DF Arena: A Leaderboard for Speech DeepFake Detection Models](https://arxiv.org/abs/2509.02859), Speech DF Arena 2025 · 45 citations |
 | Training | pretrained on Mozilla Common Voice; pretrained on IARPA BABEL; pretrained on Multilingual LibriSpeech; pretrained on VoxPopuli; pretrained on VoxLingua107; trained on ASVspoof 2019 Logical Access; trained on ASVspoof 5; trained on MLAAD; trained on Codecfake; trained on LibriSeVoc; trained on DFADD; trained on CtrSVDD; trained on SpoofCeleb; trained on EnvSDD |
 | Reported by the authors | In-the-Wild: EER 1.76% (model card); ASVspoof 2019 LA: EER 1.09% (model card); ASVspoof 2021 DF eval: EER 3.30% (model card) |
-| Our runs | `bangla_voices`: AUC 0.998, EER 2.1%; `banglafake`: AUC 0.997, EER 2.2%; `bd_grf6`: AUC 0.537, EER 46.8%; `fakeavceleb_audio_quick`: AUC 1.000, EER 0.1%; `in_the_wild`: AUC 0.999, EER 1.5%; `indeepfake_audio`: AUC 0.997, EER 3.4%; `indicsynth_bn`: AUC 0.995, EER 3.1%; `indicsynth_hi`: AUC 0.997, EER 2.6%; `indicsynth_ur`: AUC 0.999, EER 1.6%; `indictts_challenge`: AUC 0.978, EER 6.9%; `mavos_dd_hi_audio`: AUC 1.000, EER 0.1%; `mavos_dd_hi_av`: AUC 0.824, EER 26.4%; `mavos_dd_hi_av_quick`: AUC 0.808, EER 29.0%; `speechfake_bn`: AUC 1.000, EER 0.8%; `speechfake_hi`: AUC 0.978, EER 7.4%; `speechfake_ml`: AUC 1.000, EER 0.4%; `speechfake_mr`: AUC 0.994, EER 2.6%; `speechfake_ta`: AUC 1.000, EER 0.4%; `urdu_csalt`: AUC 0.981, EER 7.8% |
+| Our runs | `bangla_voices`: AUC 0.998, EER 2.1%; `banglafake`: AUC 0.997, EER 2.2%; `bd_grf6`: AUC 0.537, EER 46.8%; `fakeavceleb_audio_quick`: AUC 1.000, EER 0.1%; `in_the_wild`: AUC 0.999, EER 1.5%; `indeepfake_audio`: AUC 0.997, EER 3.4%; `indicsynth_bn`: AUC 0.995, EER 3.1%; `indicsynth_hi`: AUC 0.997, EER 2.6%; `indicsynth_ur`: AUC 0.999, EER 1.6%; `indictts_challenge`: AUC 0.978, EER 6.9%; `mavos_dd_hi_audio`: AUC 1.000, EER 0.1%; `mavos_dd_hi_av`: AUC 0.824, EER 26.4%; `mavos_dd_hi_av_quick`: AUC 0.808, EER 29.0%; `sea_spoof_ta`: AUC 0.925, EER 15.6%; `speechfake_bn`: AUC 1.000, EER 0.8%; `speechfake_hi`: AUC 0.978, EER 7.4%; `speechfake_ml`: AUC 1.000, EER 0.4%; `speechfake_mr`: AUC 0.994, EER 2.6%; `speechfake_ta`: AUC 1.000, EER 0.4%; `urdu_csalt`: AUC 0.981, EER 7.8% |
 | Size | 436 M parameters |
 | Cost | 193.8 GFLOPs and 22.7 ms per window on a 24 GB GPU (fp32) |
 | Licence | non-commercial (custom LICENSE.txt in the model repo) |
-| Status here | adapter written, parity checked, scored on 19 evalsets |
+| Status here | adapter written, parity checked, scored on 20 evalsets |
 
 <a id="model-xlsr_aasist"></a>
 
@@ -182,11 +182,11 @@ XLS-R + AASIST (Tak et al., Odyssey 2022) fine-tunes the SSL front end jointly w
 | Paper | [Automatic speaker verification spoofing and deepfake detection using wav2vec 2.0 and data augmentation](https://arxiv.org/abs/2202.12233), Odyssey 2022 · 394 citations |
 | Training | pretrained on Mozilla Common Voice; pretrained on IARPA BABEL; pretrained on Multilingual LibriSpeech; pretrained on VoxPopuli; pretrained on VoxLingua107; trained on ASVspoof 2019 Logical Access (train split) |
 | Reported by the authors | ASVspoof 2021 LA eval: EER 0.82% (paper); ASVspoof 2021 DF eval: EER 2.85% (paper) |
-| Our runs | `asvspoof2019_la_eval`: AUC 1.000, EER 0.3%; `bangla_voices`: AUC 0.389, EER 58.0%; `banglafake`: AUC 0.467, EER 55.3%; `bd_grf6`: AUC 0.509, EER 49.3%; `fakeavceleb_audio_quick`: AUC 0.958, EER 6.4%; `in_the_wild`: AUC 0.961, EER 10.8%; `indeepfake_audio`: AUC 0.687, EER 38.1%; `indicsynth_bn`: AUC 0.654, EER 39.7%; `indicsynth_hi`: AUC 0.828, EER 24.7%; `indicsynth_ur`: AUC 0.777, EER 25.6%; `indictts_challenge`: AUC 0.581, EER 45.6%; `mavos_dd_hi_audio`: AUC 0.886, EER 16.9%; `mavos_dd_hi_av`: AUC 0.522, EER 51.1%; `mavos_dd_hi_av_quick`: AUC 0.469, EER 54.4%; `mlaad_bn`: AUC 0.527, EER 42.8%; `mlaad_hi`: AUC 0.877, EER 17.8%; `mlaad_si`: AUC 0.941, EER 13.4%; `speechfake_bn`: AUC 0.586, EER 39.5%; `speechfake_hi`: AUC 0.262, EER 65.8%; `speechfake_ml`: AUC 0.148, EER 80.8%; `speechfake_mr`: AUC 0.382, EER 60.4%; `speechfake_ta`: AUC 0.949, EER 11.6%; `urdu_csalt`: AUC 0.802, EER 27.9% |
+| Our runs | `asvspoof2019_la_eval`: AUC 1.000, EER 0.3%; `bangla_voices`: AUC 0.389, EER 58.0%; `banglafake`: AUC 0.467, EER 55.3%; `bd_grf6`: AUC 0.509, EER 49.3%; `fakeavceleb_audio_quick`: AUC 0.958, EER 6.4%; `in_the_wild`: AUC 0.961, EER 10.8%; `indeepfake_audio`: AUC 0.687, EER 38.1%; `indicsynth_bn`: AUC 0.654, EER 39.7%; `indicsynth_hi`: AUC 0.828, EER 24.7%; `indicsynth_ur`: AUC 0.777, EER 25.6%; `indictts_challenge`: AUC 0.581, EER 45.6%; `mavos_dd_hi_audio`: AUC 0.886, EER 16.9%; `mavos_dd_hi_av`: AUC 0.522, EER 51.1%; `mavos_dd_hi_av_quick`: AUC 0.469, EER 54.4%; `mlaad_bn`: AUC 0.527, EER 42.8%; `mlaad_hi`: AUC 0.877, EER 17.8%; `mlaad_si`: AUC 0.941, EER 13.4%; `sea_spoof_hi`: AUC 0.708, EER 36.1%; `sea_spoof_ta`: AUC 0.738, EER 32.3%; `speechfake_bn`: AUC 0.586, EER 39.5%; `speechfake_hi`: AUC 0.262, EER 65.8%; `speechfake_ml`: AUC 0.148, EER 80.8%; `speechfake_mr`: AUC 0.382, EER 60.4%; `speechfake_ta`: AUC 0.949, EER 11.6%; `urdu_csalt`: AUC 0.802, EER 27.9% |
 | Size | 316 M parameters |
 | Cost | 150.2 GFLOPs and 15.5 ms per window on a 24 GB GPU (fp32) |
 | Licence | MIT |
-| Status here | adapter written, parity checked, scored on 23 evalsets |
+| Status here | adapter written, parity checked, scored on 25 evalsets |
 
 <a id="model-xlsr_sls"></a>
 
@@ -329,9 +329,9 @@ Selim Seferbekov's winning DFDC entry averaged seven EfficientNet-B7 classifiers
 | Input | 380 px face-box crops, 32 frames per video |
 | Paper | no paper |
 | Training | pretrained on ImageNet-1k; trained on DFDC |
-| Our runs | `celeb_df_v2_test`: AUC 0.977, EER 6.7%; `counterfactual_t2v_quick`: AUC 0.208, EER 70.8%; `fakeavceleb_av_quick`: AUC 0.784, EER 29.3%; `fakeavceleb_video_quick`: AUC 0.894, EER 18.5%; `hidf_video`: AUC 0.859, EER 21.8%; `hidf_video_quick`: AUC 0.850, EER 22.4%; `indeepfake_video_quick`: AUC 0.997, EER 2.8%; `mavos_dd_de_video_quick`: AUC 0.324, EER 64.2%; `mavos_dd_hi_av`: AUC 0.420, EER 56.3%; `mavos_dd_hi_av_quick`: AUC 0.392, EER 58.3%; `mavos_dd_hi_video`: AUC 0.390, EER 59.2%; `mavos_dd_hi_video_quick`: AUC 0.373, EER 60.1% |
+| Our runs | `celeb_df_v2_test`: AUC 0.977, EER 6.7%; `counterfactual_t2v_quick`: AUC 0.208, EER 70.8%; `fakeavceleb_av_quick`: AUC 0.784, EER 29.3%; `fakeavceleb_video_quick`: AUC 0.894, EER 18.5%; `ffpp_test`: AUC 0.789, EER 29.3%; `hidf_video`: AUC 0.859, EER 21.8%; `hidf_video_quick`: AUC 0.850, EER 22.4%; `indeepfake_video_quick`: AUC 0.997, EER 2.8%; `mavos_dd_de_video_quick`: AUC 0.324, EER 64.2%; `mavos_dd_hi_av`: AUC 0.420, EER 56.3%; `mavos_dd_hi_av_quick`: AUC 0.392, EER 58.3%; `mavos_dd_hi_video`: AUC 0.390, EER 59.2%; `mavos_dd_hi_video_quick`: AUC 0.373, EER 60.1% |
 | Licence | MIT |
-| Status here | adapter written, parity checked, scored on 12 evalsets |
+| Status here | adapter written, parity checked, scored on 13 evalsets |
 
 <a id="model-efficientnet_b4"></a>
 
@@ -494,11 +494,11 @@ GenD (Yermakov et al., WACV 2026) tunes only CLIP's LayerNorm parameters (about 
 | Paper | [Deepfake Detection that Generalizes Across Benchmarks](https://arxiv.org/abs/2508.06248), WACV 2026 · 60 citations |
 | Training | pretrained on OpenAI CLIP pretraining data; trained on FaceForensics++ (train split) |
 | Reported by the authors | Celeb-DF v2: AUC 0.946 (paper); DFDC: AUC 0.864 (paper); 14 cross-dataset sets, mean: AUC 0.912 (paper) |
-| Our runs | `celeb_df_v2_test`: AUC 0.955, EER 11.8%; `counterfactual_t2v_quick`: AUC 0.550, EER 46.2%; `fakeavceleb_av_quick`: AUC 0.832, EER 24.9%; `fakeavceleb_video_quick`: AUC 0.960, EER 10.8%; `hidf_video`: AUC 0.952, EER 11.5%; `hidf_video_quick`: AUC 0.948, EER 11.1%; `indeepfake_video_quick`: AUC 0.999, EER 1.6%; `mavos_dd_de_video_quick`: AUC 0.610, EER 43.4%; `mavos_dd_hi_av`: AUC 0.686, EER 37.9%; `mavos_dd_hi_av_quick`: AUC 0.656, EER 39.2%; `mavos_dd_hi_video`: AUC 0.741, EER 33.4%; `mavos_dd_hi_video_quick`: AUC 0.702, EER 36.5% |
+| Our runs | `celeb_df_v2_test`: AUC 0.955, EER 11.8%; `counterfactual_t2v_quick`: AUC 0.550, EER 46.2%; `fakeavceleb_av_quick`: AUC 0.832, EER 24.9%; `fakeavceleb_video_quick`: AUC 0.960, EER 10.8%; `hidf_video`: AUC 0.952, EER 11.5%; `hidf_video_quick`: AUC 0.948, EER 11.1%; `indeepfake`: AUC 0.998, EER 1.7%; `indeepfake_video_quick`: AUC 0.999, EER 1.6%; `mavos_dd_de_video_quick`: AUC 0.610, EER 43.4%; `mavos_dd_hi_av`: AUC 0.686, EER 37.9%; `mavos_dd_hi_av_quick`: AUC 0.656, EER 39.2%; `mavos_dd_hi_video`: AUC 0.741, EER 33.4%; `mavos_dd_hi_video_quick`: AUC 0.702, EER 36.5% |
 | Size | 304 M parameters |
 | Cost | 162.0 GFLOPs and 12.8 ms per frame on a 24 GB GPU (fp32) |
 | Licence | MIT |
-| Status here | adapter written, parity checked, scored on 12 evalsets |
+| Status here | adapter written, parity checked, scored on 13 evalsets |
 
 <a id="model-gend_pe_l"></a>
 
