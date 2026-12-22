@@ -50,11 +50,11 @@ AASIST-L is the reduced configuration from the AASIST paper (Jung et al., ICASSP
 | Paper | [AASIST: Audio Anti-Spoofing Using Integrated Spectro-Temporal Graph Attention Networks](https://arxiv.org/abs/2110.01200), ICASSP 2022 · 728 citations |
 | Training | trained on ASVspoof 2019 Logical Access (train split) |
 | Reported by the authors | ASVspoof 2019 LA eval: EER 0.99% (paper) |
-| Our runs | `asvspoof2019_la_eval`: AUC 0.999, EER 1.5%; `bangla_voices`: AUC 0.055, EER 87.3%; `banglafake`: AUC 0.379, EER 58.2%; `bd_grf6`: AUC 0.709, EER 36.6%; `fakeavceleb_audio_quick`: AUC 0.426, EER 56.3%; `in_the_wild`: AUC 0.582, EER 44.8%; `indeepfake_audio`: AUC 0.540, EER 48.6%; `indicsynth_bn`: AUC 0.234, EER 71.2%; `indicsynth_hi`: AUC 0.390, EER 59.0%; `indicsynth_ur`: AUC 0.336, EER 62.2%; `indictts_challenge`: AUC 0.377, EER 58.8%; `mavos_dd_hi_audio`: AUC 0.644, EER 38.4%; `mavos_dd_hi_av`: AUC 0.447, EER 53.5%; `mavos_dd_hi_av_quick`: AUC 0.390, EER 57.5%; `mlaad_bn`: AUC 0.185, EER 77.6%; `mlaad_hi`: AUC 0.406, EER 58.4%; `mlaad_si`: AUC 0.812, EER 23.2%; `speechfake_bn`: AUC 0.224, EER 70.3%; `speechfake_hi`: AUC 0.282, EER 66.9%; `speechfake_ml`: AUC 0.218, EER 68.7%; `speechfake_mr`: AUC 0.808, EER 26.9%; `speechfake_ta`: AUC 0.600, EER 43.5%; `urdu_csalt`: AUC 0.861, EER 23.0% |
+| Our runs | `asvspoof2019_la_eval`: AUC 0.999, EER 1.5%; `bangla_voices`: AUC 0.055, EER 87.3%; `banglafake`: AUC 0.379, EER 58.2%; `bd_grf6`: AUC 0.709, EER 36.6%; `fakeavceleb_audio_quick`: AUC 0.426, EER 56.3%; `in_the_wild`: AUC 0.582, EER 44.8%; `indeepfake_audio`: AUC 0.540, EER 48.6%; `indicsynth_bn`: AUC 0.234, EER 71.2%; `indicsynth_hi`: AUC 0.390, EER 59.0%; `indicsynth_ur`: AUC 0.336, EER 62.2%; `indictts_challenge`: AUC 0.377, EER 58.8%; `mavos_dd_hi_audio`: AUC 0.644, EER 38.4%; `mavos_dd_hi_av`: AUC 0.447, EER 53.5%; `mavos_dd_hi_av_quick`: AUC 0.390, EER 57.5%; `mlaad_bn`: AUC 0.185, EER 77.6%; `mlaad_hi`: AUC 0.406, EER 58.4%; `mlaad_si`: AUC 0.812, EER 23.2%; `sea_spoof_ta`: AUC 0.575, EER 40.5%; `speechfake_bn`: AUC 0.224, EER 70.3%; `speechfake_hi`: AUC 0.282, EER 66.9%; `speechfake_ml`: AUC 0.218, EER 68.7%; `speechfake_mr`: AUC 0.808, EER 26.9%; `speechfake_ta`: AUC 0.600, EER 43.5%; `urdu_csalt`: AUC 0.861, EER 23.0% |
 | Size | 85 K parameters |
 | Cost | 13.2 GFLOPs and 3.8 ms per window on a 24 GB GPU (fp32) |
 | Licence | MIT |
-| Status here | adapter written, parity checked, scored on 23 evalsets |
+| Status here | adapter written, parity checked, scored on 24 evalsets |
 
 <a id="model-aasist3"></a>
 

@@ -1,0 +1,24 @@
+{
+  "run_id": "aasist_l__sea_spoof_ta__884353ff",
+  "model_id": "aasist_l",
+  "evalset_id": "sea_spoof_ta",
+  "upstream_commit": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+  "weights_sha256": {
+    "AASIST-L.pth": "814331d088032bb4c3fa61cc014789eadeed464209dd094ab3a2dd6ffbdce27a"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "6beb8ec7cf76c6122108267689329221661a086d9948807808f23a873a7f78fa",
+    "model": "6cee8b58c40bbb34c6f5aaef34db061fe236bd5ab9e115e9ae123cb5270d8225"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-22T18:52:31+00:00",
+  "last_started_utc": "2026-12-22T18:52:31+00:00",
+  "repo_commits": [
+    "70ff23a7dc220c24810395ad8784f1f37b8b18d9"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}
