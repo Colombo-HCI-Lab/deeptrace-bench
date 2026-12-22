@@ -5,16 +5,21 @@ description: "Where the benchmark stands, what each round of work added, and wha
 
 ## Where things stand
 
-As of 2026-12-22:
+As of 2026-12-23:
 
 - **Models.** 37 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 10 audio, 21 video with released weights, 2 built for generated video and 4 audio-visual. AltFreezing and TALL wait on weights ([Models](models.md#status)).
-- **Data.** Every open South Asian set is built, plus HiDF, the reproduction sets, Celeb-DF v2, FakeAVCeleb and InDeepFake. The other request-only sets (DeePhy, DF-Platter, FF++ and others) wait on requests ([Access and requests](datasets.md#requests-to-send)).
-- **Runs.** The [Results](results.md) cover all ten speech detectors on the available South Asian speech sets and all 23 video detectors on FakeAVCeleb’s audio-visual subset. The same 18 video detectors have run on the full sets for FakeAVCeleb, InDeepFake and GenVideo-Val.
+- **Data.** The benchmark now includes the FaceForensics++ c23 test split and SEA-Spoof in Hindi and Tamil. DeePhy and DF-Platter still need [access agreements](datasets.md#requests-to-send).
+- **Runs.** The [Results](results.md) grid lists completed runs. The 39 comparisons now underway cover four video detectors on FaceForensics++, ten speech detectors on each SEA-Spoof language, and five additional video detectors on each of the three full video sets below.
 - **Scores point the right way.** Every audio and video model has a settled [score direction](method.md#key-terms). The four audio-visual models still need a reproduction set ([Models](models.md#status)).
 - **Cross-corpus audio is in doubt.** A trivial classifier tells real from fake on every cross-corpus audio set, so which of those numbers count is the team's call ([Results](results.md#the-shortcut-probe)).
 - **Rules.** The evaluation setup is still proposed (decision 5, below), so every number can still move. Runs use the DESI lab's SPARK cluster and UNIL's Curnagl cluster ([Where to run](spark.md)).
 
 ## Timeline
+
+### 2026-12-23 · New speech and video evaluations
+
+- The [FaceForensics++ and SEA-Spoof protocols](datasets.md#requests-to-send) use 840 test videos and 120,811 speech clips. The 71,171 Hindi clips (21,248 real) and 49,640 Tamil clips (13,434 real) span all three release splits. Seven of the ten speech models have a possible source overlap through pretraining.
+- The full InDeepFake, GenVideo-Val and FakeAVCeleb comparisons add GenD, the DFDC winner, FTCN, LipForensics and RealForensics. For each run, check how many videos the model could score alongside its AUC.
 
 ### 2026-12-22: full video evaluations and face detection coverage
 
@@ -142,7 +147,7 @@ As of 2026-12-22:
 In order:
 
 1. **Settle the evaluation setup** (decision 5). The audio question has a concrete case: average 4-second windows or score each utterance whole, which may explain MMS-300M's In-the-Wild gap ([Models](models.md#per-model)).
-2. **Generators they haven't seen.** Per-generator numbers on MLAAD Hindi's 2026 systems, once the team agrees the guard carve-out below, or on SEA-Spoof once its request is granted. The desk check is done ([Results](results.md#generator-level-contamination-check)).
+2. **Generators they haven't seen.** Per-generator numbers on MLAAD Hindi's 2026 systems, once the team agrees the guard carve-out below, and on SEA-Spoof by source model. The desk check is done ([Results](results.md#generator-level-contamination-check)).
 3. **Check the audio of MAVOS-DD's face-only fakes.** The audio models flag them far more often than real clips ([Results](results.md#faces-and-talking-heads-mavos-dd-hindi)). The shortcut probe now also reads an audio-visual set's audio track, with each fake method against the real clips. On MAVOS-DD Hindi it finds a sample-rate trace for HifiFace, Roop and LivePortrait but none for InSwapper ([Results](results.md#the-shortcut-probe)). What else in InSwapper's audio the models pick up is still open; comparing its audio with the source clips' would settle it.
 4. **Decide which cross-corpus audio numbers count** (E5). The shortcut probe separates every cross-corpus set by trivial features; the options are in [Results](results.md#the-shortcut-probe).
 5. **Fine-tuned baselines** (E6) on [identity-safe splits](evaluation.md#fine-tuning-splits). Waits on the team choosing the models and training data (Oshan); no training code exists yet.

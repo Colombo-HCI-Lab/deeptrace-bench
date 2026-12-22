@@ -300,7 +300,7 @@ const GRID_NAMES: Record<string, [string, string]> = {
   indeepfake_av: ["InDeepFake AV", ""],
   genvideo_val: ["GenVideo-Val", ""],
   counterfactual_t2v: ["Counterfactual", ""],
-  ffpp_test: ["FF++", "Faces · training set"],
+  ffpp_test: ["FF++", "Faces · c23 test"],
   celeb_df_v2_test: ["Celeb-DF v2", "English"],
   fakeavceleb: ["FakeAVCeleb", "English"],
   deephy: ["DeePhy", "Faces"],
