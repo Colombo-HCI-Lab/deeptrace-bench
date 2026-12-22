@@ -9,7 +9,7 @@ As of 2026-12-22:
 
 - **Models.** 37 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 10 audio, 21 video with released weights, 2 built for generated video and 4 audio-visual. AltFreezing and TALL wait on weights ([Models](models.md#status)).
 - **Data.** Every open South Asian set is built, plus HiDF, the reproduction sets, Celeb-DF v2, FakeAVCeleb and InDeepFake. The other request-only sets (DeePhy, DF-Platter, FF++ and others) wait on requests ([Access and requests](datasets.md#requests-to-send)).
-- **Runs.** The [Results](results.md) cover all ten speech detectors on the available South Asian speech sets and all 23 video detectors on FakeAVCeleb’s audio-visual subset. Full-set scoring continues on FakeAVCeleb, InDeepFake and GenVideo-Val.
+- **Runs.** The [Results](results.md) cover all ten speech detectors on the available South Asian speech sets and all 23 video detectors on FakeAVCeleb’s audio-visual subset. The same 18 video detectors have run on the full sets for FakeAVCeleb, InDeepFake and GenVideo-Val.
 - **Scores point the right way.** Every audio and video model has a settled [score direction](method.md#key-terms). The four audio-visual models still need a reproduction set ([Models](models.md#status)).
 - **Cross-corpus audio is in doubt.** A trivial classifier tells real from fake on every cross-corpus audio set, so which of those numbers count is the team's call ([Results](results.md#the-shortcut-probe)).
 - **Rules.** The evaluation setup is still proposed (decision 5, below), so every number can still move. Runs use the DESI lab's SPARK cluster and UNIL's Curnagl cluster ([Where to run](spark.md)).
@@ -18,9 +18,9 @@ As of 2026-12-22:
 
 ### 2026-12-22: full video evaluations and face detection coverage
 
-- On [InDeepFake](results.md#indian-face-swaps-and-cloned-voices-indeepfake), all 12 face detectors tested on the full set scored within 0.003 AUC of their quick-subset results.
-- All 23 video detectors have scored [FakeAVCeleb’s audio-visual subset](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb). On the full video set, the 12 face detectors tested so far missed a median of 31% of Wav2Lip-only edits and 3% of FaceSwap-only edits.
-- On [GenVideo-Val](results.md#reproductions), each of the 13 face detectors scored only 9,968 of 18,584 clips. LAA-Net ranked second behind SBI by AUC on those clips.
+- On [InDeepFake](results.md#indian-face-swaps-and-cloned-voices-indeepfake), 14 of 16 detectors that use face crops scored within 0.003 AUC of their quick-subset results. The largest change was 0.007 for UnivFD.
+- All 23 video detectors have scored [FakeAVCeleb’s audio-visual subset](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb). On the full video set, 15 of the 16 detectors that use face crops flagged more genuine South Asian videos as fake than the average for the other four groups.
+- On [GenVideo-Val](results.md#reproductions), each of the 16 detectors that use face crops could score only 9,968 of 18,584 clips. GenD (PE L/14) had the highest AUC among those detectors.
 
 ### 2026-12-21: the video models on FakeAVCeleb's audio-visual share
 

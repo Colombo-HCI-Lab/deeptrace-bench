@@ -371,9 +371,9 @@ Effort (Yan et al., ICML 2025) splits each weight matrix by SVD, freezes the pri
 | Paper | [Orthogonal Subspace Decomposition for Generalizable AI-Generated Image Detection](https://arxiv.org/abs/2411.15633), ICML 2025 · 166 citations |
 | Training | pretrained on OpenAI CLIP pretraining data; trained on FaceForensics++ (train split) |
 | Reported by the authors | Celeb-DF v2: AUC 0.956 (paper); DFDCP: AUC 0.909 (paper); DFDC: AUC 0.843 (paper) |
-| Our runs | `celeb_df_v2_test`: AUC 0.920, EER 16.2%; `counterfactual_t2v_quick`: AUC 0.270, EER 66.2%; `fakeavceleb_av_quick`: AUC 0.796, EER 28.5%; `fakeavceleb_video_quick`: AUC 0.921, EER 16.1%; `hidf_video`: AUC 0.919, EER 15.8%; `hidf_video_quick`: AUC 0.918, EER 15.7%; `indeepfake_video_quick`: AUC 0.998, EER 1.8%; `mavos_dd_de_video_quick`: AUC 0.587, EER 42.1%; `mavos_dd_hi_av`: AUC 0.585, EER 44.7%; `mavos_dd_hi_av_quick`: AUC 0.529, EER 49.2%; `mavos_dd_hi_video`: AUC 0.603, EER 42.7%; `mavos_dd_hi_video_quick`: AUC 0.537, EER 48.7% |
+| Our runs | `celeb_df_v2_test`: AUC 0.920, EER 16.2%; `counterfactual_t2v_quick`: AUC 0.270, EER 66.2%; `fakeavceleb`: AUC 0.926, EER 15.7%; `fakeavceleb_av_quick`: AUC 0.796, EER 28.5%; `fakeavceleb_video_quick`: AUC 0.921, EER 16.1%; `genvideo_val`: AUC 0.719, EER 34.6%; `hidf_video`: AUC 0.919, EER 15.8%; `hidf_video_quick`: AUC 0.918, EER 15.7%; `indeepfake`: AUC 0.998, EER 2.0%; `indeepfake_video_quick`: AUC 0.998, EER 1.8%; `mavos_dd_de_video_quick`: AUC 0.587, EER 42.1%; `mavos_dd_hi_av`: AUC 0.585, EER 44.7%; `mavos_dd_hi_av_quick`: AUC 0.529, EER 49.2%; `mavos_dd_hi_video`: AUC 0.603, EER 42.7%; `mavos_dd_hi_video_quick`: AUC 0.537, EER 48.7% |
 | Licence | none published (README badge says CC BY-NC 4.0; issue 3 asks for a licence file) |
-| Status here | adapter written, parity checked, scored on 12 evalsets |
+| Status here | adapter written, parity checked, scored on 15 evalsets |
 
 <a id="model-f3net"></a>
 
@@ -516,11 +516,11 @@ GenD's second released backbone (Yermakov et al., WACV 2026): identical training
 | Paper | [Deepfake Detection that Generalizes Across Benchmarks](https://arxiv.org/abs/2508.06248), WACV 2026 · 60 citations |
 | Training | pretrained on Perception Encoder pretraining data; trained on FaceForensics++ (train split) |
 | Reported by the authors | Celeb-DF v2: AUC 0.950 (paper); DFDC: AUC 0.822 (paper); 14 cross-dataset sets, mean: AUC 0.914 (paper) |
-| Our runs | `celeb_df_v2_test`: AUC 0.958, EER 10.7%; `counterfactual_t2v_quick`: AUC 0.590, EER 43.7%; `fakeavceleb_av_quick`: AUC 0.844, EER 23.8%; `fakeavceleb_video_quick`: AUC 0.968, EER 9.8%; `hidf_video`: AUC 0.940, EER 13.4%; `hidf_video_quick`: AUC 0.944, EER 12.7%; `indeepfake_video_quick`: AUC 0.998, EER 1.9%; `mavos_dd_de_video_quick`: AUC 0.712, EER 36.1%; `mavos_dd_hi_av`: AUC 0.722, EER 34.0%; `mavos_dd_hi_av_quick`: AUC 0.699, EER 37.1%; `mavos_dd_hi_video`: AUC 0.798, EER 28.7%; `mavos_dd_hi_video_quick`: AUC 0.764, EER 31.5% |
+| Our runs | `celeb_df_v2_test`: AUC 0.958, EER 10.7%; `counterfactual_t2v_quick`: AUC 0.590, EER 43.7%; `fakeavceleb`: AUC 0.968, EER 9.9%; `fakeavceleb_av_quick`: AUC 0.844, EER 23.8%; `fakeavceleb_video_quick`: AUC 0.968, EER 9.8%; `genvideo_val`: AUC 0.814, EER 25.3%; `hidf_video`: AUC 0.940, EER 13.4%; `hidf_video_quick`: AUC 0.944, EER 12.7%; `indeepfake`: AUC 0.996, EER 2.2%; `indeepfake_video_quick`: AUC 0.998, EER 1.9%; `mavos_dd_de_video_quick`: AUC 0.712, EER 36.1%; `mavos_dd_hi_av`: AUC 0.722, EER 34.0%; `mavos_dd_hi_av_quick`: AUC 0.699, EER 37.1%; `mavos_dd_hi_video`: AUC 0.798, EER 28.7%; `mavos_dd_hi_video_quick`: AUC 0.764, EER 31.5% |
 | Size | 316 M parameters |
 | Cost | 163.1 GFLOPs and 12.8 ms per frame on a 24 GB GPU (fp32) |
 | Licence | MIT |
-| Status here | adapter written, parity checked, scored on 12 evalsets |
+| Status here | adapter written, parity checked, scored on 15 evalsets |
 
 <a id="model-laa_net"></a>
 
@@ -538,9 +538,9 @@ LAA-Net (Nguyen et al., CVPR 2024) focuses on small blending artefacts and claim
 | Paper | [LAA-Net: Localized Artifact Attention Network for Quality-Agnostic and Generalizable Deepfake Detection](https://arxiv.org/abs/2401.13856), CVPR 2024 · 163 citations |
 | Training | pretrained on ImageNet-1k; trained on FaceForensics++ (train split) |
 | Reported by the authors | Celeb-DF v2: AUC 0.954 (paper) |
-| Our runs | `celeb_df_v2_test`: AUC 0.943, EER 12.6%; `counterfactual_t2v_quick`: AUC 0.771, EER 29.8%; `fakeavceleb_av_quick`: AUC 0.829, EER 24.4%; `fakeavceleb_video_quick`: AUC 0.970, EER 9.6%; `genvideo_val`: AUC 0.679, EER 37.7%; `hidf_video`: AUC 0.839, EER 23.7%; `hidf_video_quick`: AUC 0.835, EER 24.8%; `indeepfake_video_quick`: AUC 0.974, EER 8.7%; `mavos_dd_de_video_quick`: AUC 0.596, EER 43.5%; `mavos_dd_hi_av`: AUC 0.604, EER 41.7%; `mavos_dd_hi_av_quick`: AUC 0.578, EER 43.5%; `mavos_dd_hi_video`: AUC 0.633, EER 39.7%; `mavos_dd_hi_video_quick`: AUC 0.591, EER 43.0% |
+| Our runs | `celeb_df_v2_test`: AUC 0.943, EER 12.6%; `counterfactual_t2v_quick`: AUC 0.771, EER 29.8%; `fakeavceleb`: AUC 0.971, EER 9.0%; `fakeavceleb_av_quick`: AUC 0.829, EER 24.4%; `fakeavceleb_video_quick`: AUC 0.970, EER 9.6%; `genvideo_val`: AUC 0.679, EER 37.7%; `hidf_video`: AUC 0.839, EER 23.7%; `hidf_video_quick`: AUC 0.835, EER 24.8%; `indeepfake`: AUC 0.971, EER 9.1%; `indeepfake_video_quick`: AUC 0.974, EER 8.7%; `mavos_dd_de_video_quick`: AUC 0.596, EER 43.5%; `mavos_dd_hi_av`: AUC 0.604, EER 41.7%; `mavos_dd_hi_av_quick`: AUC 0.578, EER 43.5%; `mavos_dd_hi_video`: AUC 0.633, EER 39.7%; `mavos_dd_hi_video_quick`: AUC 0.591, EER 43.0% |
 | Licence | SnT academic licence (research use only) |
-| Status here | adapter written, parity checked, scored on 13 evalsets |
+| Status here | adapter written, parity checked, scored on 15 evalsets |
 
 <a id="model-lipforensics"></a>
 
@@ -726,9 +726,9 @@ UnivFD (Ojha, Li and Lee, CVPR 2023) shows a linear probe on CLIP features gener
 | Input | 224 px face-box crops, 32 frames per video |
 | Paper | [Towards Universal Fake Image Detectors that Generalize Across Generative Models](https://arxiv.org/abs/2302.10174), CVPR 2023 · 917 citations |
 | Training | pretrained on OpenAI CLIP pretraining data; trained on ProGAN images from ForenSynths |
-| Our runs | `celeb_df_v2_test`: AUC 0.683, EER 37.6%; `counterfactual_t2v_quick`: AUC 0.286, EER 64.6%; `fakeavceleb_av_quick`: AUC 0.639, EER 40.7%; `fakeavceleb_video_quick`: AUC 0.717, EER 34.0%; `hidf_video`: AUC 0.685, EER 36.8%; `hidf_video_quick`: AUC 0.686, EER 36.5%; `indeepfake_video_quick`: AUC 0.957, EER 11.0%; `mavos_dd_de_video_quick`: AUC 0.547, EER 46.8%; `mavos_dd_hi_av`: AUC 0.673, EER 39.2%; `mavos_dd_hi_av_quick`: AUC 0.692, EER 37.1%; `mavos_dd_hi_video`: AUC 0.710, EER 36.0%; `mavos_dd_hi_video_quick`: AUC 0.703, EER 36.2% |
+| Our runs | `celeb_df_v2_test`: AUC 0.683, EER 37.6%; `counterfactual_t2v_quick`: AUC 0.286, EER 64.6%; `fakeavceleb`: AUC 0.717, EER 34.1%; `fakeavceleb_av_quick`: AUC 0.639, EER 40.7%; `fakeavceleb_video_quick`: AUC 0.717, EER 34.0%; `genvideo_val`: AUC 0.536, EER 47.4%; `hidf_video`: AUC 0.685, EER 36.8%; `hidf_video_quick`: AUC 0.686, EER 36.5%; `indeepfake`: AUC 0.950, EER 12.0%; `indeepfake_video_quick`: AUC 0.957, EER 11.0%; `mavos_dd_de_video_quick`: AUC 0.547, EER 46.8%; `mavos_dd_hi_av`: AUC 0.673, EER 39.2%; `mavos_dd_hi_av_quick`: AUC 0.692, EER 37.1%; `mavos_dd_hi_video`: AUC 0.710, EER 36.0%; `mavos_dd_hi_video_quick`: AUC 0.703, EER 36.2% |
 | Licence | MIT |
-| Status here | adapter written, parity checked, scored on 12 evalsets |
+| Status here | adapter written, parity checked, scored on 15 evalsets |
 
 <a id="model-xception"></a>
 

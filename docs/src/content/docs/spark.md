@@ -9,7 +9,7 @@ The scripts are the same everywhere; only storage and job submission differ.
 | --- | --- | --- |
 | The DESI lab's SPARK cluster | works for any pair; its scores reproduce published numbers | [SPARK](#spark), with [your first experiment](#your-first-experiment-step-by-step) step by step |
 | Any Linux machine with an NVIDIA GPU and CUDA 12 drivers | works | [below](#any-linux-gpu-machine) |
-| UNIL's Curnagl cluster | set up, never run: the team has no compute project yet | [Curnagl](#curnagl) |
+| UNIL's Curnagl cluster | scored 58 detector and dataset pairs on A100 GPUs | [Curnagl](#curnagl) |
 | An Apple Silicon laptop | tests and the smoke test only | [Getting started](getting_started.md) |
 | ARM Linux (SPARK's GB10 workers, Curnagl's GH200) | not supported: `uv.lock` has no ARM Linux wheels | |
 
