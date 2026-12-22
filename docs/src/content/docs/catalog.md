@@ -726,9 +726,9 @@ UnivFD (Ojha, Li and Lee, CVPR 2023) shows a linear probe on CLIP features gener
 | Input | 224 px face-box crops, 32 frames per video |
 | Paper | [Towards Universal Fake Image Detectors that Generalize Across Generative Models](https://arxiv.org/abs/2302.10174), CVPR 2023 · 917 citations |
 | Training | pretrained on OpenAI CLIP pretraining data; trained on ProGAN images from ForenSynths |
-| Our runs | `celeb_df_v2_test`: AUC 0.683, EER 37.6%; `counterfactual_t2v_quick`: AUC 0.286, EER 64.6%; `fakeavceleb`: AUC 0.717, EER 34.1%; `fakeavceleb_av_quick`: AUC 0.639, EER 40.7%; `fakeavceleb_video_quick`: AUC 0.717, EER 34.0%; `genvideo_val`: AUC 0.536, EER 47.4%; `hidf_video`: AUC 0.685, EER 36.8%; `hidf_video_quick`: AUC 0.686, EER 36.5%; `indeepfake`: AUC 0.950, EER 12.0%; `indeepfake_video_quick`: AUC 0.957, EER 11.0%; `mavos_dd_de_video_quick`: AUC 0.547, EER 46.8%; `mavos_dd_hi_av`: AUC 0.673, EER 39.2%; `mavos_dd_hi_av_quick`: AUC 0.692, EER 37.1%; `mavos_dd_hi_video`: AUC 0.710, EER 36.0%; `mavos_dd_hi_video_quick`: AUC 0.703, EER 36.2% |
+| Our runs | `celeb_df_v2_test`: AUC 0.683, EER 37.6%; `counterfactual_t2v_quick`: AUC 0.286, EER 64.6%; `fakeavceleb`: AUC 0.717, EER 34.1%; `fakeavceleb_av_quick`: AUC 0.639, EER 40.7%; `fakeavceleb_video_quick`: AUC 0.717, EER 34.0%; `ffpp_test`: AUC 0.744, EER 32.4%; `genvideo_val`: AUC 0.536, EER 47.4%; `hidf_video`: AUC 0.685, EER 36.8%; `hidf_video_quick`: AUC 0.686, EER 36.5%; `indeepfake`: AUC 0.950, EER 12.0%; `indeepfake_video_quick`: AUC 0.957, EER 11.0%; `mavos_dd_de_video_quick`: AUC 0.547, EER 46.8%; `mavos_dd_hi_av`: AUC 0.673, EER 39.2%; `mavos_dd_hi_av_quick`: AUC 0.692, EER 37.1%; `mavos_dd_hi_video`: AUC 0.710, EER 36.0%; `mavos_dd_hi_video_quick`: AUC 0.703, EER 36.2% |
 | Licence | MIT |
-| Status here | adapter written, parity checked, scored on 15 evalsets |
+| Status here | adapter written, parity checked, scored on 16 evalsets |
 
 <a id="model-xception"></a>
 
