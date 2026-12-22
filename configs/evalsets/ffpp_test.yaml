@@ -6,5 +6,5 @@ components:
   - dataset: ffpp
     filter: {split: test}
 group_by: [method]
-status: pending_access
-notes: Reproduce each video model's published FF++ (c23) numbers here first, in native preprocessing mode, before any comparison run.
+status: ready
+notes: Official c23 test pairs in both directions. Compare 140 originals with 700 fakes across five methods including FaceShifter. This pooled video score differs from four-method or frame-level protocols.

@@ -5559,7 +5559,7 @@
    "modality": "video",
    "role": "reproduction",
    "pairing": "same_corpus",
-   "status": "pending_access",
+   "status": "ready",
    "size": null
   },
   {
@@ -5774,7 +5774,7 @@
    "modality": "audio",
    "role": "south_asian",
    "pairing": "same_corpus",
-   "status": "pending_access",
+   "status": "ready",
    "size": null
   },
   {
@@ -5782,7 +5782,7 @@
    "modality": "audio",
    "role": "south_asian",
    "pairing": "same_corpus",
-   "status": "pending_access",
+   "status": "ready",
    "size": null
   },
   {
