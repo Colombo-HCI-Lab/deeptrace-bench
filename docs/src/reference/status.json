@@ -14186,6 +14186,46 @@
   },
   {
    "model": "df_arena_500m",
+   "evalset": "sea_spoof_hi",
+   "run_id": "df_arena_500m__sea_spoof_hi__05b570e8",
+   "pairing": "same_corpus",
+   "n": 71171,
+   "n_real": 21248,
+   "n_fake": 49923,
+   "n_failed": 33,
+   "auc": 0.8828080083848252,
+   "auc_lo": 0.8804205081128262,
+   "auc_hi": 0.8851194061764286,
+   "eer": 0.20722345820054922,
+   "eer_lo": 0.20409443965341795,
+   "eer_hi": 0.2102313951856974,
+   "acc": 0.7927689842278388,
+   "bal_acc": 0.7927638886921471,
+   "ap": 0.9481426736532168,
+   "tpr_at_fpr01": 0.4104182951516245,
+   "tpr_at_fpr05": 0.5838694806886737,
+   "verdict": "source_overlap",
+   "reasons": [
+    "df_arena_500m pretrain data commonvoice shares ['commonvoice'] with sea_spoof"
+   ],
+   "flags": [
+    "source overlap"
+   ],
+   "wall_s": 3767.5,
+   "windows": 131821,
+   "compute": {
+    "items_per_s": 18.96,
+    "windows_per_s": 36.76,
+    "realtime_factor": 141.78,
+    "cuda_max_allocated_gb": 1.836,
+    "gpu_util_mean": 94.2,
+    "energy_wh": 247.067,
+    "energy_wh_per_1k_items": 3.471,
+    "gpu": "NVIDIA A100-PCIE-40GB"
+   }
+  },
+  {
+   "model": "df_arena_500m",
    "evalset": "sea_spoof_ta",
    "run_id": "df_arena_500m__sea_spoof_ta__f364ad28",
    "pairing": "same_corpus",
@@ -27592,6 +27632,46 @@
     "energy_wh": 67.051,
     "energy_wh_per_1k_items": 5.343,
     "gpu": "NVIDIA GeForce RTX 3090"
+   }
+  },
+  {
+   "model": "xlsr_sls",
+   "evalset": "sea_spoof_ta",
+   "run_id": "xlsr_sls__sea_spoof_ta__a12231bd",
+   "pairing": "same_corpus",
+   "n": 49640,
+   "n_real": 13434,
+   "n_fake": 36206,
+   "n_failed": 25,
+   "auc": 0.8599532204913349,
+   "auc_lo": 0.8564226503520213,
+   "auc_hi": 0.8633394853667281,
+   "eer": 0.20740167491224681,
+   "eer_lo": 0.20366186043005283,
+   "eer_hi": 0.21171489920882583,
+   "acc": 0.7925425778494407,
+   "bal_acc": 0.7924953810938244,
+   "ap": 0.943118190793608,
+   "tpr_at_fpr01": 0.2749233022857301,
+   "tpr_at_fpr05": 0.5047676957519139,
+   "verdict": "source_overlap",
+   "reasons": [
+    "xlsr_sls pretrain data commonvoice shares ['commonvoice'] with sea_spoof"
+   ],
+   "flags": [
+    "source overlap"
+   ],
+   "wall_s": 3349.5,
+   "windows": 104800,
+   "compute": {
+    "items_per_s": 14.858,
+    "windows_per_s": 32.62,
+    "realtime_factor": 126.65,
+    "cuda_max_allocated_gb": 2.655,
+    "gpu_util_mean": 94.8,
+    "energy_wh": 223.424,
+    "energy_wh_per_1k_items": 4.501,
+    "gpu": "NVIDIA A100-PCIE-40GB"
    }
   },
   {
