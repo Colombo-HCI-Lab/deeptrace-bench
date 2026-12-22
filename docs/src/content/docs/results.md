@@ -141,7 +141,8 @@ All of GenVideo-Val (10,000 MSR-VTT reals, 8,584 fakes from ten text-to-video ge
 
 - **DeMamba reproduces.** The GenVideo-100K checkpoint matches its card (AP 0.965 against 0.963), so both score directions are settled.
 - **D3 lands four points under its paper**, though its adapter matches upstream to 6e-6. The paper averages per-generator AUCs over at most 1,000 reals and extracts JPEG frames from a random start; this run pools all 10,000 reals and reads frames from 0 s. Which difference makes the gap isn't tested.
-- **Face detectors cover only 54% of the set.** For each of the 12 face detectors tested so far, preprocessing found no usable face in 3,423 of 10,000 real clips (34.2%) and 5,193 of 8,584 generated clips (60.5%). AUC and EER cover just the 9,968 clips with scores. The different coverage by class limits comparisons with the whole-frame results above.
+- **Face detectors cover only 54% of the set.** For each of the 13 face detectors tested so far, preprocessing found no usable face in 3,423 of 10,000 real clips (34.2%) and 5,193 of 8,584 generated clips (60.5%). AUC and EER cover just the 9,968 clips with scores. The different coverage by class limits comparisons with the whole-frame results above.
+- **LAA-Net’s miss rate varies by generator.** At its overall equal-error threshold, LAA-Net missed 156 of 257 scored Show_1 clips (61%) and 83 of 304 scored MoonValley clips (27%). Face detection excluded 443 and 322 clips respectively from the original 700 per generator.
 - **GenConViT passes the score direction check.** Its AUC on clips with usable faces is just above chance (0.523, 95% interval 0.509 to 0.536). This establishes which way its scores point. Training overlap still prevents a reproduction on Celeb-DF v2.
 
 ## Audio: South Asian speech

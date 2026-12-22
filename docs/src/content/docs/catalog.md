@@ -538,9 +538,9 @@ LAA-Net (Nguyen et al., CVPR 2024) focuses on small blending artefacts and claim
 | Paper | [LAA-Net: Localized Artifact Attention Network for Quality-Agnostic and Generalizable Deepfake Detection](https://arxiv.org/abs/2401.13856), CVPR 2024 · 163 citations |
 | Training | pretrained on ImageNet-1k; trained on FaceForensics++ (train split) |
 | Reported by the authors | Celeb-DF v2: AUC 0.954 (paper) |
-| Our runs | `celeb_df_v2_test`: AUC 0.943, EER 12.6%; `counterfactual_t2v_quick`: AUC 0.771, EER 29.8%; `fakeavceleb_av_quick`: AUC 0.829, EER 24.4%; `fakeavceleb_video_quick`: AUC 0.970, EER 9.6%; `hidf_video`: AUC 0.839, EER 23.7%; `hidf_video_quick`: AUC 0.835, EER 24.8%; `indeepfake_video_quick`: AUC 0.974, EER 8.7%; `mavos_dd_de_video_quick`: AUC 0.596, EER 43.5%; `mavos_dd_hi_av`: AUC 0.604, EER 41.7%; `mavos_dd_hi_av_quick`: AUC 0.578, EER 43.5%; `mavos_dd_hi_video`: AUC 0.633, EER 39.7%; `mavos_dd_hi_video_quick`: AUC 0.591, EER 43.0% |
+| Our runs | `celeb_df_v2_test`: AUC 0.943, EER 12.6%; `counterfactual_t2v_quick`: AUC 0.771, EER 29.8%; `fakeavceleb_av_quick`: AUC 0.829, EER 24.4%; `fakeavceleb_video_quick`: AUC 0.970, EER 9.6%; `genvideo_val`: AUC 0.679, EER 37.7%; `hidf_video`: AUC 0.839, EER 23.7%; `hidf_video_quick`: AUC 0.835, EER 24.8%; `indeepfake_video_quick`: AUC 0.974, EER 8.7%; `mavos_dd_de_video_quick`: AUC 0.596, EER 43.5%; `mavos_dd_hi_av`: AUC 0.604, EER 41.7%; `mavos_dd_hi_av_quick`: AUC 0.578, EER 43.5%; `mavos_dd_hi_video`: AUC 0.633, EER 39.7%; `mavos_dd_hi_video_quick`: AUC 0.591, EER 43.0% |
 | Licence | SnT academic licence (research use only) |
-| Status here | adapter written, parity checked, scored on 12 evalsets |
+| Status here | adapter written, parity checked, scored on 13 evalsets |
 
 <a id="model-lipforensics"></a>
 

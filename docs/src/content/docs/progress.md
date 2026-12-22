@@ -20,7 +20,7 @@ As of 2026-12-22:
 
 - On [InDeepFake](results.md#indian-face-swaps-and-cloned-voices-indeepfake), all 12 face detectors tested on the full set scored within 0.003 AUC of their quick-subset results.
 - All 23 video detectors have scored [FakeAVCeleb’s audio-visual subset](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb). On the full video set, the 12 face detectors tested so far missed a median of 31% of Wav2Lip-only edits and 3% of FaceSwap-only edits.
-- On [GenVideo-Val](results.md#reproductions), the face detectors could score only 9,968 of 18,584 clips. Face detection failed more often on generated clips than on real ones.
+- On [GenVideo-Val](results.md#reproductions), each of the 13 face detectors scored only 9,968 of 18,584 clips. LAA-Net ranked second behind SBI by AUC on those clips.
 
 ### 2026-12-21: the video models on FakeAVCeleb's audio-visual share
 

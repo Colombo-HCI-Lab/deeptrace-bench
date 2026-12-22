@@ -1,0 +1,25 @@
+{
+  "run_id": "laa_net__genvideo_val__9c49f4b9",
+  "model_id": "laa_net",
+  "evalset_id": "genvideo_val",
+  "upstream_commit": "a33446ab94b3bc0d176a879d43e0700adc52c817",
+  "weights_sha256": {
+    "laa_net_sbi.pth": "fde726610e778045f65c3fbe839bc463c4d3a9970f72ca109d5911917305c991",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "4670130b50a2849f27b97c27408bc0da796ff37a47b5c0149323148371ce3240",
+    "model": "ee7be82c2e2161b72ca55d8d3488243ab52d4bfa403f7cf29199abffc4972ed7"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-22T05:13:39+00:00",
+  "last_started_utc": "2026-12-22T05:13:39+00:00",
+  "repo_commits": [
+    "3182aaa58ef33581abfe53ed644bf58b6a46818a"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}
