@@ -1,0 +1,88 @@
+{
+  "run_id": "sbi__genvideo_val__a0e48248",
+  "model": "sbi",
+  "evalset": "genvideo_val",
+  "role": "reproduction",
+  "namespace": null,
+  "pairing": "same_corpus",
+  "verdict": "clean",
+  "verdict_reasons": [],
+  "score_direction_ok": true,
+  "eval_config_status": "proposed",
+  "parity_passed": true,
+  "overall": {
+    "n": 18584,
+    "n_real": 10000,
+    "n_fake": 8584,
+    "n_failed": 8616,
+    "auc": 0.7844512078789713,
+    "eer": 0.2828074314361545,
+    "threshold": 0.31840871029999107,
+    "auc_lo": 0.7742467898483797,
+    "auc_hi": 0.7958511049851706,
+    "eer_lo": 0.2713049465472804,
+    "eer_hi": 0.29314277025999697,
+    "fpr": 0.28295575490345143,
+    "fnr": 0.2828074314361545,
+    "acc": 0.7170947030497592,
+    "bal_acc": 0.717118406830197,
+    "ap": 0.7620184771913313,
+    "tpr_at_fpr01": 0.4034208198171631,
+    "tpr_at_fpr05": 0.517841344736066
+  },
+  "unscored_items": 0,
+  "failures": {
+    "no_face": 8616
+  },
+  "compute": {
+    "measured": true,
+    "sessions": 1,
+    "sessions_completed": 1,
+    "wall_s": 1855.1,
+    "phases_s": {
+      "build_loader": 0.037,
+      "load_model": 1.691,
+      "score": 1853.393
+    },
+    "items_timed": 18584,
+    "items_per_s": 10.027,
+    "load_ms": {
+      "mean": 50.52,
+      "p50": 20.12,
+      "p95": 156.53
+    },
+    "infer_ms": {
+      "mean": 91.11,
+      "p50": 94.18,
+      "p95": 111.27
+    },
+    "windows": 237406,
+    "window_unit": "face frame",
+    "windows_per_s": 261.42,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": 1.163,
+    "cuda_max_reserved_gb": 3.15,
+    "gpu_mem_used_max_gb": 4.235,
+    "peak_rss_gb": 3.431,
+    "gpu_util_mean": 44.3,
+    "power_mean_w": 135.7,
+    "temp_max_c": 60.0,
+    "energy_wh": 71.036,
+    "energy_wh_per_1k_items": 3.822,
+    "env": {
+      "device": "cuda",
+      "python": "3.12.12",
+      "torch": "2.8.0+cu128",
+      "cuda_runtime": "12.8",
+      "cudnn": 91002,
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7402 24-Core Processor",
+      "cpu_count": 48,
+      "ram_gb": 540.5,
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "gpu_memory_gb": 42.4,
+      "driver": "580.196.11",
+      "compute_capability": "8.0"
+    }
+  }
+}

@@ -14,7 +14,7 @@ All 37 detectors with an adapter (10 audio, 21 face video, DeMamba and D3 for ge
 | Xception, EfficientNet-B4, SBI, GenD (CLIP L/14) | video | ready, wave 1 | settled |
 | GenD (PE L/14), UCF, F3Net, SPSL, RECCE, SRM, CORE, FFD, Effort, UnivFD, LAA-Net, DFDC winner (7 x B7), FTCN, FakeSTormer, RealForensics, LipForensics | video | workable | settled |
 | DeMamba (GenVideo-100K checkpoint), D3 | video | workable | settled (GenVideo-Val) |
-| GenConViT (ED) | video | workable | can't be settled: trained on every reproduction set |
+| GenConViT (ED) | video | workable | settled on the scorable part of GenVideo-Val |
 | AltFreezing, TALL | video | blocked, no adapter | |
 | HAVIC, AVH-Align, LipFD, AVAD | audio-video | workable | not yet |
 | AASIST, AASIST-L | audio | ready, wave 1 | settled |
@@ -25,7 +25,7 @@ A score direction is settled once the model scores above chance on a reproductio
 
 - **Video models:** Celeb-DF v2's official test list, where the 20 video models scored there reach AUC 0.68 to 0.98 ([Results](results.md#reproductions)).
 - **DeMamba and D3**, which read whole frames of generated video: GenVideo-Val (0.969 and 0.937).
-- **GenConViT** trained on Celeb-DF v2, FF++ and DFDC, so the contamination guard refuses it on all of them.
+- **GenConViT** trained on Celeb-DF v2, FF++ and DFDC, so the contamination guard refuses it on all of them. On the 9,968 GenVideo-Val clips with usable faces, its AUC is 0.523 (95% interval 0.509 to 0.536). This clears the score direction check but says little about detection accuracy.
 - **The four audio-visual models** wait on an audio-visual reproduction set. FakeAVCeleb is on request ([Datasets](datasets.md#requests-to-send)), and HAVIC, trained on part of it, is refused there.
 
 Both blocked models wait on weights. AltFreezing's are only on RecDrive and Baidu (password `altf`), and issues #7 and #8 report the file gone, with no reply or other mirror; someone with a working session has to fetch them. TALL has released none.
