@@ -310,9 +310,9 @@ DeMamba (Chen et al., 2024) introduced GenVideo and reads spatio-temporal incons
 | Paper | [DeMamba: AI-Generated Video Detection on Million-Scale GenVideo Benchmark](https://arxiv.org/abs/2405.19707), arXiv 2024 · 125 citations |
 | Training | pretrained on OpenAI CLIP pretraining data; pretrained on Kinetics-400; trained on GenVideo-100K |
 | Reported by the authors | GenVideo-Val (all): AUC 0.967 (model card) |
-| Our runs | `celeb_df_v2_test`: AUC 0.510, EER 51.7%; `counterfactual_t2v_quick`: AUC 0.950, EER 12.3%; `fakeavceleb`: AUC 0.656, EER 38.4%; `fakeavceleb_av_quick`: AUC 0.586, EER 43.0%; `fakeavceleb_video_quick`: AUC 0.648, EER 39.1%; `genvideo_val`: AUC 0.969, EER 8.7%; `hidf_video`: AUC 0.486, EER 50.5%; `hidf_video_quick`: AUC 0.490, EER 50.7%; `indeepfake`: AUC 0.372, EER 59.5%; `indeepfake_video_quick`: AUC 0.367, EER 59.4%; `mavos_dd_de_video_quick`: AUC 0.696, EER 36.9%; `mavos_dd_hi_av`: AUC 0.646, EER 39.6%; `mavos_dd_hi_av_quick`: AUC 0.701, EER 35.2%; `mavos_dd_hi_video`: AUC 0.689, EER 36.1%; `mavos_dd_hi_video_quick`: AUC 0.734, EER 32.8% |
+| Our runs | `celeb_df_v2_test`: AUC 0.510, EER 51.7%; `counterfactual_t2v_quick`: AUC 0.950, EER 12.3%; `fakeavceleb`: AUC 0.656, EER 38.4%; `fakeavceleb_av_quick`: AUC 0.586, EER 43.0%; `fakeavceleb_video_quick`: AUC 0.648, EER 39.1%; `ffpp_test`: AUC 0.507, EER 50.9%; `genvideo_val`: AUC 0.969, EER 8.7%; `hidf_video`: AUC 0.486, EER 50.5%; `hidf_video_quick`: AUC 0.490, EER 50.7%; `indeepfake`: AUC 0.372, EER 59.5%; `indeepfake_video_quick`: AUC 0.367, EER 59.4%; `mavos_dd_de_video_quick`: AUC 0.696, EER 36.9%; `mavos_dd_hi_av`: AUC 0.646, EER 39.6%; `mavos_dd_hi_av_quick`: AUC 0.701, EER 35.2%; `mavos_dd_hi_video`: AUC 0.689, EER 36.1%; `mavos_dd_hi_video_quick`: AUC 0.734, EER 32.8% |
 | Licence | Apache-2.0 (checkpoint and evaluator); DeMamba's code is the authors' |
-| Status here | adapter written, parity checked, scored on 15 evalsets |
+| Status here | adapter written, parity checked, scored on 16 evalsets |
 
 <a id="model-dfdc_b7"></a>
 
