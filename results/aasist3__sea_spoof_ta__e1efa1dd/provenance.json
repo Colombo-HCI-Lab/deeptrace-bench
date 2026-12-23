@@ -1,0 +1,26 @@
+{
+  "run_id": "aasist3__sea_spoof_ta__e1efa1dd",
+  "model_id": "aasist3",
+  "evalset_id": "sea_spoof_ta",
+  "upstream_commit": "33c39c24525c871225ad3abe3c8ec3b0e1ce86de",
+  "weights_sha256": {
+    "aasist3.safetensors": "a06d43d8d4a7e11b62fb4fa833f13a598fee23be7c368c416df4bec2e44e664f",
+    "aasist3_config.json": "0bd97c713c1d4b1f2a9be60cc0eb7183f49789f8af95fa8319b3113e6392ba81",
+    "xlsr-53-config/config.json": "48576e4a1b0f02c7770f57e236747169459db9a8b9a529bbd7a58bbbf52c45b5"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "6beb8ec7cf76c6122108267689329221661a086d9948807808f23a873a7f78fa",
+    "model": "c0b6548317655a160731d3ad5388578772fa0538393a25e7acb866e552b7faaf"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-22T22:15:20+00:00",
+  "last_started_utc": "2026-12-22T22:15:20+00:00",
+  "repo_commits": [
+    "70ff23a7dc220c24810395ad8784f1f37b8b18d9"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}
