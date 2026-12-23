@@ -494,11 +494,11 @@ GenD (Yermakov et al., WACV 2026) tunes only CLIP's LayerNorm parameters (about 
 | Paper | [Deepfake Detection that Generalizes Across Benchmarks](https://arxiv.org/abs/2508.06248), WACV 2026 · 60 citations |
 | Training | pretrained on OpenAI CLIP pretraining data; trained on FaceForensics++ (train split) |
 | Reported by the authors | Celeb-DF v2: AUC 0.946 (paper); DFDC: AUC 0.864 (paper); 14 cross-dataset sets, mean: AUC 0.912 (paper) |
-| Our runs | `celeb_df_v2_test`: AUC 0.955, EER 11.8%; `counterfactual_t2v_quick`: AUC 0.550, EER 46.2%; `fakeavceleb_av_quick`: AUC 0.832, EER 24.9%; `fakeavceleb_video_quick`: AUC 0.960, EER 10.8%; `hidf_video`: AUC 0.952, EER 11.5%; `hidf_video_quick`: AUC 0.948, EER 11.1%; `indeepfake`: AUC 0.998, EER 1.7%; `indeepfake_video_quick`: AUC 0.999, EER 1.6%; `mavos_dd_de_video_quick`: AUC 0.610, EER 43.4%; `mavos_dd_hi_av`: AUC 0.686, EER 37.9%; `mavos_dd_hi_av_quick`: AUC 0.656, EER 39.2%; `mavos_dd_hi_video`: AUC 0.741, EER 33.4%; `mavos_dd_hi_video_quick`: AUC 0.702, EER 36.5% |
+| Our runs | `celeb_df_v2_test`: AUC 0.955, EER 11.8%; `counterfactual_t2v_quick`: AUC 0.550, EER 46.2%; `fakeavceleb_av_quick`: AUC 0.832, EER 24.9%; `fakeavceleb_video_quick`: AUC 0.960, EER 10.8%; `genvideo_val`: AUC 0.655, EER 38.9%; `hidf_video`: AUC 0.952, EER 11.5%; `hidf_video_quick`: AUC 0.948, EER 11.1%; `indeepfake`: AUC 0.998, EER 1.7%; `indeepfake_video_quick`: AUC 0.999, EER 1.6%; `mavos_dd_de_video_quick`: AUC 0.610, EER 43.4%; `mavos_dd_hi_av`: AUC 0.686, EER 37.9%; `mavos_dd_hi_av_quick`: AUC 0.656, EER 39.2%; `mavos_dd_hi_video`: AUC 0.741, EER 33.4%; `mavos_dd_hi_video_quick`: AUC 0.702, EER 36.5% |
 | Size | 304 M parameters |
 | Cost | 162.0 GFLOPs and 12.8 ms per frame on a 24 GB GPU (fp32) |
 | Licence | MIT |
-| Status here | adapter written, parity checked, scored on 13 evalsets |
+| Status here | adapter written, parity checked, scored on 14 evalsets |
 
 <a id="model-gend_pe_l"></a>
 
