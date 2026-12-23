@@ -329,9 +329,9 @@ Selim Seferbekov's winning DFDC entry averaged seven EfficientNet-B7 classifiers
 | Input | 380 px face-box crops, 32 frames per video |
 | Paper | no paper |
 | Training | pretrained on ImageNet-1k; trained on DFDC |
-| Our runs | `celeb_df_v2_test`: AUC 0.977, EER 6.7%; `counterfactual_t2v_quick`: AUC 0.208, EER 70.8%; `fakeavceleb_av_quick`: AUC 0.784, EER 29.3%; `fakeavceleb_video_quick`: AUC 0.894, EER 18.5%; `ffpp_test`: AUC 0.789, EER 29.3%; `hidf_video`: AUC 0.859, EER 21.8%; `hidf_video_quick`: AUC 0.850, EER 22.4%; `indeepfake`: AUC 0.997, EER 2.9%; `indeepfake_video_quick`: AUC 0.997, EER 2.8%; `mavos_dd_de_video_quick`: AUC 0.324, EER 64.2%; `mavos_dd_hi_av`: AUC 0.420, EER 56.3%; `mavos_dd_hi_av_quick`: AUC 0.392, EER 58.3%; `mavos_dd_hi_video`: AUC 0.390, EER 59.2%; `mavos_dd_hi_video_quick`: AUC 0.373, EER 60.1% |
+| Our runs | `celeb_df_v2_test`: AUC 0.977, EER 6.7%; `counterfactual_t2v_quick`: AUC 0.208, EER 70.8%; `fakeavceleb_av_quick`: AUC 0.784, EER 29.3%; `fakeavceleb_video_quick`: AUC 0.894, EER 18.5%; `ffpp_test`: AUC 0.789, EER 29.3%; `genvideo_val`: AUC 0.428, EER 55.0%; `hidf_video`: AUC 0.859, EER 21.8%; `hidf_video_quick`: AUC 0.850, EER 22.4%; `indeepfake`: AUC 0.997, EER 2.9%; `indeepfake_video_quick`: AUC 0.997, EER 2.8%; `mavos_dd_de_video_quick`: AUC 0.324, EER 64.2%; `mavos_dd_hi_av`: AUC 0.420, EER 56.3%; `mavos_dd_hi_av_quick`: AUC 0.392, EER 58.3%; `mavos_dd_hi_video`: AUC 0.390, EER 59.2%; `mavos_dd_hi_video_quick`: AUC 0.373, EER 60.1% |
 | Licence | MIT |
-| Status here | adapter written, parity checked, scored on 14 evalsets |
+| Status here | adapter written, parity checked, scored on 15 evalsets |
 
 <a id="model-efficientnet_b4"></a>
 
