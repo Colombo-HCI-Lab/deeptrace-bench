@@ -226,11 +226,11 @@ XLSR-Mamba (Xiao and Das, IEEE SPL 2024) replaces the attention back end with fo
 | Paper | [XLSR-Mamba: A Dual-Column Bidirectional State Space Model for Spoofing Attack Detection](https://arxiv.org/abs/2411.10027), IEEE SPL 2024 · 90 citations |
 | Training | pretrained on Mozilla Common Voice; pretrained on IARPA BABEL; pretrained on Multilingual LibriSpeech; pretrained on VoxPopuli; pretrained on VoxLingua107; trained on ASVspoof 2019 Logical Access (train split) |
 | Reported by the authors | ASVspoof 2021 LA eval: EER 0.93% (paper); ASVspoof 2021 DF eval: EER 1.88% (paper); In-the-Wild: EER 6.71% (paper) |
-| Our runs | `asvspoof2019_la_eval`: AUC 1.000, EER 0.8%; `bangla_voices`: AUC 0.184, EER 78.3%; `banglafake`: AUC 0.574, EER 46.9%; `bd_grf6`: AUC 0.526, EER 49.0%; `fakeavceleb_audio_quick`: AUC 0.976, EER 3.7%; `in_the_wild`: AUC 0.981, EER 6.3%; `indeepfake_audio`: AUC 0.697, EER 36.4%; `indicsynth_bn`: AUC 0.654, EER 42.8%; `indicsynth_hi`: AUC 0.799, EER 28.0%; `indicsynth_ur`: AUC 0.790, EER 29.8%; `indictts_challenge`: AUC 0.661, EER 42.9%; `mavos_dd_hi_audio`: AUC 0.976, EER 6.3%; `mavos_dd_hi_av`: AUC 0.634, EER 41.8%; `mavos_dd_hi_av_quick`: AUC 0.601, EER 44.3%; `mlaad_bn`: AUC 0.521, EER 47.8%; `mlaad_hi`: AUC 0.812, EER 28.0%; `mlaad_si`: AUC 0.944, EER 11.7%; `speechfake_bn`: AUC 0.809, EER 26.2%; `speechfake_hi`: AUC 0.323, EER 68.7%; `speechfake_ml`: AUC 0.320, EER 64.3%; `speechfake_mr`: AUC 0.619, EER 38.3%; `speechfake_ta`: AUC 0.967, EER 7.2%; `urdu_csalt`: AUC 0.691, EER 40.7% |
+| Our runs | `asvspoof2019_la_eval`: AUC 1.000, EER 0.8%; `bangla_voices`: AUC 0.184, EER 78.3%; `banglafake`: AUC 0.574, EER 46.9%; `bd_grf6`: AUC 0.526, EER 49.0%; `fakeavceleb_audio_quick`: AUC 0.976, EER 3.7%; `in_the_wild`: AUC 0.981, EER 6.3%; `indeepfake_audio`: AUC 0.697, EER 36.4%; `indicsynth_bn`: AUC 0.654, EER 42.8%; `indicsynth_hi`: AUC 0.799, EER 28.0%; `indicsynth_ur`: AUC 0.790, EER 29.8%; `indictts_challenge`: AUC 0.661, EER 42.9%; `mavos_dd_hi_audio`: AUC 0.976, EER 6.3%; `mavos_dd_hi_av`: AUC 0.634, EER 41.8%; `mavos_dd_hi_av_quick`: AUC 0.601, EER 44.3%; `mlaad_bn`: AUC 0.521, EER 47.8%; `mlaad_hi`: AUC 0.812, EER 28.0%; `mlaad_si`: AUC 0.944, EER 11.7%; `sea_spoof_ta`: AUC 0.770, EER 29.8%; `speechfake_bn`: AUC 0.809, EER 26.2%; `speechfake_hi`: AUC 0.323, EER 68.7%; `speechfake_ml`: AUC 0.320, EER 64.3%; `speechfake_mr`: AUC 0.619, EER 38.3%; `speechfake_ta`: AUC 0.967, EER 7.2%; `urdu_csalt`: AUC 0.691, EER 40.7% |
 | Size | 317 M parameters |
 | Cost | 298.3 GFLOPs and 45.6 ms per window on a 24 GB GPU (fp32) |
 | Licence | MIT |
-| Status here | adapter written, parity checked, scored on 23 evalsets |
+| Status here | adapter written, parity checked, scored on 24 evalsets |
 
 ### Video (25)
 

@@ -27001,6 +27001,46 @@
   },
   {
    "model": "xlsr_mamba",
+   "evalset": "sea_spoof_ta",
+   "run_id": "xlsr_mamba__sea_spoof_ta__44728b1e",
+   "pairing": "same_corpus",
+   "n": 49640,
+   "n_real": 13434,
+   "n_fake": 36206,
+   "n_failed": 25,
+   "auc": 0.7704195712163387,
+   "auc_lo": 0.7664097474750798,
+   "auc_hi": 0.7745723499643417,
+   "eer": 0.2976775346136668,
+   "eer_lo": 0.29336008754875786,
+   "eer_hi": 0.30184606223016225,
+   "acc": 0.7023279250226746,
+   "bal_acc": 0.7023262087855908,
+   "ap": 0.9118138282347784,
+   "tpr_at_fpr01": 0.28655924380199554,
+   "tpr_at_fpr05": 0.4695558442276333,
+   "verdict": "source_overlap",
+   "reasons": [
+    "xlsr_mamba pretrain data commonvoice shares ['commonvoice'] with sea_spoof"
+   ],
+   "flags": [
+    "source overlap"
+   ],
+   "wall_s": 11875.3,
+   "windows": 104800,
+   "compute": {
+    "items_per_s": 4.183,
+    "windows_per_s": 8.94,
+    "realtime_factor": 35.66,
+    "cuda_max_allocated_gb": 2.568,
+    "gpu_util_mean": 40.1,
+    "energy_wh": 337.648,
+    "energy_wh_per_1k_items": 6.802,
+    "gpu": "NVIDIA A100-PCIE-40GB"
+   }
+  },
+  {
+   "model": "xlsr_mamba",
    "evalset": "speechfake_bn",
    "run_id": "xlsr_mamba__speechfake_bn__7deb17ec",
    "pairing": "cross_corpus",
