@@ -13569,6 +13569,46 @@
   },
   {
    "model": "df_arena_1b",
+   "evalset": "sea_spoof_hi",
+   "run_id": "df_arena_1b__sea_spoof_hi__9ddd7e70",
+   "pairing": "same_corpus",
+   "n": 71171,
+   "n_real": 21248,
+   "n_fake": 49923,
+   "n_failed": 33,
+   "auc": 0.931512258544417,
+   "auc_lo": 0.9297433234705231,
+   "auc_hi": 0.9331554944738719,
+   "eer": 0.14813701320826567,
+   "eer_lo": 0.14561099854653897,
+   "eer_hi": 0.1507668337991006,
+   "acc": 0.8518372740307572,
+   "bal_acc": 0.8518199377357119,
+   "ap": 0.972202452048317,
+   "tpr_at_fpr01": 0.6203475437436113,
+   "tpr_at_fpr05": 0.7463972902010302,
+   "verdict": "source_overlap",
+   "reasons": [
+    "df_arena_1b pretrain data commonvoice shares ['commonvoice'] with sea_spoof"
+   ],
+   "flags": [
+    "source overlap"
+   ],
+   "wall_s": 7622.9,
+   "windows": 131821,
+   "compute": {
+    "items_per_s": 9.367,
+    "windows_per_s": 17.78,
+    "realtime_factor": 70.05,
+    "cuda_max_allocated_gb": 4.874,
+    "gpu_util_mean": 96.8,
+    "energy_wh": 510.871,
+    "energy_wh_per_1k_items": 7.178,
+    "gpu": "NVIDIA A100-PCIE-40GB"
+   }
+  },
+  {
+   "model": "df_arena_1b",
    "evalset": "sea_spoof_ta",
    "run_id": "df_arena_1b__sea_spoof_ta__380192e6",
    "pairing": "same_corpus",
@@ -18081,6 +18121,42 @@
     "energy_wh": 46.411,
     "energy_wh_per_1k_items": 23.079,
     "gpu": "NVIDIA GeForce RTX 3090"
+   }
+  },
+  {
+   "model": "ftcn",
+   "evalset": "indeepfake",
+   "run_id": "ftcn__indeepfake__a5ecfc7b",
+   "pairing": "same_corpus",
+   "n": 5087,
+   "n_real": 407,
+   "n_fake": 4680,
+   "n_failed": 11,
+   "auc": 0.9630891819797367,
+   "auc_lo": 0.9550006630591338,
+   "auc_hi": 0.9698608049432637,
+   "eer": 0.08117369886485326,
+   "eer_lo": 0.07125307125307126,
+   "eer_hi": 0.09090909090909091,
+   "acc": 0.9186367218282112,
+   "bal_acc": 0.9176441087985316,
+   "ap": 0.996549807813828,
+   "tpr_at_fpr01": 0.6226172627971729,
+   "tpr_at_fpr05": 0.9006211180124224,
+   "verdict": "clean",
+   "reasons": [],
+   "flags": [],
+   "wall_s": 2518.2,
+   "windows": 25336,
+   "compute": {
+    "items_per_s": 2.021,
+    "windows_per_s": 30.67,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": 4.686,
+    "gpu_util_mean": 32.6,
+    "energy_wh": 84.353,
+    "energy_wh_per_1k_items": 16.582,
+    "gpu": "NVIDIA A100-PCIE-40GB"
    }
   },
   {

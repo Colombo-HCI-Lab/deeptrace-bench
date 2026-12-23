@@ -138,11 +138,11 @@ Released by the team behind the Speech DF Arena leaderboard (Speech-Arena-2025).
 | Paper | [Speech DF Arena: A Leaderboard for Speech DeepFake Detection Models](https://arxiv.org/abs/2509.02859), Speech DF Arena 2025 · 45 citations |
 | Training | pretrained on Mozilla Common Voice; pretrained on IARPA BABEL; pretrained on Multilingual LibriSpeech; pretrained on VoxPopuli; pretrained on VoxLingua107; trained on ASVspoof 2019 Logical Access; trained on ASVspoof 5; trained on MLAAD; trained on Codecfake; trained on LibriSeVoc; trained on DFADD; trained on CtrSVDD; trained on SpoofCeleb; trained on EnvSDD |
 | Reported by the authors | In-the-Wild: EER 0.91% (model card); ASVspoof 2019 LA: EER 1.14% (model card); ASVspoof 2021 DF eval: EER 1.75% (model card) |
-| Our runs | `bangla_voices`: AUC 0.993, EER 4.3%; `banglafake`: AUC 0.999, EER 0.7%; `bd_grf6`: AUC 0.547, EER 46.3%; `fakeavceleb_audio_quick`: AUC 1.000, EER 0.2%; `in_the_wild`: AUC 0.999, EER 0.7%; `indeepfake_audio`: AUC 0.999, EER 0.7%; `indicsynth_bn`: AUC 1.000, EER 0.6%; `indicsynth_hi`: AUC 0.999, EER 1.7%; `indicsynth_ur`: AUC 1.000, EER 0.5%; `indictts_challenge`: AUC 0.988, EER 5.1%; `mavos_dd_hi_audio`: AUC 1.000, EER 0.1%; `mavos_dd_hi_av`: AUC 0.801, EER 28.6%; `mavos_dd_hi_av_quick`: AUC 0.803, EER 27.7%; `sea_spoof_ta`: AUC 0.960, EER 9.8%; `speechfake_bn`: AUC 1.000, EER 0.0%; `speechfake_hi`: AUC 0.999, EER 1.4%; `speechfake_ml`: AUC 1.000, EER 0.0%; `speechfake_mr`: AUC 1.000, EER 0.1%; `speechfake_ta`: AUC 1.000, EER 0.0%; `urdu_csalt`: AUC 0.995, EER 4.0% |
+| Our runs | `bangla_voices`: AUC 0.993, EER 4.3%; `banglafake`: AUC 0.999, EER 0.7%; `bd_grf6`: AUC 0.547, EER 46.3%; `fakeavceleb_audio_quick`: AUC 1.000, EER 0.2%; `in_the_wild`: AUC 0.999, EER 0.7%; `indeepfake_audio`: AUC 0.999, EER 0.7%; `indicsynth_bn`: AUC 1.000, EER 0.6%; `indicsynth_hi`: AUC 0.999, EER 1.7%; `indicsynth_ur`: AUC 1.000, EER 0.5%; `indictts_challenge`: AUC 0.988, EER 5.1%; `mavos_dd_hi_audio`: AUC 1.000, EER 0.1%; `mavos_dd_hi_av`: AUC 0.801, EER 28.6%; `mavos_dd_hi_av_quick`: AUC 0.803, EER 27.7%; `sea_spoof_hi`: AUC 0.932, EER 14.8%; `sea_spoof_ta`: AUC 0.960, EER 9.8%; `speechfake_bn`: AUC 1.000, EER 0.0%; `speechfake_hi`: AUC 0.999, EER 1.4%; `speechfake_ml`: AUC 1.000, EER 0.0%; `speechfake_mr`: AUC 1.000, EER 0.1%; `speechfake_ta`: AUC 1.000, EER 0.0%; `urdu_csalt`: AUC 0.995, EER 4.0% |
 | Size | 1.15 B parameters |
 | Cost | 484.8 GFLOPs and 49.2 ms per window on a 24 GB GPU (fp32) |
 | Licence | non-commercial (custom LICENSE.txt in the model repo) |
-| Status here | adapter written, parity checked, scored on 20 evalsets |
+| Status here | adapter written, parity checked, scored on 21 evalsets |
 
 <a id="model-df_arena_500m"></a>
 
@@ -455,9 +455,9 @@ FTCN (Zheng et al., ICCV 2021) removes spatial convolution so the network must u
 | Paper | [Exploring Temporal Coherence for More General Video Face Forgery Detection](https://arxiv.org/abs/2108.06693), ICCV 2021 · 386 citations |
 | Training | trained on FaceForensics++ (train split) |
 | Reported by the authors | Celeb-DF v2: AUC 0.869 (paper) |
-| Our runs | `celeb_df_v2_test`: AUC 0.828, EER 26.8%; `counterfactual_t2v_quick`: AUC 0.572, EER 47.5%; `fakeavceleb_av_quick`: AUC 0.707, EER 33.9%; `fakeavceleb_video_quick`: AUC 0.797, EER 27.2%; `hidf_video`: AUC 0.865, EER 21.8%; `hidf_video_quick`: AUC 0.843, EER 23.6%; `indeepfake_video_quick`: AUC 0.966, EER 7.7%; `mavos_dd_de_video_quick`: AUC 0.705, EER 36.8%; `mavos_dd_hi_av`: AUC 0.771, EER 30.0%; `mavos_dd_hi_av_quick`: AUC 0.772, EER 30.6%; `mavos_dd_hi_video`: AUC 0.854, EER 22.6%; `mavos_dd_hi_video_quick`: AUC 0.831, EER 26.1% |
+| Our runs | `celeb_df_v2_test`: AUC 0.828, EER 26.8%; `counterfactual_t2v_quick`: AUC 0.572, EER 47.5%; `fakeavceleb_av_quick`: AUC 0.707, EER 33.9%; `fakeavceleb_video_quick`: AUC 0.797, EER 27.2%; `hidf_video`: AUC 0.865, EER 21.8%; `hidf_video_quick`: AUC 0.843, EER 23.6%; `indeepfake`: AUC 0.963, EER 8.1%; `indeepfake_video_quick`: AUC 0.966, EER 7.7%; `mavos_dd_de_video_quick`: AUC 0.705, EER 36.8%; `mavos_dd_hi_av`: AUC 0.771, EER 30.0%; `mavos_dd_hi_av_quick`: AUC 0.772, EER 30.6%; `mavos_dd_hi_video`: AUC 0.854, EER 22.6%; `mavos_dd_hi_video_quick`: AUC 0.831, EER 26.1% |
 | Licence | none stated (upstream issue 16 asks for one); code imported from the pinned checkout, never copied |
-| Status here | adapter written, parity checked, scored on 12 evalsets |
+| Status here | adapter written, parity checked, scored on 13 evalsets |
 
 <a id="model-genconvit"></a>
 
