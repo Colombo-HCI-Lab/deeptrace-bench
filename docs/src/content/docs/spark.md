@@ -9,7 +9,7 @@ The scripts are the same everywhere; only storage and job submission differ.
 | --- | --- | --- |
 | The DESI lab's SPARK cluster | works for any pair; its scores reproduce published numbers | [SPARK](#spark), with [your first experiment](#your-first-experiment-step-by-step) step by step |
 | Any Linux machine with an NVIDIA GPU and CUDA 12 drivers | works | [below](#any-linux-gpu-machine) |
-| UNIL's Curnagl cluster | verified for detector evaluation on A100 GPUs | [Curnagl](#curnagl) |
+| UNIL's Curnagl cluster | works: scores [waves](#many-pairs-at-once-waves) on full A100 GPUs | [Curnagl](#curnagl) |
 | An Apple Silicon laptop | tests and the smoke test only | [Getting started](getting_started.md) |
 | ARM Linux (SPARK's GB10 workers, Curnagl's GH200) | not supported: `uv.lock` has no ARM Linux wheels | |
 
@@ -159,7 +159,7 @@ Some of these need deeptrace-bench changed before an order can name them, so tal
 | You want to | What's needed |
 | --- | --- |
 | score a pair with no published run | nothing: `scripts/exp.py score <model> <evalset> --no-reference`, or any pair the site has no run for |
-| use an evalset outside the five above (IndicSynth, HiDF, MAVOS-DD) | the stage reads an evalset's datasets from deeptrace-bench's registry and fetches each, only the languages it needs. HiDF and MAVOS-DD Hindi have run in waves, and request-only datasets need their files first ([Datasets](datasets.md)) |
+| use an evalset outside the five above | the stage reads an evalset's datasets from deeptrace-bench's registry and fetches each, only the languages it needs. HiDF, MAVOS-DD Hindi, FakeAVCeleb and InDeepFake have run in waves. A request-only dataset works once it has a private Hugging Face mirror ([Datasets](datasets.md)) |
 | run a video model | nothing: the video models with released weights run on full HiDF and MAVOS-DD Hindi in waves |
 | add a model or a dataset | an adapter or builder in deeptrace-bench, and a parity check before any number counts ([Adding a model](adding_a_model.md), [Adding a dataset](adding_a_dataset.md)) |
 | fine-tune a model | not built yet; planned after the evaluation setup is settled ([Timeline](progress.md#next)) |
@@ -230,42 +230,150 @@ On one 24 GB GPU with two shards, XLS-R-sized audio models score about 30 clips 
 
 ## Curnagl
 
-**Access.** A DCSR compute project must be requested at <https://requests.dcsr.unil.ch>, and each member needs a UNIL account added to it. Then connect through the UNIL VPN, `ssh <unil-user>@curnagl.dcsr.unil.ch`, and put the project's account name (from `Sproject`) in the `--account` line of the files in [`slurm/`](/slurm).
+Curnagl is UNIL's shared cluster, run by DCSR. Unlike SPARK, you log in and submit [Slurm](https://slurm.schedmd.com/sbatch.html) jobs yourself. Every published Curnagl run was scored as a [wave](#many-pairs-at-once-waves) by the experiments repo's matrix runner, on one full A100 per job; start with [that route](#run-a-wave-on-curnagl). The [job templates](#the-job-templates) in this repo have not produced a published run yet.
 
-**Partitions.** Jobs run at most 3 days. Ask for one GPU and a realistic `--time`: small, short jobs start sooner.
+**Access.** The team already has a DCSR compute project. You need a UNIL account, and the project's PI has to add you to it; ask Oshan. Off campus, connect to the UNIL VPN first, then `ssh <unil-user>@curnagl.dcsr.unil.ch`. `Sproject` prints the project's account name, which can take a while to appear after you are added. This checks that you can get a GPU without submitting anything:
+
+```bash
+sbatch --test-only -A <project> -p gpu --gres=gpu:1 -t 1 --wrap=true
+```
+
+**Partitions.** Jobs run at most 3 days and are charged to the project, so agree the GPU hours with the team first. Ask for one GPU and a realistic `--time`: small, short jobs start sooner.
 
 | Partition | GPUs | Use for |
 | --- | --- | --- |
-| `gpu-l40` | 8 x L40S 48 GB | inference; the default |
-| `gpu` | 14 x A100 40 GB | inference, fine-tuning |
-| `gpu-h100` | 8 x H100 94 GB | anything bigger |
+| `gpu` | 14 x A100 40 GB | scoring waves: all published Curnagl runs used it |
+| `gpu-l40` | 8 x L40S 48 GB | inference; the scoring template's default, no published run yet |
+| `gpu-h100` | 8 x H100 94 GB | models that don't fit on an A100 |
 | `interactive` | 20 GB A100 slices, 8 h | setup and debugging only |
 | `gpu-gh` | GH200 (ARM) | not supported |
 
-**Storage.** The tree itself is in [store_layout.md](store_layout.md).
+**Storage.** The tree itself is in [store_layout.md](store_layout.md). Check free space and file counts with `quotacheck` before downloading.
 
 | Path | Use for | Catch |
 | --- | --- | --- |
-| `/work/<project>/deeptrace-bench/` | `DTB_ROOT` | no backup. Don't write millions of small files (frames, crops) here; keep them in `$TMPDIR` during a job |
+| `/scratch/<you>` | what can be fetched or built again: repo clones, datasets, weights, the venv, the uv cache | purged when it fills, so keep no scores or results here |
+| `/users/<you>` | scores, results and wave reports | only 50 GB: no datasets, venv or uv cache |
+| `/work/<project>` | a whole store that should last, if the project has room | no backup, and the space is shared. Don't write millions of small files (frames, crops) here |
 | `$TMPDIR/dtb-cache/` | `DTB_CACHE` | fast node-local disk, wiped after each job |
-| `/users` | the repo clone | only 50 GB, so the venv and uv cache don't fit: set `UV_CACHE_DIR` and `UV_PROJECT_ENVIRONMENT` to folders under `/work`, and `UV_LINK_MODE=copy` |
-| `/scratch` | nothing that must survive | purged when it fills |
 
-**Setup.** As for [any Linux GPU machine](#any-linux-gpu-machine), plus `mkdir -p logs` for SLURM's logs. Downloads need internet, which compute nodes may not have, so run `setup_models.py` and `setup_datasets.py` on the login node; jobs set `HF_HUB_OFFLINE=1`.
+### Run a wave on Curnagl
 
-**Jobs.** Check the queue, allocation history and saved parts before retrying a timed-out job. Include the first attempt in the compute budget. The matrix runner uses `--rescore-untimed`, which can repeat work if a job ended before writing session telemetry.
+The commands below are the published runs' setup, shortened. Check the [data policy](data_policy.md) before staging a dataset on Curnagl.
 
-To cap concurrent work across separate submissions, use `afterany` to wait for the previous job in each slot to end. Use `afterok` when the next job requires a successful output. A plain `after` dependency allows overlapping jobs. For an array, the number after `%` limits simultaneous tasks within that array only.
+#### 1. Set up a run folder
+
+On the login node, put both repos in one folder on `/scratch`, with this repo at the commit you want to score. The experiments repo is private, so sign in to GitHub there or copy it over.
+
+```bash
+mkdir -p /scratch/$USER/dtb && cd /scratch/$USER/dtb
+git clone https://github.com/Colombo-HCI-Lab/deeptrace-bench.git bench
+git clone https://github.com/UNIL-DESI/deeptrace-experiments.git experiments
+mkdir -p logs store
+# Scores and results outlive a purge of /scratch.
+for d in scores results manifests; do
+  mkdir -p ~/dtb/$d && ln -s ~/dtb/$d store/$d
+done
+```
+
+Save this next to them as `env.sh`. The login node and the jobs both read it:
+
+```bash
+export DTB_LOCAL_CHECKOUT="$PWD/bench" DTB_ROOT="$PWD/store"
+export HF_HOME="$PWD/hf" UV_CACHE_DIR="$PWD/uv-cache" UV_PYTHON_INSTALL_DIR="$PWD/python"
+export UV_FROZEN=1 PYTHONUNBUFFERED=1 PATH="$HOME/.local/bin:$PATH"
+```
+
+#### 2. Fetch everything on the login node
+
+Jobs run offline, so the environment, weights and datasets must be there first. [Install uv](https://docs.astral.sh/uv/getting-started/installation/) if `uv --version` fails.
+
+```bash
+source env.sh && cd bench
+uv sync
+uv run scripts/setup_models.py aasist
+uv run scripts/setup_datasets.py urdu_csalt
+cd ..
+```
+
+Name every model and dataset in your wave. Private Hugging Face mirrors also need `HF_TOKEN` set in that shell; don't save it in `env.sh`. The runner builds each manifest inside the job. It refuses datasets with a manual or gated download (FaceForensics++, SEA-Spoof) as `not_fetchable`, even when their files are staged: those runs used an adapted runner, so ask Oshan first.
+
+#### 3. Submit the wave
+
+A wave is a small file, here `experiments/waves/my_wave.yaml`:
+
+```yaml
+name: my_wave
+pairs:
+  - [aasist, urdu_csalt]
+```
+
+Save this as `wave.sbatch` in the run folder:
+
+```bash
+#!/bin/bash -l
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:1
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=30G
+#SBATCH --no-requeue
+#SBATCH --output=logs/%x-%j.out
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source ./env.sh
+wave=$1 hours=$2
+export UV_NO_SYNC=1 UV_OFFLINE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
+py="$DTB_LOCAL_CHECKOUT/.venv/bin/python"
+"$py" -c 'import torch; assert torch.cuda.is_available(); print(torch.cuda.get_device_name())'
+"$py" experiments/stages/matrix.py --commit local --wave "experiments/waves/$wave.yaml" \
+  --hours "$hours" --worker Curnagl --out "$HOME/dtb/reports/$wave-$SLURM_JOB_ID"
+```
+
+Then submit one job per wave, giving Slurm and the runner the same number of hours. The runner stops 45 minutes before that limit.
+
+```bash
+wave=my_wave hours=2
+job=$(sbatch --parsable -A <project> -J "$wave" --time="$hours:00:00" wave.sbatch "$wave" "$hours")
+squeue -u $USER                                   # your jobs
+squeue --start -j "${job%%;*}"                    # estimated start
+tail -f "logs/$wave-${job%%;*}.out"               # once it runs: [matrix] and [progress] lines
+sacct -j "${job%%;*}" -o JobID,State,ExitCode,Elapsed   # afterwards
+```
+
+To cap how many jobs run at once, chain them: `--dependency=afterany:<job>` starts a job when the previous one ends, and `afterok` only when it succeeded. A plain `after` lets them overlap.
+
+#### 4. Bring the results back
+
+Copy the wave's report folder (`~/dtb/reports/<wave>-<job>`, aggregates only) to your machine, then import it from the experiments repo:
+
+```bash
+scripts/exp.py import --from <report folder> --bench <deeptrace-bench checkout>
+```
+
+The per-item scores stay in `~/dtb/scores` and `~/dtb/results`. Copy them into the [archive](store_layout.md#archive), never into git.
+
+#### If a job stops early
+
+Submit the same wave again: finished pairs are only evaluated again, and a part-scored pair carries on from its saved parts. The exception is a pair whose job was killed before it wrote any timing, which scores again from the start. First check `squeue`, `sacct` and the log, so you don't submit a job that is still running, and count the first attempt's hours in the budget.
+
+### The job templates
+
+[`slurm/`](/slurm) scores one model on one evalset, split into shards that run side by side. No published run has used these templates, so try a small evalset first. Stage the environment, weights and datasets as in [step 2](#2-fetch-everything-on-the-login-node). Then, in a shell where you have sourced `env.sh` from the run folder, submit from the repo checkout (`bench`):
 
 ```bash
 set -e
+mkdir -p logs
+export SBATCH_ACCOUNT=<project>                             # overrides the templates' placeholder
 prep=$(sbatch --parsable slurm/prepare.sbatch urdu_csalt)
 # Eight shards, at most two at a time, after the manifest is ready.
 score=$(sbatch --parsable --dependency=afterok:"${prep%%;*}" --array=0-7%2 slurm/score.sbatch aasist urdu_csalt)
 sbatch --dependency=afterok:"${score%%;*}" slurm/evaluate.sbatch aasist urdu_csalt
-squeue -u $USER                                             # your jobs
-squeue --start -j "${score%%;*}"                            # estimated start
 ```
+
+If a shard hits the time limit, submit the whole array again with the same range (`--array=0-7`). Each task takes its shard count from the array's size, so `--array=3` alone fails and `--array=0` alone scores the entire evalset. Shards that had finished find nothing left to score. The number after `%` limits tasks within that array only.
 
 ## Measured on real runs
 

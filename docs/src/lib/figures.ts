@@ -30,8 +30,8 @@ export const FIGS: Record<string, [string, number, string][]> = {
     ["3-sample-it-then-build-the-manifest", 2, "sampler"],
   ],
   spark: [
-    ["curnagl", 5, "storage"],
-    ["curnagl", 8, "jobs"],
+    ["curnagl", 7, "storage"],
+    ["the-job-templates", 3, "jobs"],
     ["measured-on-real-runs", 1, "measured"],
   ],
 };
@@ -190,8 +190,8 @@ export const FG = {
       rule: "var(--muted)",
       bs: "solid",
       items: [
-        { path: "/users/<you>", meta: "50 GB", body: "The repo clone only: not the venv, not the uv cache." },
-        { path: "/work/<project>/deeptrace-bench", meta: "DTB_ROOT · no backup", body: "Datasets, weights, scores and results, plus the venv and uv cache. No millions of small files." },
+        { path: "/users/<you>", meta: "50 GB", body: "Scores, results and wave reports. No datasets, venv or uv cache." },
+        { path: "/work/<project>", meta: "shared · no backup", body: "A whole store that should last, if the project has room. No millions of small files." },
       ],
     },
     {
@@ -200,7 +200,7 @@ export const FG = {
       bs: "dashed",
       items: [
         { path: "$TMPDIR/dtb-cache", meta: "node-local · wiped after the job", body: "DTB_CACHE inside jobs: frames and crops." },
-        { path: "/scratch", meta: "purged when it fills", body: "Nothing that must survive." },
+        { path: "/scratch/<you>", meta: "purged when it fills", body: "What can be fetched or built again: repo clones, datasets, weights, the venv and the uv cache." },
       ],
     },
   ],

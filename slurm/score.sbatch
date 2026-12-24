@@ -1,6 +1,7 @@
 #!/bin/bash
 # Score one model on one evalset as an array job: each task scores one stable shard and
-# resumes where it stopped, so a task that hits the time limit can simply be resubmitted.
+# resumes where it stopped. If a task hits the time limit, resubmit the whole array with the
+# same range: the shard count is the array's size, so a single index would not match.
 #
 #   sbatch --array=0-7 slurm/score.sbatch aasist urdu_csalt
 #SBATCH --job-name=dtb-score

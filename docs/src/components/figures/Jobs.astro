@@ -1,5 +1,5 @@
 ---
-// Curnagl's login node fetches; compute nodes compute.
+// The slurm/ templates on Curnagl: the login node fetches; compute nodes compute.
 ---
 
 <figure class="fig">
@@ -20,7 +20,7 @@
                   <div style="flex: var(--f-item); border: 1px solid var(--rule); background: var(--card); padding: 10px; display: grid; gap: 4px; align-content: start; min-width: 0"><code style="font: 500 12px/1.4 var(--mono); overflow-wrap: anywhere">evaluate.sbatch</code><span style="color: var(--muted)">Waits until every shard succeeds (afterok)</span></div>
                 </div>
               </div>
-              <div style="grid-column: 1 / -1; background: var(--tint); padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 0.86rem; line-height: 1.4"><code style="font: 500 12px/1.4 var(--mono); overflow-wrap: anywhere">/work/&lt;project&gt;/deeptrace-bench</code><span>DTB_ROOT: both sides read and write the same store.</span></div>
+              <div style="grid-column: 1 / -1; background: var(--tint); padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 0.86rem; line-height: 1.4"><code style="font: 500 12px/1.4 var(--mono); overflow-wrap: anywhere">DTB_ROOT</code><span>Both sides read and write the same store.</span></div>
             </div>
-            <figcaption><strong>The login node fetches; compute nodes compute.</strong> Scoring is sharded and resumable, so a shard that hits the time limit can simply be resubmitted. Jobs run at most 3 days.</figcaption>
+            <figcaption><strong>The login node fetches; compute nodes compute.</strong> Scoring is sharded and resumable, so if a shard hits the time limit, resubmit the whole array and finished shards are skipped. Jobs run at most 3 days.</figcaption>
           </figure>
