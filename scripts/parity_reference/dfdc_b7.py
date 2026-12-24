@@ -1,7 +1,8 @@
 """Reference scores for the DFDC winner's seven-model ensemble, in upstream's own stack.
 
 Runs in a virtualenv with upstream's Dockerfile versions (Python 3.8, torch 1.10.0 on CPU,
-torchvision 0.11.1, timm 0.4.12; docs/src/content/docs/models.md says how to make it), not in
+torchvision 0.11.1, timm 0.4.12; docs/src/content/docs/adding_a_model.md
+says how to make it), not in
 this repo's environment, and doesn't import this package. For each checkpoint it builds
 upstream's own ``DeepFakeClassifier(encoder="tf_efficientnet_b7_ns")`` and loads it as
 ``predict_folder.py`` does (``"state_dict"``, ``module.`` stripped, ``strict=True``), after

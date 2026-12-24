@@ -29,10 +29,10 @@ export const FIGS: Record<string, [string, number, string][]> = {
     ["", 1, "recipe"],
     ["3-sample-it-then-build-the-manifest", 2, "sampler"],
   ],
-  models: [["parity", 2, "paritydots"]],
   spark: [
     ["curnagl", 5, "storage"],
     ["curnagl", 8, "jobs"],
+    ["measured-on-real-runs", 1, "measured"],
   ],
 };
 
@@ -113,7 +113,7 @@ function thresholdGroups() {
 const PLOG = (v: number) => (v > 0 ? 6 + 94 * Math.max(0, Math.min(1, (Math.log10(v) + 7) / 5)) : 0).toFixed(2) + "%";
 
 // One dot per model in models.md's parity table. A row lists "Name value" pairs; a bare size
-// ("1B 0" after "DF Arena 500M 0") takes the family name before it.
+// ("1B 0" after "DF Arena 500M 0") takes the family name before it; notes in brackets are skipped.
 export function parityDots(body: string) {
   const s = body.search(/^## Parity\s*$/m);
   if (s < 0) return [];
@@ -129,7 +129,7 @@ export function parityDots(body: string) {
   const dots: { name: string; v: number; title: string }[] = [];
   for (const [models, checked, upstream] of rows) {
     let family = "";
-    for (const m of models.matchAll(/([^,]+?)\s+(\d+(?:\.\d+)?(?:e-?\d+)?)\s*(?:,|$)/g)) {
+    for (const m of models.replace(/\s*\([^)]*\)/g, "").matchAll(/([^,]+?)\s+(\d+(?:\.\d+)?(?:e-?\d+)?)\s*(?:,|$)/g)) {
       let n = m[1].trim();
       if (!n.includes(" ") && family) n = `${family} ${n}`;
       else family = n.split(" ").slice(0, -1).join(" ");

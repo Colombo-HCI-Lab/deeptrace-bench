@@ -1,25 +1,44 @@
 ---
-// The Model catalog: every detector on one table, each opening a page of its own.
+// Models, one page: every detector on one table, each opening a page of its own, then what they
+// cost to run (from status.json) set among the sections of models.md. That doc's porting notes
+// ("Per model") show on each model's page instead.
+import { getEntry } from "astro:content";
+import ComputeTable from "../../components/ComputeTable.astro";
+import EstimateTable from "../../components/EstimateTable.astro";
 import ModelsTable from "../../components/ModelsTable.astro";
 import Stats from "../../components/Stats.astro";
+import ParityDots from "../../components/figures/ParityDots.astro";
 import Base from "../../layouts/Base.astro";
 import { MODELS, modelHref } from "../../lib/catalog";
+import { docView, under } from "../../lib/docs";
+import { parityDots } from "../../lib/figures";
 import { D } from "../../lib/status";
 
 const base = import.meta.env.BASE_URL;
 const scored = new Set(D.runs.map((r) => r.model));
+const gpu = D.models.find((m) => m.profile?.gpu)?.profile;
+const v = await docView("models");
+const dots = parityDots((await getEntry("docs", "models"))!.body ?? "");
+const html = (id: string, from = 0, to?: number) =>
+  under(v.blocks, id)
+    .slice(from, to)
+    .map((b) => b.html)
+    .join("\n");
+const [why, ...rest] = v.sections.filter((s) => s.href !== "#per-model");
+const sections = [{ href: "#all-models", text: "All models" }, why, { href: "#compute-cost", text: "Compute cost" }, ...rest];
 ---
 
 <Base
-  title="Model catalog · deeptrace-bench"
-  description="Every detector in deeptrace-bench: why it was picked, what it trained on, parity, and its South Asian results at a glance."
+  title="Models · deeptrace-bench"
+  description="Every detector in deeptrace-bench: why it was picked, what it trained on, what it costs to run, parity with its authors' code, and its South Asian results at a glance."
   current="model-catalog"
+  sections={sections}
 >
   <div class="page">
     <header class="mast">
       <div class="kicker">Models and datasets</div>
-      <h1>Model catalog</h1>
-      <p class="lede">Every detector, why it's here and how it does on South Asian data. Each name opens its own page.</p>
+      <h1>Models</h1>
+      <p class="lede">Every detector: why it's here, what it costs to run, whether its port matches the original, and how it does on South Asian data.</p>
     </header>
     <Stats
       items={[
@@ -29,7 +48,9 @@ const scored = new Set(D.runs.map((r) => r.model));
         { n: MODELS.filter((m) => m.cut).length, label: "cut candidates", tone: "bad" },
       ]}
     />
-    <section class="panel">
+    <article class="prose">
+      <h2 id="all-models">All models</h2>
+      <p>Each name opens the model's own page, with its results, cost and porting notes.</p>
       <div class="scroll"><ModelsTable /></div>
       <p class="note">
         Trained to catch: the kinds of fake in a detector's training data; what each kind changes, and which datasets
@@ -39,7 +60,33 @@ const scored = new Set(D.runs.map((r) => r.model));
         <a href={`${base}results/#all-runs`}>all runs</a>. Cut candidates add little the others don't show; the team
         decides (<a href={`${base}timeline/#open-decisions-that-shape-the-results`}>open decisions</a>).
       </p>
-    </section>
+      <Fragment set:html={html(why.href.slice(1))} />
+      <h2 id="compute-cost">Compute cost</h2>
+      <p>
+        Forward pass only, model loaded{gpu ? `, one ${gpu.gpu}, ${gpu.precision}` : ""}. Audio per 4 s window; video per face
+        crop, 32 frames per video for most models. What whole runs took, with reading and preprocessing, is in{" "}
+        <a href={`${base}spark/#measured-on-real-runs`}>Where to run</a>.
+      </p>
+      <div class="scroll"><ComputeTable /></div>
+      <h3>Estimated time for a full evalset</h3>
+      <p class="note">Model time only, from the measured time per window. Grey: wall time of a real run, usually I/O-bound.</p>
+      <div class="scroll"><EstimateTable /></div>
+      {
+        rest.map(({ href }) => {
+          const id = href.slice(1);
+          // The parity plot sits above its table, after the heading and the paragraph.
+          return id === "parity" && dots.length > 0 ? (
+            <Fragment>
+              <Fragment set:html={html(id, 0, 2)} />
+              <ParityDots dots={dots} />
+              <Fragment set:html={html(id, 2)} />
+            </Fragment>
+          ) : (
+            <Fragment set:html={html(id)} />
+          );
+        })
+      }
+    </article>
   </div>
 </Base>
 

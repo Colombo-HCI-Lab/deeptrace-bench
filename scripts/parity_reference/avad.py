@@ -1,7 +1,7 @@
 """Reference scores for AVAD, running upstream's own ``detect.py`` scoring loop.
 
 Runs in a virtualenv with Python 3.9, torch 1.9.0 on CPU (x86 Linux; its macOS arm64 build has no FFT), numpy<1.24, einops 0.4.1, librosa 0.9.1,
-scipy and tqdm (docs/src/content/docs/models.md says how to make it), not in this repo's
+scipy and tqdm (docs/src/content/docs/adding_a_model.md says how to make it), not in this repo's
 environment, and doesn't import this package. It imports the checkout's ``detect.py``, builds the
 sync and autoregressive models as its ``main`` does after checking both checkpoints against their
 pinned sha256, and calls its ``test2`` with ``lam`` 0.

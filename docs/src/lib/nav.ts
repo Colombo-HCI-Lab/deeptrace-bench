@@ -18,7 +18,7 @@ export const NAV: Group[] = [
   {
     label: "Models and datasets",
     items: [
-      { heading: "Models", items: [leaf("model-catalog", "Model catalog"), leaf("compute", "Compute cost"), leaf("models", "Porting and parity")] },
+      leaf("model-catalog", "Models"),
       { heading: "Datasets", items: [leaf("dataset-catalog", "Dataset catalog"), leaf("datasets", "Access and requests")] },
     ],
   },
@@ -34,20 +34,20 @@ export const NAV: Group[] = [
   },
 ];
 
-// Pages built by hand rather than from one doc. The overview (home) draws on several docs; Results,
+// Pages built by hand rather than from one doc. Models lays out models.md around the tables built
+// from status.json. The overview (home) draws on several docs; Results,
 // Progress (the Timeline) and How it works are laid out from their docs, and are those docs' only pages. The two catalogs are built
 // from status.json, with a page per model and per dataset under each.
-export const PAGES = ["overview", "timeline", "results", "method", "compute", "model-catalog", "dataset-catalog"];
+export const PAGES = ["overview", "timeline", "results", "method", "model-catalog", "dataset-catalog"];
 // The docs a guided page stands in for. catalog.md, generated for reading on GitHub, is the two
 // catalogs' source text there.
-export const STANDS_IN: Record<string, string> = { progress: "timeline", results: "results", method: "method", catalog: "model-catalog" };
+export const STANDS_IN: Record<string, string> = { progress: "timeline", results: "results", method: "method", models: "model-catalog", catalog: "model-catalog" };
 // Docs in this group list their headings in the sidebar when active; the rest show them in a bar
 // above the text.
 export const RAIL_GROUP = "Models and datasets";
 // Docs whose nav label differs from their title: the page heading follows the nav.
 export const RENAME: Record<string, string> = {
   evaluation: "Evaluation rules",
-  models: "Porting and parity",
   datasets: "Access and requests",
 };
 

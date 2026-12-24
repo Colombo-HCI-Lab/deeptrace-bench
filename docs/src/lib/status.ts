@@ -167,6 +167,11 @@ export function estimate(m: Model, e: Evalset): number | null {
   return (size.items * p.ms_per_item) / 1000;
 }
 
+// GPU seconds for a round amount of input: an hour of audio, or 1,000 videos.
+export const bulkCost = (m: Model): number | null =>
+  !m.profile ? null : m.modality === "audio" ? ((3600 / WINDOW_S) * m.profile.ms_per_unit) / 1000 : m.profile.ms_per_item;
+export const bulkOf = (mod: Modality) => (mod === "audio" ? "an hour of audio" : "1,000 videos");
+
 export const fmt = (x: number, d = 3) => x.toFixed(d);
 export const pct = (x: number) => (100 * x).toFixed(1) + "%";
 export const int = (x: number) => Math.round(x).toLocaleString("en-US");

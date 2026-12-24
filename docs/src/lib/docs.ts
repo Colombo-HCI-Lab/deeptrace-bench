@@ -1,6 +1,7 @@
 // One doc as the site shows it: its rendered HTML cut into top-level blocks, so figures can sit
 // between them (FIGS in figures.ts), and its sections.
 import { getEntry } from "astro:content";
+import { NOTES } from "./links.mjs";
 import { PAGES, RAIL_GROUP, RENAME, groupOf, mdLabels } from "./nav";
 
 export interface Block {
@@ -66,6 +67,28 @@ export async function docView(slug: string) {
     blocks,
     sections,
   };
+}
+
+// A heading's blocks, itself first, up to the next heading of its level or above.
+export function under(blocks: Block[], id: string): Block[] {
+  const i = blocks.findIndex((b) => b.id === id);
+  if (i < 0) throw new Error(`no heading #${id}`);
+  const level = Number(blocks[i].html[2]);
+  const n = blocks.slice(i + 1).findIndex((b) => /^<h[1-6]\b/.test(b.html) && Number(b.html[2]) <= level);
+  return n < 0 ? blocks.slice(i) : blocks.slice(i, i + 1 + n);
+}
+
+// A model's porting notes from models.md, and the other models they cover; null when it has none.
+export async function portingNotes(model: string): Promise<{ html: string; shared: string[] } | null> {
+  const { blocks } = await rendered("models");
+  const per = under(blocks, "per-model");
+  const heads = per.filter((b) => /^<h3\b/.test(b.html)).map((b) => b.id);
+  const odd = [...heads.filter((h) => !(h in NOTES)), ...Object.keys(NOTES).filter((h) => !heads.includes(h))];
+  if (odd.length) throw new Error(`models.md's porting notes and NOTES in links.mjs disagree: ${odd.join(", ")}`);
+  const hit = Object.entries(NOTES).find(([, ids]) => ids.includes(model));
+  if (!hit) return null;
+  const html = under(per, hit[0]).slice(1).map((b) => b.html).join("\n");
+  return { html, shared: hit[1].filter((id) => id !== model) };
 }
 
 // What the sidebar lists under a doc in the Models and datasets group when active.

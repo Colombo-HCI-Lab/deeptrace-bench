@@ -1,7 +1,8 @@
 """Reference scores for RealForensics, in upstream's own PyTorch generation.
 
 Runs in a virtualenv with upstream's ``environment.yml`` versions (Python 3.8, torch 1.9.0 on
-CPU, torchvision 0.10.0, pytorchvideo 0.1.2, numpy<1.21, pillow<10; docs/src/content/docs/models.md
+CPU, torchvision 0.10.0, pytorchvideo 0.1.2, numpy<1.21, pillow<10;
+docs/src/content/docs/adding_a_model.md
 says how to make it), not in this repo's environment, and doesn't import this package. It
 builds upstream's ``csn_temporal_no_head(model_depth=101)`` and ``MeanLinear`` head as
 ``conf/model/combined.yaml`` configures them, loads ``realforensics_ff.pth`` into them the way

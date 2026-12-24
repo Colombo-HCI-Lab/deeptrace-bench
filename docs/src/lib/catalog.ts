@@ -1,4 +1,4 @@
-// The two catalogs: an index page each (model-catalog/, dataset-catalog/) and a page per model
+// Models and the Dataset catalog: an index page each (model-catalog/, dataset-catalog/) and a page per model
 // and per dataset, all from status.json. The descriptions behind them live in
 // src/reference/catalog.yaml.
 import { D, evalsets, type Dataset, type FakeType, type Model, type Run } from "./status";

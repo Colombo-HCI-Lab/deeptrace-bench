@@ -1,7 +1,8 @@
 """Reference scores for FTCN, in upstream's own PyTorch generation.
 
 Runs in a virtualenv with upstream's stack (Python 3.8, torch 1.4.0 on CPU, fvcore, termcolor,
-simplejson, psutil, matplotlib, einops; docs/src/content/docs/models.md says how to make it),
+simplejson, psutil, matplotlib, einops; docs/src/content/docs/adding_a_model.md
+says how to make it),
 not in this repo's environment, and doesn't import this package. It builds the classifier the
 way ``test_on_raw_video.py`` does (upstream's ``config`` from ``root_setting.yaml`` and
 ``setting/ftcn_tt.yaml``, then ``PluginLoader.get_classifier``), loads the original

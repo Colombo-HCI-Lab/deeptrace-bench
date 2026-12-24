@@ -3,7 +3,8 @@
 Runs in a virtualenv with AV-HuBERT's stack, not in this repo's environment, and doesn't
 import this package: Python 3.8, torch 1.10.0 on CPU, the fairseq fork pinned as a submodule of
 facebookresearch/av_hubert (installed editable), omegaconf 2.0.6, hydra-core 1.0.7,
-python_speech_features, scikit-image and opencv (docs/src/content/docs/models.md says how to make
+python_speech_features, scikit-image and opencv (docs/src/content/docs/adding_a_model.md
+says how to make
 it). ``AVHUBERT_DIR`` names the clone's ``avhubert/`` folder.
 
 It does what ``deepfake_feature_extraction.py`` and ``eval.py`` do, from the exported inputs

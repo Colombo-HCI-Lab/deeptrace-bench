@@ -1,7 +1,8 @@
 """Reference scores for LipFD, with upstream's reader, network and pinned package versions.
 
 Runs in a virtualenv with Python 3.10, torch 2.1.0 on CPU, torchvision 0.16.0 (upstream's
-``requirements.txt``), numpy<2, ftfy, regex and tqdm (docs/src/content/docs/models.md says how to
+``requirements.txt``), numpy<2, ftfy, regex and tqdm (docs/src/content/docs/adding_a_model.md
+says how to
 make it), not in this repo's environment, and doesn't import this package. It builds
 ``build_model("CLIP:ViT-L/14")`` as ``validate.py`` does, loads ``state_dict["model"]`` from
 ``ckpt.pth`` strictly after checking its pinned sha256, and scores each exported image through

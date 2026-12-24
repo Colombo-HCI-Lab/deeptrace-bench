@@ -1,8 +1,9 @@
 // Rewrites links in the docs for the site and fails the build on a broken one.
 //
 // The docs are written so the same Markdown also reads on GitHub:
-//   models.md#parity                  another doc       -> <base>models/#parity
-//   results.md, progress.md           a guided page     -> <base>results/, <base>timeline/
+//   evaluation.md#metrics             another doc       -> <base>evaluation/#metrics
+//   results.md, progress.md, models.md  a guided page   -> <base>results/, timeline/, model-catalog/
+//   models.md#sbi                     a porting note    -> <base>model-catalog/sbi/#porting-notes
 //   catalog.md#model-<id>             a model's page    -> <base>model-catalog/<id>/
 //   catalog.md#dataset-<id>           a dataset's page  -> <base>dataset-catalog/<id>/
 //   /configs/eval/default.yaml        a file in the repo -> its page on GitHub
@@ -22,11 +23,11 @@ const DOCS = resolve(process.cwd(), "src/content/docs") + sep;
 const GITHUB = "https://github.com/Colombo-HCI-Lab/deeptrace-bench";
 const LIVE = "https://colombo-hci-lab.github.io/deeptrace-bench/";
 
-// Every page has one address. Results, Progress and How it works are guided pages built from
-// their docs, so links to those docs land there; Progress is the Timeline. Every
+// Every page has one address. Results, Progress, How it works and Models are guided pages built
+// from their docs, so links to those docs land there; Progress is the Timeline. Every
 // other doc is a page at the site root. The docs/<slug>/ addresses they had until 2026-10-29
 // forward to these (pages/docs/[slug].astro).
-export const GUIDED = { results: "results/", progress: "timeline/", method: "method/" };
+export const GUIDED = { results: "results/", progress: "timeline/", method: "method/", models: "model-catalog/" };
 export const docPath = (slug) => (slug in GUIDED ? GUIDED[slug] : `${slug}/`);
 // catalog.md is generated for reading on GitHub; on the site its two halves are the Model and
 // Dataset catalogs, with a page per entry.
@@ -35,10 +36,45 @@ function catalogTarget(frag) {
   if (entry) return `${entry[1]}-catalog/${entry[2]}/`;
   return /^#(datasets?|all-datasets)\b/.test(frag) ? "dataset-catalog/" : "model-catalog/";
 }
-const target = (slug, frag) => (slug === "catalog" ? catalogTarget(frag) : docPath(slug) + frag);
+// models.md's porting notes ("Per model"), by heading, and the models each covers: every one shows
+// on its models' own pages. docs.ts fails the build when this and the headings disagree.
+export const NOTES = {
+  "aasist-aasist-l": ["aasist", "aasist_l"],
+  "xls-r--aasist-xls-r--sls-xlsr-mamba": ["xlsr_aasist", "xlsr_sls", "xlsr_mamba"],
+  "df-arena-500m-and-1b": ["df_arena_500m", "df_arena_1b"],
+  "antideepfake-mms-300m-and-wav2vec-20-small": ["antideepfake_mms_300m", "antideepfake_w2v_small"],
+  aasist3: ["aasist3"],
+  "deepfakebench-detectors": ["xception", "efficientnet_b4", "ucf", "f3net", "spsl", "recce", "srm", "core", "ffd"],
+  effort: ["effort"],
+  sbi: ["sbi"],
+  "gend-clip-and-pe": ["gend", "gend_pe_l"],
+  univfd: ["univfd"],
+  "laa-net": ["laa_net"],
+  genconvit: ["genconvit"],
+  "dfdc-winner": ["dfdc_b7"],
+  ftcn: ["ftcn"],
+  fakestormer: ["fakestormer"],
+  realforensics: ["realforensics"],
+  lipforensics: ["lipforensics"],
+  havic: ["havic"],
+  "avh-align": ["avh_align"],
+  lipfd: ["lipfd"],
+  avad: ["avad"],
+};
+function modelsTarget(frag) {
+  const note = NOTES[frag.slice(1)];
+  if (note) return `model-catalog/${note[0]}/#porting-notes`;
+  return docPath("models") + (frag === "#per-model" ? "" : frag);
+}
+const target = (slug, frag) => (slug === "catalog" ? catalogTarget(frag) : slug === "models" ? modelsTarget(frag) : docPath(slug) + frag);
+// Where the anchors of the old Porting and parity page (/models/) went, for its forwarding stubs.
+export const modelsRoutes = (base) => [
+  ["^#reference-environments$", `${base}adding_a_model/`],
+  ...Object.entries(NOTES).map(([heading, ids]) => [`^#${heading}$`, `${base}model-catalog/${ids[0]}/`]),
+];
 
-// Docs merged into others on 2026-10-19, and the Coverage page merged into Results' grid on
-// 2026-11-15, and where their content went. Old links, old URLs and a stub page at each old
+// Docs merged into others on 2026-10-19, the Coverage page merged into Results' grid on
+// 2026-11-15 and Compute cost merged into Models on 2026-12-24, and where their content went. Old links, old URLs and a stub page at each old
 // address land there.
 export const MOVED = {
   overview: "method/",
@@ -46,6 +82,7 @@ export const MOVED = {
   experiments: "results/#experiments",
   cluster: "spark/#curnagl",
   coverage: "results/#all-runs",
+  compute: "model-catalog/#compute-cost",
 };
 // An old doc's new address, keeping the #anchor unless the move names its own.
 const movedTo = (slug, frag) => MOVED[slug] + (MOVED[slug].includes("#") ? "" : frag);
@@ -56,12 +93,12 @@ export const LEGACY = {
   coverage: "results/#all-runs",
   models: "model-catalog/",
   datasets: "dataset-catalog/",
-  compute: "compute/",
+  compute: MOVED.compute,
   pipeline: "method/#the-pipeline",
   start: "method/#key-terms",
 };
 // The tabs of the old Models & data page (inventory/#<tab>), and where each now lives.
-export const INVENTORY = { coverage: LEGACY.coverage, models: LEGACY.models, datasets: LEGACY.datasets, compute: "compute/" };
+export const INVENTORY = { coverage: LEGACY.coverage, models: LEGACY.models, datasets: LEGACY.datasets, compute: LEGACY.compute };
 
 export function rewrite(url, base) {
   if (/^(https?:|mailto:|#)/.test(url) && !url.startsWith(LIVE)) return url;

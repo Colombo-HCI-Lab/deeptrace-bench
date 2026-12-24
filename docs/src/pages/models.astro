@@ -1,0 +1,9 @@
+---
+// Porting and parity is part of the Models page now; its porting notes are on each model's page.
+import Redirect from "../components/Redirect.astro";
+import { modelsRoutes } from "../lib/links.mjs";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Redirect to={`${base}model-catalog/`} title="Models" routes={modelsRoutes(base)} />

@@ -1,6 +1,7 @@
 """Reference scores for DeepfakeBench detectors, in DeepfakeBench's own PyTorch generation.
 
-Runs in a throwaway Python 3.9 virtualenv with torch 1.13 (docs/src/content/docs/models.md says how
+Runs in a throwaway Python 3.9 virtualenv with torch 1.13 (docs/src/content/docs/adding_a_model.md
+says how
 to make it), not in this repo's environment, and doesn't import this package: only the
 standard-library import helper (``models/_upstream.py``), loaded by path. It builds the detector
 from the checkout the same way the adapter must, loads the original release ``.pth`` (not the

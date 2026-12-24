@@ -1,7 +1,8 @@
 """Reference scores for UnivFD, with upstream's own code and OpenAI's CLIP checkpoint.
 
 Runs in a virtualenv with Python 3.10, torch 2.1.0 on CPU, torchvision 0.16.0, numpy<2, ftfy, regex
-and tqdm (docs/src/content/docs/models.md says how to make it), not in this repo's environment, and
+and tqdm (docs/src/content/docs/adding_a_model.md
+says how to make it), not in this repo's environment, and
 doesn't import this package. It builds ``get_model("CLIP:ViT-L/14")`` as ``validate.py`` does, which
 downloads OpenAI's ``ViT-L-14.pt`` once, loads ``fc_weights.pth`` into ``model.fc`` after checking
 its pinned sha256, and scores each exported crop with ``RealFakeDataset``'s transform (centre crop

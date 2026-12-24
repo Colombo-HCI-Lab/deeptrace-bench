@@ -12,7 +12,7 @@ Everything lives on the site, <https://colombo-hci-lab.github.io/deeptrace-bench
 | --- | --- |
 | understand the pipeline and the terms | [How it works](https://colombo-hci-lab.github.io/deeptrace-bench/method/) |
 | install it and run the smoke test | [Getting started](https://colombo-hci-lab.github.io/deeptrace-bench/getting_started/) |
-| check a model or a dataset | [Models](https://colombo-hci-lab.github.io/deeptrace-bench/models/), [Datasets](https://colombo-hci-lab.github.io/deeptrace-bench/datasets/) |
+| check a model or a dataset | [Models](https://colombo-hci-lab.github.io/deeptrace-bench/model-catalog/), [Datasets](https://colombo-hci-lab.github.io/deeptrace-bench/datasets/) |
 | see how a number is made | [Evaluation](https://colombo-hci-lab.github.io/deeptrace-bench/evaluation/) |
 | run on a GPU | [Where to run](https://colombo-hci-lab.github.io/deeptrace-bench/spark/) |
 | add a model or a dataset | [Adding a model](https://colombo-hci-lab.github.io/deeptrace-bench/adding_a_model/), [Adding a dataset](https://colombo-hci-lab.github.io/deeptrace-bench/adding_a_dataset/) |

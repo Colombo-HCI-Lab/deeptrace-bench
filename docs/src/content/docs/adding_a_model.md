@@ -84,9 +84,51 @@ Open the report and its crops ([reading the report](getting_started.md#reading-t
   uv run scripts/parity.py compare --model <id> --run <run dir>             # writes results/parity/<id>.json
   ```
 
-  `export` saves the exact inputs the adapter saw (windows or crops from the shared loaders) and its scores; a reference script in `scripts/parity_reference/` runs upstream's code on them; `compare` passes when every score agrees within 1e-3 and writes a committable summary (no item ids). A new adapter kind needs its own reference script, and usually upstream's old stack in a virtualenv of its own: the ones built so far are in [Models](models.md#reference-environments).
+  `export` saves the exact inputs the adapter saw (windows or crops from the shared loaders) and its scores; a reference script in `scripts/parity_reference/` runs upstream's code on them; `compare` passes when every score agrees within 1e-3 and writes a committable summary (no item ids). A new adapter kind needs its own reference script, and usually upstream's old stack in a virtualenv of its own: the ones built so far are [below](#reference-environments).
 
 - **Score direction**: AUC above 0.5 on the reproduction evalset (FF++ test, ASVspoof 2019 LA eval, or In-the-Wild for models the guard refuses on ASVspoof 2019); an inverted logit flips every result silently. A seeded sample settles direction (`setup_datasets.py <id> --sample 300 --manifest`, then `score.py --smoke` and `evaluate.py --smoke`); the full set reproduces the published number.
 - Then give the model a `wave:`.
 
 Per-model porting notes: [Models](models.md#per-model).
+
+## Reference environments
+
+Upstream's side of a parity check runs in upstream's own stack. For the newer checks that stack is built on the worker by deeptrace-experiments' `parity` stage ([Where to run](spark.md#other-stages)), with the versions in the [parity table](models.md#parity). The older ones were made by hand:
+
+| For | Python | Pins | Notes |
+| --- | --- | --- | --- |
+| DeepfakeBench's nine, SBI (`sbi.py`) | 3.9 | recipe `dfb` below | at `$DTB_ROOT/parity/envs/dfb` |
+| AntiDeepfake (`antideepfake.py`) | 3.9 | recipe `fairseq` below | on a local disk |
+| The XLS-R wrapper models (`ssl_xlsr.py`) | 3.9 | recipe `fairseq-tak` below | on a local disk. They need upstream's own stack, since fairseq 0.12.2 rejects the config inside `xlsr2_300m.pt` |
+| FTCN | 3.8 | `torch==1.4.0+cpu`, `numpy<1.20`, `opencv-python-headless<4.6`, `fvcore==0.1.1.post20200716`, pyyaml, einops, termcolor, simplejson, psutil, `matplotlib<3.6` | Linux x86 only (torch 1.4 has no macOS arm64 wheels); set `DTB_PATH_MAP` when the run directory is mounted at another path |
+| GenConViT | 3.9 | `torch==1.13.1`, `torchvision==0.14.1`, `numpy<1.24`, `timm==0.6.5`, pyyaml | at `$DTB_ROOT/parity/envs/genconvit` |
+| AVH-Align | 3.8 | `torch==1.10.0+cpu`, `numpy<1.24`, `setuptools<60`, `pip<24.1`, cython, `omegaconf==2.0.6`, `hydra-core==1.0.7`, sentencepiece, scipy, python_speech_features, scikit-image, opencv | AV-HuBERT's repo with `git submodule update --init` and its fairseq fork installed editable (`--no-build-isolation`, after `wheel`); run with `AVHUBERT_DIR` set to its `avhubert/` folder |
+| DFDC winner | 3.8 | `torch==1.10.0+cpu`, `torchvision==0.11.1+cpu`, `timm==0.4.12`, `numpy<1.24`, `setuptools<70` | Linux x86, with patchelf `--clear-execstack` on torch's libraries |
+| RealForensics | 3.8 | `torch==1.9.0+cpu`, `torchvision==0.10.0+cpu`, `pytorchvideo==0.1.2`, `numpy<1.21`, `pillow<10`, `setuptools<70` | Linux x86, with patchelf `--clear-execstack` on torch's libraries where glibc refuses them |
+
+`dfb`, a throwaway old-torch virtualenv, made once:
+
+```bash
+uv venv --python 3.9 $DTB_ROOT/parity/envs/dfb
+uv pip install --python $DTB_ROOT/parity/envs/dfb/bin/python torch==1.13.1 torchvision==0.14.1 \
+  "numpy<1.24" opencv-python-headless==4.6.0.66 efficientnet-pytorch==0.7.1 pyyaml "scikit-learn<1.3" \
+  timm==0.6.13   # RECCE's encoder; install it in the same command, or uv upgrades torch
+```
+
+The two fairseq environments go on a local disk (a virtualenv's `python` is a symlink, which a CIFS-mounted store can't hold). Each needs pip older than 24.1 (fairseq's pinned omegaconf has metadata newer pip rejects) and torchaudio pinned beside torch (or fairseq's install pulls the newest torch). `fairseq`, with fairseq 0.12.2:
+
+```bash
+uv venv --seed --python 3.9 <envs>/fairseq && <envs>/fairseq/bin/python -m pip install "pip<24.1"
+<envs>/fairseq/bin/pip install torch==1.13.1 torchaudio==0.13.1 "numpy<1.24" cython soundfile \
+  safetensors fairseq==0.12.2
+```
+
+`fairseq-tak`: torch 1.8.1 and the fairseq vendored in the SSL_Anti-spoofing checkout, installed from a copy outside the checkout. `SSLModel` loads `xlsr2_300m.pt` (3.8 GB) from the working directory, so keep it in the virtualenv's root, where the script runs:
+
+```bash
+uv venv --seed --python 3.9 <envs>/fairseq-tak && <envs>/fairseq-tak/bin/python -m pip install "pip<24.1"
+<envs>/fairseq-tak/bin/pip install torch==1.8.1 torchaudio==0.8.1 "numpy<1.24" cython soundfile
+cp -r third_party/SSL_Anti-spoofing-*/fairseq-a54021305d6b3c4c5959ac9395135f63202db8f1 /tmp/fairseq-tak
+<envs>/fairseq-tak/bin/pip install /tmp/fairseq-tak
+curl -L -o <envs>/fairseq-tak/xlsr2_300m.pt https://dl.fbaipublicfiles.com/fairseq/wav2vec/xlsr2_300m.pt
+```

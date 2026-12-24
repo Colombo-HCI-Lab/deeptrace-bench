@@ -1,14 +1,13 @@
 ---
 // One doc: its group, title and description, a bar of its sections (unless the nav lists them),
 // and the Markdown, with the doc's figures (lib/figures.ts) set between its blocks.
-import { getEntry } from "astro:content";
+import MeasuredTable from "../components/MeasuredTable.astro";
 import Crops from "../components/figures/Crops.astro";
 import Faces from "../components/figures/Faces.astro";
 import Jobs from "../components/figures/Jobs.astro";
 import Namespaces from "../components/figures/Namespaces.astro";
 import Pairing from "../components/figures/Pairing.astro";
 import Parity from "../components/figures/Parity.astro";
-import ParityDots from "../components/figures/ParityDots.astro";
 import Recipe from "../components/figures/Recipe.astro";
 import RunId from "../components/figures/RunId.astro";
 import Sampler from "../components/figures/Sampler.astro";
@@ -18,7 +17,7 @@ import Threshold from "../components/figures/Threshold.astro";
 import Verdicts from "../components/figures/Verdicts.astro";
 import Windows from "../components/figures/Windows.astro";
 import { docView } from "../lib/docs";
-import { FIGS, parityDots, recipe } from "../lib/figures";
+import { FIGS, recipe } from "../lib/figures";
 import { RAIL_GROUP } from "../lib/nav";
 import Base from "./Base.astro";
 
@@ -69,9 +68,9 @@ const FIGURE: Record<string, typeof Pairing> = {
   sampler: Sampler,
   storage: Storage,
   jobs: Jobs,
+  measured: MeasuredTable,
 };
 const R = recipe(v.slug, v.sections);
-const dots = v.slug === "models" ? parityDots((await getEntry("docs", "models"))!.body ?? "") : [];
 ---
 
 <Base title={`${v.title.replaceAll("`", "")} · deeptrace-bench`} description={v.description} current={v.slug}>
@@ -102,8 +101,6 @@ const dots = v.slug === "models" ? parityDots((await getEntry("docs", "models"))
             {c.figs.map((k) =>
               k === "recipe" ? (
                 R && <Recipe recipe={R} />
-              ) : k === "paritydots" ? (
-                dots.length > 0 && <ParityDots dots={dots} />
               ) : (
                 (() => {
                   const Fig = FIGURE[k];

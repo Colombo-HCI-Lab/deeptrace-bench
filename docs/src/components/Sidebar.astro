@@ -2,16 +2,18 @@
 // The one nav every page shares (lib/nav.ts): each page in its group, subsections under their
 // heading, and section links under the active reference page. The rail
 // on wide screens and the menu on narrow ones both render it.
-import { railSections } from "../lib/docs";
+import { railSections, type Section } from "../lib/docs";
 import { NAV, STANDS_IN, href, isLeaf, type Leaf } from "../lib/nav";
 
 interface Props {
   // The current page: a nav id, or a doc a guided page stands in for.
   current: string;
+  // A guided page's own sections, for the rail to list under it.
+  sections?: Section[];
 }
 
 const here = STANDS_IN[Astro.props.current] ?? Astro.props.current;
-const sections = await railSections(here);
+const sections = Astro.props.sections ?? (await railSections(here));
 // A section link into this page carries the id the scroll tracker watches.
 const link = (l: Leaf) => ({ ...l, href: href(l.id), secs: l.id === here && sections.length > 1 ? sections : [] });
 ---

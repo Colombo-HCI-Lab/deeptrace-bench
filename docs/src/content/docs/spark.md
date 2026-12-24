@@ -266,3 +266,7 @@ sbatch --dependency=afterok:"${score%%;*}" slurm/evaluate.sbatch aasist urdu_csa
 squeue -u $USER                                             # your jobs
 squeue --start -j "${score%%;*}"                            # estimated start
 ```
+
+## Measured on real runs
+
+What each scored run took from start to finish, reading and preprocessing included. The table is built from `docs/src/reference/status.json` and shows on the site only; model-only time is under [Compute cost](https://colombo-hci-lab.github.io/deeptrace-bench/model-catalog/#compute-cost).

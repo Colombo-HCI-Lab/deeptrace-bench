@@ -1,7 +1,7 @@
 ---
 // Measured cost per model: size, work and GPU time per input, and what an hour of audio or a
 // thousand videos takes.
-import { D, MOD, WINDOW_S, dur, ms, params } from "../lib/status";
+import { D, MOD, bulkCost, dur, ms, params } from "../lib/status";
 
 const profiled = D.models.filter((m) => m.profile);
 const groups = (["audio", "video", "audio_video"] as const)
@@ -33,7 +33,6 @@ const missing = D.models.filter((m) => !m.profile).map((m) => m.name);
           {rows.map((m) => {
             const p = m.profile!;
             const perClip = /clip/.test(p.unit);
-            const scaleTime = mod === "audio" ? ((3600 / WINDOW_S) * p.ms_per_unit) / 1000 : p.ms_per_item;
             return (
               <tr>
                 <td class="nowrap">{m.name}</td>
@@ -45,7 +44,7 @@ const missing = D.models.filter((m) => !m.profile).map((m) => m.name);
                 </td>
                 <td class="num">{p.peak_memory_gb == null ? "·" : `${p.peak_memory_gb.toFixed(1)} GB`}</td>
                 <td class="num">
-                  {dur(scaleTime)}
+                  {dur(bulkCost(m)!)}
                   {mod !== "audio" && (
                     <span class="dim">
                       {" "}
@@ -64,7 +63,7 @@ const missing = D.models.filter((m) => !m.profile).map((m) => m.name);
       missing.length > 0 && (
         <tr>
           <td colspan="6" class="dim">
-            Not measured yet: {missing.join(", ")} (weights not available).
+            Not measured yet: {missing.join(", ")}.
           </td>
         </tr>
       )

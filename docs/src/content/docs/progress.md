@@ -146,7 +146,7 @@ As of 2026-12-23:
 
 In order:
 
-1. **Settle the evaluation setup** (decision 5). The audio question has a concrete case: average 4-second windows or score each utterance whole, which may explain MMS-300M's In-the-Wild gap ([Models](models.md#per-model)).
+1. **Settle the evaluation setup** (decision 5). The audio question has a concrete case: average 4-second windows or score each utterance whole, which may explain MMS-300M's In-the-Wild gap ([Models](models.md#antideepfake-mms-300m-and-wav2vec-20-small)).
 2. **Generators they haven't seen.** Per-generator numbers on MLAAD Hindi's 2026 systems, once the team agrees the guard carve-out below, and on SEA-Spoof by source model. The desk check is done ([Results](results.md#generator-level-contamination-check)).
 3. **Check the audio of MAVOS-DD's face-only fakes.** The audio models flag them far more often than real clips ([Results](results.md#faces-and-talking-heads-mavos-dd-hindi)). The shortcut probe now also reads an audio-visual set's audio track, with each fake method against the real clips. On MAVOS-DD Hindi it finds a sample-rate trace for HifiFace, Roop and LivePortrait but none for InSwapper ([Results](results.md#the-shortcut-probe)). What else in InSwapper's audio the models pick up is still open; comparing its audio with the source clips' would settle it.
 4. **Decide which cross-corpus audio numbers count** (E5). The shortcut probe separates every cross-corpus set by trivial features; the options are in [Results](results.md#the-shortcut-probe).
@@ -159,4 +159,4 @@ In order:
 - **Decision 5**, the evaluation setup in [`configs/eval/default.yaml`](/configs/eval/default.yaml): due 2026-10-09, still open. The settings in question are in [Evaluation](evaluation.md#settings-still-open).
 - **`group_gap`**, the headline fairness number, is still undefined ([evaluation.md](evaluation.md#metrics)).
 - **A per-generator guard carve-out.** Let a model trained on MLAAD be scored on MLAAD systems released after its training (Voxtral, OmniVoice and VoxCPM2 in Hindi), as a diagnostic outside the headline numbers. The guard refuses the whole dataset today ([Results](results.md#generator-level-contamination-check)).
-- **Cut candidates.** AASIST-L, AASIST3, DF Arena 500M, EfficientNet-B4 and Deepfake-Eval-2024 add little the others don't show for South Asia. Each is marked in the [Model catalog](catalog.md#models) and [Dataset catalog](catalog.md#datasets) with its reason; the team decides whether to drop them.
+- **Cut candidates.** AASIST-L, AASIST3, DF Arena 500M, EfficientNet-B4 and Deepfake-Eval-2024 add little the others don't show for South Asia. Each is marked in the [Models](catalog.md#models) and [Dataset catalog](catalog.md#datasets) with its reason; the team decides whether to drop them.

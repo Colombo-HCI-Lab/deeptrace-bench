@@ -1,9 +1,9 @@
 ---
-// The Model catalog's index: every detector by modality, why it is here, the kinds of fake it
-// trained on and what it looks at, what it trained on, its size, licence and parity, and its South
-// Asian runs as dots on an AUC axis. Each name opens its own page.
+// The Models page's main table: every detector by modality, why it is here, its size and GPU time,
+// parity, the kinds of fake it trained on and what it looks at, what it trained on, its licence, and
+// its South Asian runs as dots on an AUC axis. Each name opens its own page.
 import { MODALITIES, MODELS, modelHref, shortLicence, southAsianRuns } from "../lib/catalog";
-import { MOD, params, type Model } from "../lib/status";
+import { MOD, bulkCost, bulkOf, dur, params, type Model } from "../lib/status";
 import AucStrip from "./AucStrip.astro";
 import Kinds from "./Kinds.astro";
 
@@ -15,8 +15,8 @@ const trained = (m: Model) =>
 <table class="tbl cat models">
   <thead>
     <tr>
-      <th>Detector and why it's here</th><th>Trained to catch</th><th>Looks at</th><th>Trained on</th><th class="num">Params</th>
-      <th>Licence</th><th>Parity</th><th>South Asian AUC</th>
+      <th>Detector and why it's here</th><th class="num">Parameters · GPU time</th><th>Parity</th><th>Trained to catch</th>
+      <th>Looks at</th><th>Trained on</th><th>Licence</th><th>South Asian AUC</th>
     </tr>
   </thead>
   <tbody>
@@ -25,7 +25,7 @@ const trained = (m: Model) =>
         <Fragment>
           <tr class="group">
             <td colspan="8">
-              {MOD[mod]} · {rows.length}
+              {MOD[mod]} · {rows.length} <span class="per">GPU time for {bulkOf(mod)}</span>
             </td>
           </tr>
           {rows.map((m) => (
@@ -37,16 +37,16 @@ const trained = (m: Model) =>
                 {m.paper && <span class="venue">{m.paper.venue || m.paper.year}</span>}
                 {m.cut && <span class="flagtag cut">cut candidate</span>}
               </td>
+              <td class="num">{m.profile ? `${params(m.profile.params)} · ${dur(bulkCost(m)!)}` : <span class="dim">not measured</span>}</td>
+              <td class="nowrap">
+                {m.blocked ? <span class="dim">no weights</span> : m.parity ? "✓ passed" : <span class="dim">pending</span>}
+              </td>
               <td>
                 <Kinds ids={m.catches} />
               </td>
               <td class="cue clip" title={m.cue}>{m.cue || <span class="dim">·</span>}</td>
               <td title={m.trained_on.join(", ")}>{m.trained_on.length ? trained(m) : <span class="dim">·</span>}</td>
-              <td class="num">{m.profile ? params(m.profile.params) : <span class="dim">·</span>}</td>
               <td class="lic clip" title={m.licence}>{shortLicence(m.licence)}</td>
-              <td class="nowrap">
-                {m.blocked ? <span class="dim">no weights</span> : m.parity ? "✓ passed" : <span class="dim">pending</span>}
-              </td>
               <td class="nowrap">
                 <AucStrip runs={southAsianRuns(m.id)} />
               </td>

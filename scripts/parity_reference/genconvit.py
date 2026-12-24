@@ -1,7 +1,7 @@
 """Reference scores for GenConViT's ED branch, in upstream's own timm generation.
 
 Runs in a virtualenv with upstream's pinned timm (Python 3.9, torch 1.13.1, torchvision 0.14.1,
-timm 0.6.5, pyyaml; docs/src/content/docs/models.md says how to make it), not in this repo's
+timm 0.6.5, pyyaml; docs/src/content/docs/adding_a_model.md says how to make it), not in this repo's
 environment, and doesn't import this package. It builds upstream's own ``GenConViT`` with
 ``net="ed"``, which loads the original ``genconvit_ed_inference.pth`` itself with a strict
 ``load_state_dict`` and no key conversion (timm 0.6.5 is the layout it was saved in), and

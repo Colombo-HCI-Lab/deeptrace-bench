@@ -12,6 +12,7 @@ const groups = (["audio", "video", "audio_video"] as const)
       .sort((a, b) => a.model.localeCompare(b.model) || a.evalset.localeCompare(b.evalset)),
   }))
   .filter((g) => g.rows.length);
+const gpu = measured.find((r) => r.compute!.gpu)?.compute!.gpu;
 const num = (x: number | null | undefined, d = 1) => (x == null ? "·" : x.toFixed(d));
 ---
 
@@ -19,6 +20,12 @@ const num = (x: number | null | undefined, d = 1) => (x == null ? "·" : x.toFix
   measured.length === 0 ? (
     <p class="note">No run has been scored with telemetry yet.</p>
   ) : (
+    <Fragment>
+    <p class="note">
+      Recorded while scoring{gpu ? ` on one ${gpu}` : ""}. Inputs are 4 s audio windows or face frames; GPU busy is the
+      mean utilisation, energy the GPU's own counter.
+    </p>
+    <div class="scroll">
     <table class="tbl compute">
       <thead>
         <tr>
@@ -57,5 +64,7 @@ const num = (x: number | null | undefined, d = 1) => (x == null ? "·" : x.toFix
         }
       </tbody>
     </table>
+    </div>
+    </Fragment>
   )
 }

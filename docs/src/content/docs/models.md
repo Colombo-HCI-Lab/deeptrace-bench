@@ -1,34 +1,9 @@
 ---
 title: "Models"
-description: "Every detector: whether its scores can be trusted yet, why any is missing, the parity checks and their environments, and porting notes per adapter"
+description: "Every detector: why it was picked, the parity checks, whether its scores can be trusted yet, and porting notes per adapter"
 ---
 
 The configs (`configs/models/<id>.yaml`) are the source of truth, and `uv run scripts/setup_models.py --list` prints the current state. Each model's architecture, training data and paper are in the [catalog](catalog.md#models); terms such as parity, score direction, evalset and pair are defined in [How it works](method.md#key-terms).
-
-## Status
-
-All 37 detectors with an adapter (10 audio, 21 face video, DeMamba and D3 for generated video, 4 audio-visual) pass [parity](#parity); AltFreezing and TALL are configured without adapters. The table's status is the model's config status (`ready` or `workable`: scoring is possible), and "wave 1" marks the models brought in first.
-
-| Models | Modality | Status | Score direction |
-| --- | --- | --- | --- |
-| Xception, EfficientNet-B4, SBI, GenD (CLIP L/14) | video | ready, wave 1 | settled |
-| GenD (PE L/14), UCF, F3Net, SPSL, RECCE, SRM, CORE, FFD, Effort, UnivFD, LAA-Net, DFDC winner (7 x B7), FTCN, FakeSTormer, RealForensics, LipForensics | video | workable | settled |
-| DeMamba (GenVideo-100K checkpoint), D3 | video | workable | settled (GenVideo-Val) |
-| GenConViT (ED) | video | workable | settled on the scorable part of GenVideo-Val |
-| AltFreezing, TALL | video | blocked, no adapter | |
-| HAVIC, AVH-Align, LipFD, AVAD | audio-video | workable | not yet |
-| AASIST, AASIST-L | audio | ready, wave 1 | settled |
-| XLS-R + AASIST | audio | workable, wave 1 | settled |
-| XLS-R + SLS, XLSR-Mamba, AASIST3, AntiDeepfake MMS-300M and w2v2 small, DF Arena 500M and 1B | audio | workable | settled |
-
-A score direction is settled once the model scores above chance on a reproduction evalset, so a high score really means fake. The reproduction sets:
-
-- **Video models:** Celeb-DF v2's official test list, where the 20 video models scored there reach AUC 0.68 to 0.98 ([Results](results.md#reproductions)).
-- **DeMamba and D3**, which read whole frames of generated video: GenVideo-Val (0.969 and 0.937).
-- **GenConViT** trained on Celeb-DF v2, FF++ and DFDC, so the contamination guard refuses it on all of them. On the 9,968 GenVideo-Val clips with usable faces, its AUC is 0.523 (95% interval 0.509 to 0.536). This clears the score direction check but says little about detection accuracy.
-- **The four audio-visual models** wait on an audio-visual reproduction set. FakeAVCeleb is on request ([Datasets](datasets.md#requests-to-send)), and HAVIC, trained on part of it, is refused there.
-
-Both blocked models wait on weights. AltFreezing's are only on RecDrive and Baidu (password `altf`), and issues #7 and #8 report the file gone, with no reply or other mirror; someone with a working session has to fetch them. TALL has released none.
 
 ## Why these models
 
@@ -43,11 +18,11 @@ Both blocked models wait on weights. AltFreezing's are only on RecDrive and Baid
 | Are fully generated (text-to-video) fakes caught by detectors built for them? | DeMamba (trained on GenVideo), D3 (training-free), whole frames rather than face crops |
 | How do newer relatives of what holds up on MAVOS-DD do? | LAA-Net, FakeSTormer (SBI-style training), LipFD (lip-sync specific), UnivFD (generic AI-image floor), TALL (MAVOS-DD's own baseline) |
 
-The last four rows were chosen for the South Asian question. DeepfakeBench releases no checkpoint for its video detectors (TALL, FTCN, AltFreezing, STIL, VideoMAE, TimeSformer, X-CLIP), only the frame-level set already here, so these come from their authors' repos. Each model's own reason, and whether it is a cut candidate, is on its page in the [Model catalog](catalog.md#models).
+The last four rows were chosen for the South Asian question. DeepfakeBench releases no checkpoint for its video detectors (TALL, FTCN, AltFreezing, STIL, VideoMAE, TimeSformer, X-CLIP), only the frame-level set already here, so these come from their authors' repos. Each model's own reason, and whether it is a cut candidate, is on its own page.
 
 ## Parity
 
-Each model matches upstream run in its original environment (`scripts/parity.py`; summaries in `results/parity/<id>.json`). Audio uses 521 windows of 200 Urdu (CSALT) clips, video 199 face crops from the Mendeley pipeline-test set.
+Each model matches upstream run in its original environment (`scripts/parity.py`; summaries in `results/parity/<id>.json`; how to build those environments is in [Adding a model](adding_a_model.md#reference-environments)). Audio uses 521 windows of 200 Urdu (CSALT) clips, video 199 face crops from the Mendeley pipeline-test set.
 
 | Models (max difference)                                                                                                            | Checked    | Upstream side                                                       |
 | ---------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------- |
@@ -80,47 +55,44 @@ DeepfakeBench's reference shares the adapter's import stand-ins (and RECCE's and
 
 LipForensics' and HAVIC's references start from the adapter's mouth and face crops, so they check the network, weights and transform, not upstream's landmark and RetinaFace pipelines.
 
-## Reference environments
+## Status
 
-Upstream's side of a parity check runs in upstream's own stack. For the newer checks that stack is built on the worker by deeptrace-experiments' `parity` stage ([Where to run](spark.md#other-stages)), with the versions in the table above. The older ones were made by hand:
+All 37 detectors with an adapter (10 audio, 21 face video, DeMamba and D3 for generated video, 4 audio-visual) pass [parity](#parity); AltFreezing and TALL are configured without adapters. The table's status is the model's config status (`ready` or `workable`: scoring is possible), and "wave 1" marks the models brought in first.
 
-| For | Python | Pins | Notes |
+| Models | Modality | Status | Score direction |
 | --- | --- | --- | --- |
-| DeepfakeBench's nine, SBI (`sbi.py`) | 3.9 | recipe `dfb` below | at `$DTB_ROOT/parity/envs/dfb` |
-| AntiDeepfake (`antideepfake.py`) | 3.9 | recipe `fairseq` below | on a local disk |
-| The XLS-R wrapper models (`ssl_xlsr.py`) | 3.9 | recipe `fairseq-tak` below | on a local disk. They need upstream's own stack, since fairseq 0.12.2 rejects the config inside `xlsr2_300m.pt` |
-| FTCN | 3.8 | `torch==1.4.0+cpu`, `numpy<1.20`, `opencv-python-headless<4.6`, `fvcore==0.1.1.post20200716`, pyyaml, einops, termcolor, simplejson, psutil, `matplotlib<3.6` | Linux x86 only (torch 1.4 has no macOS arm64 wheels); set `DTB_PATH_MAP` when the run directory is mounted at another path |
-| GenConViT | 3.9 | `torch==1.13.1`, `torchvision==0.14.1`, `numpy<1.24`, `timm==0.6.5`, pyyaml | at `$DTB_ROOT/parity/envs/genconvit` |
-| AVH-Align | 3.8 | `torch==1.10.0+cpu`, `numpy<1.24`, `setuptools<60`, `pip<24.1`, cython, `omegaconf==2.0.6`, `hydra-core==1.0.7`, sentencepiece, scipy, python_speech_features, scikit-image, opencv | AV-HuBERT's repo with `git submodule update --init` and its fairseq fork installed editable (`--no-build-isolation`, after `wheel`); run with `AVHUBERT_DIR` set to its `avhubert/` folder |
-| DFDC winner | 3.8 | `torch==1.10.0+cpu`, `torchvision==0.11.1+cpu`, `timm==0.4.12`, `numpy<1.24`, `setuptools<70` | Linux x86, with patchelf `--clear-execstack` on torch's libraries |
-| RealForensics | 3.8 | `torch==1.9.0+cpu`, `torchvision==0.10.0+cpu`, `pytorchvideo==0.1.2`, `numpy<1.21`, `pillow<10`, `setuptools<70` | Linux x86, with patchelf `--clear-execstack` on torch's libraries where glibc refuses them |
+| Xception, EfficientNet-B4, SBI, GenD (CLIP L/14) | video | ready, wave 1 | settled |
+| GenD (PE L/14), UCF, F3Net, SPSL, RECCE, SRM, CORE, FFD, Effort, UnivFD, LAA-Net, DFDC winner (7 x B7), FTCN, FakeSTormer, RealForensics, LipForensics | video | workable | settled |
+| DeMamba (GenVideo-100K checkpoint), D3 | video | workable | settled (GenVideo-Val) |
+| GenConViT (ED) | video | workable | settled on the scorable part of GenVideo-Val |
+| AltFreezing, TALL | video | blocked, no adapter | |
+| HAVIC, AVH-Align, LipFD, AVAD | audio-video | workable | not yet |
+| AASIST, AASIST-L | audio | ready, wave 1 | settled |
+| XLS-R + AASIST | audio | workable, wave 1 | settled |
+| XLS-R + SLS, XLSR-Mamba, AASIST3, AntiDeepfake MMS-300M and w2v2 small, DF Arena 500M and 1B | audio | workable | settled |
 
-`dfb`, a throwaway old-torch virtualenv, made once:
+A score direction is settled once the model scores above chance on a reproduction evalset, so a high score really means fake. The reproduction sets:
 
-```bash
-uv venv --python 3.9 $DTB_ROOT/parity/envs/dfb
-uv pip install --python $DTB_ROOT/parity/envs/dfb/bin/python torch==1.13.1 torchvision==0.14.1 \
-  "numpy<1.24" opencv-python-headless==4.6.0.66 efficientnet-pytorch==0.7.1 pyyaml "scikit-learn<1.3" \
-  timm==0.6.13   # RECCE's encoder; install it in the same command, or uv upgrades torch
-```
+- **Video models:** Celeb-DF v2's official test list, where the 20 video models scored there reach AUC 0.68 to 0.98 ([Results](results.md#reproductions)).
+- **DeMamba and D3**, which read whole frames of generated video: GenVideo-Val (0.969 and 0.937).
+- **GenConViT** trained on Celeb-DF v2, FF++ and DFDC, so the contamination guard refuses it on all of them. On the 9,968 GenVideo-Val clips with usable faces, its AUC is 0.523 (95% interval 0.509 to 0.536). This clears the score direction check but says little about detection accuracy.
+- **The four audio-visual models** wait on an audio-visual reproduction set. FakeAVCeleb is on request ([Datasets](datasets.md#requests-to-send)), and HAVIC, trained on part of it, is refused there.
 
-The two fairseq environments go on a local disk (a virtualenv's `python` is a symlink, which a CIFS-mounted store can't hold). Each needs pip older than 24.1 (fairseq's pinned omegaconf has metadata newer pip rejects) and torchaudio pinned beside torch (or fairseq's install pulls the newest torch). `fairseq`, with fairseq 0.12.2:
+Both blocked models wait on weights. AltFreezing's are only on RecDrive and Baidu (password `altf`), and issues #7 and #8 report the file gone, with no reply or other mirror; someone with a working session has to fetch them. TALL has released none.
 
-```bash
-uv venv --seed --python 3.9 <envs>/fairseq && <envs>/fairseq/bin/python -m pip install "pip<24.1"
-<envs>/fairseq/bin/pip install torch==1.13.1 torchaudio==0.13.1 "numpy<1.24" cython soundfile \
-  safetensors fairseq==0.12.2
-```
+## Candidates, not yet configured
 
-`fairseq-tak`: torch 1.8.1 and the fairseq vendored in the SSL_Anti-spoofing checkout, installed from a copy outside the checkout. `SSLModel` loads `xlsr2_300m.pt` (3.8 GB) from the working directory, so keep it in the virtualenv's root, where the script runs:
+| Candidate | Why not yet |
+| --- | --- |
+| Nes2Net-X | another back end on the same XLS-R; licence undeclared |
+| Forensics Adapter | CVPR 2025; CC BY-NC 4.0; no inference script |
+| AI-Face fairness checkpoints | login-walled, and they saw Celeb-DF v2 |
+| MAVOS-DD baselines | fine-tuned on MAVOS-DD |
+| Referee | needs a reference clip of each speaker |
+| NPR, CLIPping the Deception | GAN-image detectors that add little beside UnivFD |
+| ExposeAnyone | no code or weights released |
 
-```bash
-uv venv --seed --python 3.9 <envs>/fairseq-tak && <envs>/fairseq-tak/bin/python -m pip install "pip<24.1"
-<envs>/fairseq-tak/bin/pip install torch==1.8.1 torchaudio==0.8.1 "numpy<1.24" cython soundfile
-cp -r third_party/SSL_Anti-spoofing-*/fairseq-a54021305d6b3c4c5959ac9395135f63202db8f1 /tmp/fairseq-tak
-<envs>/fairseq-tak/bin/pip install /tmp/fairseq-tak
-curl -L -o <envs>/fairseq-tak/xlsr2_300m.pt https://dl.fbaipublicfiles.com/fairseq/wav2vec/xlsr2_300m.pt
-```
+Hugging Face community classifiers with undisclosed training data are left out.
 
 ## Per model
 
@@ -317,17 +289,3 @@ What a reader of each adapter's scores should know: where the weights come from,
 | P(fake) | the delay-distribution score only (`lam` 0, upstream's default), so `pca.pkl` and the feature model stay pinned but unused |
 | Input | video is mapped to 25 fps, which upstream assumes, and the first 50 windows are read |
 | Face crops | as for LipFD: SyncNet's face crop cut by `preprocess/tracks.py`, a choice of ours |
-
-## Candidates, not yet configured
-
-| Candidate | Why not yet |
-| --- | --- |
-| Nes2Net-X | another back end on the same XLS-R; licence undeclared |
-| Forensics Adapter | CVPR 2025; CC BY-NC 4.0; no inference script |
-| AI-Face fairness checkpoints | login-walled, and they saw Celeb-DF v2 |
-| MAVOS-DD baselines | fine-tuned on MAVOS-DD |
-| Referee | needs a reference clip of each speaker |
-| NPR, CLIPping the Deception | GAN-image detectors that add little beside UnivFD |
-| ExposeAnyone | no code or weights released |
-
-Hugging Face community classifiers with undisclosed training data are left out.

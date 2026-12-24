@@ -290,6 +290,7 @@ nav.index a:hover { color: var(--ink); }
 /* One line per row: long text is cut, the full text is in the cell's title. */
 .tbl td.clip { max-width: 36ch; overflow: hidden; text-overflow: ellipsis; }
 .tbl tr.group td { padding: 22px 0 8px; border-bottom: 1px solid var(--ink); font-weight: 600; font-size: 1.05rem; }
+.tbl tr.group .per { margin-left: 10px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
 .tbl .name { font-weight: 600; color: var(--ink); }
 .tbl td.wide { min-width: 320px; width: 34%; }
 .tbl.repro { font-size: 0.93rem; min-width: 760px; }
