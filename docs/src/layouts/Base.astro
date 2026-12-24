@@ -3,7 +3,6 @@
 // and the footer.
 import Sidebar from "../components/Sidebar.astro";
 import "../styles/site.css";
-import type { Section } from "../lib/docs";
 import { pager } from "../lib/nav";
 import { D } from "../lib/status";
 
@@ -14,11 +13,9 @@ interface Props {
   current: string;
   // A catalog entry's neighbours, in place of the nav's previous and next pages.
   siblings?: ReturnType<typeof pager>;
-  // Sections for the rail to list under this page.
-  sections?: Section[];
 }
 
-const { title, description, current, siblings, sections } = Astro.props;
+const { title, description, current, siblings } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const { prev, next } = siblings ?? pager(current);
 ---
@@ -46,14 +43,14 @@ const { prev, next } = siblings ?? pager(current);
           <a class="gh" href="https://github.com/Colombo-HCI-Lab/deeptrace-bench" target="_blank" rel="noopener">GitHub ↗</a>
           <details class="menu">
             <summary><span class="open">Menu</span><span class="close">Close</span></summary>
-            <nav aria-label="Site"><Sidebar current={current} sections={sections} /></nav>
+            <nav aria-label="Site"><Sidebar current={current} /></nav>
           </details>
         </div>
       </div>
     </header>
     <div class="shell">
       <aside class="side">
-        <nav aria-label="Site"><Sidebar current={current} sections={sections} /></nav>
+        <nav aria-label="Site"><Sidebar current={current} /></nav>
       </aside>
       <main class="wrap">
         <slot />
@@ -68,9 +65,10 @@ const { prev, next } = siblings ?? pager(current);
       </main>
     </div>
     <script is:inline>
-      // Mark the section in view in the nav, and close the menu once a link is chosen.
+      // Mark the section in view in the nav, keep the current page in sight there, and close the menu
+      // once a link is chosen.
       (() => {
-        const links = [...document.querySelectorAll("a[data-sec]")];
+        const links = [...document.querySelectorAll("a[data-sec]")].filter((a) => a.pathname === location.pathname);
         const ids = [...new Set(links.map((a) => a.dataset.sec))];
         const targets = ids.map((id) => document.getElementById(id)).filter(Boolean);
         if (targets.length) {
@@ -84,6 +82,10 @@ const { prev, next } = siblings ?? pager(current);
           addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
           mark();
         }
+        // The nav is taller than most screens: scroll it just enough to show the current page.
+        const side = document.querySelector(".side > nav");
+        const here = side.querySelector("[aria-current]");
+        if (here) side.scrollTop = here.offsetTop + 2 * here.offsetHeight - side.clientHeight;
         const menu = document.querySelector("details.menu");
         menu?.addEventListener("click", (e) => { if (e.target.closest("nav a")) menu.open = false; });
       })();

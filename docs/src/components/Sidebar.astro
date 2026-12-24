@@ -1,21 +1,18 @@
 ---
 // The one nav every page shares (lib/nav.ts): each page in its group, subsections under their
-// heading, and section links under the active reference page. The rail
+// heading, and section links under the reference pages, the same on every page. The rail
 // on wide screens and the menu on narrow ones both render it.
-import { railSections, type Section } from "../lib/docs";
-import { NAV, STANDS_IN, href, isLeaf, type Leaf } from "../lib/nav";
+import { railSections } from "../lib/docs";
+import { NAV, ORDER, STANDS_IN, href, isLeaf, type Leaf } from "../lib/nav";
 
 interface Props {
   // The current page: a nav id, or a doc a guided page stands in for.
   current: string;
-  // A guided page's own sections, for the rail to list under it.
-  sections?: Section[];
 }
 
 const here = STANDS_IN[Astro.props.current] ?? Astro.props.current;
-const sections = Astro.props.sections ?? (await railSections(here));
-// A section link into this page carries the id the scroll tracker watches.
-const link = (l: Leaf) => ({ ...l, href: href(l.id), secs: l.id === here && sections.length > 1 ? sections : [] });
+const sections = new Map(await Promise.all(ORDER.map(async (l) => [l.id, await railSections(l.id)] as const)));
+const link = (l: Leaf) => ({ ...l, href: href(l.id), secs: sections.get(l.id)! });
 ---
 
 <div class="tree">
@@ -32,10 +29,10 @@ const link = (l: Leaf) => ({ ...l, href: href(l.id), secs: l.id === here && sect
                   {l.label}
                 </a>
                 {l.secs.length > 0 && (
-                  <ol class="secs" aria-label="On this page">
+                  <ol class="secs" aria-label={`${l.label} sections`}>
                     {l.secs.map((s) => (
                       <li>
-                        <a href={s.href} data-sec={s.href.slice(1)}>
+                        <a href={l.href + s.href} data-sec={s.href.slice(1)}>
                           {s.text}
                         </a>
                       </li>

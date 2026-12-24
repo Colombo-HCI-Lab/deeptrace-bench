@@ -42,7 +42,7 @@ export const PAGES = ["overview", "timeline", "results", "method", "model-catalo
 // The docs a guided page stands in for. catalog.md, generated for reading on GitHub, is the two
 // catalogs' source text there.
 export const STANDS_IN: Record<string, string> = { progress: "timeline", results: "results", method: "method", models: "model-catalog", catalog: "model-catalog" };
-// Docs in this group list their headings in the sidebar when active; the rest show them in a bar
+// Docs in this group list their headings in the sidebar, on every page; the rest show them in a bar
 // above the text.
 export const RAIL_GROUP = "Models and datasets";
 // Docs whose nav label differs from their title: the page heading follows the nav.

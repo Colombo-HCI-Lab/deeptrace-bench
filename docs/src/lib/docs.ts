@@ -91,9 +91,13 @@ export async function portingNotes(model: string): Promise<{ html: string; share
   return { html, shared: hit[1].filter((id) => id !== model) };
 }
 
-// What the sidebar lists under a doc in the Models and datasets group when active.
-export async function railSections(slug: string): Promise<Section[]> {
-  if (groupOf(slug) !== RAIL_GROUP || PAGES.includes(slug)) return [];
-  const v = await docView(slug);
-  return v.sections;
+// What the sidebar lists under a page in the Models and datasets group.
+export async function railSections(id: string): Promise<Section[]> {
+  if (id === "model-catalog") {
+    // Models sets its own tables among the sections of models.md; Per model shows on each model's page.
+    const [why, ...rest] = (await docView("models")).sections.filter((s) => s.href !== "#per-model");
+    return [{ href: "#all-models", text: "All models" }, why, { href: "#compute-cost", text: "Compute cost" }, ...rest];
+  }
+  if (groupOf(id) !== RAIL_GROUP || PAGES.includes(id)) return [];
+  return (await docView(id)).sections;
 }
