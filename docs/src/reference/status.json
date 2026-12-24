@@ -3353,6 +3353,15 @@
    "modality": "audio",
    "role": "reproduction",
    "status": "open",
+   "access": {
+    "page": "https://datashare.ed.ac.uk/handle/10283/3336",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": "DataShare is slow (about 0.3 MB/s when last tried). Fetch with a resumable `curl -C -` into `datasets/asvspoof2019_la/LA.zip`; the setup script then checks and extracts it.",
+    "command": "uv run scripts/setup_datasets.py asvspoof2019_la --manifest"
+   },
    "languages": [
     "en"
    ],
@@ -3409,6 +3418,15 @@
    "modality": "audio_video",
    "role": "reproduction",
    "status": "request",
+   "access": {
+    "page": "https://github.com/ControlNet/AV-Deepfake1M",
+    "steps": "Submit the [registration form](https://deepfakes1m.github.io/2024/registration), email the signed EULA to deepfakes1mchallenge@gmail.com, then request access on [Hugging Face](https://huggingface.co/datasets/ControlNet/AV-Deepfake1M), which the authors review by hand. AV-Deepfake1M++ is a separate request with its own 2025 form and EULA.",
+    "applicant": "any team member, who signs the EULA",
+    "state": "granted",
+    "date": "2026-12-08",
+    "catch": "About 404 GB. The EULA bans redistribution without the licensors' written approval, so ask them before mirroring it, and it passes on VoxCeleb2's terms. The Hugging Face gate also asks for agreement to a terms file that can't be read before access.",
+    "command": "uv run scripts/setup_datasets.py av_deepfake1m --from /path/to/copy"
+   },
    "languages": [
     "en"
    ],
@@ -3433,7 +3451,7 @@
     "which track is fake"
    ],
    "format": "MP4 with audio",
-   "notes": "English VoxCeleb2 speakers; on request through a signed EULA.",
+   "notes": "English VoxCeleb2 speakers.",
    "recorded": null,
    "languages_held": null,
    "paper": {
@@ -3451,6 +3469,15 @@
    "modality": "audio",
    "role": "south_asian",
    "status": "open",
+   "access": {
+    "page": "https://data.mendeley.com/datasets/4ftmwt86vr/1",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py bangla_voices --manifest"
+   },
    "languages": [
     "bn"
    ],
@@ -3498,6 +3525,15 @@
    "modality": "audio",
    "role": "south_asian",
    "status": "open",
+   "access": {
+    "page": "https://huggingface.co/datasets/sifat1221/banglaFake",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py banglafake --manifest"
+   },
    "languages": [
     "bn"
    ],
@@ -3522,7 +3558,7 @@
     "transcript"
    ],
    "format": "WAV, 22.05 kHz, 6 to 7 s clips",
-   "notes": "The news sub-corpus is real only, and the archive's counts differ from the README's.",
+   "notes": "The evalset keeps the sust and mozilla sub-corpora, where every fake has a real twin, and drops news (1,000 real, no fakes). Mozilla is Common Voice, which XLS-R saw in pretraining, so those models get `source_overlap`. The archive's counts differ from the README's.",
    "recorded": [
     "full",
     [
@@ -3554,6 +3590,15 @@
    "modality": "audio",
    "role": "south_asian",
    "status": "open",
+   "access": {
+    "page": "https://zenodo.org/records/18656689",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py bd_grf6 --manifest"
+   },
    "languages": [
     "bn"
    ],
@@ -3574,7 +3619,7 @@
     "gender: male, female, third gender"
    ],
    "format": "WAV and MP3 (format differs by class)",
-   "notes": "Third-gender real clips are MP3 while female fakes are WAV, so file format can leak the label.",
+   "notes": "No generator or speakers named. Third-gender real clips are MP3 and female fakes WAV, so file format may give the label away. Treated as cross-corpus until every class is checked on the full download.",
    "recorded": [
     "full",
     [
@@ -3596,6 +3641,15 @@
    "modality": "video",
    "role": "real_reference",
    "status": "request",
+   "access": {
+    "page": "https://ai.meta.com/datasets/casual-conversations-v2-dataset/",
+    "steps": "Request access on the dataset page and accept Meta's licence.",
+    "applicant": "any team member",
+    "state": "granted",
+    "date": "2026-12-08",
+    "catch": "The download links expire about a month after the grant, so download before then. Some labels are licensed for evaluation only.",
+    "command": "uv run scripts/setup_datasets.py casual_conversations_v2 --from /path/to/copy --manifest"
+   },
    "languages": [
     "hi",
     "ta",
@@ -3625,7 +3679,7 @@
     "per-second activity labels"
    ],
    "format": "video, 26,467 recordings, about 674 h in all",
-   "notes": "Real videos only; some labels are licensed for evaluation use only.",
+   "notes": "Real videos only, for false-positive rates on real Indian faces.",
    "recorded": null,
    "languages_held": null,
    "paper": {
@@ -3643,6 +3697,15 @@
    "modality": "video",
    "role": "reproduction",
    "status": "request",
+   "access": {
+    "page": "https://github.com/OUC-VAS/Celeb-DF-PP",
+    "steps": "Fill in the request form linked from the repo. The preferred one is on Tencent WeSurvey (a Google Form is the fallback) and asks for an academic email, name, affiliation, city, country, a purpose, a webpage and a signature drawn on screen. Submitting it shows the Baidu and OneDrive links with no review, although the form says they are emailed.",
+    "applicant": "any team member",
+    "state": "granted",
+    "date": "2026-12-08",
+    "catch": "Keep the download links out of this repo. The terms bind the signer's institution too and forbid copying the videos or derived data, so settle that before mirroring them.",
+    "command": "uv run scripts/setup_datasets.py celeb_df_pp --from /path/to/copy"
+   },
    "languages": [],
    "licence": "CC BY-NC 4.0 plus the dataset's terms of use",
    "summary": "Celeb-DF v2's 590 real videos with 53,196 fakes from 22 face-swap, reenactment and talking-face methods.",
@@ -3665,7 +3728,7 @@
     "method"
    ],
    "format": "MP4",
-   "notes": "Real side about 88% Caucasian and 5% Asian; on request.",
+   "notes": "Real side about 88% Caucasian and 5% Asian.",
    "recorded": null,
    "languages_held": null,
    "paper": null,
@@ -3677,6 +3740,15 @@
    "modality": "video",
    "role": "reproduction",
    "status": "request",
+   "access": {
+    "page": "https://github.com/yuezunli/celeb-deepfakeforensics",
+    "steps": "Fill in the [Google Form](https://docs.google.com/forms/d/e/1FAIpQLScoXint8ndZXyJi2Rcy4MvDHkkZLyBFKN43lTeyiG88wrG0rA/viewform) linked from the repo README. It has no email field and records the Google account it is filled in from, so sign in with the account that should get the reply, or put the academic email in the purpose. It also asks for city, country, the dataset version and a typed signature. Submitting it shows the Google Drive and Baidu download links at once, with no review.",
+    "applicant": "any team member",
+    "state": "granted",
+    "date": "2026-11-26",
+    "catch": "Keep the download links out of this repo. The Drive file often hits Google's \"too many users\" limit; downloading it through a signed-in account (`rclone backend copyid` with the file id) still worked.",
+    "command": "uv run scripts/setup_datasets.py celeb_df_v2 --from /path/to/copy --manifest"
+   },
    "languages": [
     "en"
    ],
@@ -3726,6 +3798,15 @@
    "modality": "audio_video",
    "role": "south_asian",
    "status": "open",
+   "access": {
+    "page": "https://huggingface.co/datasets/machine-intelligence-lab-wvu/counterfactual-deepfake-bench",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py counterfactual_deepfake_bench --manifest"
+   },
    "languages": [],
    "licence": "CC BY-NC 4.0",
    "summary": "Synthetic talking-head clips from four text-to-video generators in a 7 x 2 x 4 grid of perceived race, gender and age.",
@@ -3766,6 +3847,15 @@
    "modality": "audio_video",
    "role": "in_the_wild",
    "status": "request",
+   "access": {
+    "page": "https://huggingface.co/datasets/nuriachandra/Deepfake-Eval-2024",
+    "steps": "Request access on its Hugging Face page (name, institution, intended use, a link to prior deepfake-detection work).",
+    "applicant": "any team member",
+    "state": "waiting",
+    "date": "2026-12-08",
+    "catch": "The maintainers approve by hand and reject often.",
+    "command": "uv run scripts/setup_datasets.py deepfake_eval_2024 --manifest"
+   },
    "languages": [],
    "licence": "CC BY-SA 4.0",
    "summary": "In-the-wild real and fake video, audio and images collected from social media in 2024, in 52 languages.",
@@ -3809,6 +3899,15 @@
    "modality": "audio_video",
    "role": "south_asian",
    "status": "request",
+   "access": {
+    "page": "https://zenodo.org/records/14202454",
+    "steps": "Request access on the Zenodo record with a research purpose.",
+    "applicant": "any team member",
+    "state": "waiting",
+    "date": "2026-12-08",
+    "catch": "The authors may decline.",
+    "command": "uv run scripts/setup_datasets.py deepfakex --from /path/to/copy"
+   },
    "languages": [
     "en",
     "ur"
@@ -3840,7 +3939,7 @@
     "scenario"
    ],
    "format": "MP4",
-   "notes": "Fake only; an evalset needs real videos from another source. Restricted on Zenodo; requested on 2026-12-08.",
+   "notes": "Fake only; an evalset needs real videos from another source.",
    "recorded": null,
    "languages_held": null,
    "paper": null,
@@ -3852,6 +3951,15 @@
    "modality": "video",
    "role": "south_asian",
    "status": "request",
+   "access": {
+    "page": "https://iab-rubric.org/deephy-database",
+    "steps": "Sign the [IAB Rubric licence for DeePhy](https://iab-rubric.org/images/pdf/LICENSE_AGREEMENTDB.pdf) and email it to databases@iab-rubric.org with the subject \"License agreement for DeePhy\". DF-Platter needs its own licence and email, but one signing round can cover both.",
+    "applicant": "someone with legal authority for the institution (for UCSC, the Director or Registrar)",
+    "state": "not_requested",
+    "date": null,
+    "catch": "The licence covers only the signing institution, and the team spans more than one: read [Data policy](data_policy.md#sharing-across-institutions) first.",
+    "command": "uv run scripts/setup_datasets.py deephy --from /path/to/copy --manifest"
+   },
    "languages": [],
    "licence": "IAB Rubric database licence",
    "summary": "Face-swap videos with one to three successive swaps (FaceShifter, FaceSwap, FSGAN), for attributing the sequence of generators.",
@@ -3899,6 +4007,15 @@
    "modality": "audio_video",
    "role": "reproduction",
    "status": "request",
+   "access": {
+    "page": "https://ai.meta.com/datasets/dfdc/",
+    "steps": "Join the [Kaggle competition](https://www.kaggle.com/competitions/deepfake-detection-challenge/data) and accept its rules, which unlocks the training set's 50 zips (about 470 GB) on its Data tab. Meta's page hands out the same data through AWS and needs an AWS account.",
+    "applicant": "each person who needs the data",
+    "state": "granted",
+    "date": "2026-12-08",
+    "catch": "The rules forbid passing the data to anyone who hasn't accepted them.",
+    "command": "uv run scripts/setup_datasets.py dfdc --from /path/to/copy"
+   },
    "languages": [
     "en"
    ],
@@ -3934,6 +4051,15 @@
    "modality": "video",
    "role": "south_asian",
    "status": "request",
+   "access": {
+    "page": "https://iab-rubric.org/df-platter-database",
+    "steps": "Sign the [IAB Rubric licence for DF-Platter](https://iab-rubric.org/images/pdf/license/LICENSE_AGREE_DB_df-platter.pdf) and email it to databases@iab-rubric.org with the subject \"License agreement for DF Platter\". They reply with a password for a Google Drive archive. DeePhy needs its own licence and email, but one signing round can cover both.",
+    "applicant": "someone with legal authority for the institution (for UCSC, the Director or Registrar)",
+    "state": "not_requested",
+    "date": null,
+    "catch": "The licence covers only the signing institution, and the team spans more than one: read [Data policy](data_policy.md#sharing-across-institutions) first.",
+    "command": "uv run scripts/setup_datasets.py dfplatter --from /path/to/copy --manifest"
+   },
    "languages": [],
    "licence": "IAB Rubric database licence",
    "summary": "Indian face-swap videos (FSGAN, FaceShifter, FaceSwap), single- and multi-subject, labelled by gender, age, skin tone and occlusion.",
@@ -3962,7 +4088,7 @@
     "compression: c0, c23, c40"
    ],
    "format": "videos at low and high resolution, c0, c23 and c40 compression",
-   "notes": "Its licence limits use to research colleagues at the signing institution.",
+   "notes": "Scored as a stratified sample, not in full.",
    "recorded": null,
    "languages_held": null,
    "paper": {
@@ -3982,6 +4108,15 @@
    "modality": "audio_video",
    "role": "south_asian",
    "status": "request",
+   "access": {
+    "page": "https://sites.google.com/view/fakeavcelebdash-lab/",
+    "steps": "Fill in the [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSfPDd3oV0auqmmWEgCSaTEQ6CGpFeB-ozQJ35x-B_0Xjd93bw/viewform) linked from the site. It asks for an official email, the supervisor's name and email, a Gmail address to share the Google Drive folder with, and a purpose of at least 100 words. Requests without ethics (IRB) approval are rejected, and the form has no field for it, so state the approval, or the faculty sponsor, in the purpose. Complete requests got access within days, says a maintainer (GitHub issue 13), though others report months.",
+    "applicant": "an applicant with ethics approval or a faculty sponsor",
+    "state": "granted",
+    "date": "2026-11-30",
+    "catch": "The Drive share expires after one week, so download as soon as it arrives. Don't use the unofficial Hugging Face mirrors.",
+    "command": "uv run scripts/setup_datasets.py fakeavceleb --from /path/to/copy --manifest"
+   },
    "languages": [
     "en"
    ],
@@ -4013,7 +4148,7 @@
     "generation method"
    ],
    "format": "MP4 from VoxCeleb2, about 7.8 s on average",
-   "notes": "On request through a form; the project's copy (v1.2, 6.4 GB zip) arrived on 2026-11-30. Every fake swaps or lip-syncs within one ethnicity and gender.",
+   "notes": "Every fake swaps or lip-syncs within one ethnicity and gender.",
    "recorded": [
     "full",
     [
@@ -4049,6 +4184,15 @@
    "modality": "video",
    "role": "reproduction",
    "status": "request",
+   "access": {
+    "page": "https://github.com/ondyari/FaceForensics",
+    "steps": "Fill in the [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSdRRR3L5zAv6tQ_CKxmK4W96tAab_pfBu2EKAgQbeDVhmXagg/viewform) linked from the repo README. It asks for an email, name, affiliation, the supervisor's name and email, and a purpose, and the applicant ticks agreement to the terms of use. The authors email a download script; take the c23 videos of `original_sequences/youtube`, the four manipulations and FaceShifter.",
+    "applicant": "any team member",
+    "state": "granted",
+    "date": "2026-11-26",
+    "catch": "Only the script's EU2 server answers, so run it with `--server EU2`. The builder also needs the [official test split](https://github.com/ondyari/FaceForensics/blob/b952e41cba017eb37593c39e12bd884a934791e1/dataset/splits/test.json) saved as `splits/test.json` beside the two sequence folders, and checks its hash.",
+    "command": "uv run scripts/setup_datasets.py ffpp --from /path/to/copy --manifest"
+   },
    "languages": [],
    "licence": "FaceForensics++ terms of use (research only)",
    "summary": "1,000 real YouTube videos and their fakes from face-swap and face-reenactment methods; the standard video training set and in-domain test.",
@@ -4077,7 +4221,7 @@
     "binary manipulation masks"
    ],
    "format": "MP4, c23 compression used here (raw and c40 also exist)",
-   "notes": "Real videos come from 977 YouTube videos, mostly frontal faces.",
+   "notes": "The benchmark uses the official test pairs only: 140 YouTube originals plus 140 clips each for Deepfakes, Face2Face, FaceShifter, FaceSwap and NeuralTextures. Scores on these 840 clips use a different denominator from four-method FF++ comparisons. Real videos come from 977 YouTube videos, mostly frontal faces.",
    "recorded": null,
    "languages_held": null,
    "paper": {
@@ -4097,6 +4241,15 @@
    "modality": "video",
    "role": "reproduction",
    "status": "open",
+   "access": {
+    "page": "https://modelscope.cn/datasets/cccnju/Gen-Video",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py genvideo_val --manifest"
+   },
    "languages": [],
    "licence": "CC BY-NC 4.0",
    "summary": "GenVideo's validation split: real MSR-VTT clips and fakes from ten text- and image-to-video generators.",
@@ -4137,6 +4290,15 @@
    "modality": "audio_video",
    "role": "south_asian",
    "status": "request",
+   "access": {
+    "page": "https://arxiv.org/abs/2411.15457",
+    "steps": "Email the BML Munjal University authors (addresses on the first page of the [paper](https://arxiv.org/abs/2411.15457)). Ask for the release behind the splits later papers report, the official train and test lists and the per-track labels.",
+    "applicant": "any team member",
+    "state": "waiting",
+    "date": "2026-12-08",
+    "catch": "There is no public link: the Kaggle page is gone.",
+    "command": "uv run scripts/setup_datasets.py hav_df --from /path/to/copy"
+   },
    "languages": [
     "hi"
    ],
@@ -4165,7 +4327,7 @@
     "which track is fake (audio, video, both)"
    ],
    "format": "MP4, 1080p, 15 s",
-   "notes": "Requested by email on 2026-12-08; the released size is unverified.",
+   "notes": "The released size is unverified.",
    "recorded": null,
    "languages_held": null,
    "paper": {
@@ -4183,6 +4345,15 @@
    "modality": "video",
    "role": "south_asian",
    "status": "open",
+   "access": {
+    "page": "https://zenodo.org/records/16140829",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py hidf --manifest"
+   },
    "languages": [],
    "licence": "CC BY-NC 4.0",
    "summary": "Commercial-tool face swaps selected because people cannot tell them from real, with race labels including an Indian group.",
@@ -4207,7 +4378,7 @@
     "age: adult, child, elderly"
    ],
    "format": "MP4 with audio, 512 px face crops, about 3 s",
-   "notes": "Clips are too short for HAVIC's 3.2 s windows, and the 62k images are not fetched.",
+   "notes": "\"Indian\" covers 90 base videos. The clips are 512 px face crops, found only with the detector's padded retry ([Evaluation](evaluation.md#preprocessing)), and too short for HAVIC's 3.2 s windows. The 62k images are not fetched.",
    "recorded": [
     "full",
     [
@@ -4238,6 +4409,15 @@
    "modality": "audio_video",
    "role": "south_asian",
    "status": "dead",
+   "access": {
+    "page": "https://github.com/Staffy15/IAV-DF",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": null
+   },
    "languages": [],
    "licence": "unknown",
    "summary": "Indian audio-video deepfakes: motion-model reenactment, face swaps and Wav2Lip lip-sync with cloned voices.",
@@ -4273,6 +4453,15 @@
    "modality": "audio_video",
    "role": "south_asian",
    "status": "request",
+   "access": {
+    "page": "https://iab-rubric.org/",
+    "steps": "Email IIT Jodhpur's IAB Rubric lab at databases@iab-rubric.org (the project page's mail link has a typo). The page publishes no licence form, so ask for it, and ask whether Set D (real-world, Indic languages) can come alone, since the whole set is about 800 GB, and whether the HEC Lausanne cluster may hold it.",
+    "applicant": "any team member; a licence, if one is needed, probably UCSC's Director or Registrar",
+    "state": "waiting",
+    "date": "2026-12-08",
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py illusion --from /path/to/copy"
+   },
    "languages": [
     "en",
     "hi",
@@ -4309,7 +4498,7 @@
     "language"
    ],
    "format": "video, audio and images, about 800 GB",
-   "notes": "Academic request to IIT Jodhpur's IAB-RUBRIC lab, the same lab as DeePhy and DF-Platter.",
+   "notes": "From the same lab as DeePhy and DF-Platter.",
    "recorded": null,
    "languages_held": null,
    "paper": null,
@@ -4321,6 +4510,15 @@
    "modality": "audio",
    "role": "reproduction",
    "status": "open",
+   "access": {
+    "page": "https://huggingface.co/datasets/mueller91/In-The-Wild",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py in_the_wild --manifest"
+   },
    "languages": [
     "en"
    ],
@@ -4369,6 +4567,15 @@
    "modality": "audio_video",
    "role": "south_asian",
    "status": "request",
+   "access": {
+    "page": "https://github.com/arnabdasphd/InDeepFake",
+    "steps": "Fill in and sign the [access request form](https://github.com/user-attachments/files/21651935/InDeepFake_Access_Request_Form.pdf) (PDF linked from the repo README) and email it to ruchira@it.iiests.ac.in. It asks for the applicant's and the PI's names and emails, the affiliation, a purpose, a ticked agreement, a date and a signature.",
+    "applicant": "an applicant, naming the PI; academic institutions only",
+    "state": "granted",
+    "date": "2026-12-02",
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py indeepfake --from /path/to/copy --manifest"
+   },
    "languages": [],
    "licence": "InDeepFake access agreement",
    "summary": "Indian YouTube videos in seven languages with face swaps and text-to-speech plus Wav2Lip lip-sync fakes.",
@@ -4396,7 +4603,7 @@
     "age group (20-40, 40-60; Public collection only)"
    ],
    "format": "video excerpts of about 10 to 12 s from YouTube",
-   "notes": "Access is restricted to academic institutions on request. The project's copy arrived on 2026-12-02; its files record gender and, for the Public collection, age group, but not the language.",
+   "notes": "Its files record gender and, for the Public collection, age group, but not the language.",
    "recorded": null,
    "languages_held": null,
    "paper": {
@@ -4419,6 +4626,15 @@
    "modality": "audio",
    "role": "south_asian",
    "status": "dead",
+   "access": {
+    "page": "https://helixometry.github.io/IndicFake/",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": null
+   },
    "languages": [],
    "licence": "CC BY 4.0 (arXiv)",
    "summary": "Fakes made by re-encoding IndicSUPERB speech in 12 Indian languages with neural audio codecs (DAC, Encodec).",
@@ -4457,6 +4673,15 @@
    "modality": "audio",
    "role": "real_reference",
    "status": "open",
+   "access": {
+    "page": "https://github.com/AI4Bharat/IndicSUPERB",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": "It can only be sampled from a full copy.",
+    "command": "uv run scripts/setup_datasets.py indicsuperb --manifest"
+   },
    "languages": [
     "hi",
     "bn",
@@ -4538,6 +4763,15 @@
    "modality": "audio",
    "role": "south_asian",
    "status": "open",
+   "access": {
+    "page": "https://huggingface.co/datasets/vdivyasharma/IndicSynth",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": "The default fetch is Hindi, Bengali and Urdu; `--languages` picks others.",
+    "command": "uv run scripts/setup_datasets.py indicsynth --manifest"
+   },
    "languages": [
     "hi",
     "bn",
@@ -4579,7 +4813,7 @@
     "TTS transcript"
    ],
    "format": "WAV embedded in parquet rows",
-   "notes": "Fake only; real speech comes from IndicSUPERB. Shards are sorted by generator, so small samples may miss some.",
+   "notes": "Fake only, made from IndicSUPERB speakers, so its evalsets pair the two by speaker as [same-corpus](method.md#key-terms). Scored as a seeded sample of fakes ([Results](results.md#the-datasets)). Shards are sorted by generator, so small samples may miss some.",
    "recorded": [
     "full",
     [
@@ -4614,6 +4848,15 @@
    "modality": "audio",
    "role": "south_asian",
    "status": "open",
+   "access": {
+    "page": "https://huggingface.co/datasets/SherryT997/IndicTTS-Deepfake-Challenge-Data",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py indictts_challenge --manifest"
+   },
    "languages": [
     "as",
     "bn",
@@ -4653,7 +4896,7 @@
     "official split: train, test (test labels hidden)"
    ],
    "format": "16 kHz audio embedded in parquet rows",
-   "notes": "The card names neither the TTS system nor where the real speech comes from.",
+   "notes": "One female and one male voice per language. The card names neither the TTS system nor where the real speech comes from, and the English rows include LJSpeech and LibriSpeech.",
    "recorded": [
     "full",
     [
@@ -4693,6 +4936,15 @@
    "modality": "audio",
    "role": "south_asian",
    "status": "request",
+   "access": {
+    "page": "https://indie-fake-dataset.netlify.app/",
+    "steps": "Use the \"Request Dataset Access\" form on the site (name, email, organisation, reason).",
+    "applicant": "any team member",
+    "state": "waiting",
+    "date": "2026-12-08",
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py indiefake --from /path/to/copy --manifest"
+   },
    "languages": [
     "en"
    ],
@@ -4739,6 +4991,15 @@
    "modality": "video",
    "role": "south_asian",
    "status": "request",
+   "access": {
+    "page": "https://huggingface.co/datasets/kartik060702/INDIFACE",
+    "steps": "Fill in the form on its Hugging Face page; access is approved automatically.",
+    "applicant": "any team member",
+    "state": "granted",
+    "date": "2026-12-08",
+    "catch": "No redistribution (point others to the page), don't identify the people in it, and cite the paper.",
+    "command": "uv run scripts/setup_datasets.py indiface --from /path/to/copy"
+   },
    "languages": [],
    "licence": "CC BY-NC 4.0 (gated; no redistribution)",
    "summary": "Face manipulations over Indian subjects' videos.",
@@ -4757,7 +5018,7 @@
    ],
    "annotations": [],
    "format": "video",
-   "notes": "The authors' GitHub repository links a Google Drive file that needs permission; requested on 2026-12-08.",
+   "notes": null,
    "recorded": null,
    "languages_held": null,
    "paper": {
@@ -4775,6 +5036,15 @@
    "modality": "video",
    "role": "reproduction",
    "status": "request",
+   "access": {
+    "page": "https://deepbrainai-research.github.io/kodf/",
+    "steps": "Fill in the [Google Form](https://forms.gle/shMTScF3yBCiVnTe7) linked from the project page. After approval they send a Google Drive link that opens for a limited time.",
+    "applicant": "an applicant, naming a supervisor",
+    "state": "waiting",
+    "date": "2026-12-08",
+    "catch": "The applicant and institution indemnify DeepBrain AI, colleagues must agree to the terms before they get access, and no part of the data or anything derived from it may be copied or distributed, so settle any archive or mirror copy with kodf@deepbrainai.io first. Current releases are cropped to the face, re-encoded (H.264, CRF 23) and leave out the adversarially perturbed videos.",
+    "command": "uv run scripts/setup_datasets.py kodf --from /path/to/copy"
+   },
    "languages": [
     "ko"
    ],
@@ -4799,7 +5069,7 @@
     "generator"
    ],
    "format": "MP4 (re-encoded and cropped since 2025-09)",
-   "notes": "On request; download windows are time-limited.",
+   "notes": null,
    "recorded": null,
    "languages_held": null,
    "paper": null,
@@ -4811,6 +5081,15 @@
    "modality": "audio",
    "role": "south_asian",
    "status": "deferred",
+   "access": {
+    "page": "https://huggingface.co/datasets/lab260/LRLspoof",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": "One 462 GB tarball, so no language can be fetched alone.",
+    "command": null
+   },
    "languages": [
     "ne",
     "hi",
@@ -4858,6 +5137,15 @@
    "modality": "audio_video",
    "role": "control",
    "status": "click_through",
+   "access": {
+    "page": "https://huggingface.co/datasets/unibuc-cs/MAVOS-DD",
+    "steps": "Accept the terms on [its Hugging Face page](https://huggingface.co/datasets/unibuc-cs/MAVOS-DD), then put `HF_TOKEN` in `.env`.",
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py mavos_dd_de --manifest"
+   },
    "languages": [
     "de"
    ],
@@ -4913,6 +5201,15 @@
    "modality": "audio_video",
    "role": "south_asian",
    "status": "click_through",
+   "access": {
+    "page": "https://huggingface.co/datasets/unibuc-cs/MAVOS-DD",
+    "steps": "Accept the terms on [its Hugging Face page](https://huggingface.co/datasets/unibuc-cs/MAVOS-DD), then put `HF_TOKEN` in `.env`.",
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py mavos_dd_hi --manifest"
+   },
    "languages": [
     "hi"
    ],
@@ -4948,7 +5245,7 @@
     "open-set split (per the paper)"
    ],
    "format": "MP4, 256 x 256 to 1920 x 1080, 23 to 60 fps, audio 16 to 44.1 kHz",
-   "notes": "The paper says face swaps keep their source audio, but the repo leaves the audio label of non-knnvc fakes null until the metadata confirms it.",
+   "notes": "Labels are per track, so its three evalsets count the same clips differently ([Results](results.md#the-datasets)). The paper says face swaps keep their source audio, but the repo leaves the audio label of non-knnvc fakes null until the metadata confirms it.",
    "recorded": [
     "full",
     [
@@ -4983,6 +5280,15 @@
    "modality": "image",
    "role": "pipeline_test",
    "status": "open",
+   "access": {
+    "page": "https://data.mendeley.com/datasets/pdcp9mjy3z/3",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py mendeley_roop_akool --manifest"
+   },
    "languages": [],
    "licence": "CC BY 4.0",
    "summary": "Face-crop frames of Bangladeshi and Indian people, real and faked with Roop and Akool.",
@@ -5024,6 +5330,15 @@
    "modality": "audio",
    "role": "south_asian",
    "status": "click_through",
+   "access": {
+    "page": "https://huggingface.co/datasets/mueller91/MLAAD",
+    "steps": "Accept the terms on [its Hugging Face page](https://huggingface.co/datasets/mueller91/MLAAD), then put `HF_TOKEN` in `.env`.",
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py mlaad --manifest"
+   },
    "languages": [
     "hi",
     "bn",
@@ -5055,7 +5370,7 @@
     "duration"
    ],
    "format": "WAV",
-   "notes": "Fake only; real speech must come from another corpus, so every evalset on it is cross-corpus.",
+   "notes": "Fake only; real speech must come from another corpus, so every evalset on it is [cross-corpus](method.md#key-terms), and the [shortcut probe](results.md#the-shortcut-probe) shows what that costs.",
    "recorded": [
     "full",
     [
@@ -5088,6 +5403,15 @@
    "modality": "audio",
    "role": "real_reference",
    "status": "open",
+   "access": {
+    "page": "https://openslr.org/52/",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": "Only the first of its 16 zips is fetched.",
+    "command": "uv run scripts/setup_datasets.py openslr_sinhala --manifest"
+   },
    "languages": [
     "si"
    ],
@@ -5134,6 +5458,15 @@
    "modality": "audio",
    "role": "south_asian",
    "status": "request",
+   "access": {
+    "page": "https://huggingface.co/datasets/Jack-ppkdczgx/SEA-Spoof",
+    "steps": "Email the authors (wu_jinyang@a-star.edu.sg, imcc.sg@gmail.com) to ask for access, then submit the form on its Hugging Face page from an academic account. Approval is by hand.",
+    "applicant": "an applicant at an academic institution",
+    "state": "granted",
+    "date": "2026-12-08",
+    "catch": "No sharing with unapproved users: ask the authors before anyone else gets a copy.",
+    "command": "uv run scripts/setup_datasets.py sea_spoof --manifest"
+   },
    "languages": [
     "hi",
     "ta"
@@ -5170,7 +5503,7 @@
     "official split: train, validation, evaluation"
    ],
    "format": "FLAC, 16 kHz, in parquet shards",
-   "notes": "The schema is the Hugging Face card's (checked 2026-12-08): it lists no generator or speaker field, and it is unknown whether spoof_type names the generator. Nobody on the team has seen the files yet.",
+   "notes": "The Hindi and Tamil evalsets pool the released train, validation and evaluation splits for frozen detectors, use the supplied bonafide and spoof labels and group fakes by `source_model`. These are whole-language results, so compare them separately from results on the official evaluation split alone.",
    "recorded": null,
    "languages_held": null,
    "paper": {
@@ -5191,6 +5524,15 @@
    "modality": "audio",
    "role": "south_asian",
    "status": "open",
+   "access": {
+    "page": "https://www.modelscope.cn/datasets/inclusionAI/SPEECHFAKE",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": "The multilingual fakes are one 116 GB zip split in three parts. A full fetch downloads them, keeps only the South Asian 8 GB and deletes the parts, then adds Common Voice's 21 GB zip, so it needs about 125 GB free at its peak. `--sample N` reads single clips by range requests instead.",
+    "command": "uv run scripts/setup_datasets.py speechfake --manifest"
+   },
    "languages": [
     "hi",
     "bn",
@@ -5222,7 +5564,7 @@
     "Common Voice split folder (real clips)"
    ],
    "format": "WAV, 16 kHz mono, mostly 2 to 20 s",
-   "notes": "The paper promises transcripts and voice ids, but the metadata CSVs we read carry only label, generator kind, model and language.",
+   "notes": "No real speech in four of its five languages, so those evalsets take it from another corpus, and its Hindi fakes share no recordings with its Common Voice reals. All are [cross-corpus](method.md#key-terms), and the [shortcut probe](results.md#the-shortcut-probe) shows what that costs. The paper promises transcripts and voice ids, but the metadata CSVs we read carry only label, generator kind, model and language.",
    "recorded": [
     "sample",
     [
@@ -5254,6 +5596,15 @@
    "modality": "audio",
    "role": "real_reference",
    "status": "click_through",
+   "access": {
+    "page": "https://huggingface.co/datasets/ai4bharat/Svarah",
+    "steps": "Accept the terms on [its Hugging Face page](https://huggingface.co/datasets/ai4bharat/Svarah), then put `HF_TOKEN` in `.env`.",
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": "The builder is a stub until the dataset's schema can be read.",
+    "command": "uv run scripts/setup_datasets.py svarah --manifest"
+   },
    "languages": [
     "en"
    ],
@@ -5276,7 +5627,7 @@
     "transcript"
    ],
    "format": "audio embedded in parquet, test split only",
-   "notes": "No licence is declared, so nothing derived from it is published yet.",
+   "notes": "Real speech only, for false-positive rates on real Indian voices. No licence is declared, so nothing derived from it is published yet.",
    "recorded": null,
    "languages_held": null,
    "paper": {
@@ -5294,6 +5645,15 @@
    "modality": "video",
    "role": "reproduction",
    "status": "open",
+   "access": {
+    "page": "https://huggingface.co/datasets/luchaoqi/TalkingHeadBench",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py talkingheadbench"
+   },
    "languages": [],
    "licence": "MIT (the real videos follow FFHQ, CelebV-HQ and FF++ terms)",
    "summary": "Talking-head fakes from six recent generators over FFHQ, CelebV-HQ and FF++ identities.",
@@ -5339,6 +5699,15 @@
    "modality": "audio_video",
    "role": "pipeline_test",
    "status": "open",
+   "access": {
+    "page": "https://huggingface.co/datasets/UniDataPro/deepfake-videos-dataset",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py unidatapro_videos --manifest"
+   },
    "languages": [],
    "licence": "CC BY-NC-ND 4.0",
    "summary": "Free preview: five real phone videos and five face-swap fakes made from them.",
@@ -5379,6 +5748,15 @@
    "modality": "audio",
    "role": "south_asian",
    "status": "open",
+   "access": {
+    "page": "https://huggingface.co/datasets/CSALT/deepfake_detection_dataset_urdu",
+    "steps": null,
+    "applicant": null,
+    "state": null,
+    "date": null,
+    "catch": null,
+    "command": "uv run scripts/setup_datasets.py urdu_csalt --manifest"
+   },
    "languages": [
     "ur"
    ],
@@ -5404,7 +5782,7 @@
     "bona fide part: Part 1, Part 2"
    ],
    "format": "WAV",
-   "notes": "This release has 6,794 clips, far fewer than the paper's 20,451 real and 16,830 fake utterances.",
+   "notes": "17 speakers. This release has 6,794 clips, far fewer than the paper's 20,451 real and 16,830 fake utterances; the team Doc's 35k clips is wrong for it.",
    "recorded": [
     "full",
     [
@@ -5428,6 +5806,33 @@
    "evalsets": [
     "urdu_csalt"
    ]
+  }
+ ],
+ "gaps": [
+  "**South Asian video:** only MAVOS-DD's Hindi subset needs no request; it is MAVOS-DD's only South Asian language. Counterfactual-Deepfake-Bench is open but its \"Indian\" people are synthetic. Every other South Asian video set needs a request: HAV-DF (Hindi), DeepFakeX (Urdu, the only Urdu video found), ILLUSION (seven Indic languages in its real-world set) and the Indian sets. No Bangla, Sinhala, Nepali or Tamil face-video deepfake set was found.",
+  "**Sinhala:** the only deepfake audio is MLAAD's 1,000 Edge-TTS clips, paired with OpenSLR's real speech: cross-corpus, so diagnostic only.",
+  "**Nepali:** the only labelled real and fake is in the IndicTTS challenge set. LRLspoof has more Nepali fakes, but only inside its 462 GB tarball."
+ ],
+ "not_added": [
+  {
+   "why": "Fake only or unknown provenance",
+   "datasets": "`satwc-reddy/indian-language-deepfake-speech` (Telugu, Tamil, Malayalam, Konkani; worth adding with IndicSUPERB reals if Telugu or Konkani voice conversion matters); a Nepali set with no README or licence"
+  },
+  {
+   "why": "Not downloadable",
+   "datasets": "MLADDC and IndicFake (TMLR 2025) aren't released"
+  },
+  {
+   "why": "Real references only",
+   "datasets": "FairFace (\"Indian\" faces), FLEURS (AntiDeepfake trained on it), IndicVoices-R (gated, about 1 TB)"
+  },
+  {
+   "why": "No South Asian class",
+   "datasets": "AI-Face, DeepSpeak (v2 is US residents only); PolyGlotFake (no Indic language)"
+  },
+  {
+   "why": "Images only, or no demographics",
+   "datasets": "FairFD and RWFS (images); DF40, WildDeepfake and RedFace (no demographic labels)"
   }
  ],
  "evalsets": [
