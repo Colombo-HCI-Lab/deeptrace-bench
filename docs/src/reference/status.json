@@ -21071,6 +21071,44 @@
   },
   {
    "model": "lipforensics",
+   "evalset": "genvideo_val",
+   "run_id": "lipforensics__genvideo_val__aafd294e",
+   "pairing": "same_corpus",
+   "n": 18584,
+   "n_real": 10000,
+   "n_fake": 8584,
+   "n_failed": 11908,
+   "auc": 0.41473157830947843,
+   "auc_lo": 0.3959689210079191,
+   "auc_hi": 0.43261705002549755,
+   "eer": 0.5307262569832403,
+   "eer_lo": 0.5145201773622962,
+   "eer_hi": 0.5476962053249851,
+   "acc": 0.4691431995206711,
+   "bal_acc": 0.46918455877813015,
+   "ap": 0.2569621535372514,
+   "tpr_at_fpr01": 0.01675977653631285,
+   "tpr_at_fpr05": 0.05251396648044693,
+   "verdict": "clean",
+   "reasons": [],
+   "flags": [
+    "below chance"
+   ],
+   "wall_s": 8609.5,
+   "windows": 11482,
+   "compute": {
+    "items_per_s": 2.159,
+    "windows_per_s": 124.14,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": 4.654,
+    "gpu_util_mean": 33.3,
+    "energy_wh": 194.103,
+    "energy_wh_per_1k_items": 10.445,
+    "gpu": "NVIDIA A100-PCIE-40GB"
+   }
+  },
+  {
+   "model": "lipforensics",
    "evalset": "hidf_video",
    "run_id": "lipforensics__hidf_video__fdd2629c",
    "pairing": "same_corpus",
@@ -21537,6 +21575,44 @@
     "energy_wh": 414.775,
     "energy_wh_per_1k_items": 207.387,
     "gpu": "NVIDIA GeForce RTX 3090"
+   }
+  },
+  {
+   "model": "realforensics",
+   "evalset": "genvideo_val",
+   "run_id": "realforensics__genvideo_val__1bd93023",
+   "pairing": "same_corpus",
+   "n": 18584,
+   "n_real": 10000,
+   "n_fake": 8584,
+   "n_failed": 11908,
+   "auc": 0.40548694594291756,
+   "auc_lo": 0.38707367504236256,
+   "auc_hi": 0.4239370739451677,
+   "eer": 0.5495292672943103,
+   "eer_lo": 0.5363004434057402,
+   "eer_hi": 0.5659217877094972,
+   "acc": 0.4505692031156381,
+   "bal_acc": 0.45065436076625276,
+   "ap": 0.250524878495589,
+   "tpr_at_fpr01": 0.016201117318435754,
+   "tpr_at_fpr05": 0.05698324022346369,
+   "verdict": "clean",
+   "reasons": [],
+   "flags": [
+    "below chance"
+   ],
+   "wall_s": 6863.0,
+   "windows": 17795,
+   "compute": {
+    "items_per_s": 2.709,
+    "windows_per_s": 54.18,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": 4.593,
+    "gpu_util_mean": 46.5,
+    "energy_wh": 178.669,
+    "energy_wh_per_1k_items": 9.614,
+    "gpu": "NVIDIA A100-PCIE-40GB"
    }
   },
   {
