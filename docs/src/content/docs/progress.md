@@ -16,6 +16,12 @@ As of 2026-12-24:
 
 ## Timeline
 
+### 2026-12-24 · SEA-Spoof, FaceForensics++ and five more detectors on the full video sets
+
+- [SEA-Spoof](results.md#sea-spoof-commercial-voices-get-past-the-top-detectors) is the first same-corpus South Asian speech set to leave the strongest detectors short of the ceiling. They score 0.883 to 0.973, and miss far more clips from ElevenLabs, HeyGen and MiniMax than from the set's other generators.
+- On [FaceForensics++](results.md#face-swaps-and-reenactment-faceforensics), the DFDC winner (0.789) and UnivFD (0.744) catch most face swaps but miss 46 to 66% of the reenactment clips.
+- GenD, the DFDC winner, FTCN, LipForensics and RealForensics complete the full InDeepFake, GenVideo-Val and FakeAVCeleb sets. The [false-alarm gap](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb) for South Asian faces holds for 18 of 21 face detectors.
+
 ### 2026-12-23 · New speech and video evaluations
 
 - The [FaceForensics++](catalog.md#dataset-ffpp) and [SEA-Spoof](catalog.md#dataset-sea_spoof) protocols use 840 test videos and 120,811 speech clips. The 71,171 Hindi clips (21,248 real) and 49,640 Tamil clips (13,434 real) span all three release splits. Seven of the ten speech models have a possible source overlap through pretraining.
