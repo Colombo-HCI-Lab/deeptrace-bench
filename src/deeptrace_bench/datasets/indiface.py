@@ -9,7 +9,7 @@ Layout (the archive's own listing at revision ``2c9d87b``, read 2026-12-24), und
 
 Every fake's ``<target>_<clip>`` is a real clip of the same fold, so ``subject_id`` is the target
 video and ``source_subject_id`` the number of the source face. Some numbers carry a ``b``
-(``24b``), kept as a video of its own. SimSwap and Ghost mostly swap onto different videos, so a
+(``24b``), kept as a video of its own. SimSwap and Ghost never share a target video, so a
 gap between the two methods is also a gap between videos.
 
 Each real clip also comes blurred, with salt and pepper noise and with its brightness shifted

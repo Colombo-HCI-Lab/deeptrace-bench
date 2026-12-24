@@ -18,7 +18,7 @@ Each experiment is a set of model and evalset pairs that answers one question. W
 | Experiment | Question | Models | Evalsets | Status |
 | --- | --- | --- | --- | --- |
 | E1: reproductions | Do our adapters reproduce published figures? | the ten audio models and 23 video models | ASVspoof 2019 LA eval or In-the-Wild for audio, Celeb-DF v2, GenVideo-Val and the FF++ test split for video | GenConViT passes the direction check only, and the audio-visual models need a reproduction set |
-| E2: zero-shot audio | Do detectors trained on English spoofing data hold up on South Asian speech? Does multilingual pretraining help? | the ten audio models | the ten same-corpus South Asian audio sets below | done |
+| E2: zero-shot audio | Do detectors trained on English spoofing data hold up on South Asian speech? Does multilingual pretraining help? | the ten audio models | the eleven same-corpus South Asian audio sets below | done |
 | E3: zero-shot video on HiDF | Do accuracy or false alarms on real faces differ by race? | the 21 video models with weights; the race breakdown so far for Xception, SBI and GenD | HiDF | done |
 | E4: talking heads on MAVOS-DD Hindi | Do face detectors hold up on Hindi video, including talking heads? Do audio-visual detectors catch what they miss? | the 21 video models, the four audio-visual ones (HAVIC, AVH-Align, LipFD, AVAD), and the ten audio models on the audio-visual set | MAVOS-DD Hindi video and audio-visual sets, [below](#faces-and-talking-heads-mavos-dd-hindi) | done |
 | E4b: the language control | Is the drop on MAVOS-DD Hindi about Hindi, or about the set's fakes? | the 21 video models with weights | MAVOS-DD German video against MAVOS-DD Hindi video (quick shares), [below](#the-language-control-mavos-dd-german) | done |
@@ -28,6 +28,7 @@ Each experiment is a set of model and evalset pairs that answers one question. W
 | E8: fully generated video | Do detectors catch text-to-video fakes, and miss those made to show Indian faces more, with generator and prompt held fixed? | the 21 video models with weights, plus DeMamba and D3, built for generated video | Counterfactual-Deepfake-Bench (quick share), [below](#fully-generated-video-counterfactual-deepfake-bench) | done |
 | E9: face swaps, lip-sync and cloned voices | Does FakeAVCeleb's South Asian group fare worse, for fakes caught or real videos wrongly flagged? | every audio model, the 23 video models and the audio-visual models AVH-Align, LipFD and AVAD | FakeAVCeleb quick shares and full video set, [below](#face-swaps-lip-sync-and-cloned-voices-fakeavceleb) | quick shares complete, 23 detectors on the full video set |
 | E10: Indian lip-sync with cloned voices | Do detectors catch face swaps and Wav2Lip lip-sync driven by Indian-language TTS, on Indian YouTube video? | every audio model, the video models and the audio-visual models | InDeepFake audio, video and audio-visual quick shares and full video set, [below](#indian-face-swaps-and-cloned-voices-indeepfake) | 23 detectors on the full video set |
+| E11: Indian faces swapped onto Indian video | Do face detectors hold up when both the source face and the video are Indian? | the 23 video models | INDIFACE, [below](#indian-faces-swapped-onto-indian-video-indiface) | done |
 
 ## The datasets
 
@@ -44,6 +45,7 @@ The evalsets detectors were scored on. FF++ is also the training set of most vid
 | IndicSynth Hindi | Audio · TTS and voice conversion | South Asian | Hindi | 5,059 / 10,000 | XTTS-v2, FreeVC24 | generator, gender |
 | IndicSynth Bengali | Audio · TTS and voice conversion | South Asian | Bengali | 4,589 / 15,000 | XTTS-v2, VITS, FreeVC24 | generator, gender |
 | IndicSynth Urdu | Audio · TTS and voice conversion | South Asian | Urdu | 5,129 / 10,000 | XTTS-v2, FreeVC24 | generator, gender |
+| IndicSynth Punjabi | Audio · TTS and voice conversion | South Asian | Punjabi | 5,121 / 10,000 | XTTS-v2, FreeVC24 | generator, gender |
 | MAVOS-DD Hindi, audio | Audio · voice conversion | South Asian | Hindi | 3,632 / 831 | kNN-VC | generator |
 | SEA-Spoof Hindi | Audio · TTS | South Asian | Hindi | 21,248 / 49,923 | GPT-4o-mini-TTS, ElevenLabs, HeyGen, MiniMax, Edge-TTS, FastSpeech, Indic-TTS, VITS-MMS, XTTS-v2 | generator |
 | SEA-Spoof Tamil | Audio · TTS | South Asian | Tamil | 13,434 / 36,206 | GPT-4o-mini-TTS, ElevenLabs, HeyGen, MiniMax, Edge-TTS, FastSpeech, Indic-TTS, VITS | generator |
@@ -61,6 +63,7 @@ The evalsets detectors were scored on. FF++ is also the training set of most vid
 | SpeechFake Tamil | Audio · TTS, real speech from IndicSUPERB | South Asian, cross-corpus | Tamil | 4,401 / 20,000 | Edge-TTS | generator |
 | MAVOS-DD German, video (quick share) | Video · face swap, talking heads, reenactment | Language control, not South Asian | German | 800 / 1,901 | the same generators as the Hindi subset | generator |
 | FakeAVCeleb (quick share) | Video and audio · face swap, lip-sync, cloned voices | Race-labelled, South Asian one of five groups | English | 1,000 / 1,000 on each track | FaceSwap, FSGAN, Wav2Lip, RTVC | ethnicity, gender, method |
+| INDIFACE | Video · face swap | South Asian | n/a | 116 / 1,836 | SimSwap, Ghost | method |
 | FF++ (test split, c23) | Video · face swap and reenactment | Reproduction | n/a | 140 / 700 | Deepfakes, Face2Face, FaceShifter, FaceSwap, NeuralTextures | method |
 
 IndicSynth's fakes are a seeded sample of 5,000 per generator (from 205,938 in Hindi), since all of them would outnumber the real clips about 40 to 1 and cost about a day of GPU time per large model without changing AUC or EER.
@@ -184,9 +187,11 @@ Training data matters more than model size.
 - **Gender barely shifts the scores.** The exception is XLS-R + AASIST on Bangla voices: AUC 0.29 for women, 0.48 for men.
 - **Urdu CSALT is the odd one out, a warning about dataset artefacts.** The classic detectors score 0.86 there, 0.21 to 0.40 on the IndicSynth, BanglaFake and IndicTTS sets and 0.05 on Bangla voices. IndicSynth's Urdu gets 0.34, so the gap comes from the corpus, not the language. The [shortcut probe](#the-shortcut-probe) agrees: loudness alone separates Urdu CSALT's real clips from its fakes at 0.935.
 
-### IndicSynth Bengali and Urdu repeat the Hindi picture
+### IndicSynth Bengali, Urdu and Punjabi repeat the Hindi picture
 
 The ASVspoof-only AASIST pair is confidently backwards on Bengali (0.21 and 0.23) and Urdu (0.34 for both); XLS-R + AASIST is in between (0.65 and 0.78); every post-trained model scores 0.995 or more. Of the three models added last, XLS-R + SLS does best (0.80 and 0.94).
+
+Punjabi, scored on 2026-12-24, lands in the same place. The four post-trained models score 0.996 or more, XLS-R + SLS 0.930, AASIST3, XLS-R + AASIST and XLSR-Mamba 0.73 to 0.77, and the AASIST pair is backwards (0.31 and 0.33). At their equal-error thresholds XLS-R + AASIST, XLS-R + SLS and XLSR-Mamba miss 27 to 57% of the FreeVC24 voice conversions and 2 to 8% of the XTTS-v2 clips. AASIST3 does the reverse (3% and 64%). This is the only labelled Punjabi speech here, and like the other IndicSynth sets it is read speech.
 
 ### Bengali is lowest on IndicSynth, mostly because of VITS
 
@@ -369,6 +374,15 @@ InDeepFake (Das et al., Pattern Recognition Letters 2025, on request) has 10 to 
 - **Lip-sync is easy here, unlike on FakeAVCeleb,** where the median video model misses 31% of Wav2Lip's clips ([above](#face-swaps-lip-sync-and-cloned-voices-fakeavceleb)). Why isn't checked: the reals are YouTube excerpts and the fakes went through the authors' pipeline, so the models may be picking up processing as well as the fakes; a shortcut probe on this set hasn't been run.
 - **The audio splits the models the way the South Asian speech sets do.** Both DF Arena models and both AntiDeepfake models score 0.989 to 0.999 and XLS-R + SLS 0.869; AASIST3, AASIST-L, AASIST, XLS-R + AASIST and XLSR-Mamba sit at 0.52 to 0.70, flagging 36 to 50% of the real clips. SV2TTS is the voice the AASIST pair misses most (60 and 67%), while XLS-R + AASIST and XLSR-Mamba miss E2 TTS and F5-TTS more (45 to 52%) than SV2TTS (11 to 20%).
 - **Gender barely moves the video models' ranking,** female minus male AUC from -0.016 (SBI) to +0.002, but at each model's overall threshold 10 of 13 flag more real women's videos as fake (median 7% against 4%; not Effort or either GenD). UnivFD is the video model gender moves most (0.940 for women against 0.973 for men). With 150 real videos a gender that is near noise. AASIST is the audio model gender moves most (0.750 for women against 0.608 for men).
+
+## Indian faces swapped onto Indian video: INDIFACE
+
+INDIFACE (Kuckreja et al., FG 2024) swaps the faces of 19 consenting Indian participants onto ten-second YouTube clips of Indian people, with SimSwap (1,008 fakes) and Ghost (828). The 21 face detectors and both generated-video detectors are scored on all 1,836 fakes against the 116 unaltered real clips. Every clip was scored. The altered copies of the real clips that ship with the set are left out ([why](catalog.md#dataset-indiface)).
+
+- **It is the hardest face-swap set here for most detectors.** The median face detector scores 0.716, against 0.782 on HiDF and 0.979 on InDeepFake. All 21 score lower than on InDeepFake, and 15 lower than on HiDF. GenD (0.950), its PE-L version (0.947), RealForensics (0.910) and SBI (0.909) hold up best. The nine DeepfakeBench detectors other than Effort score 0.53 to 0.69, and DeMamba and D3 are at chance.
+- **The better detectors react to the swap, but one threshold doesn't fit every video.** Compared only with the real clip it was made from, a fake scores higher 98% of the time for GenD and at least 94% for eight of the 21 face detectors, among them the DFDC winner (94%, though its AUC is 0.786). Scores also vary from one video to the next, enough that a single threshold misses many fakes or flags real clips. The fakes were also re-encoded when they were made, so part of that reaction may be to processing; no shortcut probe has been run on this set.
+- **SimSwap and Ghost split the detectors.** At their equal-error thresholds FTCN, RealForensics and Effort miss 2 to 3% of Ghost's clips but 27 to 46% of SimSwap's. The DeepfakeBench detectors lean the other way (Xception misses 53% of Ghost's and 22% of SimSwap's). The two methods share no target video, so part of this gap is the videos.
+- **The set is small.** The real clips come from 39 videos. Resampling whole videos instead of clips widens GenD's 95% interval to 0.920 to 0.978 and Xception's to 0.599 to 0.722 (from 0.932 to 0.965 and 0.604 to 0.708). The gap between the best four and the DeepfakeBench group survives that; the order within each group doesn't. The set has no gender, age or skin tone labels.
 
 ## What the results can't say yet
 

@@ -8,18 +8,19 @@ description: "Where the benchmark stands, what each round of work added, and wha
 As of 2026-12-24:
 
 - **Models.** 37 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 10 audio, 21 video with released weights, 2 built for generated video and 4 audio-visual. AltFreezing and TALL wait on weights ([Models](models.md#status)).
-- **Data.** The benchmark now includes the FaceForensics++ c23 test split and SEA-Spoof in Hindi and Tamil. [DeePhy](catalog.md#dataset-deephy) and [DF-Platter](catalog.md#dataset-dfplatter) still need access agreements. [INDIFACE](catalog.md#dataset-indiface) and IndicSynth Punjabi are set up and not scored yet.
-- **Runs.** The [Results](results.md) grid lists completed runs. The latest 39 comparisons are complete. They cover four video detectors on FaceForensics++, ten speech detectors on each SEA-Spoof language, and five additional video detectors on each of the three full video sets below.
+- **Data.** The benchmark now includes the FaceForensics++ c23 test split and SEA-Spoof in Hindi and Tamil. [DeePhy](catalog.md#dataset-deephy) and [DF-Platter](catalog.md#dataset-dfplatter) still need access agreements. The newest sets are [INDIFACE](catalog.md#dataset-indiface) and IndicSynth Punjabi.
+- **Runs.** The [Results](results.md) grid lists completed runs. The latest 33 are the 23 video detectors on INDIFACE and the ten speech detectors on IndicSynth Punjabi.
 - **Scores point the right way.** Every audio and video model has a settled [score direction](method.md#key-terms). The four audio-visual models still need a reproduction set ([Models](models.md#status)).
 - **Cross-corpus audio is in doubt.** A trivial classifier tells real from fake on every cross-corpus audio set, so which of those numbers count is the team's call ([Results](results.md#the-shortcut-probe)).
 - **Rules.** The evaluation setup is still proposed (decision 5, below), so every number can still move. Runs use the DESI lab's SPARK cluster and UNIL's Curnagl cluster ([Where to run](spark.md)).
 
 ## Timeline
 
-### 2026-12-24 · INDIFACE and IndicSynth Punjabi set up
+### 2026-12-24 · INDIFACE and IndicSynth Punjabi
 
-- [INDIFACE](catalog.md#dataset-indiface) adds 1,836 face swaps onto 116 real clips of Indian people. The set also ships blurred, noisy and brightness-shifted copies of its real clips. They are left out, because no fake was altered that way and a detector could use the difference. The clips come from only 39 videos, so expect wider uncertainty than the intervals show.
-- IndicSynth Punjabi pairs a seeded 10,000 fakes (XTTS-v2 and FreeVC24) with 5,121 real clips from IndicSUPERB, like the Hindi, Bengali and Urdu sets.
+- [INDIFACE](results.md#indian-faces-swapped-onto-indian-video-indiface) is the hardest face-swap set here for most detectors. The median face detector scores 0.716, against 0.979 on InDeepFake; GenD holds up best (0.950). The better detectors nearly always rate a fake above the clip it was made from, but their scores vary too much between videos for one threshold.
+- INDIFACE is small: 1,836 fakes on 116 real clips from 39 videos. It also ships blurred, noisy and brightness-shifted copies of its real clips, left out because no fake was altered that way.
+- [IndicSynth Punjabi](results.md#indicsynth-bengali-urdu-and-punjabi-repeat-the-hindi-picture), the first labelled Punjabi speech here, repeats the other IndicSynth sets: the post-trained models score 0.996 or more and the AASIST pair is backwards (0.31 and 0.33).
 
 ### 2026-12-24 · SEA-Spoof, FaceForensics++ and five more detectors on the full video sets
 
@@ -154,8 +155,6 @@ As of 2026-12-24:
 - New builders: IndicSynth with IndicSUPERB, the IndicTTS challenge set, BD-GRF6, Bangla voices, HiDF and SpeechFake.
 
 ## Next
-
-Ready to run: the 23 video models on INDIFACE and the ten audio models on IndicSynth Punjabi, the first labelled Punjabi speech here.
 
 In order:
 
