@@ -1,0 +1,88 @@
+{
+  "run_id": "dfdc_b7__fakeavceleb__f84ca942",
+  "model": "dfdc_b7",
+  "evalset": "fakeavceleb",
+  "role": "south_asian",
+  "namespace": null,
+  "pairing": "same_corpus",
+  "verdict": "clean",
+  "verdict_reasons": [],
+  "score_direction_ok": true,
+  "eval_config_status": "proposed",
+  "parity_passed": true,
+  "overall": {
+    "n": 21544,
+    "n_real": 1000,
+    "n_fake": 20544,
+    "n_failed": 3,
+    "auc": 0.90976503462067,
+    "eer": 0.17102270089596583,
+    "threshold": 0.370005966629833,
+    "auc_lo": 0.9023981706049494,
+    "auc_hi": 0.9167979133557969,
+    "eer_lo": 0.1604408642041909,
+    "eer_hi": 0.18236472945891782,
+    "fpr": 0.1713426853707415,
+    "fnr": 0.17100715572214378,
+    "acc": 0.8289772991040342,
+    "bal_acc": 0.8288250794535574,
+    "ap": 0.9950883560077823,
+    "tpr_at_fpr01": 0.501582047412744,
+    "tpr_at_fpr05": 0.6763374385435428
+  },
+  "unscored_items": 0,
+  "failures": {
+    "no_face": 3
+  },
+  "compute": {
+    "measured": true,
+    "sessions": 1,
+    "sessions_completed": 1,
+    "wall_s": 35539.6,
+    "phases_s": {
+      "build_loader": 0.033,
+      "load_model": 8.003,
+      "score": 35531.513
+    },
+    "items_timed": 21544,
+    "items_per_s": 0.606,
+    "load_ms": {
+      "mean": 19.48,
+      "p50": 18.31,
+      "p95": 26.88
+    },
+    "infer_ms": {
+      "mean": 1629.68,
+      "p50": 1628.08,
+      "p95": 1629.93
+    },
+    "windows": 689199,
+    "window_unit": "face frame",
+    "windows_per_s": 19.63,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": 3.169,
+    "cuda_max_reserved_gb": 4.857,
+    "gpu_mem_used_max_gb": 5.942,
+    "peak_rss_gb": 3.233,
+    "gpu_util_mean": 98.4,
+    "power_mean_w": 246.0,
+    "temp_max_c": 65.0,
+    "energy_wh": 2426.626,
+    "energy_wh_per_1k_items": 112.636,
+    "env": {
+      "device": "cuda",
+      "python": "3.12.12",
+      "torch": "2.8.0+cu128",
+      "cuda_runtime": "12.8",
+      "cudnn": 91002,
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7402 24-Core Processor",
+      "cpu_count": 48,
+      "ram_gb": 540.5,
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "gpu_memory_gb": 42.4,
+      "driver": "580.196.11",
+      "compute_capability": "8.0"
+    }
+  }
+}
