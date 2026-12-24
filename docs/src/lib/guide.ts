@@ -372,7 +372,8 @@ function buildGrid() {
           .join("\n"),
       };
     }
-    if (trained || D.cells[`${id}|${ev}`] === "guard")
+    // The guard's verdict, not the dataset name: a train split doesn't rule out its test split.
+    if (D.cells[`${id}|${ev}`] === "guard")
       return { kind: "trained", text: "trained", title: "Trained on this dataset, so it isn't scored here" };
     const audio = (x?: string) => x === "audio";
     if (D.cells[`${id}|${ev}`] === "na" || (m && e && audio(m.modality) !== audio(e.modality)))
