@@ -5,11 +5,11 @@ description: "Where the benchmark stands, what each round of work added, and wha
 
 ## Where things stand
 
-As of 2026-12-23:
+As of 2026-12-24:
 
 - **Models.** 37 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 10 audio, 21 video with released weights, 2 built for generated video and 4 audio-visual. AltFreezing and TALL wait on weights ([Models](models.md#status)).
 - **Data.** The benchmark now includes the FaceForensics++ c23 test split and SEA-Spoof in Hindi and Tamil. [DeePhy](catalog.md#dataset-deephy) and [DF-Platter](catalog.md#dataset-dfplatter) still need access agreements.
-- **Runs.** The [Results](results.md) grid lists completed runs. The 39 comparisons now underway cover four video detectors on FaceForensics++, ten speech detectors on each SEA-Spoof language, and five additional video detectors on each of the three full video sets below.
+- **Runs.** The [Results](results.md) grid lists completed runs. The latest 39 comparisons are complete. They cover four video detectors on FaceForensics++, ten speech detectors on each SEA-Spoof language, and five additional video detectors on each of the three full video sets below.
 - **Scores point the right way.** Every audio and video model has a settled [score direction](method.md#key-terms). The four audio-visual models still need a reproduction set ([Models](models.md#status)).
 - **Cross-corpus audio is in doubt.** A trivial classifier tells real from fake on every cross-corpus audio set, so which of those numbers count is the team's call ([Results](results.md#the-shortcut-probe)).
 - **Rules.** The evaluation setup is still proposed (decision 5, below), so every number can still move. Runs use the DESI lab's SPARK cluster and UNIL's Curnagl cluster ([Where to run](spark.md)).
