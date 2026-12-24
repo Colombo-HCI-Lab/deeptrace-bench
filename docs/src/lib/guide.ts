@@ -267,8 +267,8 @@ export type Progress = ReturnType<typeof buildProgress>;
 
 // ---------- At a glance: every detector on every dataset ----------
 // Group rows by detector input. Include a test in both grids if both have results on it.
-// A scored quick subset sits right after its full set. Rows and columns come
-// from status.json, so a new detector or evalset shows up without an edit here: a detector in no
+// A scored quick subset sits right after its full set. Rows and columns come from the runs in
+// status.json, so a newly scored detector or evalset shows up without an edit here: a detector in no
 // group lands in "Other", and an evalset outside COL_ORDER sorts after the known ones of its kind.
 // Known columns in reading order.
 const COL_ORDER = [
@@ -318,7 +318,7 @@ const GRIDS = [
 ];
 
 export interface GridCell {
-  kind: "run" | "trained" | "na" | "off" | "pending" | "todo";
+  kind: "run" | "trained" | "na" | "todo";
   text: string;
   eer?: string;
   style?: string;
@@ -378,10 +378,8 @@ function buildGrid() {
     const audio = (x?: string) => x === "audio";
     if (D.cells[`${id}|${ev}`] === "na" || (m && e && audio(m.modality) !== audio(e.modality)))
       return { kind: "na", text: "–", title: "It can't read this set" };
-    if (m && !m.adapter) return { kind: "off", text: "", title: "No adapter yet" };
     const t = m && e ? estimate(m, e) : null;
     const gpu = t == null ? "" : `: about ${dur(t)} of GPU time for ${int(e!.size!.items)} clips`;
-    if (e && e.status !== "ready") return { kind: "pending", text: "", title: `Waiting for data access${gpu}` };
     return { kind: "todo", text: "·", title: `Not run yet${gpu}` };
   };
   // Facts for a row header, from the catalog: what it is, its pretraining, its training data.
@@ -396,14 +394,13 @@ function buildGrid() {
     const e = evalset(id);
     return e?.role === "reproduction" ? "repro" : e?.role === "control" ? "control" : e?.pairing === "cross_corpus" ? "cross" : "zero";
   };
-  // Column groups in reading order, a group nobody has scored last; unscored sets last in theirs.
+  // Column groups in reading order.
   const COL_GROUPS: Record<string, [number, string]> = {
     repro: [0, "Reproduction"],
     zero: [1, "Zero-shot"],
-    cross: [2, "Cross-corpus · excluded from headline findings"],
+    cross: [2, "Cross-corpus"],
     control: [3, "Control · not South Asian"],
   };
-  const scored = new Set(D.runs.map((r) => r.evalset));
   const at = (id: string) => {
     const full = id.replace(/_quick$/, "");
     return COL_ORDER.includes(full) ? COL_ORDER.indexOf(full) : COL_ORDER.length;
@@ -413,15 +410,11 @@ function buildGrid() {
 
   return GRIDS.map((grid) => {
     const mine = (modality?: string) => (modality === "audio") === grid.audio;
-    const models = D.models.filter((m) => mine(m.modality) && (!m.cut || D.runs.some((r) => r.model === m.id))).map((m) => m.id);
+    const models = D.models.filter((m) => mine(m.modality) && D.runs.some((r) => r.model === m.id)).map((m) => m.id);
     const tested = new Set(D.runs.filter((r) => models.includes(r.model)).map((r) => r.evalset));
-    const ids = D.evalsets.filter((e) => tested.has(e.id) || (mine(e.modality) && !e.id.endsWith("_quick"))).map((e) => e.id);
-    const scoredKinds = new Set(ids.filter((id) => scored.has(id)).map(kindOf));
-    const rank = (id: string) => COL_GROUPS[kindOf(id)][0] + (scoredKinds.has(kindOf(id)) ? 0 : 9);
-    const cols = ids.sort(
-      (a, b) =>
-        rank(a) - rank(b) || Number(!scored.has(full(a))) - Number(!scored.has(full(b))) || at(a) - at(b) || full(a).localeCompare(full(b)) || a.localeCompare(b),
-    );
+    const ids = D.evalsets.map((e) => e.id).filter((id) => tested.has(id));
+    const rank = (id: string) => COL_GROUPS[kindOf(id)][0];
+    const cols = ids.sort((a, b) => rank(a) - rank(b) || at(a) - at(b) || full(a).localeCompare(full(b)) || a.localeCompare(b));
     const colGroups: { label: string; span: number }[] = [];
     for (const id of cols) {
       const label = COL_GROUPS[kindOf(id)][1];
@@ -438,9 +431,7 @@ function buildGrid() {
       colGroups,
       cols: cols.map((id) => {
         const [name, sub] = colName(id);
-        const language = colName(full(id))[1];
-        const lang = language === "16 languages" ? "Multilingual" : language.startsWith("Faces") ? "" : language;
-        return { id, name, sub, lang, pending: evalset(id)?.status !== "ready" };
+        return { id, name, sub };
       }),
       groups: groups
         .map((g) => ({
@@ -452,8 +443,7 @@ function buildGrid() {
             .map((id) => {
               const [type = "", built = "", trained = ""] = rowFacts(id);
               const noParity = D.runs.some((r) => r.model === id && r.flags.includes("no parity check"));
-              const model = D.models.find((x) => x.id === id)!;
-              return { id, modality: model.modality, name: name(id), type, built, trained, noParity, off: !model.adapter, cells: cols.map((ev) => cell(id, ev)) };
+              return { id, name: name(id), type, built, trained, noParity, cells: cols.map((ev) => cell(id, ev)) };
             }),
         }))
         .filter((g) => g.rows.length),

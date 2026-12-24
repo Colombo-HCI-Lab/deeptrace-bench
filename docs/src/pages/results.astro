@@ -355,7 +355,7 @@ const analyses = [
     current(views, view);
     current(stories, "#" + story?.id);
     document.querySelector(".mast h1")!.textContent = page === report ? "What we found" : "Results";
-    if (page !== report && target && target !== page && !target.id.startsWith("grid-")) target.scrollIntoView();
+    if (page !== report && target && target !== page) target.scrollIntoView();
     else window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", showResult);

@@ -207,17 +207,12 @@ nav.index a:hover { color: var(--ink); }
 .heat.grid td.g-run { background: var(--bg-auc); color: var(--fg-auc); }
 .heat.grid td sup { font-size: 10px; margin-left: 3px; }
 .heat.grid td.home { outline: 2px dashed var(--ink); outline-offset: -3px; }
-.heat.grid td.g-off { outline-offset: -3px; }
 .heat.grid .eer { display: none; }
 [data-metric="eer"] .heat.grid td.g-run { background: var(--bg-eer); color: var(--fg-eer); }
 [data-metric="eer"] .heat.grid .auc { display: none; }
 [data-metric="eer"] .heat.grid .eer { display: inline; }
 .g-trained { background: repeating-linear-gradient(45deg, var(--tint), var(--tint) 5px, var(--tint-2) 5px, var(--tint-2) 10px); color: var(--muted); font-weight: 400; }
 .g-na, .g-todo { color: var(--muted); }
-.g-pending { background-image: repeating-linear-gradient(135deg, transparent 0 5px, var(--rule) 5px 6px); }
-.g-off { outline: 1px dashed var(--rule-2); outline-offset: -5px; }
-.gridkey .sw.g-off { outline-offset: -3px; }
-.heat.grid thead th.pending span:first-child, .heat.grid .dname.off { font-style: italic; color: var(--muted); }
 .tally { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 10px; max-width: 900px; }
 .tally > div { display: grid; gap: 2px; padding: 12px 16px; border: 1px solid var(--rule); background: var(--card); }
 .tally b { font: 500 1.6rem/1.1 var(--sans); font-variant-numeric: tabular-nums; }
