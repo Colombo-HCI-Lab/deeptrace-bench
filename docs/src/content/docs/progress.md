@@ -16,6 +16,11 @@ As of 2026-12-24:
 
 ## Timeline
 
+### 2026-12-25 · INDIFACE's scores aren't about compression
+
+- Its fakes were saved once more than its real clips, so the real clips were re-saved the same way and scored again with seven detectors. AUC moves by at most 0.016 for five of them, SBI drops by 0.018 and Xception rises by 0.039 ([Results](results.md#indian-faces-swapped-onto-indian-video-indiface)).
+- Whole-picture traits such as sharpness and blockiness barely separate its fakes from its real clips (AUC 0.53). Ghost's fakes are easier to tell by simple traits than SimSwap's.
+
 ### 2026-12-24 · INDIFACE and IndicSynth Punjabi
 
 - [INDIFACE](results.md#indian-faces-swapped-onto-indian-video-indiface) is the hardest face-swap set here for most detectors. The median face detector scores 0.716, against 0.979 on InDeepFake; GenD holds up best (0.950). The better detectors nearly always rate a fake above the clip it was made from, but their scores vary too much between videos for one threshold.
