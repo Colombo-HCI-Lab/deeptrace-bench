@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import importlib
 import re
+from datetime import date
 from enum import StrEnum
 from pathlib import Path
 from typing import Any, Literal
@@ -193,7 +194,15 @@ class Access(_Strict):
     language_patterns: dict[str, list[str]] | None = None
     default_languages: list[str] | None = None
     urls: dict[str, str] | None = None
+    # The steps to ask for access, who can ask and where the project's own request stands. The repo
+    # is public, so whose account was used and who signed stay out of it.
     request: str | None = None
+    applicant: str | None = None
+    request_state: Literal["not_requested", "waiting", "granted", "refused"] | None = None
+    request_date: date | None = Field(
+        default=None, description="When the project asked, or was answered if it has been."
+    )
+    catch: str | None = Field(default=None, description="What to know before fetching it.")
     expect: list[str] = []
     sha256: dict[str, str] = {}
 
@@ -473,6 +482,11 @@ class Registry:
                 found.append(f"dataset {d.id}: access kind url needs urls")
             if d.access.kind == "manual" and not d.access.request:
                 found.append(f"dataset {d.id}: manual access needs request instructions")
+            state = d.access.request_state
+            if (d.status == "request") != (state is not None):
+                found.append(f"dataset {d.id}: request_state goes with status request")
+            if (d.access.request_date is None) != (state in (None, "not_requested")):
+                found.append(f"dataset {d.id}: request_date goes with a request that was made")
             if import_adapters and d.builder:
                 found.extend(_check_import(f"dataset {d.id}", d.builder))
 

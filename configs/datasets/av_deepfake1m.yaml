@@ -6,7 +6,18 @@ status: request
 access:
   kind: manual
   page: https://github.com/ControlNet/AV-Deepfake1M
-  request: Register on the challenge site and email the signed EULA to the organisers; the Hub repos (ControlNet/AV-Deepfake1M and ControlNet/AV-Deepfake1M-PlusPlus) are approved by hand afterwards. Oshan's account (ivantha) was approved for ControlNet/AV-Deepfake1M on 2026-12-08.
+  request: >-
+    Submit the [registration form](https://deepfakes1m.github.io/2024/registration), email the
+    signed EULA to deepfakes1mchallenge@gmail.com, then request access on [Hugging
+    Face](https://huggingface.co/datasets/ControlNet/AV-Deepfake1M), which the authors review by
+    hand. AV-Deepfake1M++ is a separate request with its own 2025 form and EULA.
+  applicant: any team member, who signs the EULA
+  request_state: granted
+  request_date: 2026-12-08
+  catch: >-
+    About 404 GB. The EULA bans redistribution without the licensors' written approval, so ask
+    them before mirroring it, and it passes on VoxCeleb2's terms. The Hugging Face gate also
+    asks for agreement to a terms file that can't be read before access.
 licence: AV-Deepfake1M EULA (research only)
 contains: [real, fake]
 languages: [en]

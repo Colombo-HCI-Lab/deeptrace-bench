@@ -85,7 +85,15 @@ access:
     - zips/wav2lip_sv2tts_01.zip
     - zips/wav2lip_sv2tts_02.zip
   expect: [Real, Fake]
-  request: Fill in the access request form (PDF linked from the repo README), naming the PI, and email it to the address on the form. Academic institutions only.
+  request: >-
+    Fill in and sign the [access request
+    form](https://github.com/user-attachments/files/21651935/InDeepFake_Access_Request_Form.pdf)
+    (PDF linked from the repo README) and email it to ruchira@it.iiests.ac.in. It asks for the
+    applicant's and the PI's names and emails, the affiliation, a purpose, a ticked agreement, a
+    date and a signature.
+  applicant: the applicant, naming the PI; academic institutions only
+  request_state: granted
+  request_date: 2026-12-02
 licence: InDeepFake access agreement
 licence_terms:
   - Non-commercial research and academic use only.

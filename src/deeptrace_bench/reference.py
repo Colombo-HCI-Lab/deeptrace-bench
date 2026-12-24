@@ -14,7 +14,7 @@ from typing import Any
 import pandas as pd
 
 from .paths import dtb_root
-from .registry import ModelConfig
+from .registry import DatasetConfig, ModelConfig
 
 LANGUAGES = {
     "as": "Assamese", "bn": "Bengali", "brx": "Bodo", "doi": "Dogri", "en": "English",
@@ -28,6 +28,12 @@ ACCESS = {
     "request": "On request from the authors",
     "deferred": "Deferred (too large for now)",
     "dead": "Unavailable",
+}
+REQUEST_STATES = {
+    "not_requested": "not requested yet",
+    "waiting": "requested {date}, waiting for a reply",
+    "granted": "granted {date}",
+    "refused": "refused {date}",
 }
 ROLES = {
     "south_asian": "South Asian",
@@ -101,6 +107,41 @@ def model_input(model: ModelConfig) -> str | None:
             f"(up to {spec['max_frames']}), with the audio under them"
         )
     return f"{size} {kind}, {spec.get('frames_per_clip', 32)} frames per video"
+
+
+def how_to_get(d: DatasetConfig) -> dict[str, Any]:
+    """A dataset's access facts for its page: where it is, what to do, the catch, the command."""
+    access = d.access
+    command = f"uv run scripts/setup_datasets.py {d.id}"
+    # A request-only dataset arrives as a copy, unless its own gated Hub repo serves it. One the
+    # config fetches from a private mirror (kind hf) still reaches anyone else as a copy.
+    if d.status == "request" and access.kind != "hf_gated":
+        command += " --from /path/to/copy"
+    if d.builder:
+        command += " --manifest"
+    steps = access.request
+    if d.status == "click_through":
+        steps = (
+            f"Accept the terms on [its Hugging Face page]({access.page}), then put `HF_TOKEN` "
+            "in `.env`."
+        )
+    return {
+        "page": access.page,
+        "steps": steps,
+        "applicant": access.applicant,
+        "state": access.request_state,
+        "date": access.request_date.isoformat() if access.request_date else None,
+        "catch": access.catch,
+        "command": None if d.status in ("dead", "deferred") else command,
+    }
+
+
+def _access(d: dict[str, Any]) -> str:
+    access = d.get("access") or {}
+    text = ACCESS.get(d["status"], d["status"])
+    if access.get("state"):
+        text += ": " + REQUEST_STATES[access["state"]].format(date=access["date"])
+    return text
 
 
 def recorded_features(dataset_id: str) -> tuple[str, list[str]] | None:
@@ -229,6 +270,7 @@ def _model(m: dict[str, Any], model_runs: list[dict[str, Any]], kinds: dict[str,
 def _dataset(d: dict[str, Any], kinds: dict[str, str]) -> list[str]:
     out = [f'<a id="dataset-{d["id"]}"></a>', "", f"#### {d['name']}", ""]
     out += [d.get("summary") or "No description yet.", ""]
+    access = d.get("access") or {}
     generators = d.get("generators")
     if generators is not None:
         generators = "; ".join(generators) if generators else "none: real clips only"
@@ -253,7 +295,12 @@ def _dataset(d: dict[str, Any], kinds: dict[str, str]) -> list[str]:
             ("Features in our manifest", recorded_text),
             ("Paper", _paper(d.get("paper"))),
             ("Licence", d["licence"]),
-            ("Access", ACCESS.get(d["status"], d["status"])),
+            ("Access", _access(d)),
+            ("Get it from", access.get("page") or ""),
+            ("How", access.get("steps") or ""),
+            ("Who can ask", access.get("applicant") or ""),
+            ("Catch", access.get("catch") or ""),
+            ("Fetch it", f"`{access['command']}`" if access.get("command") else ""),
             ("Used in evalsets", ", ".join(f"`{e}`" for e in d["evalsets"])),
         ]
     )
@@ -281,7 +328,8 @@ def render(data: dict[str, Any]) -> str:
         "Edit those, not this file.",
         "",
         "- [Models](#models): architecture, training data, published and our numbers, size, cost",
-        "- [Datasets](#datasets): what each dataset contains and which features it records",
+        "- [Datasets](#datasets): what each dataset contains, how to get it and which features it "
+        "records",
         "",
         "## Models",
         "",
@@ -343,4 +391,9 @@ def render(data: dict[str, Any]) -> str:
         out += [f"### {label} ({len(group)})", ""]
         for d in sorted(group, key=lambda d: d["name"].lower()):
             out += _dataset(d, kinds)
+    if data.get("gaps"):
+        out += ["### Gaps worth knowing", "", *(f"- {gap}" for gap in data["gaps"]), ""]
+    if data.get("not_added"):
+        out += ["### Checked but not added", "", "| Why not | Datasets |", "| --- | --- |"]
+        out += [f"| {_cell(r['why'])} | {_cell(r['datasets'])} |" for r in data["not_added"]]
     return "\n".join(out).rstrip() + "\n"

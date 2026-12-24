@@ -10,6 +10,8 @@ access:
     asr_sinhala_0.zip: https://www.openslr.org/resources/52/asr_sinhala_0.zip
   sha256:
     asr_sinhala_0.zip: 41bcd4cf6edde39e49bf8ca6b54c32e1403609759ff9edea2a2696ef7aa8fff5
+  catch: >-
+    Only the first of its 16 zips is fetched.
 licence: CC BY-SA 4.0
 licence_terms:
   - Attribution and share-alike.

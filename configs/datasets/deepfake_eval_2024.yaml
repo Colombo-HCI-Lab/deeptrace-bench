@@ -7,7 +7,14 @@ access:
   kind: hf_gated
   page: https://huggingface.co/datasets/nuriachandra/Deepfake-Eval-2024
   repo: nuriachandra/Deepfake-Eval-2024
-  request: Request access on Hugging Face (name, institution, intended use, a link to prior deepfake-detection work). The maintainers approve by hand and reject often.
+  request: >-
+    Request access on its Hugging Face page (name, institution, intended use, a link to prior
+    deepfake-detection work).
+  applicant: any team member
+  request_state: waiting
+  request_date: 2026-12-08
+  catch: >-
+    The maintainers approve by hand and reject often.
 licence: CC BY-SA 4.0
 licence_terms:
   - Evaluation only; no training on it.

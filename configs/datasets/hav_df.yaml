@@ -6,7 +6,15 @@ status: request
 access:
   kind: manual
   page: https://arxiv.org/abs/2411.15457
-  request: Emailed Kiran Sharma and Sukhandeep Kaur (addresses on the paper's first page) on 2026-12-08, asking for the release behind the reported splits, the official train and test lists and the per-track labels. No reply yet. No public link as of 2026-10-28.
+  request: >-
+    Email the BML Munjal University authors (addresses on the first page of the
+    [paper](https://arxiv.org/abs/2411.15457)). Ask for the release behind the splits later
+    papers report, the official train and test lists and the per-track labels.
+  applicant: any team member
+  request_state: waiting
+  request_date: 2026-12-08
+  catch: >-
+    There is no public link: the Kaggle page is gone.
 licence: not stated (on request)
 licence_terms:
   - Assume research use only until the authors' terms arrive.

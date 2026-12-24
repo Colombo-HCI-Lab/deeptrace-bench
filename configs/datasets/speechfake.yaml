@@ -18,6 +18,11 @@ access:
     MD.z01: fba6c53ebc728b5f6ed6cf1da759e734c84e47e973e6612d6afb3ad1dc2b628c
     MD.z02: 8144ce0d430312b97f36c3500fbeb587c6ab00bdbc3918ca7d01d956857d159d
     MD.zip: 319d70b27c50d09416d7ab3791e83573792ad41aefe22b7d4a6baa2ab4494e50
+  catch: >-
+    The multilingual fakes are one 116 GB zip split in three parts. A full fetch downloads them,
+    keeps only the South Asian 8 GB and deletes the parts, then adds Common Voice's 21 GB zip,
+    so it needs about 125 GB free at its peak. `--sample N` reads single clips by range requests
+    instead.
 licence: CC BY 4.0 (README; ModelScope metadata says Apache-2.0)
 contains: [real, fake]
 languages: [hi, bn, ta, mr, ml]

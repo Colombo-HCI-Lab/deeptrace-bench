@@ -1000,7 +1000,8 @@ datasets:
     - fake segment timestamps
     - which track is fake
     format: MP4 with audio
-    notes: English VoxCeleb2 speakers; on request through a signed EULA.
+    notes: >-
+      English VoxCeleb2 speakers.
   bangla_voices:
     fakes: [unstated]
     why: >-
@@ -1036,7 +1037,10 @@ datasets:
     - transcript
     format: WAV, 22.05 kHz, 6 to 7 s clips
     notes: >-
-      The news sub-corpus is real only, and the archive's counts differ from the README's.
+      The evalset keeps the sust and mozilla sub-corpora, where every fake has a real twin, and
+      drops news (1,000 real, no fakes). Mozilla is Common Voice, which XLS-R saw in
+      pretraining, so those models get `source_overlap`. The archive's counts differ from the
+      README's.
   bd_grf6:
     fakes: [unstated]
     why: >-
@@ -1051,7 +1055,9 @@ datasets:
     - 'gender: male, female, third gender'
     format: WAV and MP3 (format differs by class)
     notes: >-
-      Third-gender real clips are MP3 while female fakes are WAV, so file format can leak the label.
+      No generator or speakers named. Third-gender real clips are MP3 and female fakes WAV, so
+      file format may give the label away. Treated as cross-corpus until every class is checked
+      on the full download.
   casual_conversations_v2:
     fakes: []
     why: >-
@@ -1076,7 +1082,8 @@ datasets:
     - 'recording setup: scripted or unscripted'
     - per-second activity labels
     format: video, 26,467 recordings, about 674 h in all
-    notes: Real videos only; some labels are licensed for evaluation use only.
+    notes: >-
+      Real videos only, for false-positive rates on real Indian faces.
   celeb_df_pp:
     fakes: [face_swap, reenactment, talking_head]
     why: >-
@@ -1092,7 +1099,8 @@ datasets:
     annotations:
     - method
     format: MP4
-    notes: Real side about 88% Caucasian and 5% Asian; on request.
+    notes: >-
+      Real side about 88% Caucasian and 5% Asian.
   celeb_df_v2:
     fakes: [face_swap]
     why: >-
@@ -1201,8 +1209,7 @@ datasets:
     - scenario
     format: MP4
     notes: >-
-      Fake only; an evalset needs real videos from another source. Restricted on Zenodo; requested
-      on 2026-12-08.
+      Fake only; an evalset needs real videos from another source.
   deephy:
     fakes: [face_swap]
     why: >-
@@ -1267,7 +1274,8 @@ datasets:
     - 'resolution: low or high'
     - 'compression: c0, c23, c40'
     format: videos at low and high resolution, c0, c23 and c40 compression
-    notes: Its licence limits use to research colleagues at the signing institution.
+    notes: >-
+      Scored as a stratified sample, not in full.
   fakeavceleb:
     fakes: [face_swap, lip_sync, tts]
     why: >-
@@ -1295,7 +1303,6 @@ datasets:
     - generation method
     format: MP4 from VoxCeleb2, about 7.8 s on average
     notes: >-
-      On request through a form; the project's copy (v1.2, 6.4 GB zip) arrived on 2026-11-30.
       Every fake swaps or lip-syncs within one ethnicity and gender.
   ffpp:
     fakes: [face_swap, reenactment]
@@ -1320,7 +1327,11 @@ datasets:
     - 'official split: train, val, test (JSON pair lists)'
     - binary manipulation masks
     format: MP4, c23 compression used here (raw and c40 also exist)
-    notes: Real videos come from 977 YouTube videos, mostly frontal faces.
+    notes: >-
+      The benchmark uses the official test pairs only: 140 YouTube originals plus 140 clips each
+      for Deepfakes, Face2Face, FaceShifter, FaceSwap and NeuralTextures. Scores on these 840
+      clips use a different denominator from four-method FF++ comparisons. Real videos come from
+      977 YouTube videos, mostly frontal faces.
   hav_df:
     fakes: [face_swap, lip_sync, vc]
     why: >-
@@ -1340,7 +1351,8 @@ datasets:
     annotations:
     - which track is fake (audio, video, both)
     format: MP4, 1080p, 15 s
-    notes: Requested by email on 2026-12-08; the released size is unverified.
+    notes: >-
+      The released size is unverified.
   hidf:
     fakes: [face_swap]
     why: >-
@@ -1362,7 +1374,10 @@ datasets:
     - gender
     - 'age: adult, child, elderly'
     format: MP4 with audio, 512 px face crops, about 3 s
-    notes: Clips are too short for HAVIC's 3.2 s windows, and the 62k images are not fetched.
+    notes: >-
+      "Indian" covers 90 base videos. The clips are 512 px face crops, found only with the
+      detector's padded retry ([Evaluation](evaluation.md#preprocessing)), and too short for
+      HAVIC's 3.2 s windows. The 62k images are not fetched.
   iav_df:
     fakes: [face_swap, reenactment, lip_sync]
     why: >-
@@ -1393,7 +1408,8 @@ datasets:
     - modality of the fake
     - language
     format: video, audio and images, about 800 GB
-    notes: Academic request to IIT Jodhpur's IAB-RUBRIC lab, the same lab as DeePhy and DF-Platter.
+    notes: >-
+      From the same lab as DeePhy and DF-Platter.
   in_the_wild:
     fakes: [unstated]
     why: >-
@@ -1432,9 +1448,7 @@ datasets:
     - age group (20-40, 40-60; Public collection only)
     format: video excerpts of about 10 to 12 s from YouTube
     notes: >-
-      Access is restricted to academic institutions on request. The project's copy arrived on
-      2026-12-02; its files record gender and, for the Public collection, age group, but not the
-      language.
+      Its files record gender and, for the Public collection, age group, but not the language.
   indic_codecfake:
     fakes: [codec]
     why: >-
@@ -1496,8 +1510,10 @@ datasets:
     - TTS transcript
     format: WAV embedded in parquet rows
     notes: >-
-      Fake only; real speech comes from IndicSUPERB. Shards are sorted by generator, so small samples
-      may miss some.
+      Fake only, made from IndicSUPERB speakers, so its evalsets pair the two by speaker as
+      [same-corpus](method.md#key-terms). Scored as a seeded sample of fakes
+      ([Results](results.md#the-datasets)). Shards are sorted by generator, so small samples may
+      miss some.
   indictts_challenge:
     fakes: [tts]
     why: >-
@@ -1514,7 +1530,9 @@ datasets:
     - emotion (from the id)
     - 'official split: train, test (test labels hidden)'
     format: 16 kHz audio embedded in parquet rows
-    notes: The card names neither the TTS system nor where the real speech comes from.
+    notes: >-
+      One female and one male voice per language. The card names neither the TTS system nor
+      where the real speech comes from, and the English rows include LJSpeech and LibriSpeech.
   indiefake:
     fakes: [tts]
     why: >-
@@ -1551,7 +1569,6 @@ datasets:
     - two face manipulation methods (unverified)
     annotations: []
     format: video
-    notes: The authors' GitHub repository links a Google Drive file that needs permission; requested on 2026-12-08.
   kodf:
     fakes: [face_swap, reenactment, lip_sync]
     why: >-
@@ -1567,7 +1584,6 @@ datasets:
     annotations:
     - generator
     format: MP4 (re-encoded and cropped since 2025-09)
-    notes: On request; download windows are time-limited.
   lrlspoof:
     fakes: [tts]
     why: >-
@@ -1614,8 +1630,10 @@ datasets:
     - open-set split (per the paper)
     format: MP4, 256 x 256 to 1920 x 1080, 23 to 60 fps, audio 16 to 44.1 kHz
     notes: >-
-      The paper says face swaps keep their source audio, but the repo leaves the audio label of non-knnvc
-      fakes null until the metadata confirms it.
+      Labels are per track, so its three evalsets count the same clips differently
+      ([Results](results.md#the-datasets)). The paper says face swaps keep their source audio,
+      but the repo leaves the audio label of non-knnvc fakes null until the metadata confirms
+      it.
   mavos_dd_de:
     fakes: [face_swap, talking_head, reenactment, vc]
     why: >-
@@ -1683,7 +1701,9 @@ datasets:
     - duration
     format: WAV
     notes: >-
-      Fake only; real speech must come from another corpus, so every evalset on it is cross-corpus.
+      Fake only; real speech must come from another corpus, so every evalset on it is
+      [cross-corpus](method.md#key-terms), and the [shortcut
+      probe](results.md#the-shortcut-probe) shows what that costs.
   openslr_sinhala:
     fakes: []
     why: >-
@@ -1730,9 +1750,10 @@ datasets:
     - 'official split: train, validation, evaluation'
     format: FLAC, 16 kHz, in parquet shards
     notes: >-
-      The schema is the Hugging Face card's (checked 2026-12-08): it lists no generator or speaker
-      field, and it is unknown whether spoof_type names the generator. Nobody on the team has seen
-      the files yet.
+      The Hindi and Tamil evalsets pool the released train, validation and evaluation splits for
+      frozen detectors, use the supplied bonafide and spoof labels and group fakes by
+      `source_model`. These are whole-language results, so compare them separately from results
+      on the official evaluation split alone.
   speechfake:
     fakes: [tts, vc]
     why: >-
@@ -1754,8 +1775,12 @@ datasets:
     - Common Voice split folder (real clips)
     format: WAV, 16 kHz mono, mostly 2 to 20 s
     notes: >-
-      The paper promises transcripts and voice ids, but the metadata CSVs we read carry only label,
-      generator kind, model and language.
+      No real speech in four of its five languages, so those evalsets take it from another
+      corpus, and its Hindi fakes share no recordings with its Common Voice reals. All are
+      [cross-corpus](method.md#key-terms), and the [shortcut
+      probe](results.md#the-shortcut-probe) shows what that costs. The paper promises
+      transcripts and voice ids, but the metadata CSVs we read carry only label, generator kind,
+      model and language.
   svarah:
     fakes: []
     why: >-
@@ -1776,7 +1801,9 @@ datasets:
     - first language
     - transcript
     format: audio embedded in parquet, test split only
-    notes: No licence is declared, so nothing derived from it is published yet.
+    notes: >-
+      Real speech only, for false-positive rates on real Indian voices. No licence is declared,
+      so nothing derived from it is published yet.
   talkingheadbench:
     fakes: [talking_head, reenactment]
     why: >-
@@ -1833,4 +1860,37 @@ datasets:
     - 'bona fide part: Part 1, Part 2'
     format: WAV
     notes: >-
-      This release has 6,794 clips, far fewer than the paper's 20,451 real and 16,830 fake utterances.
+      17 speakers. This release has 6,794 clips, far fewer than the paper's 20,451 real and
+      16,830 fake utterances; the team Doc's 35k clips is wrong for it.
+
+# Gaps in the dataset roster and candidates left out, in Markdown, shown under the dataset table.
+gaps:
+  - >-
+    **South Asian video:** only MAVOS-DD's Hindi subset needs no request; it is MAVOS-DD's only
+    South Asian language. Counterfactual-Deepfake-Bench is open but its "Indian" people are
+    synthetic. Every other South Asian video set needs a request: HAV-DF (Hindi), DeepFakeX (Urdu,
+    the only Urdu video found), ILLUSION (seven Indic languages in its real-world set) and the
+    Indian sets. No Bangla, Sinhala, Nepali or Tamil face-video deepfake set was found.
+  - >-
+    **Sinhala:** the only deepfake audio is MLAAD's 1,000 Edge-TTS clips, paired with OpenSLR's real
+    speech: cross-corpus, so diagnostic only.
+  - >-
+    **Nepali:** the only labelled real and fake is in the IndicTTS challenge set. LRLspoof has more
+    Nepali fakes, but only inside its 462 GB tarball.
+not_added:
+  - why: Fake only or unknown provenance
+    datasets: >-
+      `satwc-reddy/indian-language-deepfake-speech` (Telugu, Tamil, Malayalam, Konkani; worth adding
+      with IndicSUPERB reals if Telugu or Konkani voice conversion matters); a Nepali set with no
+      README or licence
+  - why: Not downloadable
+    datasets: MLADDC and IndicFake (TMLR 2025) aren't released
+  - why: Real references only
+    datasets: >-
+      FairFace ("Indian" faces), FLEURS (AntiDeepfake trained on it), IndicVoices-R (gated, about
+      1 TB)
+  - why: No South Asian class
+    datasets: AI-Face, DeepSpeak (v2 is US residents only); PolyGlotFake (no Indic language)
+  - why: Images only, or no demographics
+    datasets: >-
+      FairFD and RWFS (images); DF40, WildDeepfake and RedFace (no demographic labels)

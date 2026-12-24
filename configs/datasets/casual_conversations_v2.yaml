@@ -6,7 +6,14 @@ status: request
 access:
   kind: manual
   page: https://ai.meta.com/datasets/casual-conversations-v2-dataset/
-  request: Request access on the dataset page and accept Meta's licence; some labels are licensed for evaluation only.
+  request: >-
+    Request access on the dataset page and accept Meta's licence.
+  applicant: any team member
+  request_state: granted
+  request_date: 2026-12-08
+  catch: >-
+    The download links expire about a month after the grant, so download before then. Some
+    labels are licensed for evaluation only.
 licence: Casual Conversations v2 licence (Meta)
 licence_terms:
   - Research use under Meta's licence; check which labels may be used for evaluation only.

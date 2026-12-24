@@ -11,7 +11,21 @@ access:
   page: https://github.com/yuezunli/celeb-deepfakeforensics
   repo: ivantha/celeb-df-v2
   revision: 9cf95bd0527f827f3365d0030a01e06006be8b05
-  request: Fill in the request form linked from the repo README; submitting it shows the Google Drive and Baidu download links at once (checked 2026-11-26).
+  request: >-
+    Fill in the [Google
+    Form](https://docs.google.com/forms/d/e/1FAIpQLScoXint8ndZXyJi2Rcy4MvDHkkZLyBFKN43lTeyiG88wrG0rA/viewform)
+    linked from the repo README. It has no email field and records the Google account it is
+    filled in from, so sign in with the account that should get the reply, or put the academic
+    email in the purpose. It also asks for city, country, the dataset version and a typed
+    signature. Submitting it shows the Google Drive and Baidu download links at once, with no
+    review.
+  applicant: any team member
+  request_state: granted
+  request_date: 2026-11-26
+  catch: >-
+    Keep the download links out of this repo. The Drive file often hits Google's "too many
+    users" limit; downloading it through a signed-in account (`rclone backend copyid` with the
+    file id) still worked.
   expect: [Celeb-real, Celeb-synthesis, YouTube-real, List_of_testing_videos.txt]
 licence: Celeb-DF terms of use (research only)
 licence_terms:

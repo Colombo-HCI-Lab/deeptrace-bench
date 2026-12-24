@@ -10,6 +10,9 @@ access:
     LA.zip: https://datashare.ed.ac.uk/bitstreams/a9f87c35-f055-4015-80e2-2fdff0d46269/download
   sha256:
     LA.zip: 208a7e4e3913f8c75ae1afd19bf32a5b29ae68435e9e30e23e5e98b6a155e4ec
+  catch: >-
+    DataShare is slow (about 0.3 MB/s when last tried). Fetch with a resumable `curl -C -` into
+    `datasets/asvspoof2019_la/LA.zip`; the setup script then checks and extracts it.
 licence: see LICENSE_text.txt on the DataShare page
 contains: [real, fake]
 languages: [en]

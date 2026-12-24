@@ -6,7 +6,17 @@ status: request
 access:
   kind: manual
   page: https://github.com/OUC-VAS/Celeb-DF-PP
-  request: Fill in the request form (wj.qq.com, with a Google Form fallback) linked from the repo; the download link comes by email. Contact Yuezun Li.
+  request: >-
+    Fill in the request form linked from the repo. The preferred one is on Tencent WeSurvey (a
+    Google Form is the fallback) and asks for an academic email, name, affiliation, city,
+    country, a purpose, a webpage and a signature drawn on screen. Submitting it shows the Baidu
+    and OneDrive links with no review, although the form says they are emailed.
+  applicant: any team member
+  request_state: granted
+  request_date: 2026-12-08
+  catch: >-
+    Keep the download links out of this repo. The terms bind the signer's institution too and
+    forbid copying the videos or derived data, so settle that before mirroring them.
 licence: CC BY-NC 4.0 plus the dataset's terms of use
 contains: [real, fake]
 size_gb: null

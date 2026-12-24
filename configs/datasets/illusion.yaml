@@ -6,7 +6,14 @@ status: request
 access:
   kind: manual
   page: https://iab-rubric.org/
-  request: Email IIT Jodhpur's IAB-RUBRIC lab at databases@iab-rubric.org (the project page's mail link is a typo). The page publishes no licence agreement (checked 2026-12-08), so ask for it. Ask whether Set D (real-world) can be sent on its own, since the whole set is about 800 GB.
+  request: >-
+    Email IIT Jodhpur's IAB Rubric lab at databases@iab-rubric.org (the project page's mail link
+    has a typo). The page publishes no licence form, so ask for it, and ask whether Set D
+    (real-world, Indic languages) can come alone, since the whole set is about 800 GB, and
+    whether the HEC Lausanne cluster may hold it.
+  applicant: any team member; a licence, if one is needed, probably UCSC's Director or Registrar
+  request_state: waiting
+  request_date: 2026-12-08
 licence: IAB-RUBRIC database licence (academic only)
 contains: [real, fake]
 languages: [en, hi, ta, kn, or, pa, gu, sa]

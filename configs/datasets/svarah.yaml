@@ -8,6 +8,8 @@ access:
   page: https://huggingface.co/datasets/ai4bharat/Svarah
   repo: ai4bharat/Svarah
   revision: ebbf7777fe771490696a3f7b007097606fa8c924
+  catch: >-
+    The builder is a stub until the dataset's schema can be read.
 licence: none declared on the Hugging Face card (AI4Bharat)
 contains: [real]
 languages: [en]

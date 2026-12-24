@@ -4,7 +4,13 @@ from __future__ import annotations
 
 import pandas as pd
 
-from deeptrace_bench.reference import held_languages, model_input, recorded_features, render
+from deeptrace_bench.reference import (
+    held_languages,
+    how_to_get,
+    model_input,
+    recorded_features,
+    render,
+)
 
 
 def test_inputs_in_words(registry):
@@ -96,3 +102,32 @@ def test_render_marks_a_partial_run():
     }  # fmt: skip
     text = render({"built": "2026-12-01", "models": [model], "datasets": [], "runs": [run]})
     assert "`e`: AUC 0.272, EER 64.4% (partial: 726 scored, 1024 unscored)" in text
+
+
+def test_each_dataset_says_how_to_get_it(registry):
+    def command(dataset_id):
+        return how_to_get(registry.dataset(dataset_id))["command"]
+
+    fetch = "uv run scripts/setup_datasets.py"
+    assert command("urdu_csalt") == f"{fetch} urdu_csalt --manifest"
+    assert command("sea_spoof") == f"{fetch} sea_spoof --manifest"  # its gated repo serves it
+    assert command("celeb_df_v2") == f"{fetch} celeb_df_v2 --from /path/to/copy --manifest"
+    assert command("kodf") == f"{fetch} kodf --from /path/to/copy"  # no builder yet
+    assert command("iav_df") is None and command("lrlspoof") is None
+    assert "Accept the terms" in how_to_get(registry.dataset("mlaad"))["steps"]
+
+
+def test_render_shows_where_a_request_stands():
+    dataset = {
+        "id": "d", "name": "D", "modality": "audio", "role": "south_asian", "status": "request",
+        "languages": ["si"], "licence": "CC BY 4.0", "contains": ["fake"], "evalsets": [],
+        "access": {"state": "waiting", "date": "2026-12-08", "steps": "Email them.", "catch": "Slow."},
+    }  # fmt: skip
+    data = {
+        "built": "2026-12-24", "models": [], "datasets": [dataset], "runs": [],
+        "gaps": ["No Sinhala video."], "not_added": [{"why": "Images only", "datasets": "X"}],
+    }  # fmt: skip
+    text = render(data)
+    assert "requested 2026-12-08, waiting for a reply |" in text
+    assert "| How | Email them. |" in text and "| Catch | Slow. |" in text
+    assert "- No Sinhala video." in text and "| Images only | X |" in text

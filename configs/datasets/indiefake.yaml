@@ -6,7 +6,11 @@ status: request
 access:
   kind: manual
   page: https://indie-fake-dataset.netlify.app/
-  request: Use the "Request Dataset Access" form on the site (name, email, organisation, reason).
+  request: >-
+    Use the "Request Dataset Access" form on the site (name, email, organisation, reason).
+  applicant: any team member
+  request_state: waiting
+  request_date: 2026-12-08
 licence: CC BY 4.0 (site footer)
 contains: [real, fake]
 languages: [en]

@@ -9,6 +9,8 @@ access:
   repo: lab260/LRLspoof
   revision: 793f667a579756602193bb5b783ba16e80bcb7e6
   allow_patterns: [README.md, data/labels.parquet]
+  catch: >-
+    One 462 GB tarball, so no language can be fetched alone.
 licence: MIT
 contains: [fake]
 languages: [ne, hi, gu, ml, mr, or, te, as]

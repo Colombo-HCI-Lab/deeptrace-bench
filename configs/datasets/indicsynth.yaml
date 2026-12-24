@@ -23,6 +23,8 @@ access:
     or: [Odia/*]
     sa: [Sanskrit/*]
   default_languages: [hi, bn, ur]
+  catch: >-
+    The default fetch is Hindi, Bengali and Urdu; `--languages` picks others.
 licence: CC BY-NC 4.0
 licence_terms:
   - Non-commercial use only.

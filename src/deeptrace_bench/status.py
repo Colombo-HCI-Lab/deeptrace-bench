@@ -29,7 +29,7 @@ from . import evalset as evalsets
 from .eval.contamination import Verdict, check
 from .eval.publish import publish_refusal
 from .paths import PUBLISHED_RESULTS_DIR, REPO_ROOT, run_dir, store_root
-from .reference import held_languages, model_input, recorded_features
+from .reference import held_languages, how_to_get, model_input, recorded_features
 from .registry import EvalsetConfig, ModelConfig, Registry, accepts
 from .runs import config_hash
 
@@ -441,6 +441,7 @@ def collect(registry: Registry) -> dict[str, Any]:
                 "modality": d.modality.value,
                 "role": d.role,
                 "status": d.status,
+                "access": how_to_get(d),
                 "languages": d.languages,
                 "licence": d.licence,
                 "summary": entry.get("summary"),
@@ -477,6 +478,8 @@ def collect(registry: Registry) -> dict[str, Any]:
         "fake_types": [{"id": k, **v} for k, v in (catalog.get("fake_types") or {}).items()],
         "models": model_rows,
         "datasets": dataset_rows,
+        "gaps": catalog.get("gaps") or [],
+        "not_added": catalog.get("not_added") or [],
         "evalsets": [
             {
                 "id": e.id,

@@ -6,7 +6,14 @@ status: request
 access:
   kind: manual
   page: https://huggingface.co/datasets/kartik060702/INDIFACE
-  request: Fill in the gated Hugging Face repo's form; access is approved automatically. The authors moved the data there from Google Drive on 2026-12-08, and Oshan's account (ivantha) got access that day.
+  request: >-
+    Fill in the form on its Hugging Face page; access is approved automatically.
+  applicant: any team member
+  request_state: granted
+  request_date: 2026-12-08
+  catch: >-
+    No redistribution (point others to the page), don't identify the people in it, and cite the
+    paper.
 licence: CC BY-NC 4.0 (gated; no redistribution)
 contains: [real, fake]
 size_gb: null
