@@ -16,7 +16,7 @@ The configs (`configs/models/<id>.yaml`) are the source of truth, and `uv run sc
 | Do detectors that never saw a fake avoid training-face bias? | AVAD, AVH-Align (audio-visual alignment of real speech) |
 | Do more varied training faces help? | GenConViT, DFDC winner (both trained on DFDC's paid actors, not only FF++) |
 | Are fully generated (text-to-video) fakes caught by detectors built for them? | DeMamba (trained on GenVideo), D3 (training-free), whole frames rather than face crops |
-| How do newer relatives of what holds up on MAVOS-DD do? | LAA-Net, FakeSTormer (SBI-style training), LipFD (lip-sync specific), UnivFD (generic AI-image floor), TALL (MAVOS-DD's own baseline) |
+| How do newer relatives of what holds up on MAVOS-DD do? | LAA-Net, FakeSTormer (SBI-style training), LipFD (lip-sync specific), UnivFD (generic AI-image floor) |
 
 The last four rows were chosen for the South Asian question. DeepfakeBench releases no checkpoint for its video detectors (TALL, FTCN, AltFreezing, STIL, VideoMAE, TimeSformer, X-CLIP), only the frame-level set already here, so these come from their authors' repos. Each model's own reason, and whether it is a cut candidate, is on its own page.
 
@@ -57,7 +57,7 @@ LipForensics' and HAVIC's references start from the adapter's mouth and face cro
 
 ## Status
 
-All 37 detectors with an adapter (10 audio, 21 face video, DeMamba and D3 for generated video, 4 audio-visual) pass [parity](#parity); AltFreezing and TALL are configured without adapters. The table's status is the model's config status (`ready` or `workable`: scoring is possible), and "wave 1" marks the models brought in first.
+All 37 detectors (10 audio, 21 face video, DeMamba and D3 for generated video, 4 audio-visual) pass [parity](#parity). The table's status is the model's config status (`ready` or `workable`: scoring is possible), and "wave 1" marks the models brought in first.
 
 | Models | Modality | Status | Score direction |
 | --- | --- | --- | --- |
@@ -65,7 +65,6 @@ All 37 detectors with an adapter (10 audio, 21 face video, DeMamba and D3 for ge
 | GenD (PE L/14), UCF, F3Net, SPSL, RECCE, SRM, CORE, FFD, Effort, UnivFD, LAA-Net, DFDC winner (7 x B7), FTCN, FakeSTormer, RealForensics, LipForensics | video | workable | settled |
 | DeMamba (GenVideo-100K checkpoint), D3 | video | workable | settled (GenVideo-Val) |
 | GenConViT (ED) | video | workable | settled on the scorable part of GenVideo-Val |
-| AltFreezing, TALL | video | blocked, no adapter | |
 | HAVIC, AVH-Align, LipFD, AVAD | audio-video | workable | not yet |
 | AASIST, AASIST-L | audio | ready, wave 1 | settled |
 | XLS-R + AASIST | audio | workable, wave 1 | settled |
@@ -78,21 +77,17 @@ A score direction is settled once the model scores above chance on a reproductio
 - **GenConViT** trained on Celeb-DF v2, FF++ and DFDC, so the contamination guard refuses it on all of them. On the 9,968 GenVideo-Val clips with usable faces, its AUC is 0.523 (95% interval 0.509 to 0.536). This clears the score direction check but says little about detection accuracy.
 - **The four audio-visual models** wait on an audio-visual reproduction set. FakeAVCeleb is on request ([how to get it](catalog.md#dataset-fakeavceleb)), and HAVIC, trained on part of it, is refused there.
 
-Both blocked models wait on weights. AltFreezing's are on Baidu (extraction code `altf`): the authors replaced the dead links that issues #7 and #8 report, and the new Baidu share is live, though its contents are unchecked and someone has to fetch the file by hand. Their other link, RecDrive, has shut down. TALL has released none.
-
 ## Candidates, not yet configured
 
 | Candidate | Why not yet |
 | --- | --- |
 | Nes2Net-X | another back end on the same XLS-R; licence undeclared |
 | Forensics Adapter | CVPR 2025; CC BY-NC 4.0; no inference script |
-| AI-Face fairness checkpoints | login-walled, and they saw Celeb-DF v2 |
 | MAVOS-DD baselines | fine-tuned on MAVOS-DD |
 | Referee | needs a reference clip of each speaker |
 | NPR, CLIPping the Deception | GAN-image detectors that add little beside UnivFD |
-| ExposeAnyone | no code or weights released |
 
-Hugging Face community classifiers with undisclosed training data are left out.
+Left out: detectors whose weights can't be openly downloaded (AltFreezing, TALL, ExposeAnyone, the AI-Face fairness checkpoints), and Hugging Face community classifiers with undisclosed training data.
 
 ## Per model
 

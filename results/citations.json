@@ -126,16 +126,6 @@
    "title": "GenConViT: Deepfake Video Detection Using Generative Convolutional Vision Transformer",
    "year": 2023
   },
-  "ARXIV:2307.07494": {
-   "citations": 168,
-   "title": "TALL: Thumbnail Layout for Deepfake Video Detection",
-   "year": 2023
-  },
-  "ARXIV:2307.08317": {
-   "citations": 161,
-   "title": "AltFreezing for More General Video Face Forgery Detection",
-   "year": 2023
-  },
   "ARXIV:2311.15308": {
    "citations": 156,
    "title": "AV-Deepfake1M: A Large-Scale LLM-Driven Audio-Visual Deepfake Dataset",

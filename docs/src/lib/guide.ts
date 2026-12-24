@@ -74,7 +74,7 @@ const SPEECH: Group[] = [
 ];
 const FACES: Group[] = [
   { label: "Foundation", title: "Vision foundation models, lightly tuned on FF++", kind: "mid", models: ["gend", "gend_pe_l", "effort"] },
-  { label: "Temporal", title: "Face or mouth clips over time, trained on FF++", kind: "mid", models: ["realforensics", "ftcn", "lipforensics", "fakestormer", "altfreezing", "tall"] },
+  { label: "Temporal", title: "Face or mouth clips over time, trained on FF++", kind: "mid", models: ["realforensics", "ftcn", "lipforensics", "fakestormer"] },
   {
     label: "Frame CNN",
     title: "Single face crops, CNNs trained on FF++",

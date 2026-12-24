@@ -232,25 +232,7 @@ XLSR-Mamba (Xiao and Das, IEEE SPL 2024) replaces the attention back end with fo
 | Licence | MIT |
 | Status here | adapter written, parity checked, scored on 26 evalsets |
 
-### Video (25)
-
-<a id="model-altfreezing"></a>
-
-#### AltFreezing
-
-AltFreezing (Wang et al., CVPR 2023) counters a 3D CNN's tendency to rely on either spatial or temporal cues by training the two weight groups in alternation. The released weights were trained on FaceForensics++ (compression not stated). Blocked here: the weights are only on a Baidu share that someone has to fetch by hand, and there is no adapter.
-
-| | |
-| --- | --- |
-| Why it's here | The probe's temporal video detector: talking heads and lip-sync fakes are edited over time, and frame models can miss motion artefacts. Blocked until someone can fetch its weights. |
-| Kinds of fake it trained on | Face swap, Reenactment |
-| What it looks at | spatial and temporal artefacts across frames |
-| How it works | Face video clip, 3D convolutional network whose spatial and temporal weight groups are frozen alternately during training, two-way classifier |
-| Paper | [AltFreezing for More General Video Face Forgery Detection](https://arxiv.org/abs/2307.08317), CVPR 2023 · 161 citations |
-| Training | trained on FaceForensics++ (train split) |
-| Reported by the authors | Celeb-DF v2: AUC 0.895 (paper); DFD: AUC 0.985 (paper); FaceShifter: AUC 0.994 (paper) |
-| Licence | MIT |
-| Status here | blocked: waiting on weights |
+### Video (23)
 
 <a id="model-core"></a>
 
@@ -671,23 +653,6 @@ SRM (Luo et al., CVPR 2021) adds a stream of SRM-filtered high-frequency noise, 
 | Cost | 28.0 GFLOPs and 4.6 ms per frame on a 24 GB GPU (fp32) |
 | Licence | CC BY-NC 4.0 (DeepfakeBench) |
 | Status here | adapter written, parity checked, scored on 16 evalsets |
-
-<a id="model-tall"></a>
-
-#### TALL
-
-TALL (Xu et al., ICCV 2023) turns a clip into a tiled image so an image transformer sees time. No checkpoint is released (upstream issues 14, 16, 17; DeepfakeBench ships none); MAVOS-DD's authors share one fine-tuned on MAVOS-DD, which the guard would refuse on it.
-
-| | |
-| --- | --- |
-| Why it's here | MAVOS-DD reports TALL as a baseline, so our number would sit beside theirs. Blocked: no FF++-trained checkpoint is released. |
-| Kinds of fake it trained on | Face swap, Reenactment |
-| What it looks at | spatio-temporal layout of face thumbnails |
-| How it works | Four face frames tiled into one thumbnail, Swin transformer, binary head |
-| Paper | [TALL: Thumbnail Layout for Deepfake Video Detection](https://arxiv.org/abs/2307.07494), ICCV 2023 · 168 citations |
-| Training | trained on FaceForensics++ (train split) |
-| Licence | MIT |
-| Status here | blocked: waiting on weights |
 
 <a id="model-ucf"></a>
 

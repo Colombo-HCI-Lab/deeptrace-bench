@@ -310,68 +310,6 @@
    }
   },
   {
-   "id": "altfreezing",
-   "name": "AltFreezing",
-   "modality": "video",
-   "adapter": false,
-   "blocked": true,
-   "licence": "MIT",
-   "summary": "3D CNN on face clips whose spatial and temporal weight groups are frozen alternately in training, so it learns both cue types; FF++. Blocked.",
-   "why": "The probe's temporal video detector: talking heads and lip-sync fakes are edited over time, and frame models can miss motion artefacts. Blocked until someone can fetch its weights.",
-   "cut": false,
-   "catches": [
-    "face_swap",
-    "reenactment"
-   ],
-   "cue": "spatial and temporal artefacts across frames",
-   "architecture": "Face video clip, 3D convolutional network whose spatial and temporal weight groups are frozen alternately during training, two-way classifier",
-   "description": "AltFreezing (Wang et al., CVPR 2023) counters a 3D CNN's tendency to rely on either spatial or temporal cues by training the two weight groups in alternation. The released weights were trained on FaceForensics++ (compression not stated). Blocked here: the weights are only on a Baidu share that someone has to fetch by hand, and there is no adapter.",
-   "input": null,
-   "training": [
-    {
-     "name": "FaceForensics++",
-     "level": "train",
-     "split": "train"
-    }
-   ],
-   "paper": {
-    "title": "AltFreezing for More General Video Face Forgery Detection",
-    "year": 2023,
-    "citations": 161,
-    "venue": "CVPR 2023",
-    "url": "https://arxiv.org/abs/2307.08317"
-   },
-   "published": [
-    {
-     "test": "Celeb-DF v2",
-     "metric": "AUC",
-     "value": "0.895",
-     "source": "paper",
-     "cite": "Table 1, video-level",
-     "evalset": "celeb_df_v2_test"
-    },
-    {
-     "test": "DFD",
-     "metric": "AUC",
-     "value": "0.985",
-     "source": "paper",
-     "cite": "Table 1, video-level"
-    },
-    {
-     "test": "FaceShifter",
-     "metric": "AUC",
-     "value": "0.994",
-     "source": "paper",
-     "cite": "Table 1, video-level"
-    }
-   ],
-   "trained_on": [
-    "FaceForensics++"
-   ],
-   "parity": null,
-   "profile": null
-  },
-  {
    "id": "antideepfake_mms_300m",
    "name": "AntiDeepfake MMS-300M",
    "modality": "audio",
@@ -2799,45 +2737,6 @@
     "gpu": "24 GB GPU",
     "precision": "fp32"
    }
-  },
-  {
-   "id": "tall",
-   "name": "TALL",
-   "modality": "video",
-   "adapter": false,
-   "blocked": true,
-   "licence": "MIT",
-   "summary": "Thumbnail layout of consecutive face frames into one image, classified by a Swin transformer.",
-   "why": "MAVOS-DD reports TALL as a baseline, so our number would sit beside theirs. Blocked: no FF++-trained checkpoint is released.",
-   "cut": false,
-   "catches": [
-    "face_swap",
-    "reenactment"
-   ],
-   "cue": "spatio-temporal layout of face thumbnails",
-   "architecture": "Four face frames tiled into one thumbnail, Swin transformer, binary head",
-   "description": "TALL (Xu et al., ICCV 2023) turns a clip into a tiled image so an image transformer sees time. No checkpoint is released (upstream issues 14, 16, 17; DeepfakeBench ships none); MAVOS-DD's authors share one fine-tuned on MAVOS-DD, which the guard would refuse on it.",
-   "input": null,
-   "training": [
-    {
-     "name": "FaceForensics++",
-     "level": "train",
-     "split": "train"
-    }
-   ],
-   "paper": {
-    "title": "TALL: Thumbnail Layout for Deepfake Video Detection",
-    "year": 2023,
-    "citations": 168,
-    "venue": "ICCV 2023",
-    "url": "https://arxiv.org/abs/2307.07494"
-   },
-   "published": [],
-   "trained_on": [
-    "FaceForensics++"
-   ],
-   "parity": null,
-   "profile": null
   },
   {
    "id": "ucf",
@@ -6318,30 +6217,6 @@
   "aasist_l|mavos_dd_de_video_quick": "na",
   "aasist_l|mavos_dd_hi_video": "na",
   "aasist_l|mavos_dd_hi_video_quick": "na",
-  "altfreezing|asvspoof2019_la_eval": "na",
-  "altfreezing|bangla_voices": "na",
-  "altfreezing|banglafake": "na",
-  "altfreezing|bd_grf6": "na",
-  "altfreezing|fakeavceleb_audio_quick": "na",
-  "altfreezing|in_the_wild": "na",
-  "altfreezing|indeepfake_audio": "na",
-  "altfreezing|indicsynth_bn": "na",
-  "altfreezing|indicsynth_hi": "na",
-  "altfreezing|indicsynth_pa": "na",
-  "altfreezing|indicsynth_ur": "na",
-  "altfreezing|indictts_challenge": "na",
-  "altfreezing|mavos_dd_hi_audio": "na",
-  "altfreezing|mlaad_bn": "na",
-  "altfreezing|mlaad_hi": "na",
-  "altfreezing|mlaad_si": "na",
-  "altfreezing|sea_spoof_hi": "na",
-  "altfreezing|sea_spoof_ta": "na",
-  "altfreezing|speechfake_bn": "na",
-  "altfreezing|speechfake_hi": "na",
-  "altfreezing|speechfake_ml": "na",
-  "altfreezing|speechfake_mr": "na",
-  "altfreezing|speechfake_ta": "na",
-  "altfreezing|urdu_csalt": "na",
   "antideepfake_mms_300m|asvspoof2019_la_eval": "guard",
   "antideepfake_mms_300m|celeb_df_v2_test": "na",
   "antideepfake_mms_300m|counterfactual_t2v_quick": "na",
@@ -7065,30 +6940,6 @@
   "srm|speechfake_mr": "na",
   "srm|speechfake_ta": "na",
   "srm|urdu_csalt": "na",
-  "tall|asvspoof2019_la_eval": "na",
-  "tall|bangla_voices": "na",
-  "tall|banglafake": "na",
-  "tall|bd_grf6": "na",
-  "tall|fakeavceleb_audio_quick": "na",
-  "tall|in_the_wild": "na",
-  "tall|indeepfake_audio": "na",
-  "tall|indicsynth_bn": "na",
-  "tall|indicsynth_hi": "na",
-  "tall|indicsynth_pa": "na",
-  "tall|indicsynth_ur": "na",
-  "tall|indictts_challenge": "na",
-  "tall|mavos_dd_hi_audio": "na",
-  "tall|mlaad_bn": "na",
-  "tall|mlaad_hi": "na",
-  "tall|mlaad_si": "na",
-  "tall|sea_spoof_hi": "na",
-  "tall|sea_spoof_ta": "na",
-  "tall|speechfake_bn": "na",
-  "tall|speechfake_hi": "na",
-  "tall|speechfake_ml": "na",
-  "tall|speechfake_mr": "na",
-  "tall|speechfake_ta": "na",
-  "tall|urdu_csalt": "na",
   "ucf|asvspoof2019_la_eval": "na",
   "ucf|bangla_voices": "na",
   "ucf|banglafake": "na",

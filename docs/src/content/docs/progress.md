@@ -7,7 +7,7 @@ description: "Where the benchmark stands, what each round of work added, and wha
 
 As of 2026-12-24:
 
-- **Models.** 37 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 10 audio, 21 video with released weights, 2 built for generated video and 4 audio-visual. AltFreezing and TALL wait on weights ([Models](models.md#status)).
+- **Models.** 37 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 10 audio, 21 video with released weights, 2 built for generated video and 4 audio-visual.
 - **Data.** The benchmark now includes the FaceForensics++ c23 test split and SEA-Spoof in Hindi and Tamil. [DeePhy](catalog.md#dataset-deephy) and [DF-Platter](catalog.md#dataset-dfplatter) still need access agreements. The newest sets are [INDIFACE](catalog.md#dataset-indiface) and IndicSynth Punjabi.
 - **Runs.** The [Results](results.md) grid lists completed runs. The latest 33 are the 23 video detectors on INDIFACE and the ten speech detectors on IndicSynth Punjabi.
 - **Scores point the right way.** Every audio and video model has a settled [score direction](method.md#key-terms). The four audio-visual models still need a reproduction set ([Models](models.md#status)).

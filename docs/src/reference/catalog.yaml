@@ -146,29 +146,6 @@ models:
       the same architecture at a fraction of the width. The released weights saw only the ASVspoof
       2019 LA training split. The cheapest single-corpus baseline here; like AASIST it is near chance
       on In-the-Wild.
-  altfreezing:
-    catches: [face_swap, reenactment]
-    cue: spatial and temporal artefacts across frames
-    why: >-
-      The probe's temporal video detector: talking heads and lip-sync fakes are edited over time,
-      and frame models can miss motion artefacts. Blocked until someone can fetch its weights.
-    s2_id: ARXIV:2307.08317
-    venue: CVPR 2023
-    published:
-      - {test: "Celeb-DF v2", metric: AUC, value: "0.895", source: paper, cite: "Table 1, video-level", evalset: celeb_df_v2_test}
-      - {test: "DFD", metric: AUC, value: "0.985", source: paper, cite: "Table 1, video-level"}
-      - {test: "FaceShifter", metric: AUC, value: "0.994", source: paper, cite: "Table 1, video-level"}
-    summary: >-
-      3D CNN on face clips whose spatial and temporal weight groups are frozen alternately in training,
-      so it learns both cue types; FF++. Blocked.
-    architecture: >-
-      Face video clip, 3D convolutional network whose spatial and temporal weight groups are frozen
-      alternately during training, two-way classifier
-    description: >-
-      AltFreezing (Wang et al., CVPR 2023) counters a 3D CNN's tendency to rely on either spatial
-      or temporal cues by training the two weight groups in alternation. The released weights were
-      trained on FaceForensics++ (compression not stated). Blocked here: the weights are only on
-      a Baidu share that someone has to fetch by hand, and there is no adapter.
   antideepfake_mms_300m:
     catches: [tts, vc]
     cue: self-supervised speech features (MMS, 1,400 languages)
@@ -761,23 +738,6 @@ models:
       the two streams guide each other with attention. DeepfakeBench's weights were trained on FaceForensics++
       (c23 per the DeepfakeBench README) after ImageNet pretraining. Passes parity against the original
       code.
-  tall:
-    catches: [face_swap, reenactment]
-    cue: spatio-temporal layout of face thumbnails
-    why: >-
-      MAVOS-DD reports TALL as a baseline, so our number would sit beside theirs. Blocked: no
-      FF++-trained checkpoint is released.
-    s2_id: ARXIV:2307.07494
-    venue: ICCV 2023
-    summary: >-
-      Thumbnail layout of consecutive face frames into one image, classified by a Swin
-      transformer.
-    architecture: >-
-      Four face frames tiled into one thumbnail, Swin transformer, binary head
-    description: >-
-      TALL (Xu et al., ICCV 2023) turns a clip into a tiled image so an image transformer sees
-      time. No checkpoint is released (upstream issues 14, 16, 17; DeepfakeBench ships none);
-      MAVOS-DD's authors share one fine-tuned on MAVOS-DD, which the guard would refuse on it.
   ucf:
     catches: [face_swap, reenactment]
     cue: forgery traces shared by every method
