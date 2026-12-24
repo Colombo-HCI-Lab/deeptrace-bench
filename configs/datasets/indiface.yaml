@@ -4,8 +4,14 @@ modality: video
 role: south_asian
 status: request
 access:
-  kind: manual
+  # kind hf, not hf_gated, so the cluster runner fetches it with the HF_TOKEN of an approved account,
+  # as it does the private mirrors; anyone else fills in the form first.
+  kind: hf
   page: https://huggingface.co/datasets/kartik060702/INDIFACE
+  repo: kartik060702/INDIFACE
+  revision: 2c9d87b9ab6b81ceeef6950bc915d44fd2131ce6
+  allow_patterns: [INDIFACE.zip.*]
+  archives: [INDIFACE.zip]  # published in five parts, joined after the download
   request: >-
     Fill in the form on its Hugging Face page; access is approved automatically.
   applicant: any team member
@@ -13,8 +19,15 @@ access:
   request_date: 2026-12-08
   catch: >-
     No redistribution (point others to the page), don't identify the people in it, and cite the
-    paper.
+    paper. Unpacking needs about 45 GB free at its peak.
 licence: CC BY-NC 4.0 (gated; no redistribution)
 contains: [real, fake]
-size_gb: null
-notes: Kuckreja et al., FG 2024. Indian subjects only, 101 source videos and two manipulation methods (from search results, unverified). Kept on the roster as the one Indian-only face set besides DF-Platter and DeePhy.
+size_gb: 21.6
+builder: deeptrace_bench.datasets.indiface:build_manifest
+notes: >-
+  Kuckreja et al., FG 2024. Indian subjects only; 116 real clips of 10 s from 39 YouTube videos and
+  1,836 face swaps onto them, 1,008 with SimSwap and 828 with Ghost, from 19 consenting
+  participants' faces per the authors' card. The blurred, noisy and brightness-shifted copies of
+  the real clips are left out, since no fake was altered that way. Labels only for real or fake and
+  the method: no gender, age, skin tone or language. Checked against the archive's listing
+  2026-12-24.

@@ -726,3 +726,40 @@ def test_indeepfake_labels_each_track_and_keeps_public_people_apart_by_age(tmp_p
     assert tuple(df.loc[swap, ["subject_id", "source_subject_id"]]) == ("prop_id001", "prop_id002")
     assert tuple(df.loc[tts, ["method", "label_audio"]]) == ("f5tts_wav2lip", "fake")
     assert df.loc[tts, "source_subject_id"] == "public_20_40_PR_female_003"
+
+
+INDIFACE = "drive/MyDrive/deepfakes_dataset_10sec"
+
+
+@pytest.mark.parametrize(
+    ("path", "label"),
+    [
+        ("Fold1/real/video5_1.mp4", "real"),
+        ("Fold3/real/video24b_2.mp4", "real"),
+        ("Fold1/real/gaussian_blurred_video5_1.mp4", None),  # altered copies of a real clip
+        ("Fold1/real/sp_video5_1.mp4", None),
+        ("Fold1/real/vb_video5_1.mp4", None),
+        ("Fold1/fake/sim_out10_49_3.mp4", "fake"),
+        ("Fold3/fake/results_ghost124b_24b_1.mp4", "fake"),
+        ("Fold1/fake/video5_1.mp4", None),
+        ("boxes/video5_1.mp4", None),
+    ],
+)
+def test_indiface_labels(path, label):
+    from deeptrace_bench.datasets import indiface
+
+    assert indiface.label_from_path(f"{INDIFACE}/{path}") == label
+
+
+def test_indiface_links_fakes_to_their_target_and_skips_empty_files(tmp_path):
+    from deeptrace_bench.datasets import indiface
+
+    real, fake = f"{INDIFACE}/Fold1/real/video49_3.mp4", f"{INDIFACE}/Fold1/fake/sim_out10_49_3.mp4"
+    _tree(tmp_path, [real, fake, f"{INDIFACE}/Fold1/real/sp_video49_3.mp4"])
+    (tmp_path / INDIFACE / "Fold1/real/video15_1.mp4").touch()
+    df = indiface.build_manifest(tmp_path)
+    validate_manifest(df, "indiface")
+    df = df.set_index("rel_path")
+    assert set(df.index) == {real, fake}
+    assert df.loc[real, "subject_id"] == df.loc[fake, "subject_id"] == "49"
+    assert tuple(df.loc[fake, ["method", "source_subject_id"]]) == ("simswap", "10")

@@ -1563,12 +1563,18 @@ datasets:
     s2_id: DOI:10.1109/FG59268.2024.10582046
     venue: FG 2024
     summary: >-
-      Face manipulations over Indian subjects' videos.
-    scale: 101 source videos, two manipulation methods (unverified)
+      Indian faces swapped onto ten-second YouTube clips of Indian people.
+    scale: 116 real clips from 39 videos and 1,836 fakes
     generators:
-    - two face manipulation methods (unverified)
-    annotations: []
-    format: video
+    - SimSwap
+    - Ghost
+    annotations:
+    - method
+    - target video and source face numbers
+    format: ten-second MP4 clips
+    notes: >-
+      The archive also holds blurred, noisy and brightness-shifted copies of the real clips, which
+      the benchmark leaves out because no fake was altered that way.
   kodf:
     fakes: [face_swap, reenactment, lip_sync]
     why: >-

@@ -29,6 +29,7 @@ export const EV: Record<string, [string, string]> = {
   indicsynth_hi: ["IndicSynth Hindi", "Hindi"],
   indicsynth_bn: ["IndicSynth Bengali", "Bengali"],
   indicsynth_ur: ["IndicSynth Urdu", "Urdu"],
+  indicsynth_pa: ["IndicSynth Punjabi", "Punjabi"],
   mavos_dd_hi_audio: ["MAVOS-DD audio", "Hindi"],
   mlaad_bn: ["MLAAD Bengali", "Bengali"],
   mlaad_hi: ["MLAAD Hindi", "Hindi"],
@@ -280,6 +281,7 @@ const COL_ORDER = [
   "indicsynth_hi",
   "indicsynth_bn",
   "indicsynth_ur",
+  "indicsynth_pa",
   "mavos_dd_hi_audio",
   "hidf_video",
   "mavos_dd_hi_video",
@@ -306,6 +308,7 @@ const GRID_NAMES: Record<string, [string, string]> = {
   deephy: ["DeePhy", "Faces"],
   dfplatter_sample: ["DF-Platter", "Faces"],
   indeepfake: ["InDeepFake", "Faces"],
+  indiface: ["INDIFACE", "Faces"],
   sea_spoof_hi: ["SEA-Spoof Hindi", "Hindi"],
   sea_spoof_ta: ["SEA-Spoof Tamil", "Tamil"],
 };

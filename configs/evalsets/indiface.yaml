@@ -1,0 +1,13 @@
+id: indiface
+modality: video
+role: south_asian
+pairing: same_corpus
+components:
+  - dataset: indiface
+group_by: [method]
+status: ready
+notes: >-
+  Every fake is a real clip of the set with another Indian face swapped in, so same-corpus: 116 real
+  and 1,836 fake clips. The real clips come from only 39 videos and each is reused by about 16
+  fakes, so the confidence intervals, which resample clips, are too narrow. SimSwap and Ghost
+  mostly use different target videos, so don't read a gap between them as the method's alone.

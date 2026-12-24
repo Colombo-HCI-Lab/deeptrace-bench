@@ -245,3 +245,26 @@ def test_an_hf_dataset_extracts_its_archives_in_place(tmp_path, registry, monkey
     assert len(snapshots) == 1 and (dest / member).read_bytes() == b"x"
     with pytest.raises(ValidationError):
         Access(kind="hf", repo="a/b", archives=["../escape.zip"])
+
+
+def test_an_archive_published_in_parts_is_joined_then_extracted(tmp_path, registry, monkeypatch):
+    import huggingface_hub
+
+    member = "drive/MyDrive/deepfakes_dataset_10sec/Fold1/real/video5_1.mp4"
+
+    def fake_snapshot(local_dir, **_):
+        whole = local_dir / "whole.zip"
+        with zipfile.ZipFile(whole, "w") as zf:
+            zf.writestr(member, b"clip")
+        data = whole.read_bytes()
+        whole.unlink()
+        for i in range(3):
+            step = len(data) // 3 + 1
+            (local_dir / f"INDIFACE.zip.00{i + 1}").write_bytes(data[i * step : (i + 1) * step])
+
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", fake_snapshot)
+    dest = tmp_path / "indiface"
+    dest.mkdir()
+    fetch.fetch_dataset(registry.dataset("indiface"), dest)
+    assert (dest / member).read_bytes() == b"clip"
+    assert not list(dest.glob("INDIFACE.zip*"))

@@ -1273,7 +1273,7 @@ Fake-only speech in 12 Indian languages from XTTS-v2, VITS and FreeVC24, cloning
 | Get it from | https://huggingface.co/datasets/vdivyasharma/IndicSynth |
 | Catch | The default fetch is Hindi, Bengali and Urdu; `--languages` picks others. |
 | Fetch it | `uv run scripts/setup_datasets.py indicsynth --manifest` |
-| Used in evalsets | `indicsynth_bn`, `indicsynth_hi`, `indicsynth_ur` |
+| Used in evalsets | `indicsynth_bn`, `indicsynth_hi`, `indicsynth_pa`, `indicsynth_ur` |
 
 Note: Fake only, made from IndicSUPERB speakers, so its evalsets pair the two by speaker as [same-corpus](method.md#key-terms). Scored as a seeded sample of fakes ([Results](results.md#the-datasets)). Shards are sorted by generator, so small samples may miss some.
 
@@ -1333,17 +1333,18 @@ Note: Indian-accented English only, no South Asian languages.
 
 #### INDIFACE
 
-Face manipulations over Indian subjects' videos.
+Indian faces swapped onto ten-second YouTube clips of Indian people.
 
 | | |
 | --- | --- |
 | Why it's here | An Indian-only face set, beside DF-Platter and DeePhy. |
 | Media | Video, real and fake |
 | Languages | not stated |
-| Size | 101 source videos, two manipulation methods (unverified) |
+| Size | 116 real clips from 39 videos and 1,836 fakes |
 | Kinds of fake | Face swap |
-| How fakes were made | two face manipulation methods (unverified) |
-| Format | video |
+| How fakes were made | SimSwap; Ghost |
+| Labels it ships | method; target video and source face numbers |
+| Format | ten-second MP4 clips |
 | Features in our manifest | not built yet |
 | Paper | [INDIFACE: Illuminating India's Deepfake Landscape with a Comprehensive Synthetic Dataset](https://doi.org/10.1109/FG59268.2024.10582046), FG 2024 · 12 citations |
 | Licence | CC BY-NC 4.0 (gated; no redistribution) |
@@ -1351,8 +1352,11 @@ Face manipulations over Indian subjects' videos.
 | Get it from | https://huggingface.co/datasets/kartik060702/INDIFACE |
 | How | Fill in the form on its Hugging Face page; access is approved automatically. |
 | Who can ask | any team member |
-| Catch | No redistribution (point others to the page), don't identify the people in it, and cite the paper. |
-| Fetch it | `uv run scripts/setup_datasets.py indiface --from /path/to/copy` |
+| Catch | No redistribution (point others to the page), don't identify the people in it, and cite the paper. Unpacking needs about 45 GB free at its peak. |
+| Fetch it | `uv run scripts/setup_datasets.py indiface --from /path/to/copy --manifest` |
+| Used in evalsets | `indiface` |
+
+Note: The archive also holds blurred, noisy and brightness-shifted copies of the real clips, which the benchmark leaves out because no fake was altered that way.
 
 <a id="dataset-lrlspoof"></a>
 
@@ -1868,7 +1872,7 @@ Real read speech in 12 Indian languages (Kathbath); the real counterpart for Ind
 | Get it from | https://github.com/AI4Bharat/IndicSUPERB |
 | Catch | It can only be sampled from a full copy. |
 | Fetch it | `uv run scripts/setup_datasets.py indicsuperb --manifest` |
-| Used in evalsets | `indicsynth_bn`, `indicsynth_hi`, `indicsynth_ur`, `mlaad_bn`, `mlaad_hi`, `speechfake_bn`, `speechfake_ml`, `speechfake_mr`, `speechfake_ta` |
+| Used in evalsets | `indicsynth_bn`, `indicsynth_hi`, `indicsynth_pa`, `indicsynth_ur`, `mlaad_bn`, `mlaad_hi`, `speechfake_bn`, `speechfake_ml`, `speechfake_mr`, `speechfake_ta` |
 
 Note: Only the clean test splits are fetched; the 85 GB train split is left out.
 

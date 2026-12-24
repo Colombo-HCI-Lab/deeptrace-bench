@@ -385,9 +385,29 @@ def _fetch_hf_dataset(config: DatasetConfig, dest: Path, languages: list[str] | 
         except GatedRepoError as exc:
             raise gated_error(config) from exc
     for archive in archives:
+        _join_parts(archive)
         _extract(archive, dest)
         archive.unlink(missing_ok=True)
     return dest
+
+
+def _join_parts(archive: Path) -> None:
+    """Join ``<archive>.001``, ``.002``, ... into ``archive``, then delete them.
+
+    The parts are plain slices of one file (``cat`` joins them), unlike the split zips
+    ``_fetch_split`` reads. An interrupted join leaves a ``.joining`` file that is never extracted.
+    """
+    parts = sorted(archive.parent.glob(f"{archive.name}.[0-9][0-9][0-9]"))
+    if not parts:
+        return
+    joining = archive.with_name(archive.name + ".joining")
+    with joining.open("wb") as out:
+        for part in parts:
+            with part.open("rb") as fh:
+                shutil.copyfileobj(fh, out, _CHUNK)
+    joining.replace(archive)
+    for part in parts:
+        part.unlink()
 
 
 def _check_archive(config: DatasetConfig, name: str, archive: Path) -> None:
