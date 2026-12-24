@@ -242,7 +242,7 @@ def _model(m: dict[str, Any], model_runs: list[dict[str, Any]], kinds: dict[str,
         unit = "window" if m["modality"] == "audio" else p["unit"].replace("face ", "")
         gflops = f"{p['gflops_per_unit']:.1f} GFLOPs and " if p.get("gflops_per_unit") else ""
         cost = f"{gflops}{p['ms_per_unit']:.1f} ms per {unit} on a {p['gpu']} ({p['precision']})"
-    status = "blocked: weights unreachable" if m["blocked"] else "adapter written"
+    status = "blocked: waiting on weights" if m["blocked"] else "adapter written"
     if m.get("parity"):
         status += ", parity checked"
     if runs := len(model_runs):

@@ -168,7 +168,7 @@ models:
       AltFreezing (Wang et al., CVPR 2023) counters a 3D CNN's tendency to rely on either spatial
       or temporal cues by training the two weight groups in alternation. The released weights were
       trained on FaceForensics++ (compression not stated). Blocked here: the weights are only on
-      RecDrive and Baidu, upstream issues report the file gone, and there is no adapter.
+      a Baidu share that someone has to fetch by hand, and there is no adapter.
   antideepfake_mms_300m:
     catches: [tts, vc]
     cue: self-supervised speech features (MMS, 1,400 languages)

@@ -238,7 +238,7 @@ XLSR-Mamba (Xiao and Das, IEEE SPL 2024) replaces the attention back end with fo
 
 #### AltFreezing
 
-AltFreezing (Wang et al., CVPR 2023) counters a 3D CNN's tendency to rely on either spatial or temporal cues by training the two weight groups in alternation. The released weights were trained on FaceForensics++ (compression not stated). Blocked here: the weights are only on RecDrive and Baidu, upstream issues report the file gone, and there is no adapter.
+AltFreezing (Wang et al., CVPR 2023) counters a 3D CNN's tendency to rely on either spatial or temporal cues by training the two weight groups in alternation. The released weights were trained on FaceForensics++ (compression not stated). Blocked here: the weights are only on a Baidu share that someone has to fetch by hand, and there is no adapter.
 
 | | |
 | --- | --- |
@@ -250,7 +250,7 @@ AltFreezing (Wang et al., CVPR 2023) counters a 3D CNN's tendency to rely on eit
 | Training | trained on FaceForensics++ (train split) |
 | Reported by the authors | Celeb-DF v2: AUC 0.895 (paper); DFD: AUC 0.985 (paper); FaceShifter: AUC 0.994 (paper) |
 | Licence | MIT |
-| Status here | blocked: weights unreachable |
+| Status here | blocked: waiting on weights |
 
 <a id="model-core"></a>
 
@@ -687,7 +687,7 @@ TALL (Xu et al., ICCV 2023) turns a clip into a tiled image so an image transfor
 | Paper | [TALL: Thumbnail Layout for Deepfake Video Detection](https://arxiv.org/abs/2307.07494), ICCV 2023 · 168 citations |
 | Training | trained on FaceForensics++ (train split) |
 | Licence | MIT |
-| Status here | blocked: weights unreachable |
+| Status here | blocked: waiting on weights |
 
 <a id="model-ucf"></a>
 

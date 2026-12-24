@@ -37,7 +37,7 @@ const facts: [string, string | string[] | null][] = [
   [
     "Parity",
     m.blocked
-      ? "weights unreachable"
+      ? "waiting on weights"
       : m.parity
         ? `passed on ${int(m.parity.items)} items, largest difference ${m.parity.max_abs_diff.toExponential(1)}`
         : "not checked yet",

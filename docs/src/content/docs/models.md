@@ -78,7 +78,7 @@ A score direction is settled once the model scores above chance on a reproductio
 - **GenConViT** trained on Celeb-DF v2, FF++ and DFDC, so the contamination guard refuses it on all of them. On the 9,968 GenVideo-Val clips with usable faces, its AUC is 0.523 (95% interval 0.509 to 0.536). This clears the score direction check but says little about detection accuracy.
 - **The four audio-visual models** wait on an audio-visual reproduction set. FakeAVCeleb is on request ([how to get it](catalog.md#dataset-fakeavceleb)), and HAVIC, trained on part of it, is refused there.
 
-Both blocked models wait on weights. AltFreezing's are only on RecDrive and Baidu (password `altf`), and issues #7 and #8 report the file gone, with no reply or other mirror; someone with a working session has to fetch them. TALL has released none.
+Both blocked models wait on weights. AltFreezing's are on Baidu (extraction code `altf`): the authors replaced the dead links that issues #7 and #8 report, and the new Baidu share is live, though its contents are unchecked and someone has to fetch the file by hand. Their other link, RecDrive, has shut down. TALL has released none.
 
 ## Candidates, not yet configured
 

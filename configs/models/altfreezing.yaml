@@ -10,7 +10,7 @@ upstream:
 weights:
   - name: model.pth
     kind: manual
-    instructions: Weights are only on RecDrive (https://rec.ustc.edu.cn/share/e87360b0-7b2e-11ef-aeef-a9fd0832d537) and Baidu (https://pan.baidu.com/s/1lH4R1NlHoW_16Xv_ArQhvw), both with password altf. Someone with a working session must fetch them.
+    instructions: Weights are on Baidu (https://pan.baidu.com/s/1lH4R1NlHoW_16Xv_ArQhvw, extraction code altf). The share was live on 2026-12-25, but its contents haven't been checked. The README's other link, RecDrive, closed in August 2026. Someone must open the share and fetch the file by hand.
 training_data:
   - {dataset: ffpp, level: train, split: train, note: "compression level not stated"}
 notes: Blocked until the weights are confirmed to download.

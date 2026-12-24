@@ -325,7 +325,7 @@
    ],
    "cue": "spatial and temporal artefacts across frames",
    "architecture": "Face video clip, 3D convolutional network whose spatial and temporal weight groups are frozen alternately during training, two-way classifier",
-   "description": "AltFreezing (Wang et al., CVPR 2023) counters a 3D CNN's tendency to rely on either spatial or temporal cues by training the two weight groups in alternation. The released weights were trained on FaceForensics++ (compression not stated). Blocked here: the weights are only on RecDrive and Baidu, upstream issues report the file gone, and there is no adapter.",
+   "description": "AltFreezing (Wang et al., CVPR 2023) counters a 3D CNN's tendency to rely on either spatial or temporal cues by training the two weight groups in alternation. The released weights were trained on FaceForensics++ (compression not stated). Blocked here: the weights are only on a Baidu share that someone has to fetch by hand, and there is no adapter.",
    "input": null,
    "training": [
     {
