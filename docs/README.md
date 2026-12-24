@@ -8,6 +8,8 @@ npm run dev       # http://localhost:4321/deeptrace-bench/
 npm run build     # into dist/; fails on a broken link or anchor
 ```
 
+If the build reports a broken link on a page you didn't change, usually after pulling a change that moves pages, delete `.astro/`, `node_modules/.astro/` and `dist/` and build again: the cached pages still carry the old links.
+
 - `src/content/docs/*.md`: the docs. Front matter carries `title` and `description`; the layout prints the title, so a doc has no H1. Where a doc sits in the nav is set in `src/lib/nav.ts`, not in the doc. Link another doc as `evaluation.md#metrics` and a repo file as `/configs/eval/default.yaml`.
 - `src/reference/status.json` and `src/content/docs/catalog.md`: written by `uv run scripts/build_site.py` from the store. Don't edit them; the descriptions they draw on are in `src/reference/catalog.yaml`.
 - `src/pages/`: every page has one address. `index.astro` is the home page, a research summary with a HiDF dot chart and links to three featured findings. The guided pages are `timeline.astro` (from `progress.md`), `results.astro` and `method.astro` (how it works); `model-catalog/` (Models) and `dataset-catalog/` are an index each and a page per model and per dataset, built from `status.json` through `src/lib/catalog.ts`. Models also lays out `models.md`: its sections sit on the index around the cost tables, and each porting note under Per model shows on the pages of the models it covers (`NOTES` in `src/lib/links.mjs`); `[slug].astro` renders every other doc at the site root (`/<slug>/`). `docs/index.astro` forwards `/docs/` home, and `docs/[slug].astro` forwards the docs' old `/docs/<slug>/` addresses to their pages, as `progress.astro`, `models.astro` and `inventory.astro` forward theirs.
