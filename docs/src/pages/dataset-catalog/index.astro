@@ -1,6 +1,7 @@
 ---
-// The Dataset catalog: every dataset on one table, the South Asian languages they cover, and the
-// features the built ones record; each name opens a page of its own.
+// Datasets, one page: every dataset on one table, what the roster lacks, the South Asian languages
+// it covers and the features the built ones record. Each name opens a page of its own, which says
+// how to get it.
 import DatasetsTable from "../../components/DatasetsTable.astro";
 import FeatureMatrix from "../../components/FeatureMatrix.astro";
 import KindsTable from "../../components/KindsTable.astro";
@@ -8,24 +9,25 @@ import LangMatrix from "../../components/LangMatrix.astro";
 import Stats from "../../components/Stats.astro";
 import Base from "../../layouts/Base.astro";
 import { DATASETS, datasetHref, holding } from "../../lib/catalog";
+import { inline } from "../../lib/md";
+import { D } from "../../lib/status";
 
-const base = import.meta.env.BASE_URL;
 const real = DATASETS.filter((d) => d.role !== "pipeline_test");
 const held = (key: string) => real.filter((d) => holding(d).key === key).length;
 ---
 
 <Base
-  title="Dataset catalog · deeptrace-bench"
-  description="Every dataset in deeptrace-bench: why it was picked, what we hold, the South Asian languages it covers and the features it records."
+  title="Datasets · deeptrace-bench"
+  description="Every dataset in deeptrace-bench: why it was picked, whether we have it and how to get it, the South Asian languages it covers and the features it records."
   current="dataset-catalog"
 >
   <div class="page">
     <header class="mast">
       <div class="kicker">Models and datasets</div>
-      <h1>Dataset catalog</h1>
+      <h1>Datasets</h1>
       <p class="lede">
-        Every dataset, why it's here and what we hold of it. Each name opens its own page; how to get the rest is
-        in <a href={`${base}datasets/`}>Access and requests</a>.
+        Every dataset, why it's here and whether we have it. Each name opens its own page, with how to get it. Access
+        terms change, so recheck the authors' page before depending on one.
       </p>
     </header>
     <Stats
@@ -33,12 +35,17 @@ const held = (key: string) => real.filter((d) => holding(d).key === key).length;
         { n: real.length, label: "datasets" },
         { n: real.filter((d) => d.role === "south_asian").length, label: "South Asian" },
         { n: held("full"), label: "in hand" },
-        { n: held("request"), label: "on request" },
+        { n: held("granted"), label: "access granted" },
+        { n: held("request"), label: "no access yet" },
         { n: real.filter((d) => d.cut).length, label: "cut candidates", tone: "bad" },
       ]}
     />
-    <section class="panel">
+    <section class="panel" id="all-datasets">
       <div class="scroll"><DatasetsTable /></div>
+    </section>
+    <section class="table-sec" id="gaps">
+      <h2>Gaps worth knowing</h2>
+      <div class="prose"><ul>{D.gaps.map((g) => <li set:html={inline(g)} />)}</ul></div>
     </section>
     <section class="table-sec" id="kinds">
       <h2>Kinds of fake</h2>
@@ -50,7 +57,8 @@ const held = (key: string) => real.filter((d) => holding(d).key === key).length;
         <span><i class="sq full"></i>in hand</span>
         <span><i class="sq sample"></i>sample only</span>
         <span><i class="sq open"></i>open, not downloaded</span>
-        <span><i class="sq request"></i>on request</span>
+        <span><i class="sq granted"></i>access granted</span>
+        <span><i class="sq request"></i>no access yet</span>
         <span><i class="sq dead"></i>unavailable</span>
       </div>
       <div class="scroll"><KindsTable /></div>
@@ -66,7 +74,8 @@ const held = (key: string) => real.filter((d) => holding(d).key === key).length;
         <span><i class="sq full"></i>in hand</span>
         <span><i class="sq sample"></i>sample only</span>
         <span><i class="sq open"></i>open, not downloaded</span>
-        <span><i class="sq request"></i>on request</span>
+        <span><i class="sq granted"></i>access granted</span>
+        <span><i class="sq request"></i>no access yet</span>
         <span><i class="sq dead"></i>unavailable</span>
       </div>
       <div class="scroll"><LangMatrix /></div>
@@ -78,6 +87,12 @@ const held = (key: string) => real.filter((d) => holding(d).key === key).length;
         or fake.
       </p>
       <div class="scroll"><FeatureMatrix /></div>
+    </section>
+    <section class="table-sec" id="checked-but-not-added">
+      <h2>Checked but not added</h2>
+      <table class="facts">
+        <tbody>{D.not_added.map((r) => <tr><th>{r.why}</th><td set:html={inline(r.datasets)} /></tr>)}</tbody>
+      </table>
     </section>
   </div>
 </Base>

@@ -1,6 +1,6 @@
 ---
-// The Dataset catalog's index: every dataset by role, why it is here, its kinds of fake, languages,
-// size and licence, what we hold and how many runs scored it. Each name opens its own page.
+// The Datasets page's index: every dataset by role, why it is here, its kinds of fake, languages,
+// size and licence, whether we have it and how many runs scored it. Each name opens its own page.
 import { DATASETS, ROLES, ROLE_ABOUT, ROLE_LABEL, datasetHref, datasetRuns, holding, shortLicence } from "../lib/catalog";
 import { LANG, MOD } from "../lib/status";
 import Kinds from "./Kinds.astro";
@@ -15,8 +15,8 @@ const langs = (codes: string[]) => {
 <table class="tbl cat datasets">
   <thead>
     <tr>
-      <th>Dataset and why it's here</th><th>Media</th><th>Kinds of fake</th><th>Languages</th><th>Size</th><th>Licence</th>
-      <th>We hold</th><th class="num">Runs</th>
+      <th>Dataset and why it's here</th><th>Status</th><th>Media</th><th>Kinds of fake</th><th>Languages</th><th>Size</th><th>Licence</th>
+      <th class="num">Runs</th>
     </tr>
   </thead>
   <tbody>
@@ -40,6 +40,9 @@ const langs = (codes: string[]) => {
                   </a>
                   {d.cut && <span class="flagtag cut">cut candidate</span>}
                 </td>
+                <td class="nowrap">
+                  <span class={`hold ${h.key}`}>{h.label}</span>
+                </td>
                 <td class="nowrap">{MOD[d.modality] || d.modality}</td>
                 <td>
                   <Kinds ids={d.fakes} />
@@ -49,9 +52,6 @@ const langs = (codes: string[]) => {
                 </td>
                 <td class="size clip" title={d.scale}>{d.scale || <span class="dim">·</span>}</td>
                 <td class="lic clip" title={d.licence}>{shortLicence(d.licence)}</td>
-                <td class="nowrap">
-                  <span class={`hold ${h.key}`}>{h.label}</span>
-                </td>
                 <td class="num">{n || <span class="dim">·</span>}</td>
               </tr>
             );

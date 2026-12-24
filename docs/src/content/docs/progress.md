@@ -8,7 +8,7 @@ description: "Where the benchmark stands, what each round of work added, and wha
 As of 2026-12-23:
 
 - **Models.** 37 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 10 audio, 21 video with released weights, 2 built for generated video and 4 audio-visual. AltFreezing and TALL wait on weights ([Models](models.md#status)).
-- **Data.** The benchmark now includes the FaceForensics++ c23 test split and SEA-Spoof in Hindi and Tamil. DeePhy and DF-Platter still need [access agreements](datasets.md#requests-to-send).
+- **Data.** The benchmark now includes the FaceForensics++ c23 test split and SEA-Spoof in Hindi and Tamil. [DeePhy](catalog.md#dataset-deephy) and [DF-Platter](catalog.md#dataset-dfplatter) still need access agreements.
 - **Runs.** The [Results](results.md) grid lists completed runs. The 39 comparisons now underway cover four video detectors on FaceForensics++, ten speech detectors on each SEA-Spoof language, and five additional video detectors on each of the three full video sets below.
 - **Scores point the right way.** Every audio and video model has a settled [score direction](method.md#key-terms). The four audio-visual models still need a reproduction set ([Models](models.md#status)).
 - **Cross-corpus audio is in doubt.** A trivial classifier tells real from fake on every cross-corpus audio set, so which of those numbers count is the team's call ([Results](results.md#the-shortcut-probe)).
@@ -18,7 +18,7 @@ As of 2026-12-23:
 
 ### 2026-12-23 · New speech and video evaluations
 
-- The [FaceForensics++ and SEA-Spoof protocols](datasets.md#requests-to-send) use 840 test videos and 120,811 speech clips. The 71,171 Hindi clips (21,248 real) and 49,640 Tamil clips (13,434 real) span all three release splits. Seven of the ten speech models have a possible source overlap through pretraining.
+- The [FaceForensics++](catalog.md#dataset-ffpp) and [SEA-Spoof](catalog.md#dataset-sea_spoof) protocols use 840 test videos and 120,811 speech clips. The 71,171 Hindi clips (21,248 real) and 49,640 Tamil clips (13,434 real) span all three release splits. Seven of the ten speech models have a possible source overlap through pretraining.
 - The full InDeepFake, GenVideo-Val and FakeAVCeleb comparisons add GenD, the DFDC winner, FTCN, LipForensics and RealForensics. For each run, check how many videos the model could score alongside its AUC.
 
 ### 2026-12-22: full video evaluations and face detection coverage
@@ -120,7 +120,7 @@ As of 2026-12-23:
 ### 2026-10-28: a wider video roster
 
 - Eleven video and audio-visual models join the registry with weights confirmed reachable, none adapted yet ([Models](models.md#why-these-models)): FTCN, RealForensics, AVAD, AVH-Align, GenConViT, the DFDC winner, LipFD, LAA-Net, FakeSTormer, UnivFD, and TALL (blocked, no weights).
-- Ten datasets join it ([Datasets](datasets.md#at-a-glance)). Four are South Asian: HAV-DF (Hindi), DeepFakeX (Urdu), ILLUSION (Indic languages) and INDIFACE, all on request. Counterfactual-Deepfake-Bench is open and has an explicit Indian cell. TalkingHeadBench, KoDF, Celeb-DF++, AV-Deepfake1M and DFDC are anchors and contrasts.
+- Ten datasets join it ([Datasets](catalog.md#datasets)). Four are South Asian: HAV-DF (Hindi), DeepFakeX (Urdu), ILLUSION (Indic languages) and INDIFACE, all on request. Counterfactual-Deepfake-Bench is open and has an explicit Indian cell. TalkingHeadBench, KoDF, Celeb-DF++, AV-Deepfake1M and DFDC are anchors and contrasts.
 - Video comes before audio in the work queue from here on.
 
 ### 2026-10-19: running on SPARK
@@ -159,4 +159,4 @@ In order:
 - **Decision 5**, the evaluation setup in [`configs/eval/default.yaml`](/configs/eval/default.yaml): due 2026-10-09, still open. The settings in question are in [Evaluation](evaluation.md#settings-still-open).
 - **`group_gap`**, the headline fairness number, is still undefined ([evaluation.md](evaluation.md#metrics)).
 - **A per-generator guard carve-out.** Let a model trained on MLAAD be scored on MLAAD systems released after its training (Voxtral, OmniVoice and VoxCPM2 in Hindi), as a diagnostic outside the headline numbers. The guard refuses the whole dataset today ([Results](results.md#generator-level-contamination-check)).
-- **Cut candidates.** AASIST-L, AASIST3, DF Arena 500M, EfficientNet-B4 and Deepfake-Eval-2024 add little the others don't show for South Asia. Each is marked in the [Models](catalog.md#models) and [Dataset catalog](catalog.md#datasets) with its reason; the team decides whether to drop them.
+- **Cut candidates.** AASIST-L, AASIST3, DF Arena 500M, EfficientNet-B4 and Deepfake-Eval-2024 add little the others don't show for South Asia. Each is marked in the [Models](catalog.md#models) and [Datasets](catalog.md#datasets) with its reason; the team decides whether to drop them.

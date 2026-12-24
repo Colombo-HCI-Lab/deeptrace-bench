@@ -58,12 +58,24 @@ export interface Model {
   training: { name: string; level: "pretrain" | "train" | "finetune"; split: string | null }[];
 }
 
+// How to get a dataset (reference.how_to_get); steps and catch are Markdown.
+export interface Access {
+  page: string | null;
+  steps: string | null;
+  applicant: string | null;
+  state: "not_requested" | "waiting" | "granted" | "refused" | null;
+  date: string | null;
+  catch: string | null;
+  command: string | null;
+}
+
 export interface Dataset {
   id: string;
   name: string;
   modality: Modality;
   role: string;
   status: string;
+  access: Access;
   languages: string[];
   summary: string | null;
   why: string | null;
@@ -143,6 +155,9 @@ export interface Status {
   fake_types: FakeType[];
   models: Model[];
   datasets: Dataset[];
+  // Markdown, from catalog.yaml: what the roster lacks, and what was looked at and left out.
+  gaps: string[];
+  not_added: { why: string; datasets: string }[];
   evalsets: Evalset[];
   cells: Record<string, "na" | "guard">;
   runs: Run[];

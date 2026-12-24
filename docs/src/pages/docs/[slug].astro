@@ -11,7 +11,7 @@ export async function getStaticPaths() {
   const docs = await getCollection("docs");
   return [
     ...docs.filter((d) => d.id !== "catalog").map((d) => ({ params: { slug: d.id }, props: { to: base + docPath(d.id), title: d.data.title, routes: d.id === "models" ? modelsRoutes(base) : [] } })),
-    // catalog.md has no page: its old address opens Models or the Dataset catalog by anchor.
+    // catalog.md has no page: its old address opens Models or Datasets by anchor.
     ...docs
       .filter((d) => d.id === "catalog")
       .map(() => ({

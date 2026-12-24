@@ -25,11 +25,7 @@ interface Props {
   slug: string;
 }
 
-const base = import.meta.env.BASE_URL;
 const v = await docView(Astro.props.slug);
-// The Dataset catalog used to be this doc with every entry below it: its old anchors open the
-// catalog's own pages now.
-const oldEntries = v.slug === "datasets" ? { entry: `${base}dataset-catalog/`, all: `${base}dataset-catalog/` } : null;
 // A title may carry a code span, as `DTB_ROOT` does.
 const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!);
 const titleHtml = esc(v.title).replace(/`([^`]+)`/g, "<code>$1</code>");
@@ -113,13 +109,4 @@ const R = recipe(v.slug, v.sections);
       }
     </article>
   </div>
-  {
-    oldEntries && (
-      <script is:inline define:vars={oldEntries}>
-        const id = location.hash.match(/^#dataset-(.+)$/)?.[1];
-        if (id) location.replace(`${entry}${id}/`);
-        else if (location.hash === "#all-datasets") location.replace(all);
-      </script>
-    )
-  }
 </Base>

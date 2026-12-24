@@ -91,7 +91,7 @@ access:
     (PDF linked from the repo README) and email it to ruchira@it.iiests.ac.in. It asks for the
     applicant's and the PI's names and emails, the affiliation, a purpose, a ticked agreement, a
     date and a signature.
-  applicant: the applicant, naming the PI; academic institutions only
+  applicant: an applicant, naming the PI; academic institutions only
   request_state: granted
   request_date: 2026-12-02
 licence: InDeepFake access agreement

@@ -1,4 +1,4 @@
-// Models and the Dataset catalog: an index page each (model-catalog/, dataset-catalog/) and a page per model
+// Models and Datasets: an index page each (model-catalog/, dataset-catalog/) and a page per model
 // and per dataset, all from status.json. The descriptions behind them live in
 // src/reference/catalog.yaml.
 import { D, evalsets, type Dataset, type FakeType, type Model, type Run } from "./status";
@@ -53,16 +53,27 @@ export const southAsianRuns = (id: string) => modelRuns(id).filter((r) => evalse
 export const datasetRuns = (d: Dataset): Run[] =>
   D.runs.filter((r) => d.evalsets.includes(r.evalset)).sort((a, b) => a.evalset.localeCompare(b.evalset) || b.auc - a.auc);
 
-// What a dataset holds today: a full build, a sample, or nothing yet, and how to get the rest.
-export function holding(d: Dataset): { key: "full" | "sample" | "open" | "request" | "dead"; label: string } {
-  if (d.recorded?.[0] === "full") {
+// Where a dataset stands today: in hand (built in the store build_site.py read, or scored on any
+// machine), a sample, or what it takes to get it.
+export function holding(d: Dataset): { key: "full" | "sample" | "open" | "granted" | "request" | "dead"; label: string } {
+  if (d.recorded?.[0] === "full" || datasetRuns(d).length) {
     const held = d.languages_held?.filter((l) => d.languages.includes(l)).length ?? d.languages.length;
     return { key: "full", label: held < d.languages.length ? `in hand: ${held} of ${d.languages.length} languages` : "in hand" };
   }
   if (d.status === "dead") return { key: "dead", label: "unavailable" };
   if (d.recorded?.[0] === "sample") return { key: "sample", label: "sample only" };
-  if (d.status === "request") return { key: "request", label: "on request" };
+  if (d.access.state === "refused") return { key: "dead", label: "refused" };
+  if (d.access.state === "granted") return { key: "granted", label: "access granted" };
+  if (d.access.state === "waiting") return { key: "request", label: "waiting for reply" };
+  if (d.access.state) return { key: "request", label: "not requested" };
   return { key: "open", label: d.status === "deferred" ? "deferred" : d.status === "click_through" ? "accept terms" : "open" };
+}
+
+// The project's own request, in words; null for a dataset that needs none.
+export function requestLine({ state, date }: Dataset["access"]): string | null {
+  if (!state) return null;
+  if (state === "not_requested") return "Not requested yet";
+  return state === "waiting" ? `Requested ${date}, waiting for a reply` : `${state === "granted" ? "Granted" : "Refused"} ${date}`;
 }
 
 // What we hold of one language of a dataset: a full build may cover only some of its languages.

@@ -83,6 +83,8 @@ export const MOVED = {
   cluster: "spark/#curnagl",
   coverage: "results/#all-runs",
   compute: "model-catalog/#compute-cost",
+  // dataset access, merged into each dataset's own page on 2026-12-24
+  datasets: "dataset-catalog/",
 };
 // An old doc's new address, keeping the #anchor unless the move names its own.
 const movedTo = (slug, frag) => MOVED[slug] + (MOVED[slug].includes("#") ? "" : frag);

@@ -12,6 +12,8 @@ Add `configs/datasets/<id>.yaml`:
 | Field | What goes in |
 | --- | --- |
 | `access` | `hf` / `hf_gated` with `repo` and a pinned `revision` (and `allow_patterns`); `url` with `urls` (and `sha256` per archive); `manual` with `request` instructions and `expect` paths for `--from`. One zip inside a Hugging Face repo (BanglaFake, In-the-Wild) is `url` access to the zip's pinned `resolve/<revision>/` URL with the Hub's LFS sha256: the full fetch is hash-checked, and a sample reads members by range requests |
+| `access.catch` | what to know before fetching it: a slow server, a link that expires |
+| `access.request`, `applicant`, `request_state`, `request_date` | for `status: request`: the steps to ask, who can, and whether the project's own request is `not_requested`, `waiting`, `granted` or `refused`, with the date it was made or answered. Never the account used or who signed: the repo is public |
 | `licence`, `licence_terms` | the licence and its terms |
 | `contains`, `languages`, `size_gb` | `real`, `fake` or both; language codes; size |
 | `derived_from` | every dataset or corpus its items came from, for the contamination guard |
@@ -77,4 +79,4 @@ uv run pytest
 uv run scripts/smoke.py --model <model> --evalsets <evalset>   # samples it, scores, reports
 ```
 
-Add a builder test with an invented tree (no real file names; they can contain people's names), like `tests/test_builders.py`. Then add the dataset to its access class in [Datasets](datasets.md#at-a-glance).
+Add a builder test with an invented tree (no real file names; they can contain people's names), like `tests/test_builders.py`. Then describe it in `docs/src/reference/catalog.yaml` and run `build_site.py`, which gives it a page under [Datasets](catalog.md#datasets).

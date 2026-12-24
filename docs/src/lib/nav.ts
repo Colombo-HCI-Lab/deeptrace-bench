@@ -19,7 +19,7 @@ export const NAV: Group[] = [
     label: "Models and datasets",
     items: [
       leaf("model-catalog", "Models"),
-      { heading: "Datasets", items: [leaf("dataset-catalog", "Dataset catalog"), leaf("datasets", "Access and requests")] },
+      leaf("dataset-catalog", "Datasets"),
     ],
   },
   {
@@ -48,7 +48,6 @@ export const RAIL_GROUP = "Models and datasets";
 // Docs whose nav label differs from their title: the page heading follows the nav.
 export const RENAME: Record<string, string> = {
   evaluation: "Evaluation rules",
-  datasets: "Access and requests",
 };
 
 const isLeaf = (i: Item): i is Leaf => "id" in i;

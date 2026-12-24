@@ -52,7 +52,7 @@ An experiment here is one model scored on one evalset: "how well does AASIST-L t
 
 #### 1. Pick a model and an evalset
 
-Any model with an adapter on any evalset whose datasets are open or click-through ([catalog](catalog.md#models), [Datasets](datasets.md)). The 35 audio pairs below (7 models on 5 evalsets) already have a published run from another machine, so SPARK's runs are also checked against it:
+Any model with an adapter on any evalset whose datasets are open or click-through ([catalog](catalog.md#models), [Datasets](catalog.md#datasets)). The 35 audio pairs below (7 models on 5 evalsets) already have a published run from another machine, so SPARK's runs are also checked against it:
 
 | Models | Evalsets |
 | --- | --- |
@@ -159,7 +159,7 @@ Some of these need deeptrace-bench changed before an order can name them, so tal
 | You want to | What's needed |
 | --- | --- |
 | score a pair with no published run | nothing: `scripts/exp.py score <model> <evalset> --no-reference`, or any pair the site has no run for |
-| use an evalset outside the five above | the stage reads an evalset's datasets from deeptrace-bench's registry and fetches each, only the languages it needs. HiDF, MAVOS-DD Hindi, FakeAVCeleb and InDeepFake have run in waves. A request-only dataset works once it has a private Hugging Face mirror ([Datasets](datasets.md)) |
+| use an evalset outside the five above | the stage reads an evalset's datasets from deeptrace-bench's registry and fetches each, only the languages it needs. HiDF, MAVOS-DD Hindi, FakeAVCeleb and InDeepFake have run in waves. A request-only dataset works once it has a private Hugging Face mirror ([Datasets](catalog.md#datasets)) |
 | run a video model | nothing: the video models with released weights run on full HiDF and MAVOS-DD Hindi in waves |
 | add a model or a dataset | an adapter or builder in deeptrace-bench, and a parity check before any number counts ([Adding a model](adding_a_model.md), [Adding a dataset](adding_a_dataset.md)) |
 | fine-tune a model | not built yet; planned after the evaluation setup is settled ([Timeline](progress.md#next)) |

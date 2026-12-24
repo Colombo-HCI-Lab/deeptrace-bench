@@ -98,6 +98,16 @@ export async function railSections(id: string): Promise<Section[]> {
     const [why, ...rest] = (await docView("models")).sections.filter((s) => s.href !== "#per-model");
     return [{ href: "#all-models", text: "All models" }, why, { href: "#compute-cost", text: "Compute cost" }, ...rest];
   }
+  if (id === "dataset-catalog") {
+    return [
+      { href: "#all-datasets", text: "All datasets" },
+      { href: "#gaps", text: "Gaps worth knowing" },
+      { href: "#kinds", text: "Kinds of fake" },
+      { href: "#languages", text: "South Asian languages" },
+      { href: "#features", text: "What each records" },
+      { href: "#checked-but-not-added", text: "Checked but not added" },
+    ];
+  }
   if (groupOf(id) !== RAIL_GROUP || PAGES.includes(id)) return [];
   return (await docView(id)).sections;
 }

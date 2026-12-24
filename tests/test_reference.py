@@ -121,7 +121,9 @@ def test_render_shows_where_a_request_stands():
     dataset = {
         "id": "d", "name": "D", "modality": "audio", "role": "south_asian", "status": "request",
         "languages": ["si"], "licence": "CC BY 4.0", "contains": ["fake"], "evalsets": [],
-        "access": {"state": "waiting", "date": "2026-12-08", "steps": "Email them.", "catch": "Slow."},
+        "access": {
+            "state": "waiting", "date": "2026-12-08", "steps": "Email them.", "catch": "Slow.",
+        },
     }  # fmt: skip
     data = {
         "built": "2026-12-24", "models": [], "datasets": [dataset], "runs": [],

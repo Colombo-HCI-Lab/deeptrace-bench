@@ -472,6 +472,7 @@ a.kind:hover { border-color: var(--ink); color: var(--ink); }
 .hold.full::before, .legend i.sq.full, .matrix td.on.full { background: var(--good); }
 .hold.sample::before, .legend i.sq.sample, .matrix td.on.sample { background: color-mix(in oklab, var(--good) 45%, var(--paper)); }
 .hold.open::before, .legend i.sq.open, .matrix td.on.open { background: color-mix(in oklab, var(--good) 12%, var(--paper)); outline: 1px solid var(--good); outline-offset: -1px; }
+.hold.granted::before, .legend i.sq.granted, .matrix td.on.granted { background: repeating-linear-gradient(135deg, var(--paper) 0 3px, var(--good) 3px 5px); }
 .hold.request::before, .legend i.sq.request, .matrix td.on.request { background: repeating-linear-gradient(135deg, var(--paper) 0 3px, var(--fake) 3px 5px); }
 .hold.dead { color: var(--muted); }
 .legend i.sq { min-width: 0; width: 14px; height: 14px; }
@@ -489,7 +490,7 @@ a.kind:hover { border-color: var(--ink); color: var(--ink); }
 .entry .table-sec { margin-top: 18px; }
 .facts { width: 100%; font-size: 0.95rem; }
 .facts th { width: 190px; padding: 10px 16px 10px 0; text-align: left; vertical-align: top; font: 600 11.5px/1.9 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.facts td { padding: 10px 0; vertical-align: top; line-height: 1.5; }
+.facts td { padding: 10px 0; vertical-align: top; line-height: 1.5; overflow-wrap: anywhere; }
 .facts tr { border-bottom: 1px solid var(--rule); }
 .facts tr:first-child { border-top: 1px solid var(--ink); }
 .facts .li { display: block; }

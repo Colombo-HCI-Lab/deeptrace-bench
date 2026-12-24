@@ -37,6 +37,17 @@ The smoke test runs the [pipeline](method.md#the-pipeline) from set-up to evalua
 
 `setup_models.py --list` and `setup_datasets.py --list` print every model and dataset with its status.
 
+## Get the datasets
+
+Each dataset's page under [Datasets](catalog.md#datasets) says how to get it: the command for an open one, the form or email for one on request. Anything already in the store is skipped.
+
+```bash
+uv run scripts/setup_datasets.py urdu_csalt banglafake --manifest        # open: download, then build the manifest
+uv run scripts/setup_datasets.py indicsynth --languages hi bn ur         # only some of its languages
+uv run scripts/setup_datasets.py fakeavceleb --from /path/to/copy        # on request: link in the copy you were sent
+uv run scripts/setup_datasets.py urdu_csalt --sample 2 --manifest        # a few items first, in the smoke namespace
+```
+
 ## The pipeline-test datasets
 
 No open audio set is a pipeline test, so audio models fall back to `urdu_csalt` (`AUDIO_FALLBACK` in `smoke.py`). Of the two UniDataPro evalsets a video model runs only `unidatapro_videos`; frame-run models (LipForensics) skip the image set.

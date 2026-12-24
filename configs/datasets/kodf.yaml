@@ -9,7 +9,7 @@ access:
   request: >-
     Fill in the [Google Form](https://forms.gle/shMTScF3yBCiVnTe7) linked from the project page.
     After approval they send a Google Drive link that opens for a limited time.
-  applicant: the applicant, naming a supervisor
+  applicant: an applicant, naming a supervisor
   request_state: waiting
   request_date: 2026-12-08
   catch: >-

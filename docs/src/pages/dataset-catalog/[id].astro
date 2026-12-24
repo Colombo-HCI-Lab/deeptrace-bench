@@ -1,9 +1,11 @@
 ---
-// One dataset: why it is here, the facts in a table, and every model scored on it as AUC bars.
+// One dataset: why it is here, the facts in a table, how to get it, and every model scored on it as
+// AUC bars.
 import AucBars from "../../components/AucBars.astro";
 import Base from "../../layouts/Base.astro";
-import { DATASETS, FAKE, ROLE_ABOUT, ROLE_LABEL, datasetHref, datasetRuns, holding, modelHref, siblings } from "../../lib/catalog";
+import { DATASETS, FAKE, ROLE_ABOUT, ROLE_LABEL, datasetHref, datasetRuns, holding, modelHref, requestLine, siblings } from "../../lib/catalog";
 import { evName } from "../../lib/guide";
+import { inline } from "../../lib/md";
 import { ACCESS, LANG, MOD, int, models, type Dataset } from "../../lib/status";
 
 export function getStaticPaths() {
@@ -23,6 +25,10 @@ const partial = d.languages_held && held.length < d.languages.length ? held.map(
 const recorded = d.recorded
   ? `real or fake, ${d.recorded[1].join(", ")}${d.recorded[0] === "sample" ? " (from a sampled build)" : ""}`
   : "not built yet";
+// "Open download; in hand": how anyone gets it, then where we stand, unless they say the same.
+const h = holding(d).label;
+const access = ACCESS[d.status] || d.status;
+const standing = access.toLowerCase().startsWith(h) ? access : `${access}; ${h}`;
 const facts: [string, string | string[] | null][] = [
   ["Role", `${ROLE_LABEL[d.role]}: ${ROLE_ABOUT[d.role]}`],
   ["Media", `${MOD[d.modality] || d.modality}, ${d.contains.join(" and ")}`],
@@ -34,20 +40,22 @@ const facts: [string, string | string[] | null][] = [
   ["Format", d.format],
   ["In our manifest", recorded],
   ["Licence", d.licence],
-  ["Access", `${ACCESS[d.status] || d.status}; we hold: ${holding(d).label}`],
+  ["Status", standing],
   ["Evalsets", d.evalsets.length ? d.evalsets : null],
 ];
+const a = d.access;
+const request = requestLine(a);
 ---
 
 <Base
-  title={`${d.name} · Dataset catalog · deeptrace-bench`}
+  title={`${d.name} · Datasets · deeptrace-bench`}
   description={d.summary ?? `${d.name} in deeptrace-bench`}
   current="dataset-catalog"
   siblings={siblings(DATASETS, d.id, datasetHref)}
 >
   <div class="page entry">
     <header class="mast">
-      <div class="kicker"><a href={`${base}dataset-catalog/`}>Dataset catalog</a> · {ROLE_LABEL[d.role]}</div>
+      <div class="kicker"><a href={`${base}dataset-catalog/`}>Datasets</a> · {ROLE_LABEL[d.role]}</div>
       <h1>{d.name}</h1>
       {d.summary && <p class="lede">{d.summary}</p>}
     </header>
@@ -89,7 +97,20 @@ const facts: [string, string | string[] | null][] = [
           }
         </tbody>
       </table>
-      {d.notes && <p class="note">Note: {d.notes}</p>}
+      {d.notes && <p class="note">Note: <Fragment set:html={inline(d.notes)} /></p>}
+    </section>
+    <section class="table-sec" id="access">
+      <h2>How to get it</h2>
+      <table class="facts">
+        <tbody>
+          {request && <tr><th>Our request</th><td>{request}</td></tr>}
+          {a.page && <tr><th>Page</th><td><a href={a.page} target="_blank" rel="noopener">{a.page.replace(/^https?:\/\//, "")}</a></td></tr>}
+          {a.steps && <tr><th>{request ? "How to ask" : "First"}</th><td set:html={inline(a.steps)} /></tr>}
+          {a.applicant && <tr><th>Who can ask</th><td>{a.applicant}</td></tr>}
+          {a.catch && <tr><th>Catch</th><td set:html={inline(a.catch)} /></tr>}
+          {a.command && <tr><th>{a.command.includes("--from") ? "Then link it in" : "Fetch it"}</th><td><code>{a.command}</code></td></tr>}
+        </tbody>
+      </table>
     </section>
     <section class="table-sec">
       <h2>Models scored on it</h2>
@@ -107,9 +128,7 @@ const facts: [string, string | string[] | null][] = [
             />
           </Fragment>
         ) : (
-          <p class="dim">
-            No model scored on it yet. How to get it: <a href={`${base}datasets/`}>Access and requests</a>.
-          </p>
+          <p class="dim">No model scored on it yet.</p>
         )
       }
     </section>

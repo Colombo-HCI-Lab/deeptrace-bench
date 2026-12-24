@@ -31,7 +31,7 @@ Each experiment is a set of model and evalset pairs that answers one question. W
 
 ## The datasets
 
-Every evalset a detector was scored on, plus FF++, the training set of most video detectors. The cross-corpus sets take their fakes and their real clips from different recordings, so a detector can score well there by telling the recordings apart. They are scored and recorded, but don't count as results ([the shortcut probe](#the-shortcut-probe)). Licences and access are in the [Dataset catalog](catalog.md#datasets).
+Every evalset a detector was scored on, plus FF++, the training set of most video detectors. The cross-corpus sets take their fakes and their real clips from different recordings, so a detector can score well there by telling the recordings apart. They are scored and recorded, but don't count as results ([the shortcut probe](#the-shortcut-probe)). Licences and access are in [Datasets](catalog.md#datasets).
 
 | Dataset | Type | Role | Language | Real / fake | Fakes made by | Groups |
 | ------- | ---- | ---- | -------- | ----------: | ------------- | ------ |
