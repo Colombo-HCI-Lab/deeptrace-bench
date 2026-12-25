@@ -1,0 +1,39 @@
+id: nes2net_x
+name: XLS-R 300M + Nes2Net-X
+modality: audio
+status: workable
+licence: Apache-2.0 (README statement, no licence file; checked 2026-12-25)
+paper: Liu et al., Nes2Net - A Lightweight Nested Architecture for Foundation Model Driven Speech Anti-Spoofing, IEEE TIFS 2025
+upstream:
+  repo: Liu-Tianchi/Nes2Net_ASVspoof_ITW
+  commit: c9fe1177f44040f002cb40def928332d2e261f1e
+weights:
+  # The README's In-the-Wild checkpoint "w/o Val Aug.", five epochs averaged, EER 5.52%. The
+  # nielsr/nes2net-checkpoints repo on Hugging Face holds the singing-voice (WavLM) models instead.
+  - name: wav2vec2_Nes2Net_X_e100_bz12_lr2.5e_07_algo4_seed12345_avg_ckpt_ep68_74_76_90_100.pth
+    kind: gdrive
+    drive_id: 1rKuzoo-Trngjae8sPOduxG9jofgcVkRz
+  - name: xls-r-300m-config
+    kind: hf_snapshot
+    repo: facebook/wav2vec2-xls-r-300m
+    revision: 1a640f32ac3e39899438a2931f9924c02f080a54
+    allow_patterns: [config.json]
+training_data:
+  - {dataset: commonvoice, level: pretrain}
+  - {dataset: babel, level: pretrain}
+  - {dataset: mls, level: pretrain}
+  - {dataset: voxpopuli, level: pretrain}
+  - {dataset: voxlingua107, level: pretrain}
+  - {dataset: asvspoof2019_la, level: train, split: train}
+adapter: deeptrace_bench.models.ssl_xlsr:SSLXLSRDetector
+input:
+  sample_rate: 16000
+  segment_samples: 64600
+  module: model_scripts/wav2vec2_Nes2Net_X.py
+  model_class: wav2vec2_Nes2Net_no_Res_w_allT
+  # main.py's defaults and the README's commands; a wrong dilation or pool_func would still load
+  model_args: {n_output_logits: 2, dilation: 2, pool_func: mean, Nes_ratio: [8, 8], SE_ratio: [1]}
+  checkpoint: wav2vec2_Nes2Net_X_e100_bz12_lr2.5e_07_algo4_seed12345_avg_ckpt_ep68_74_76_90_100.pth
+  backbone_config: xls-r-300m-config
+  fake_index: 0                   # upstream labels bona fide 1 and scores batch_out[:, 1]
+notes: The XLS-R + AASIST front end and training set with a nested Res2Net back end. The authors chose this checkpoint among seeds by its In-the-Wild EER, so our In-the-Wild number reproduces theirs and isn't an unseen test. They score whole utterances there; the harness averages 64,600-sample windows. Adapter written 2026-12-25. Parity passed 2026-12-25; not run on its reproduction set yet.

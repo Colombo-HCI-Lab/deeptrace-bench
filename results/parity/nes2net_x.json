@@ -1,0 +1,31 @@
+{
+  "model": "nes2net_x",
+  "checked_utc": "2026-12-25T01:47:05+00:00",
+  "evalset": "urdu_csalt",
+  "namespace": "smoke",
+  "items": 60,
+  "n": 159,
+  "max_abs_diff": 8.926540613174438e-05,
+  "mean_abs_diff": 2.4047177769104606e-06,
+  "tolerance": 0.001,
+  "passed": true,
+  "upstream": {
+    "host": "github",
+    "repo": "Liu-Tianchi/Nes2Net_ASVspoof_ITW",
+    "commit": "c9fe1177f44040f002cb40def928332d2e261f1e"
+  },
+  "weights_sha256": {
+    "wav2vec2_Nes2Net_X_e100_bz12_lr2.5e_07_algo4_seed12345_avg_ckpt_ep68_74_76_90_100.pth": "0d363bd8514e81e6c0ed4c69fe15aa230eb2228865b4e65270984357bcabbc1e",
+    "xls-r-300m-config/config.json": "0bffa0d0e98153e883b828d86491f3c6062cb563dc9d7a9cfd1790da30c286ac"
+  },
+  "adapter_env": {
+    "python": "3.12.12",
+    "torch": "2.8.0"
+  },
+  "reference_env": {
+    "python": "3.9.6",
+    "torch": "1.13.1",
+    "fairseq": "0.12.2"
+  },
+  "reference": "upstream wav2vec2_Nes2Net_X.py with fairseq's Wav2Vec2Model in XLS-R 300M's configuration and the original wav2vec2_Nes2Net_X_e100_bz12_lr2.5e_07_algo4_seed12345_avg_ckpt_ep68_74_76_90_100.pth"
+}

@@ -63,7 +63,7 @@ const SPEECH: Group[] = [
     label: "Uneven",
     title: "Multilingual pretrained front end, trained on ASVspoof (AASIST3 also on MLAAD)",
     kind: "mid",
-    models: ["xlsr_aasist", "xlsr_sls", "xlsr_mamba", "aasist3"],
+    models: ["xlsr_aasist", "xlsr_sls", "xlsr_mamba", "nes2net_x", "aasist3"],
   },
   {
     label: "Near ceiling",
@@ -73,7 +73,7 @@ const SPEECH: Group[] = [
   },
 ];
 const FACES: Group[] = [
-  { label: "Foundation", title: "Vision foundation models, lightly tuned on FF++", kind: "mid", models: ["gend", "gend_pe_l", "effort"] },
+  { label: "Foundation", title: "Vision foundation models, lightly tuned on FF++", kind: "mid", models: ["gend", "gend_pe_l", "effort", "forensics_adapter"] },
   { label: "Temporal", title: "Face or mouth clips over time, trained on FF++", kind: "mid", models: ["realforensics", "ftcn", "lipforensics", "fakestormer"] },
   {
     label: "Frame CNN",
@@ -83,7 +83,7 @@ const FACES: Group[] = [
   },
   { label: "DFDC", title: "Trained on DFDC instead of FF++", kind: "mid", models: ["dfdc_b7", "genconvit"] },
   { label: "Audio-visual", title: "Read the voice and the face together", kind: "mid", models: ["havic", "avh_align", "avad", "lipfd"] },
-  { label: "AI images", title: "A generic AI-image detector, trained on GAN images", kind: "mid", models: ["univfd"] },
+  { label: "AI images", title: "Generic AI-image detectors, trained on GAN images", kind: "mid", models: ["univfd", "npr"] },
   { label: "AI video", title: "Detectors of generated video, reading whole frames", kind: "mid", models: ["demamba", "d3"] },
 ];
 

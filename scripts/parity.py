@@ -63,6 +63,11 @@ REFERENCES = {
     "LAANetDetector": ("laa_net.py", "{dtb_root}/parity/envs/snt/bin/python"),
     "FakeSTormerDetector": ("fakestormer.py", "{dtb_root}/parity/envs/snt/bin/python"),
     "UnivFDDetector": ("univfd.py", "{dtb_root}/parity/envs/clip/bin/python"),
+    "NPRDetector": ("npr.py", "{dtb_root}/parity/envs/dfb/bin/python"),
+    "ForensicsAdapterDetector": (
+        "forensics_adapter.py",
+        "{dtb_root}/parity/envs/dfb/bin/python",
+    ),
     "DeMambaDetector": ("demamba.py", "{dtb_root}/parity/envs/xclip/bin/python"),
     "D3Detector": ("d3.py", "{dtb_root}/parity/envs/xclip/bin/python"),
     "LipFDDetector": ("lipfd.py", "{dtb_root}/parity/envs/clip/bin/python"),

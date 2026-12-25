@@ -1,0 +1,22 @@
+id: forensics_adapter
+name: Forensics Adapter (CLIP ViT-L/14)
+modality: video
+status: workable
+licence: CC BY-NC 4.0
+paper: Cui et al., Forensics Adapter - Adapting CLIP for Generalizable Face Forgery Detection, CVPR 2025
+upstream:
+  repo: OUC-VAS/ForensicsAdapter
+  commit: a4cc94fa4255d2baa85cb26989fb884b098010e3
+weights:
+  - name: ckpt_best.pth            # CLIP ViT-L/14 included
+    kind: gdrive
+    drive_id: 1UlaAUTtsX87ofIibf38TtfAKIsnA7WVm
+training_data:
+  - {dataset: clip_wit, level: pretrain}
+  - {dataset: ffpp, level: train, split: train, note: "c23"}
+adapter: deeptrace_bench.models.forensics_adapter:ForensicsAdapterDetector
+input:
+  crop: {size: 256, margin: 1.3, align: five_point}   # DeepfakeBench's preprocessing
+  frames_per_clip: 32
+  fusion_seed: 0
+notes: A CLIP detector steered by a small network trained to find blending boundaries. The released code makes an untrained layer on every forward pass, so upstream's scores are random (at most 0.014 per crop over five seeds); fusion_seed fixes it. The checkpoint includes CLIP. Adapter written 2026-12-25. Parity passed 2026-12-25; not run on its reproduction set yet.

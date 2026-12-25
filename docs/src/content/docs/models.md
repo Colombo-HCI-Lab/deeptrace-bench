@@ -50,6 +50,11 @@ Each model matches upstream run in its original environment (`scripts/parity.py`
 | HAVIC 1.3e-8 (444 windows of 30 MAVOS-DD audio-visual videos)                                                                    | 2026-11-13 | upstream `HAVIC_FT` and `best_ft_model.pth` as `sliding_window_infer.py` loads them, its resize and audio windows (torch 2.3.1, timm 0.4.5, CPU) |
 | Effort 2.0e-6 (1,596 crops of 50 MAVOS-DD videos)                                                                                 | 2026-11-13 | upstream detector, release `.pth`, DeepfakeBench test transform (torch 1.13.1, CPU); CLIP's fixed `position_ids` buffer, absent from the checkpoint, filled in |
 | DeMamba 0, D3 5.8e-6 (200 and 199 whole-frame clips of GenVideo-Val) | 2026-11-29 | DeMamba: the checkpoint's `eval_demamba_standalone.py` `XCLIP_DeMamba` and `load_checkpoint`, fp32 (torch 2.8, CPU). D3: upstream `D3_model` (XCLIP-16, L2) and `set_preprocessing` on BGR frames (torch 2.8, CPU) |
+| Nes2Net-X 8.9e-5 (159 windows of 60 Urdu CSALT clips) | 2026-12-25 | upstream `wav2vec2_Nes2Net_X.py` in fairseq 0.12.2's own network, the authors' checkpoint strict (torch 1.13.1, CPU) |
+| NPR 2.9e-6 (320 crops of 10 UniDataPro videos) | 2026-12-25 | upstream `resnet50` and `NPR.pth` strict, `test.py`'s transform (torch 1.13.1, CPU) |
+| Forensics Adapter 1.8e-5 (320 crops of 10 UniDataPro videos) | 2026-12-25 | upstream `DS` from `config/test.yaml`, `ckpt_best.pth` with every key matching, the untrained layer seeded the same on both sides (torch 1.13.1, timm 0.6.12, CPU) |
+
+NPR gives nearly every one of those crops a score of 0 or 1, so only about 5% of them, 17 crops, test the match closely.
 
 DeepfakeBench's reference shares the adapter's import stand-ins (and RECCE's and FFD's build stand-ins), so a pass there covers weights, numerics and transform, not upstream's imports; the strict load covers the architecture.
 
@@ -57,20 +62,22 @@ LipForensics' and HAVIC's references start from the adapter's mouth and face cro
 
 ## Status
 
-All 37 detectors (10 audio, 21 face video, DeMamba and D3 for generated video, 4 audio-visual) pass [parity](#parity). The table's status is the model's config status (`ready` or `workable`: scoring is possible), and "wave 1" marks the models brought in first.
+All 40 detectors (11 audio, 23 face video, DeMamba and D3 for generated video, 4 audio-visual) pass [parity](#parity). Nes2Net-X, NPR and Forensics Adapter are new and have no published runs yet. The table's status is the model's config status (`ready` or `workable`: scoring is possible), and "wave 1" marks the models brought in first.
 
 | Models | Modality | Status | Score direction |
 | --- | --- | --- | --- |
 | Xception, EfficientNet-B4, SBI, GenD (CLIP L/14) | video | ready, wave 1 | settled |
+| Forensics Adapter, NPR | video | workable | not yet |
 | GenD (PE L/14), UCF, F3Net, SPSL, RECCE, SRM, CORE, FFD, Effort, UnivFD, LAA-Net, DFDC winner (7 x B7), FTCN, FakeSTormer, RealForensics, LipForensics | video | workable | settled |
 | DeMamba (GenVideo-100K checkpoint), D3 | video | workable | settled (GenVideo-Val) |
 | GenConViT (ED) | video | workable | settled on the scorable part of GenVideo-Val |
 | HAVIC, AVH-Align, LipFD, AVAD | audio-video | workable | not yet |
+| Nes2Net-X | audio | workable | not yet |
 | AASIST, AASIST-L | audio | ready, wave 1 | settled |
 | XLS-R + AASIST | audio | workable, wave 1 | settled |
 | XLS-R + SLS, XLSR-Mamba, AASIST3, AntiDeepfake MMS-300M and w2v2 small, DF Arena 500M and 1B | audio | workable | settled |
 
-A score direction is settled once the model scores above chance on a reproduction evalset, so a high score really means fake. The reproduction sets:
+A score direction is settled once the model scores above chance on a reproduction evalset, so a high score really means fake. Nes2Net-X (In-the-Wild), NPR and Forensics Adapter (Celeb-DF v2) haven't been run on theirs. The reproduction sets:
 
 - **Video models:** Celeb-DF v2's official test list, where the 20 video models scored there reach AUC 0.68 to 0.98 ([Results](results.md#reproductions)).
 - **DeMamba and D3**, which read whole frames of generated video: GenVideo-Val (0.969 and 0.937).
@@ -81,11 +88,9 @@ A score direction is settled once the model scores above chance on a reproductio
 
 | Candidate | Why not yet |
 | --- | --- |
-| Nes2Net-X | another back end on the same XLS-R; licence undeclared |
-| Forensics Adapter | CVPR 2025; CC BY-NC 4.0; no inference script |
-| MAVOS-DD baselines | fine-tuned on MAVOS-DD |
-| Referee | needs a reference clip of each speaker |
-| NPR, CLIPping the Deception | GAN-image detectors that add little beside UnivFD |
+| MAVOS-DD baselines (TALL, AVFF, MRDF) | fine-tuned on MAVOS-DD, so the guard refuses them there, and no licence is declared for the weights; AVFF and MRDF would each be a large port |
+| Referee | scores a clip against a real clip of the same speaker, and no evalset pairs them |
+| CLIPping the Deception | a third GAN-image detector on CLIP beside UnivFD; its weights are one 8.8 GB zip |
 
 Left out: detectors whose weights can't be openly downloaded (AltFreezing, TALL, ExposeAnyone, the AI-Face fairness checkpoints), and Hugging Face community classifiers with undisclosed training data.
 
@@ -102,12 +107,12 @@ What a reader of each adapter's scores should know: where the weights come from,
 | Differs from upstream | upstream scores each utterance's first four seconds; we average every window and refuse the 1,059 eval clips under a second |
 | Note | TF32 convolutions, which `compute.tf32` turns off, move single scores by up to 2.5e-2 but left DF Arena 500M's In-the-Wild EER unchanged |
 
-### XLS-R + AASIST, XLS-R + SLS, XLSR-Mamba
+### XLS-R + AASIST, XLS-R + SLS, XLSR-Mamba, Nes2Net-X
 
 | | |
 | --- | --- |
-| Training | all three fine-tune XLS-R 300M inside Tak et al.'s `SSLModel` on ASVspoof 2019 LA alone, so they are clean zero-shot probes on every South Asian set |
-| Weights | `LA_model.pth` (byte-identical to the MIT mirror `SpeechAntiSpoofingBenchmarks/W2V2-AASIST`) and `MMpaper_model.pth` from the authors' Drive, and `AustinXiao/XLSR-Mamba-LA` |
+| Training | all four fine-tune XLS-R 300M inside Tak et al.'s `SSLModel` on ASVspoof 2019 LA alone, so they are clean zero-shot probes on every South Asian set |
+| Weights | `LA_model.pth` (byte-identical to the MIT mirror `SpeechAntiSpoofingBenchmarks/W2V2-AASIST`) and `MMpaper_model.pth` from the authors' Drive, `AustinXiao/XLSR-Mamba-LA`, and for Nes2Net-X the README's In-the-Wild checkpoint without validation augmentation (its Hugging Face mirror `nielsr/nes2net-checkpoints` holds the singing-voice models instead) |
 | Stand-ins | they run without fairseq (transformers' `Wav2Vec2Model` stands in, with the per-layer outputs SLS pools), and XLSR-Mamba without mamba-ssm (pure-PyTorch kernels, checked against transformers' Mamba mixer and by parity against mamba-ssm's own CUDA kernels) |
 | P(fake) | index 0 |
 
@@ -177,11 +182,28 @@ What a reader of each adapter's scores should know: where the weights come from,
 | P(fake) | logit index 1; a video scores the mean of its frames |
 | Known issues | PE fails on Apple MPS for one video; use CPU or CUDA. The DINOv3 variant waits for someone to accept Meta's terms on its gated backbone |
 
+### Forensics Adapter
+
+| | |
+| --- | --- |
+| Weights | `ckpt_best.pth` from the authors' Drive, which includes CLIP ViT-L/14, so nothing else is downloaded |
+| Random as released | the network makes a new, untrained layer on every forward pass (`Fusion` in `Adapter.fuse`) and adds 0.01 times its output, so upstream's scores change from run to run. Over five seeds on 320 crops, a crop's P(fake) moved by a median of 9e-4 and at most 0.014. The adapter seeds it (`fusion_seed`), which makes scores repeat |
+| Input | DeepfakeBench's aligned 256 px crops, which the network resizes to 224 for CLIP |
+| Differs from upstream | fp32, where upstream runs CLIP in half precision on a GPU |
+
 ### UnivFD
 
 | | |
 | --- | --- |
 | Network | one linear layer on CLIP ViT-L/14 features, through transformers on the snapshot GenD pins |
+
+### NPR
+
+| | |
+| --- | --- |
+| Weights | `NPR.pth` in the upstream repo, trained on ProGAN images of four object classes |
+| Input | 256 px face crops, the size upstream's test script resizes to; the network halves the image, so the side must be even |
+| Note | its cue is the pixel pattern left by up-sampling, which resizing a face crop and compressing a video both disturb |
 
 ### LAA-Net
 

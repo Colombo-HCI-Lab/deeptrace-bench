@@ -1,7 +1,7 @@
 """Detectors built on Tak et al.'s fairseq XLS-R wrapper: a fine-tuned XLS-R 300M front end
 with a back end trained on ASVspoof 2019 LA.
 
-Three upstreams share one layout, set by TakHemlata/SSL_Anti-spoofing (MIT): a ``model.py``
+Four upstreams share one layout, set by TakHemlata/SSL_Anti-spoofing (MIT): a ``model.py``
 whose ``SSLModel`` loads fairseq's XLS-R 300M (``xlsr2_300m.pt``) with
 ``checkpoint_utils.load_model_ensemble_and_task`` and calls it with
 ``(x, mask=False, features_only=True)``, a ``Model(args, device)`` around it, and a checkpoint
@@ -12,6 +12,9 @@ of the whole fine-tuned network with the front end under ``ssl_model.model.``:
 - **XLS-R + SLS** (Zhang et al., ACM MM 2024, QiShanZhang/SLSforASVspoof-2021-DF, no licence
   declared): attention over every layer's output (``["layer_results"]``) and two linear
   layers; returns log-probabilities, whose softmax is the probabilities themselves.
+- **XLS-R + Nes2Net-X** (Liu et al., TIFS 2025, Liu-Tianchi/Nes2Net_ASVspoof_ITW, Apache-2.0): a
+  nested Res2Net on the last layer's output and mean pooling. Its class name and arguments come
+  from ``input.model_class`` and ``input.model_args``.
 - XLSR-Mamba subclasses this adapter (``xlsr_mamba.py``).
 
 None of them runs here as released (Python 3.7, torch 1.8, a vendored fairseq). The adapter
@@ -34,6 +37,7 @@ verdict.
 from __future__ import annotations
 
 import logging
+import types
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
@@ -77,8 +81,9 @@ class SSLXLSRDetector(Detector):
         return {}
 
     def model_args(self) -> Any:
-        """What upstream's ``Model(args, device)`` gets as ``args``."""
-        return None
+        """What upstream's ``Model`` gets as ``args``: ``input.model_args``, if any."""
+        args = self.config.input.get("model_args")
+        return None if args is None else types.SimpleNamespace(**args)
 
     def _build(self) -> Any:
         """Upstream's ``Model`` with a transformers XLS-R in place of fairseq's."""
@@ -96,7 +101,8 @@ class SSLXLSRDetector(Detector):
             # ``SSLModel`` looks ``fairseq`` up when built, and a module imported earlier
             # still holds that load's stand-in; point it at this one.
             module.fairseq = stubs["fairseq"]
-            return module.Model(self.model_args(), "cpu")
+            model_class = getattr(module, self.config.input.get("model_class", "Model"))
+            return model_class(self.model_args(), "cpu")
 
     def convert_checkpoint(self) -> Path | None:
         """Rename the fairseq front end's keys and save the whole network as safetensors."""

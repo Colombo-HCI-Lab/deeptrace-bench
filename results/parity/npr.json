@@ -1,0 +1,29 @@
+{
+  "model": "npr",
+  "checked_utc": "2026-12-25T01:43:01+00:00",
+  "evalset": "unidatapro_videos",
+  "namespace": "smoke",
+  "items": 10,
+  "n": 320,
+  "max_abs_diff": 2.9206275939941406e-06,
+  "mean_abs_diff": 1.8318069634849475e-08,
+  "tolerance": 0.001,
+  "passed": true,
+  "upstream": {
+    "host": "github",
+    "repo": "chuangchuangtan/NPR-DeepfakeDetection",
+    "commit": "781ced3f7ca2cdc69ec9dd4ef27e8d0b3c07752a"
+  },
+  "weights_sha256": {
+    "NPR.pth": "3939297e9399e0b992f87211610769d87d899de50d56da0204d6cbda2d483a53"
+  },
+  "adapter_env": {
+    "python": "3.12.12",
+    "torch": "2.8.0"
+  },
+  "reference_env": {
+    "python": "3.9.6",
+    "torch": "1.13.1"
+  },
+  "reference": "upstream resnet50 and NPR.pth strict, test.py's transform"
+}

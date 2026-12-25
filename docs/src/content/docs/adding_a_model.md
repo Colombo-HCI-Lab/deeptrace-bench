@@ -97,9 +97,9 @@ Upstream's side of a parity check runs in upstream's own stack. For the newer ch
 
 | For | Python | Pins | Notes |
 | --- | --- | --- | --- |
-| DeepfakeBench's nine, SBI (`sbi.py`) | 3.9 | recipe `dfb` below | at `$DTB_ROOT/parity/envs/dfb` |
+| DeepfakeBench's nine, SBI (`sbi.py`), NPR (`npr.py`), Forensics Adapter (`forensics_adapter.py`) | 3.9 | recipe `dfb` below | at `$DTB_ROOT/parity/envs/dfb`. Forensics Adapter also needs ftfy, regex and `setuptools<70` |
 | AntiDeepfake (`antideepfake.py`) | 3.9 | recipe `fairseq` below | on a local disk |
-| The XLS-R wrapper models (`ssl_xlsr.py`) | 3.9 | recipe `fairseq-tak` below | on a local disk. They need upstream's own stack, since fairseq 0.12.2 rejects the config inside `xlsr2_300m.pt` |
+| The XLS-R wrapper models (`ssl_xlsr.py`) | 3.9 | recipe `fairseq-tak` below | on a local disk. They need upstream's own stack, since fairseq 0.12.2 rejects the config inside `xlsr2_300m.pt`; without that file the script builds fairseq's own network in the same configuration, so recipe `fairseq` works too (used for Nes2Net-X on Apple Silicon, which has no torch 1.8.1) |
 | FTCN | 3.8 | `torch==1.4.0+cpu`, `numpy<1.20`, `opencv-python-headless<4.6`, `fvcore==0.1.1.post20200716`, pyyaml, einops, termcolor, simplejson, psutil, `matplotlib<3.6` | Linux x86 only (torch 1.4 has no macOS arm64 wheels); set `DTB_PATH_MAP` when the run directory is mounted at another path |
 | GenConViT | 3.9 | `torch==1.13.1`, `torchvision==0.14.1`, `numpy<1.24`, `timm==0.6.5`, pyyaml | at `$DTB_ROOT/parity/envs/genconvit` |
 | AVH-Align | 3.8 | `torch==1.10.0+cpu`, `numpy<1.24`, `setuptools<60`, `pip<24.1`, cython, `omegaconf==2.0.6`, `hydra-core==1.0.7`, sentencepiece, scipy, python_speech_features, scikit-image, opencv | AV-HuBERT's repo with `git submodule update --init` and its fairseq fork installed editable (`--no-build-isolation`, after `wheel`); run with `AVHUBERT_DIR` set to its `avhubert/` folder |

@@ -377,6 +377,31 @@ models:
       weight file as over quota, so it comes from a private Hugging Face mirror (upstream has no
       licence file, so the mirror isn't public). Passes parity against the original code; upstream
       reports a Celeb-DF v2 reproduction gap.
+  forensics_adapter:
+    catches: [face_swap, reenactment]
+    cue: blending boundaries, steering CLIP's attention
+    why: >-
+      A CLIP detector told where to look (the blending boundary) beside GenD and Effort, which only
+      tune CLIP on the same FF++ faces. It shows whether that prior helps or hurts on South Asian
+      faces and on fakes with no pasted boundary.
+    s2_id: ARXIV:2411.19715
+    venue: CVPR 2025
+    published:
+      - {test: "Celeb-DF v2", metric: AUC, value: "0.957", source: repo README, cite: "Video-Level Comparison", evalset: celeb_df_v2_test}
+      - {test: "DFDC", metric: AUC, value: "0.872", source: repo README, cite: "Video-Level Comparison"}
+      - {test: "DFDCP", metric: AUC, value: "0.929", source: repo README, cite: "Video-Level Comparison"}
+    summary: >-
+      Frozen CLIP ViT-L/14 whose attention is biased by a small ViT trained to find blending
+      boundaries; FF++ c23.
+    architecture: >-
+      256 px aligned face crop, tiny ViT adapter predicting blending boundaries and attention
+      biases, frozen CLIP ViT-L/14 with 128 class tokens, small convolution and MLP head, mean over
+      frames
+    description: >-
+      Forensics Adapter (Cui et al., CVPR 2025) trains a small network beside a frozen CLIP to find
+      blending boundaries and passes what it finds to CLIP through attention. The released weights
+      were trained on FaceForensics++ c23. Its code makes one untrained layer afresh on every run,
+      so its scores are slightly random as released; the adapter fixes the seed.
   f3net:
     catches: [face_swap, reenactment]
     cue: frequency bands
@@ -782,6 +807,27 @@ models:
       UnivFD (Ojha, Li and Lee, CVPR 2023) shows a linear probe on CLIP features generalises
       across image generators. It never saw a face swap, so it is a floor for face-specific
       models.
+  npr:
+    catches: [fully_synthetic]
+    cue: up-sampling traces between neighbouring pixels, not faces
+    why: >-
+      A second generic is-this-AI-made image detector beside UnivFD, reading pixel traces rather
+      than CLIP's features. If both fail on South Asian faces, the cause is the training on GAN
+      images, not one model's cue.
+    s2_id: ARXIV:2312.10461
+    venue: CVPR 2024
+    summary: >-
+      Truncated ResNet-50 on the difference between an image and its half-size nearest-neighbour
+      copy, trained on ProGAN real and fake images.
+    architecture: >-
+      256 px face crop, minus its half-size nearest-neighbour copy, first two stages of a
+      ResNet-50, one linear layer, mean over frames
+    description: >-
+      NPR (Tan et al., CVPR 2024) looks for the local pixel pattern a generator's up-sampling
+      layers leave. The released weights saw ProGAN images of four object classes and never a face
+      swap. Resizing the face crop and compressing the video both disturb that pattern, so it is a
+      floor, not a face detector. The repository declares no licence, so its code is imported,
+      never copied.
   demamba:
     catches: [fully_synthetic]
     cue: whole-frame features over time, not faces
@@ -920,6 +966,29 @@ models:
       trained on the ASVspoof 2019 LA training split alone, making it a clean zero-shot probe on every
       South Asian set. The repository declares no licence, so its code is imported, never copied.
       Passes parity against the original code with fairseq.
+  nes2net_x:
+    catches: [tts, vc]
+    cue: self-supervised speech features (XLS-R)
+    why: >-
+      A fourth back end on the same XLS-R front end and training set as XLS-R + AASIST, SLS and
+      Mamba, so it adds one more check on whether a South Asian failure comes from the training
+      data rather than the head.
+    s2_id: ARXIV:2504.05657
+    venue: IEEE TIFS 2025
+    published:
+      - {test: "In-the-Wild", metric: EER, value: "5.52%", source: repo README, cite: "In-the-Wild table, Nes2Net-X w/o Val Aug.", evalset: in_the_wild}
+    summary: >-
+      Fine-tuned XLS-R 300M with a nested Res2Net back end (511k parameters) and mean pooling;
+      ASVspoof 2019 LA only.
+    architecture: >-
+      Raw 16 kHz waveform in 64,600-sample windows, fine-tuned XLS-R 300M front end, nested Res2Net
+      with squeeze-and-excitation, mean pooling, two-way classifier
+    description: >-
+      Nes2Net-X (Liu et al., IEEE TIFS 2025) feeds XLS-R's full-width features into nested Res2Net
+      blocks without a layer that shrinks them first. The front end was pretrained on real speech
+      (Common Voice, BABEL, MLS, VoxPopuli, VoxLingua107) and the network trained on the ASVspoof
+      2019 LA training split alone. The authors picked this checkpoint among seeds by its
+      In-the-Wild error, so that number is a reproduction, not an unseen test.
 datasets:
   asvspoof2019_la:
     fakes: [tts, vc]

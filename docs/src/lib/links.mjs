@@ -40,7 +40,7 @@ function catalogTarget(frag) {
 // on its models' own pages. docs.ts fails the build when this and the headings disagree.
 export const NOTES = {
   "aasist-aasist-l": ["aasist", "aasist_l"],
-  "xls-r--aasist-xls-r--sls-xlsr-mamba": ["xlsr_aasist", "xlsr_sls", "xlsr_mamba"],
+  "xls-r--aasist-xls-r--sls-xlsr-mamba-nes2net-x": ["xlsr_aasist", "xlsr_sls", "xlsr_mamba", "nes2net_x"],
   "df-arena-500m-and-1b": ["df_arena_500m", "df_arena_1b"],
   "antideepfake-mms-300m-and-wav2vec-20-small": ["antideepfake_mms_300m", "antideepfake_w2v_small"],
   aasist3: ["aasist3"],
@@ -48,7 +48,9 @@ export const NOTES = {
   effort: ["effort"],
   sbi: ["sbi"],
   "gend-clip-and-pe": ["gend", "gend_pe_l"],
+  "forensics-adapter": ["forensics_adapter"],
   univfd: ["univfd"],
+  npr: ["npr"],
   "laa-net": ["laa_net"],
   genconvit: ["genconvit"],
   "dfdc-winner": ["dfdc_b7"],

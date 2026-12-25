@@ -52,6 +52,8 @@ fakestormer:
   fakestormer.pth: 761fe9c8fde5c1f02876ccd664fa0b6e833f96153799d8b03846bef3f8fae117
 ffd:
   ffd_best.pth: 445f5b70f115bf777067a4bc498dd73847964dc23f90e5d516b71d0ebb4f65a7
+forensics_adapter:
+  ckpt_best.pth: 3d87f9bfabb2a4ab3ad5fa0c2bf43bd0b41377b7546fdad0a9b61a1d4adfbddb
 ftcn:
   ftcn_tt.pth: 3d08fc78174bbfdb3fbede317b95dcac9095202ed7113649eecf6e2ef5ee77d8
 genconvit:
@@ -79,6 +81,11 @@ lipfd:
 lipforensics:
   2DFAN4-cd938726ad.zip: cd938726adb1f15f361263cce2db9cb820c42585fa8796ec72ce19107f369a46
   lipforensics_ff.pth: 4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d
+nes2net_x:
+  wav2vec2_Nes2Net_X_e100_bz12_lr2.5e_07_algo4_seed12345_avg_ckpt_ep68_74_76_90_100.pth: 0d363bd8514e81e6c0ed4c69fe15aa230eb2228865b4e65270984357bcabbc1e
+  xls-r-300m-config/config.json: 0bffa0d0e98153e883b828d86491f3c6062cb563dc9d7a9cfd1790da30c286ac
+npr:
+  NPR.pth: 3939297e9399e0b992f87211610769d87d899de50d56da0204d6cbda2d483a53
 realforensics:
   2DFAN4-cd938726ad.zip: cd938726adb1f15f361263cce2db9cb820c42585fa8796ec72ce19107f369a46
   realforensics_ff.pth: 843b86f29fc98c67132a6f98180a35bfc617882a32642b8b80d571944c2e032d

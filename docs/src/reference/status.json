@@ -1,7 +1,7 @@
 {
- "built": "2026-12-24",
+ "built": "2026-12-25",
  "eval_status": "proposed",
- "citations_checked": "2026-11-28",
+ "citations_checked": "2026-12-25",
  "fake_types": [
   {
    "id": "face_swap",
@@ -103,7 +103,7 @@
    "paper": {
     "title": "AASIST: Audio Anti-Spoofing Using Integrated Spectro-Temporal Graph Attention Networks",
     "year": 2021,
-    "citations": 728,
+    "citations": 776,
     "venue": "ICASSP 2022",
     "url": "https://arxiv.org/abs/2110.01200"
    },
@@ -195,7 +195,7 @@
    "paper": {
     "title": "AASIST3: KAN-Enhanced AASIST Speech Deepfake Detection using SSL Features and Additional Regularization for the ASVspoof 2024 Challenge",
     "year": 2024,
-    "citations": 52,
+    "citations": 57,
     "venue": "ASVspoof 2024 Workshop",
     "url": "https://arxiv.org/abs/2408.17352"
    },
@@ -275,7 +275,7 @@
    "paper": {
     "title": "AASIST: Audio Anti-Spoofing Using Integrated Spectro-Temporal Graph Attention Networks",
     "year": 2021,
-    "citations": 728,
+    "citations": 776,
     "venue": "ICASSP 2022",
     "url": "https://arxiv.org/abs/2110.01200"
    },
@@ -497,7 +497,7 @@
    "paper": {
     "title": "Post-training for Deepfake Speech Detection",
     "year": 2025,
-    "citations": 37,
+    "citations": 42,
     "venue": "ASRU 2025",
     "url": "https://arxiv.org/abs/2506.21090"
    },
@@ -734,7 +734,7 @@
    "paper": {
     "title": "Post-training for Deepfake Speech Detection",
     "year": 2025,
-    "citations": 37,
+    "citations": 42,
     "venue": "ASRU 2025",
     "url": "https://arxiv.org/abs/2506.21090"
    },
@@ -836,7 +836,7 @@
    "paper": {
     "title": "Self-Supervised Video Forensics by Audio-Visual Anomaly Detection",
     "year": 2023,
-    "citations": 171,
+    "citations": 178,
     "venue": "CVPR 2023",
     "url": "https://arxiv.org/abs/2301.01767"
    },
@@ -889,7 +889,7 @@
    "paper": {
     "title": "Circumventing shortcuts in audio-visual deepfake detection datasets with unsupervised learning",
     "year": 2024,
-    "citations": 45,
+    "citations": 53,
     "venue": "CVPR 2025",
     "url": "https://arxiv.org/abs/2412.00175"
    },
@@ -937,7 +937,7 @@
    "paper": {
     "title": "CORE: Consistent Representation Learning for Face Forgery Detection",
     "year": 2022,
-    "citations": 172,
+    "citations": 185,
     "venue": "CVPRW 2022",
     "url": "https://arxiv.org/abs/2206.02749"
    },
@@ -1018,7 +1018,7 @@
    "paper": {
     "title": "D3: Training-Free AI-Generated Video Detection Using Second-Order Features",
     "year": 2025,
-    "citations": 58,
+    "citations": 74,
     "venue": "ICCV 2025",
     "url": "https://arxiv.org/abs/2508.00701"
    },
@@ -1077,7 +1077,7 @@
    "paper": {
     "title": "DeMamba: AI-Generated Video Detection on Million-Scale GenVideo Benchmark",
     "year": 2024,
-    "citations": 125,
+    "citations": 130,
     "venue": "arXiv 2024",
     "url": "https://arxiv.org/abs/2405.19707"
    },
@@ -1194,7 +1194,7 @@
    "paper": {
     "title": "Speech DF Arena: A Leaderboard for Speech DeepFake Detection Models",
     "year": 2025,
-    "citations": 45,
+    "citations": 48,
     "venue": "Speech DF Arena 2025",
     "url": "https://arxiv.org/abs/2509.02859"
    },
@@ -1343,7 +1343,7 @@
    "paper": {
     "title": "Speech DF Arena: A Leaderboard for Speech DeepFake Detection Models",
     "year": 2025,
-    "citations": 45,
+    "citations": 48,
     "venue": "Speech DF Arena 2025",
     "url": "https://arxiv.org/abs/2509.02859"
    },
@@ -1473,7 +1473,7 @@
    "paper": {
     "title": "Video Face Manipulation Detection Through Ensemble of CNNs",
     "year": 2020,
-    "citations": 369,
+    "citations": 376,
     "venue": "ICPR 2020",
     "url": "https://arxiv.org/abs/2004.07676"
    },
@@ -1555,7 +1555,7 @@
    "paper": {
     "title": "Orthogonal Subspace Decomposition for Generalizable AI-Generated Image Detection",
     "year": 2024,
-    "citations": 166,
+    "citations": 199,
     "venue": "ICML 2025",
     "url": "https://arxiv.org/abs/2411.15633"
    },
@@ -1626,7 +1626,7 @@
    "paper": {
     "title": "Thinking in Frequency: Face Forgery Detection by Mining Frequency-aware Clues",
     "year": 2020,
-    "citations": 1401,
+    "citations": 1481,
     "venue": "ECCV 2020",
     "url": "https://arxiv.org/abs/2007.09355"
    },
@@ -1759,7 +1759,7 @@
    "paper": {
     "title": "On the Detection of Digital Face Manipulation",
     "year": 2019,
-    "citations": 818,
+    "citations": 853,
     "venue": "CVPR 2020",
     "url": "https://arxiv.org/abs/1910.01717"
    },
@@ -1809,6 +1809,77 @@
    }
   },
   {
+   "id": "forensics_adapter",
+   "name": "Forensics Adapter",
+   "modality": "video",
+   "adapter": true,
+   "blocked": false,
+   "licence": "CC BY-NC 4.0",
+   "summary": "Frozen CLIP ViT-L/14 whose attention is biased by a small ViT trained to find blending boundaries; FF++ c23.",
+   "why": "A CLIP detector told where to look (the blending boundary) beside GenD and Effort, which only tune CLIP on the same FF++ faces. It shows whether that prior helps or hurts on South Asian faces and on fakes with no pasted boundary.",
+   "cut": false,
+   "catches": [
+    "face_swap",
+    "reenactment"
+   ],
+   "cue": "blending boundaries, steering CLIP's attention",
+   "architecture": "256 px aligned face crop, tiny ViT adapter predicting blending boundaries and attention biases, frozen CLIP ViT-L/14 with 128 class tokens, small convolution and MLP head, mean over frames",
+   "description": "Forensics Adapter (Cui et al., CVPR 2025) trains a small network beside a frozen CLIP to find blending boundaries and passes what it finds to CLIP through attention. The released weights were trained on FaceForensics++ c23. Its code makes one untrained layer afresh on every run, so its scores are slightly random as released; the adapter fixes the seed.",
+   "input": "256 px aligned face crops, 32 frames per video",
+   "training": [
+    {
+     "name": "OpenAI CLIP pretraining data",
+     "level": "pretrain",
+     "split": null
+    },
+    {
+     "name": "FaceForensics++",
+     "level": "train",
+     "split": "train"
+    }
+   ],
+   "paper": {
+    "title": "Forensics Adapter: Unleashing CLIP for Generalizable Face Forgery Detection",
+    "year": 2024,
+    "citations": 4,
+    "venue": "CVPR 2025",
+    "url": "https://arxiv.org/abs/2411.19715"
+   },
+   "published": [
+    {
+     "test": "Celeb-DF v2",
+     "metric": "AUC",
+     "value": "0.957",
+     "source": "repo README",
+     "cite": "Video-Level Comparison",
+     "evalset": "celeb_df_v2_test"
+    },
+    {
+     "test": "DFDC",
+     "metric": "AUC",
+     "value": "0.872",
+     "source": "repo README",
+     "cite": "Video-Level Comparison"
+    },
+    {
+     "test": "DFDCP",
+     "metric": "AUC",
+     "value": "0.929",
+     "source": "repo README",
+     "cite": "Video-Level Comparison"
+    }
+   ],
+   "trained_on": [
+    "FaceForensics++"
+   ],
+   "parity": {
+    "evalset": "unidatapro_videos",
+    "items": 10,
+    "max_abs_diff": 1.7702579498291016e-05
+   },
+   "profile": null
+  },
+  {
    "id": "ftcn",
    "name": "FTCN",
    "modality": "video",
@@ -1836,7 +1907,7 @@
    "paper": {
     "title": "Exploring Temporal Coherence for More General Video Face Forgery Detection",
     "year": 2021,
-    "citations": 386,
+    "citations": 406,
     "venue": "ICCV 2021",
     "url": "https://arxiv.org/abs/2108.06693"
    },
@@ -1913,7 +1984,7 @@
    "paper": {
     "title": "GenConViT: Deepfake Video Detection Using Generative Convolutional Vision Transformer",
     "year": 2023,
-    "citations": 79,
+    "citations": 80,
     "venue": "arXiv 2023",
     "url": "https://arxiv.org/abs/2307.07036"
    },
@@ -1965,7 +2036,7 @@
    "paper": {
     "title": "Deepfake Detection that Generalizes Across Benchmarks",
     "year": 2025,
-    "citations": 60,
+    "citations": 75,
     "venue": "WACV 2026",
     "url": "https://arxiv.org/abs/2508.06248"
    },
@@ -2046,7 +2117,7 @@
    "paper": {
     "title": "Deepfake Detection that Generalizes Across Benchmarks",
     "year": 2025,
-    "citations": 60,
+    "citations": 75,
     "venue": "WACV 2026",
     "url": "https://arxiv.org/abs/2508.06248"
    },
@@ -2128,7 +2199,7 @@
    "paper": {
     "title": "Leave No Stone Unturned: Uncovering Holistic Audio-Visual Intrinsic Coherence for Deepfake Detection",
     "year": 2026,
-    "citations": 4,
+    "citations": 6,
     "venue": "CVPR 2026 Findings",
     "url": "https://arxiv.org/abs/2603.23960"
    },
@@ -2208,7 +2279,7 @@
    "paper": {
     "title": "LAA-Net: Localized Artifact Attention Network for Quality-Agnostic and Generalizable Deepfake Detection",
     "year": 2024,
-    "citations": 163,
+    "citations": 181,
     "venue": "CVPR 2024",
     "url": "https://arxiv.org/abs/2401.13856"
    },
@@ -2307,7 +2378,7 @@
    "paper": {
     "title": "Lips Don't Lie: A Generalisable and Robust Approach to Face Forgery Detection",
     "year": 2020,
-    "citations": 713,
+    "citations": 744,
     "venue": "CVPR 2021",
     "url": "https://arxiv.org/abs/2012.07657"
    },
@@ -2356,6 +2427,125 @@
    }
   },
   {
+   "id": "nes2net_x",
+   "name": "XLS-R 300M + Nes2Net-X",
+   "modality": "audio",
+   "adapter": true,
+   "blocked": false,
+   "licence": "Apache-2.0 (README statement, no licence file; checked 2026-12-25)",
+   "summary": "Fine-tuned XLS-R 300M with a nested Res2Net back end (511k parameters) and mean pooling; ASVspoof 2019 LA only.",
+   "why": "A fourth back end on the same XLS-R front end and training set as XLS-R + AASIST, SLS and Mamba, so it adds one more check on whether a South Asian failure comes from the training data rather than the head.",
+   "cut": false,
+   "catches": [
+    "tts",
+    "vc"
+   ],
+   "cue": "self-supervised speech features (XLS-R)",
+   "architecture": "Raw 16 kHz waveform in 64,600-sample windows, fine-tuned XLS-R 300M front end, nested Res2Net with squeeze-and-excitation, mean pooling, two-way classifier",
+   "description": "Nes2Net-X (Liu et al., IEEE TIFS 2025) feeds XLS-R's full-width features into nested Res2Net blocks without a layer that shrinks them first. The front end was pretrained on real speech (Common Voice, BABEL, MLS, VoxPopuli, VoxLingua107) and the network trained on the ASVspoof 2019 LA training split alone. The authors picked this checkpoint among seeds by its In-the-Wild error, so that number is a reproduction, not an unseen test.",
+   "input": "4.04 s windows of raw 16 kHz audio",
+   "training": [
+    {
+     "name": "Mozilla Common Voice",
+     "level": "pretrain",
+     "split": null
+    },
+    {
+     "name": "IARPA BABEL",
+     "level": "pretrain",
+     "split": null
+    },
+    {
+     "name": "Multilingual LibriSpeech",
+     "level": "pretrain",
+     "split": null
+    },
+    {
+     "name": "VoxPopuli",
+     "level": "pretrain",
+     "split": null
+    },
+    {
+     "name": "VoxLingua107",
+     "level": "pretrain",
+     "split": null
+    },
+    {
+     "name": "ASVspoof 2019 Logical Access",
+     "level": "train",
+     "split": "train"
+    }
+   ],
+   "paper": {
+    "title": "Nes2Net: A Lightweight Nested Architecture for Foundation Model Driven Speech Anti-Spoofing",
+    "year": 2025,
+    "citations": 64,
+    "venue": "IEEE TIFS 2025",
+    "url": "https://arxiv.org/abs/2504.05657"
+   },
+   "published": [
+    {
+     "test": "In-the-Wild",
+     "metric": "EER",
+     "value": "5.52%",
+     "source": "repo README",
+     "cite": "In-the-Wild table, Nes2Net-X w/o Val Aug.",
+     "evalset": "in_the_wild"
+    }
+   ],
+   "trained_on": [
+    "ASVspoof 2019 Logical Access"
+   ],
+   "parity": {
+    "evalset": "urdu_csalt",
+    "items": 60,
+    "max_abs_diff": 8.926540613174438e-05
+   },
+   "profile": null
+  },
+  {
+   "id": "npr",
+   "name": "NPR",
+   "modality": "video",
+   "adapter": true,
+   "blocked": false,
+   "licence": "none declared",
+   "summary": "Truncated ResNet-50 on the difference between an image and its half-size nearest-neighbour copy, trained on ProGAN real and fake images.",
+   "why": "A second generic is-this-AI-made image detector beside UnivFD, reading pixel traces rather than CLIP's features. If both fail on South Asian faces, the cause is the training on GAN images, not one model's cue.",
+   "cut": false,
+   "catches": [
+    "fully_synthetic"
+   ],
+   "cue": "up-sampling traces between neighbouring pixels, not faces",
+   "architecture": "256 px face crop, minus its half-size nearest-neighbour copy, first two stages of a ResNet-50, one linear layer, mean over frames",
+   "description": "NPR (Tan et al., CVPR 2024) looks for the local pixel pattern a generator's up-sampling layers leave. The released weights saw ProGAN images of four object classes and never a face swap. Resizing the face crop and compressing the video both disturb that pattern, so it is a floor, not a face detector. The repository declares no licence, so its code is imported, never copied.",
+   "input": "256 px face-box crops, 32 frames per video",
+   "training": [
+    {
+     "name": "ProGAN images from ForenSynths",
+     "level": "train",
+     "split": null
+    }
+   ],
+   "paper": {
+    "title": "Rethinking the Up-Sampling Operations in CNN-based Generative Network for Generalizable Deepfake Detection",
+    "year": 2023,
+    "citations": 83,
+    "venue": "CVPR 2024",
+    "url": "https://arxiv.org/abs/2312.10461"
+   },
+   "published": [],
+   "trained_on": [
+    "ProGAN images from ForenSynths"
+   ],
+   "parity": {
+    "evalset": "unidatapro_videos",
+    "items": 10,
+    "max_abs_diff": 2.9206275939941406e-06
+   },
+   "profile": null
+  },
+  {
    "id": "realforensics",
    "name": "RealForensics",
    "modality": "video",
@@ -2388,7 +2578,7 @@
    "paper": {
     "title": "Leveraging Real Talking Faces via Self-Supervision for Robust Forgery Detection",
     "year": 2022,
-    "citations": 250,
+    "citations": 259,
     "venue": "CVPR 2022",
     "url": "https://arxiv.org/abs/2201.07131"
    },
@@ -2445,7 +2635,7 @@
    "paper": {
     "title": "End-to-End Reconstruction-Classification Learning for Face Forgery Detection",
     "year": 2022,
-    "citations": 480,
+    "citations": 522,
     "venue": "CVPR 2022",
     "url": "https://www.semanticscholar.org/paper/1537faa9593d0d20e62055e4e6af6d382a26d313"
    },
@@ -2526,7 +2716,7 @@
    "paper": {
     "title": "Detecting Deepfakes with Self-Blended Images",
     "year": 2022,
-    "citations": 734,
+    "citations": 795,
     "venue": "CVPR 2022",
     "url": "https://arxiv.org/abs/2204.08376"
    },
@@ -2607,7 +2797,7 @@
    "paper": {
     "title": "Spatial-Phase Shallow Learning: Rethinking Face Forgery Detection in Frequency Domain",
     "year": 2021,
-    "citations": 655,
+    "citations": 695,
     "venue": "CVPR 2021",
     "url": "https://arxiv.org/abs/2103.01856"
    },
@@ -2689,7 +2879,7 @@
    "paper": {
     "title": "Generalizing Face Forgery Detection with High-frequency Features",
     "year": 2021,
-    "citations": 709,
+    "citations": 747,
     "venue": "CVPR 2021",
     "url": "https://arxiv.org/abs/2103.12376"
    },
@@ -2771,7 +2961,7 @@
    "paper": {
     "title": "UCF: Uncovering Common Features for Generalizable Deepfake Detection",
     "year": 2023,
-    "citations": 384,
+    "citations": 428,
     "venue": "ICCV 2023",
     "url": "https://arxiv.org/abs/2304.13949"
    },
@@ -2852,7 +3042,7 @@
    "paper": {
     "title": "Towards Universal Fake Image Detectors that Generalize Across Generative Models",
     "year": 2023,
-    "citations": 917,
+    "citations": 1007,
     "venue": "CVPR 2023",
     "url": "https://arxiv.org/abs/2302.10174"
    },
@@ -2900,7 +3090,7 @@
    "paper": {
     "title": "FaceForensics++: Learning to Detect Manipulated Facial Images",
     "year": 2019,
-    "citations": 3889,
+    "citations": 4082,
     "venue": "ICCV 2019",
     "url": "https://arxiv.org/abs/1901.08971"
    },
@@ -3002,7 +3192,7 @@
    "paper": {
     "title": "Automatic speaker verification spoofing and deepfake detection using wav2vec 2.0 and data augmentation",
     "year": 2022,
-    "citations": 394,
+    "citations": 420,
     "venue": "Odyssey 2022",
     "url": "https://arxiv.org/abs/2202.12233"
    },
@@ -3095,7 +3285,7 @@
    "paper": {
     "title": "XLSR-Mamba: A Dual-Column Bidirectional State Space Model for Spoofing Attack Detection",
     "year": 2024,
-    "citations": 90,
+    "citations": 98,
     "venue": "IEEE SPL 2024",
     "url": "https://arxiv.org/abs/2411.10027"
    },
@@ -3196,7 +3386,7 @@
    "paper": {
     "title": "Audio Deepfake Detection with Self-Supervised XLS-R and SLS Classifier",
     "year": 2024,
-    "citations": 161,
+    "citations": 170,
     "venue": "ACM MM 2024",
     "url": "https://doi.org/10.1145/3664647.3681345"
    },
@@ -3303,7 +3493,7 @@
    "paper": {
     "title": "ASVspoof 2019: A large-scale public database of synthesized, converted and replayed speech",
     "year": 2019,
-    "citations": 760,
+    "citations": 794,
     "venue": "CSL 2020",
     "url": "https://doi.org/10.1016/j.csl.2020.101114"
    },
@@ -3356,7 +3546,7 @@
    "paper": {
     "title": "AV-Deepfake1M: A Large-Scale LLM-Driven Audio-Visual Deepfake Dataset",
     "year": 2023,
-    "citations": 156,
+    "citations": 168,
     "venue": "ACM MM 2023",
     "url": "https://arxiv.org/abs/2311.15308"
    },
@@ -3683,7 +3873,7 @@
    "paper": {
     "title": "Celeb-DF: A Large-Scale Challenging Dataset for DeepFake Forensics",
     "year": 2019,
-    "citations": 2078,
+    "citations": 2187,
     "venue": "CVPR 2020",
     "url": "https://arxiv.org/abs/1909.12962"
    },
@@ -3786,7 +3976,7 @@
    "paper": {
     "title": "Deepfake-Eval-2024: A Multi-Modal In-the-Wild Benchmark of Deepfakes Circulated in 2024",
     "year": 2025,
-    "citations": 117,
+    "citations": 134,
     "venue": "arXiv 2025",
     "url": "https://arxiv.org/abs/2503.02857"
    },
@@ -3993,7 +4183,7 @@
    "paper": {
     "title": "DF-Platter: Multi-Face Heterogeneous Deepfake Dataset",
     "year": 2023,
-    "citations": 143,
+    "citations": 147,
     "venue": "CVPR 2023",
     "url": "https://www.semanticscholar.org/paper/f1a9f5f42a68a8b5ee07e06dee800629fccc533f"
    },
@@ -4066,7 +4256,7 @@
    "paper": {
     "title": "FakeAVCeleb: A Novel Audio-Video Multimodal Deepfake Dataset",
     "year": 2021,
-    "citations": 517,
+    "citations": 542,
     "venue": "NeurIPS D&B 2021",
     "url": "https://arxiv.org/abs/2108.05080"
    },
@@ -4126,7 +4316,7 @@
    "paper": {
     "title": "FaceForensics++: Learning to Detect Manipulated Facial Images",
     "year": 2019,
-    "citations": 3889,
+    "citations": 4082,
     "venue": "ICCV 2019",
     "url": "https://arxiv.org/abs/1901.08971"
    },
@@ -4175,7 +4365,7 @@
    "paper": {
     "title": "DeMamba: AI-Generated Video Detection on Million-Scale GenVideo Benchmark",
     "year": 2024,
-    "citations": 125,
+    "citations": 130,
     "venue": "arXiv 2024",
     "url": "https://arxiv.org/abs/2405.19707"
    },
@@ -4232,7 +4422,7 @@
    "paper": {
     "title": "Hindi audio-video-Deepfake (HAV-DF): A Hindi language-based Audio-video Deepfake Dataset",
     "year": 2024,
-    "citations": 5,
+    "citations": 8,
     "venue": "arXiv 2024",
     "url": "https://arxiv.org/abs/2411.15457"
    },
@@ -4293,7 +4483,7 @@
    "paper": {
     "title": "HiDF: A Human-Indistinguishable Deepfake Dataset",
     "year": 2025,
-    "citations": 16,
+    "citations": 19,
     "venue": "KDD 2025",
     "url": "https://doi.org/10.1145/3711896.3737399"
    },
@@ -4452,7 +4642,7 @@
    "paper": {
     "title": "Does Audio Deepfake Detection Generalize?",
     "year": 2022,
-    "citations": 420,
+    "citations": 444,
     "venue": "Interspeech 2022",
     "url": "https://arxiv.org/abs/2203.16263"
    },
@@ -4640,7 +4830,7 @@
    "paper": {
     "title": "IndicSUPERB: A Speech Processing Universal Performance Benchmark for Indian languages",
     "year": 2022,
-    "citations": 86,
+    "citations": 93,
     "venue": "AAAI 2023",
     "url": "https://arxiv.org/abs/2208.11761"
    },
@@ -5032,7 +5222,7 @@
    "paper": {
     "title": "When Spoof Detectors Travel: Evaluation Across 66 Languages in the Low-Resource Language Spoofing Corpus",
     "year": 2026,
-    "citations": 3,
+    "citations": 4,
     "venue": "Interspeech 2026 (arXiv)",
     "url": "https://arxiv.org/abs/2603.02364"
    },
@@ -5094,7 +5284,7 @@
    "paper": {
     "title": "MAVOS-DD: Multilingual Audio-Video Open-Set Deepfake Detection Benchmark",
     "year": 2025,
-    "citations": 16,
+    "citations": 18,
     "venue": "arXiv 2025",
     "url": "https://arxiv.org/abs/2505.11109"
    },
@@ -5168,7 +5358,7 @@
    "paper": {
     "title": "MAVOS-DD: Multilingual Audio-Video Open-Set Deepfake Detection Benchmark",
     "year": 2025,
-    "citations": 16,
+    "citations": 18,
     "venue": "arXiv 2025",
     "url": "https://arxiv.org/abs/2505.11109"
    },
@@ -5294,7 +5484,7 @@
    "paper": {
     "title": "MLAAD: The Multi-Language Audio Anti-Spoofing Dataset",
     "year": 2024,
-    "citations": 200,
+    "citations": 212,
     "venue": "IJCNN 2024",
     "url": "https://arxiv.org/abs/2401.09512"
    },
@@ -5351,7 +5541,7 @@
    "paper": {
     "title": "Crowd-Sourced Speech Corpora for Javanese, Sundanese, Sinhala, Nepali, and Bangladeshi Bengali",
     "year": 2018,
-    "citations": 106,
+    "citations": 112,
     "venue": "SLTU 2018",
     "url": "https://doi.org/10.21437/SLTU.2018-11"
    },
@@ -5485,7 +5675,7 @@
    "paper": {
     "title": "SpeechFake: A Large-Scale Multilingual Speech Deepfake Dataset Incorporating Cutting-Edge Generation Methods",
     "year": 2025,
-    "citations": 41,
+    "citations": 44,
     "venue": "ACL 2025",
     "url": "https://arxiv.org/abs/2507.21463"
    },
@@ -5540,7 +5730,7 @@
    "paper": {
     "title": "Svarah: Evaluating English ASR Systems on Indian Accents",
     "year": 2023,
-    "citations": 33,
+    "citations": 38,
     "venue": "Interspeech 2023",
     "url": "https://arxiv.org/abs/2305.15760"
    },
@@ -5594,7 +5784,7 @@
    "paper": {
     "title": "TalkingHeadBench: A Multi-Modal Benchmark & Analysis of Talking-Head DeepFake Detection",
     "year": 2025,
-    "citations": 20,
+    "citations": 24,
     "venue": "WACV 2026",
     "url": "https://arxiv.org/abs/2505.24866"
    },
@@ -6593,6 +6783,30 @@
   "ffd|speechfake_mr": "na",
   "ffd|speechfake_ta": "na",
   "ffd|urdu_csalt": "na",
+  "forensics_adapter|asvspoof2019_la_eval": "na",
+  "forensics_adapter|bangla_voices": "na",
+  "forensics_adapter|banglafake": "na",
+  "forensics_adapter|bd_grf6": "na",
+  "forensics_adapter|fakeavceleb_audio_quick": "na",
+  "forensics_adapter|in_the_wild": "na",
+  "forensics_adapter|indeepfake_audio": "na",
+  "forensics_adapter|indicsynth_bn": "na",
+  "forensics_adapter|indicsynth_hi": "na",
+  "forensics_adapter|indicsynth_pa": "na",
+  "forensics_adapter|indicsynth_ur": "na",
+  "forensics_adapter|indictts_challenge": "na",
+  "forensics_adapter|mavos_dd_hi_audio": "na",
+  "forensics_adapter|mlaad_bn": "na",
+  "forensics_adapter|mlaad_hi": "na",
+  "forensics_adapter|mlaad_si": "na",
+  "forensics_adapter|sea_spoof_hi": "na",
+  "forensics_adapter|sea_spoof_ta": "na",
+  "forensics_adapter|speechfake_bn": "na",
+  "forensics_adapter|speechfake_hi": "na",
+  "forensics_adapter|speechfake_ml": "na",
+  "forensics_adapter|speechfake_mr": "na",
+  "forensics_adapter|speechfake_ta": "na",
+  "forensics_adapter|urdu_csalt": "na",
   "ftcn|asvspoof2019_la_eval": "na",
   "ftcn|bangla_voices": "na",
   "ftcn|banglafake": "na",
@@ -6820,6 +7034,46 @@
   "lipforensics|speechfake_mr": "na",
   "lipforensics|speechfake_ta": "na",
   "lipforensics|urdu_csalt": "na",
+  "nes2net_x|celeb_df_v2_test": "na",
+  "nes2net_x|counterfactual_t2v_quick": "na",
+  "nes2net_x|deephy": "na",
+  "nes2net_x|dfplatter_sample": "na",
+  "nes2net_x|fakeavceleb": "na",
+  "nes2net_x|fakeavceleb_video_quick": "na",
+  "nes2net_x|ffpp_test": "na",
+  "nes2net_x|genvideo_val": "na",
+  "nes2net_x|hidf_video": "na",
+  "nes2net_x|hidf_video_quick": "na",
+  "nes2net_x|indeepfake": "na",
+  "nes2net_x|indeepfake_video_quick": "na",
+  "nes2net_x|indiface": "na",
+  "nes2net_x|mavos_dd_de_video_quick": "na",
+  "nes2net_x|mavos_dd_hi_video": "na",
+  "nes2net_x|mavos_dd_hi_video_quick": "na",
+  "npr|asvspoof2019_la_eval": "na",
+  "npr|bangla_voices": "na",
+  "npr|banglafake": "na",
+  "npr|bd_grf6": "na",
+  "npr|fakeavceleb_audio_quick": "na",
+  "npr|in_the_wild": "na",
+  "npr|indeepfake_audio": "na",
+  "npr|indicsynth_bn": "na",
+  "npr|indicsynth_hi": "na",
+  "npr|indicsynth_pa": "na",
+  "npr|indicsynth_ur": "na",
+  "npr|indictts_challenge": "na",
+  "npr|mavos_dd_hi_audio": "na",
+  "npr|mlaad_bn": "na",
+  "npr|mlaad_hi": "na",
+  "npr|mlaad_si": "na",
+  "npr|sea_spoof_hi": "na",
+  "npr|sea_spoof_ta": "na",
+  "npr|speechfake_bn": "na",
+  "npr|speechfake_hi": "na",
+  "npr|speechfake_ml": "na",
+  "npr|speechfake_mr": "na",
+  "npr|speechfake_ta": "na",
+  "npr|urdu_csalt": "na",
   "realforensics|asvspoof2019_la_eval": "na",
   "realforensics|bangla_voices": "na",
   "realforensics|banglafake": "na",

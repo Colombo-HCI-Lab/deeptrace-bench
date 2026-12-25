@@ -1,0 +1,30 @@
+{
+  "model": "forensics_adapter",
+  "checked_utc": "2026-12-25T02:16:51+00:00",
+  "evalset": "unidatapro_videos",
+  "namespace": "smoke",
+  "items": 10,
+  "n": 320,
+  "max_abs_diff": 1.7702579498291016e-05,
+  "mean_abs_diff": 2.002948895096779e-06,
+  "tolerance": 0.001,
+  "passed": true,
+  "upstream": {
+    "host": "github",
+    "repo": "OUC-VAS/ForensicsAdapter",
+    "commit": "a4cc94fa4255d2baa85cb26989fb884b098010e3"
+  },
+  "weights_sha256": {
+    "ckpt_best.pth": "3d87f9bfabb2a4ab3ad5fa0c2bf43bd0b41377b7546fdad0a9b61a1d4adfbddb"
+  },
+  "adapter_env": {
+    "python": "3.12.12",
+    "torch": "2.8.0"
+  },
+  "reference_env": {
+    "python": "3.9.6",
+    "torch": "1.13.1",
+    "timm": "0.6.12"
+  },
+  "reference": "upstream DS from config/test.yaml and ckpt_best.pth with every key matching, its untrained fusion layer seeded as the adapter's"
+}
