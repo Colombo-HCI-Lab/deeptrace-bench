@@ -1,0 +1,15 @@
+id: av_deepfake1m_video_quick
+modality: video
+role: reproduction
+pairing: same_corpus
+components:
+  - dataset: av_deepfake1m
+    label: from_video
+group_by: [method]
+status: ready
+subset:
+  per_stratum: 500
+  strata: [label_video, label_audio]
+  seed: 0
+notes: >-
+  The same 2,000 videos as av_deepfake1m_av_quick, labelled by the video track, so a voice-only edit counts as real.

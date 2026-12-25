@@ -21,6 +21,7 @@ access:
 licence: AV-Deepfake1M EULA (research only)
 contains: [real, fake]
 languages: [en]
-size_gb: null
+size_gb: 404
+builder: deeptrace_bench.datasets.av_deepfake1m:build_manifest
 derived_from: [voxceleb2]
 notes: Cai et al., ACM MM 2023; the ++ edition (arXiv 2507.20579, about 2M videos, 1.46 TB) follows the same terms. LLM-rewritten transcripts with TTS and lip-sync over VoxCeleb2 speakers. Listed for the guard (AVH-Align trained on its real videos) and as the in-domain anchor for the audio-visual models. Checked 2026-10-28.

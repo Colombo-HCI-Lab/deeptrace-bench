@@ -1,0 +1,10 @@
+id: celeb_df_pp_test
+modality: video
+role: reproduction
+pairing: same_corpus
+components:
+  - dataset: celeb_df_pp
+    filter: {split: test}
+group_by: [method]
+status: ready
+notes: The official test list, 178 real videos (Celeb-DF v2's) and 5,240 fakes from 22 methods, Celeb-DF v2's own 340 among them.

@@ -20,4 +20,5 @@ licence: DFDC data licence (research use)
 contains: [real, fake]
 languages: [en]
 size_gb: 470
+builder: deeptrace_bench.datasets.dfdc:build_manifest
 notes: Dolhansky et al., 2020. 124k videos of 3,426 paid actors, far more varied in skin tone than FF++ though without released ethnicity labels. Listed for the contamination guard (GenConViT and the DFDC winner trained on it) and as the in-domain anchor for those two models.

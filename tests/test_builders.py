@@ -763,3 +763,66 @@ def test_indiface_links_fakes_to_their_target_and_skips_empty_files(tmp_path):
     assert set(df.index) == {real, fake}
     assert df.loc[real, "subject_id"] == df.loc[fake, "subject_id"] == "49"
     assert tuple(df.loc[fake, ["method", "source_subject_id"]]) == ("simswap", "10")
+
+
+def test_celeb_df_pp_keeps_only_listed_videos(tmp_path):
+    from deeptrace_bench.datasets import celeb_df_pp
+
+    real, swap = "Celeb-real/id0_0001.mp4", "Celeb-synthesis/FaceSwap/GHOST/id0_id1_0001.mp4"
+    talk = "Celeb-synthesis/TalkingFace/FLOAT/id0_0001_test.mp4"
+    _tree(tmp_path, [f"Celeb-DF-v3/{p}" for p in (real, swap, talk, "Celeb-real/id9_0009.mp4")])
+    (tmp_path / celeb_df_pp.TEST_LIST).write_text(
+        f"1 {real}\n0 {swap}\n0 {talk}\n0 missing/x/y.mp4\n"
+    )
+    df = celeb_df_pp.build_manifest(tmp_path)
+    validate_manifest(df, "celeb_df_pp")
+    assert dict(zip(df.rel_path, df.label, strict=True)) == {
+        f"Celeb-DF-v3/{real}": "real",
+        f"Celeb-DF-v3/{swap}": "fake",
+        f"Celeb-DF-v3/{talk}": "fake",
+    }
+    assert list(df.method_family[1:]) == ["face_swap", "talking_head"]
+
+
+def test_av_deepfake1m_labels_each_track(tmp_path):
+    import json
+
+    from deeptrace_bench.datasets import av_deepfake1m
+
+    kinds = {
+        "real": "real",
+        "fake_video_real_audio": "visual_modified",
+        "real_video_fake_audio": "audio_modified",
+        "fake_video_fake_audio": "both_modified",
+    }
+    _tree(tmp_path, [f"val/id1/v/1/{name}.mp4" for name in kinds])
+    entries = [{"file": f"id1/v/1/{n}.mp4", "modify_type": k} for n, k in kinds.items()]
+    entries.append({"file": "id1/v/2/real.mp4", "modify_type": "real"})  # not on disk
+    (tmp_path / av_deepfake1m.METADATA).write_text(json.dumps(entries))
+    df = av_deepfake1m.build_manifest(tmp_path)
+    validate_manifest(df, "av_deepfake1m")
+    assert list(zip(df.label, df.label_video, df.label_audio, strict=True)) == [
+        ("real", "real", "real"),
+        ("fake", "fake", "real"),
+        ("fake", "real", "fake"),
+        ("fake", "fake", "fake"),
+    ]
+
+
+def test_dfdc_reads_labels_per_part(tmp_path):
+    import json
+
+    from deeptrace_bench.datasets import dfdc
+
+    part = "dfdc_train_part_3"
+    _tree(tmp_path, [f"{part}/aaa.mp4", f"{part}/bbb.mp4"])
+    meta = {
+        "aaa.mp4": {"label": "REAL", "split": "train", "original": None},
+        "bbb.mp4": {"label": "FAKE", "split": "train", "original": "aaa.mp4"},
+        "ccc.mp4": {"label": "FAKE", "split": "train", "original": "aaa.mp4"},
+    }
+    (tmp_path / part / "metadata.json").write_text(json.dumps(meta))
+    df = dfdc.build_manifest(tmp_path)
+    validate_manifest(df, "dfdc")
+    assert list(df.label) == ["real", "fake"]
+    assert set(df.subject_id) == {"aaa"}

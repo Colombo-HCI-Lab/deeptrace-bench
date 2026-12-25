@@ -1,0 +1,14 @@
+id: av_deepfake1m_av_quick
+modality: audio_video
+role: reproduction
+pairing: same_corpus
+components:
+  - dataset: av_deepfake1m
+group_by: [method]
+status: ready
+subset:
+  per_stratum: 500
+  strata: [label_video, label_audio]
+  seed: 0
+notes: >-
+  2,000 of the 57,340 validation videos: 500 each of real, lips edited, voice edited and both edited, labelled fake when either track was. The edits last a fraction of a second.
