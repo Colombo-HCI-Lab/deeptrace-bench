@@ -34,6 +34,7 @@ from deeptrace_bench.paths import namespace, prepare_store, use_namespace
 from deeptrace_bench.registry import Modality, Registry, accepts
 from deeptrace_bench.runs import config_hash, start_run
 from deeptrace_bench.score import (
+    WHOLE_FRAME_INPUTS,
     build_loader,
     part_prefix,
     score_items,
@@ -102,7 +103,7 @@ def main() -> int:
 
     # The face detector's weights are part of what defines a video or image run that uses it.
     weights = dict(locked_hashes(model.id))
-    if not is_audio and model.input.get("inputs") != "frame_clips":
+    if not is_audio and model.input.get("inputs") not in WHOLE_FRAME_INPUTS:
         tool = registry.face_detector()
         weights.update({f"{tool.id}/{k}": v for k, v in locked_hashes(tool.id).items()})
 

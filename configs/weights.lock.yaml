@@ -16,6 +16,8 @@ avad:
   dist_regressive_model.pth: e9158714f334688c95ce725e4c56d0bc5b7dc5cd4d7e275cfcb22d69fc873971
   pca.pkl: 41a6f56615b220fb98ea160aaacf06bf1db4fad5b64a35f51598d504352237f7
   sync_model.pth: b0df6260483e8b02173be7b9ed161a2f4edc9b68bf4e667aaf4a3ef8cc2585c3
+avff_mavos:
+  avff_mavos.pth: aa84bc8ebd184439369c6df2fc5240a50ee349824a7eb61684fc9bba3957c0be
 avh_align:
   2DFAN4-cd938726ad.zip: cd938726adb1f15f361263cce2db9cb820c42585fa8796ec72ce19107f369a46
   AVH-Align_AV1M.pt: 71f7b4fdfe153a2ed7f8a4f2fa552662af3909aa009c80f089f8aa0cc45eda85
@@ -81,6 +83,8 @@ lipfd:
 lipforensics:
   2DFAN4-cd938726ad.zip: cd938726adb1f15f361263cce2db9cb820c42585fa8796ec72ce19107f369a46
   lipforensics_ff.pth: 4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d
+mrdf_mavos:
+  MRDF_CE.ckpt: fa1130801dae16104f8289662d8e282d37bd45ea63c24059ee0ee3e6bc977040
 nes2net_x:
   wav2vec2_Nes2Net_X_e100_bz12_lr2.5e_07_algo4_seed12345_avg_ckpt_ep68_74_76_90_100.pth: 0d363bd8514e81e6c0ed4c69fe15aa230eb2228865b4e65270984357bcabbc1e
   xls-r-300m-config/config.json: 0bffa0d0e98153e883b828d86491f3c6062cb563dc9d7a9cfd1790da30c286ac
@@ -100,6 +104,8 @@ spsl:
   spsl_best.pth: 7305d660c68aa6ac138f8d59c068832a43244f390fa6e54355f211d81bc246bd
 srm:
   srm_best.pth: 666e8fc7f9938f541a7f5cea7b11d975cc749ec1c8ba6b350ae3eb3d2d34a1e8
+tall_mavos:
+  TALL_best.pth: 4411b95061663c79361562c8f653af0020db6d02263b1ceb04277e70a190ca42
 ucf:
   ucf_best.pth: 4afa2517feeb473024e1b73049bfa61ce446eb4da14d17c864f2e2a76b3223e5
 univfd:

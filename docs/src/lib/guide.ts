@@ -83,6 +83,7 @@ const FACES: Group[] = [
   },
   { label: "DFDC", title: "Trained on DFDC instead of FF++", kind: "mid", models: ["dfdc_b7", "genconvit"] },
   { label: "Audio-visual", title: "Read the voice and the face together", kind: "mid", models: ["havic", "avh_align", "avad", "lipfd"] },
+  { label: "MAVOS-DD", title: "Trained on MAVOS-DD's other languages, so they know most of its generators", kind: "mid", models: ["tall_mavos", "avff_mavos", "mrdf_mavos"] },
   { label: "AI images", title: "Generic AI-image detectors, trained on GAN images", kind: "mid", models: ["univfd", "npr"] },
   { label: "AI video", title: "Detectors of generated video, reading whole frames", kind: "mid", models: ["demamba", "d3"] },
 ];

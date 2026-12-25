@@ -1,0 +1,25 @@
+id: avff_mavos
+name: AVFF (OpenAVFF, MAVOS-DD)
+modality: audio_video
+status: workable
+licence: none declared (neither OpenAVFF nor the MAVOS-DD repo)
+paper: "Oorloff et al., AVFF: Audio-Visual Feature Fusion for Video Deepfake Detection, CVPR 2024; weights from Croitoru et al., MAVOS-DD, arXiv 2505.11109 (2025)"
+upstream:
+  repo: CroitoruAlin/MAVOS-DD
+  commit: 1b74ca30ca5e6c9bfba0c778a7183fd27616aec6
+weights:
+  - name: avff_mavos.pth
+    kind: gdrive
+    drive_id: 1-PDR7x41bgdh-xu0cWTCH7rhNQL8qlq0
+    size_bytes: 748195237
+training_data:
+  - {dataset: kinetics400, level: pretrain, note: "OpenAVFF stage 1"}
+  - {dataset: multi_ffdv, level: train, note: "OpenAVFF stages 2 and 3, the checkpoint finetune.sh starts from"}
+  - {dataset: mavos_dd, level: finetune, note: "the training split: six languages (not Hindi or German) and the generators EchoMimic, Memo, LivePortrait, Inswapper and one group of voice converters"}
+adapter: deeptrace_bench.models.avff:AVFFDetector
+input:
+  inputs: whole_frames_audio      # preprocess.av.WholeFrameAudioLoader: no face crop
+  clip_frames: 16
+  repeat_frames: true             # a shorter video repeats frames
+  native_audio: true              # filterbanks at the file's own sample rate, as upstream
+notes: The best of the MAVOS-DD paper's fine-tuned baselines (Table IV, AUC 0.97 on the languages it knew, 0.93 once Hindi and German join). An unofficial implementation, since AVFF's authors released no code. Hindi and German were held out of training but the generators weren't, so MAVOS-DD Hindi isn't zero-shot. Its filterbanks span each file's whole band, so a set whose real and fake videos differ in audio sample rate can mislead it. Adapter written 2026-12-25; not run on a reproduction set yet.

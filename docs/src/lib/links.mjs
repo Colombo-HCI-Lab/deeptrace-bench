@@ -62,6 +62,7 @@ export const NOTES = {
   "avh-align": ["avh_align"],
   lipfd: ["lipfd"],
   avad: ["avad"],
+  "tall-swin-avff-mrdf-mavos-dd": ["tall_mavos", "avff_mavos", "mrdf_mavos"],
 };
 function modelsTarget(frag) {
   const note = NOTES[frag.slice(1)];

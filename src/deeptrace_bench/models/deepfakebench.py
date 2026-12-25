@@ -62,6 +62,7 @@ _BACKBONES = {
     "core": "xception",
     "ffd": "xception",
     "effort": None,  # CLIP ViT-L/14 from transformers, no DeepfakeBench backbone
+    "tall": None,  # its own Swin transformer (``tall.py``)
 }
 _GENERIC = ["metrics", "networks", "detectors", "loss"]
 _BATCH = 32

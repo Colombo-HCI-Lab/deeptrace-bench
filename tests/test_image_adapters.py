@@ -6,8 +6,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from deeptrace_bench.models.base import load_detector
-from deeptrace_bench.models.forensics_adapter import without_shared
+from deeptrace_bench.models.base import load_detector, without_copies
+from deeptrace_bench.models.forensics_adapter import _SHARED
 
 from .test_df_arena import _ready
 
@@ -17,10 +17,10 @@ def test_only_true_copies_of_clip_are_dropped():
 
     proj = torch.arange(4.0)
     state = {"clip_model.visual.proj": proj, "rec_attn_clip.proj": proj.clone(), "adapter.x": proj}
-    assert set(without_shared(state)) == {"clip_model.visual.proj", "adapter.x"}
+    assert set(without_copies(state, _SHARED, "x")) == {"clip_model.visual.proj", "adapter.x"}
     state["rec_attn_clip.proj"] = proj + 1
     with pytest.raises(ValueError, match="rec_attn_clip.proj"):
-        without_shared(state)
+        without_copies(state, _SHARED, "x")
 
 
 @pytest.mark.parametrize("model_id", ["npr", "forensics_adapter"])

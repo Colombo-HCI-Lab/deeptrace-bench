@@ -68,13 +68,20 @@ _PREFIX = "encoder.w2v_model."
 _UNUSED = ("mask_emb", "final_proj.", "label_embs_concat")
 
 
-def build_encoder(hparams: Mapping[str, Any]) -> Any:
-    """AV-HuBERT's ``extract_finetune`` network, from the checkpoint's model settings."""
+def build_encoder(hparams: Mapping[str, Any], in_channels: int = 1) -> Any:
+    """AV-HuBERT's ``extract_finetune`` network, from the checkpoint's model settings.
+
+    ``in_channels`` is the video's: 1 for mouth crops, 3 for MRDF's colour frames.
+    """
     import torch
     import torch.nn as nn
     from transformers import Wav2Vec2Config
-    from transformers.models.wav2vec2.modeling_wav2vec2 import Wav2Vec2EncoderStableLayerNorm
+    from transformers.models.wav2vec2.modeling_wav2vec2 import (
+        Wav2Vec2Encoder,
+        Wav2Vec2EncoderStableLayerNorm,
+    )
 
+    pre_norm = bool(hparams.get("layer_norm_first", True))
     dim = int(hparams["encoder_embed_dim"])
 
     class BasicBlock(nn.Module):
@@ -118,14 +125,14 @@ def build_encoder(hparams: Mapping[str, Any]) -> Any:
         def __init__(self) -> None:
             super().__init__()
             self.frontend3D = nn.Sequential(
-                nn.Conv3d(1, 64, (5, 7, 7), (1, 2, 2), (2, 3, 3), bias=False),
+                nn.Conv3d(in_channels, 64, (5, 7, 7), (1, 2, 2), (2, 3, 3), bias=False),
                 nn.BatchNorm3d(64),
                 nn.PReLU(num_parameters=64),
                 nn.MaxPool3d((1, 3, 3), (1, 2, 2), (0, 1, 1)),
             )
             self.trunk = Trunk()
 
-        def forward(self, x: torch.Tensor) -> torch.Tensor:  # B, 1, T, H, W -> B, 512, T
+        def forward(self, x: torch.Tensor) -> torch.Tensor:  # B, C, T, H, W -> B, 512, T
             b = x.shape[0]
             x = self.frontend3D(x)
             t = x.shape[2]
@@ -149,7 +156,7 @@ def build_encoder(hparams: Mapping[str, Any]) -> Any:
         num_attention_heads=int(hparams["encoder_attention_heads"]),
         intermediate_size=int(hparams["encoder_ffn_embed_dim"]),
         hidden_act=hparams.get("activation_fn", "gelu"),
-        do_stable_layer_norm=True,
+        do_stable_layer_norm=pre_norm,
         num_conv_pos_embeddings=int(hparams.get("conv_pos", 128)),
         num_conv_pos_embedding_groups=int(hparams.get("conv_pos_groups", 16)),
         layer_norm_eps=1e-5,
@@ -163,7 +170,8 @@ def build_encoder(hparams: Mapping[str, Any]) -> Any:
             self.feature_extractor_video = SubModel(ResEncoder(), 512)
             self.layer_norm = nn.LayerNorm(2 * dim)
             self.post_extract_proj = nn.Linear(2 * dim, dim)
-            self.encoder = Wav2Vec2EncoderStableLayerNorm(config)
+            encoder = Wav2Vec2EncoderStableLayerNorm if pre_norm else Wav2Vec2Encoder
+            self.encoder = encoder(config)
 
         def forward(self, audio: torch.Tensor | None, video: torch.Tensor | None) -> torch.Tensor:
             """``extract_finetune`` without masking: audio ``[B, 104, T]``, video

@@ -7,10 +7,10 @@ description: "Where the benchmark stands, what each round of work added, and wha
 
 As of 2026-12-25:
 
-- **Models.** 40 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 11 audio, 23 video, 2 built for generated video and 4 audio-visual. The newest three, Nes2Net-X, NPR and Forensics Adapter, haven't been scored yet.
+- **Models.** 43 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 11 audio, 24 video, 2 built for generated video and 6 audio-visual. The newest six, Nes2Net-X, NPR, Forensics Adapter, TALL-Swin, AVFF and MRDF, haven't been scored yet. No detector is tracked without an adapter.
 - **Data.** The benchmark now includes the FaceForensics++ c23 test split and SEA-Spoof in Hindi and Tamil. [DeePhy](catalog.md#dataset-deephy) and [DF-Platter](catalog.md#dataset-dfplatter) still need access agreements. The newest sets are [INDIFACE](catalog.md#dataset-indiface) and IndicSynth Punjabi.
 - **Runs.** The [Results](results.md) grid lists completed runs. The latest 33 are the 23 video detectors on INDIFACE and the ten speech detectors on IndicSynth Punjabi.
-- **Scores point the right way.** Every audio and video model scored so far has a settled [score direction](method.md#key-terms). The four audio-visual models still need a reproduction set ([Models](models.md#status)).
+- **Scores point the right way.** Every audio and video model scored so far has a settled [score direction](method.md#key-terms). The audio-visual models still need a reproduction set ([Models](models.md#status)).
 - **Cross-corpus audio is in doubt.** A trivial classifier tells real from fake on every cross-corpus audio set, so which of those numbers count is the team's call ([Results](results.md#the-shortcut-probe)).
 - **Rules.** The evaluation setup is still proposed (decision 5, below), so every number can still move. Runs use the DESI lab's SPARK cluster and UNIL's Curnagl cluster ([Where to run](spark.md)).
 

@@ -86,6 +86,17 @@ def model_input(model: ModelConfig) -> str | None:
         )
     if spec.get("inputs") == "frame_clips":
         return f"{spec['clip_frames']} whole frames at 224 px, 10% trimmed off the long sides"
+    if spec.get("inputs") == "whole_frames_audio":
+        return (
+            f"{spec['clip_frames']} whole frames at 224 px, spread over the video, with its audio"
+        )
+    if spec.get("inputs") == "frame_groups":
+        crop = spec["crop"]
+        kind = "aligned face crops" if crop["align"] == "five_point" else "face-box crops"
+        return (
+            f"{crop['size']} px {kind}, {spec['frames_per_clip']} frames per video in runs of "
+            f"{spec['group_frames']}"
+        )
     if spec.get("inputs") == "faces_150":
         return (
             f"150 px whole-face patches from {spec['clip_frames']} consecutive frames at a time "

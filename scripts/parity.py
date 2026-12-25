@@ -78,6 +78,9 @@ REFERENCES = {
     "RealForensicsDetector": ("realforensics.py", "<realforensics venv>/bin/python"),
     "HAVICDetector": ("havic.py", "{dtb_root}/parity/envs/havic/bin/python"),
     "AVHAlignDetector": ("avh_align.py", "<av_hubert venv>/bin/python"),
+    "TALLDetector": ("tall.py", "{dtb_root}/parity/envs/dfb/bin/python"),
+    "AVFFDetector": ("avff.py", "{dtb_root}/parity/envs/avff/bin/python"),
+    "MRDFDetector": ("mrdf.py", "<fairseq venv>/bin/python"),
 }
 
 

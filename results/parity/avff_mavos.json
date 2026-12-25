@@ -1,0 +1,31 @@
+{
+  "model": "avff_mavos",
+  "checked_utc": "2026-12-25T03:51:17+00:00",
+  "evalset": "mavos_dd_hi_av_quick",
+  "namespace": "smoke",
+  "items": 20,
+  "n": 20,
+  "max_abs_diff": 4.626810550689697e-06,
+  "mean_abs_diff": 7.929280400276184e-07,
+  "tolerance": 0.001,
+  "passed": true,
+  "upstream": {
+    "host": "github",
+    "repo": "CroitoruAlin/MAVOS-DD",
+    "commit": "1b74ca30ca5e6c9bfba0c778a7183fd27616aec6"
+  },
+  "weights_sha256": {
+    "avff_mavos.pth": "aa84bc8ebd184439369c6df2fc5240a50ee349824a7eb61684fc9bba3957c0be"
+  },
+  "adapter_env": {
+    "python": "3.12.12",
+    "torch": "2.8.0"
+  },
+  "reference_env": {
+    "python": "3.10.18",
+    "torch": "2.3.1",
+    "torchaudio": "2.3.1",
+    "timm": "0.4.5"
+  },
+  "reference": "upstream VideoCAVMAEFT and avff_mavos.pth strict, mavosdd_dataset.py's eval transforms on the exported frames and audio"
+}

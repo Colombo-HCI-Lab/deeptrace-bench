@@ -16,9 +16,10 @@ The configs (`configs/models/<id>.yaml`) are the source of truth, and `uv run sc
 | Do detectors that never saw a fake avoid training-face bias? | AVAD, AVH-Align (audio-visual alignment of real speech) |
 | Do more varied training faces help? | GenConViT, DFDC winner (both trained on DFDC's paid actors, not only FF++) |
 | Are fully generated (text-to-video) fakes caught by detectors built for them? | DeMamba (trained on GenVideo), D3 (training-free), whole frames rather than face crops |
+| Does training on the same generators in other languages carry over to Hindi? | TALL-Swin, AVFF, MRDF (fine-tuned by MAVOS-DD's authors on six of its languages, with Hindi and German held out) |
 | How do newer relatives of what holds up on MAVOS-DD do? | LAA-Net, FakeSTormer (SBI-style training), LipFD (lip-sync specific), UnivFD (generic AI-image floor) |
 
-The last four rows were chosen for the South Asian question. DeepfakeBench releases no checkpoint for its video detectors (TALL, FTCN, AltFreezing, STIL, VideoMAE, TimeSformer, X-CLIP), only the frame-level set already here, so these come from their authors' repos. Each model's own reason, and whether it is a cut candidate, is on its own page.
+The last five rows were chosen for the South Asian question. DeepfakeBench releases no checkpoint for its video detectors (TALL, FTCN, AltFreezing, STIL, VideoMAE, TimeSformer, X-CLIP), only the frame-level set already here, so these come from their authors' repos (TALL's from MAVOS-DD's, since its own authors released no weights). Each model's own reason, and whether it is a cut candidate, is on its own page.
 
 ## Parity
 
@@ -53,46 +54,50 @@ Each model matches upstream run in its original environment (`scripts/parity.py`
 | Nes2Net-X 8.9e-5 (159 windows of 60 Urdu CSALT clips) | 2026-12-25 | upstream `wav2vec2_Nes2Net_X.py` in fairseq 0.12.2's own network, the authors' checkpoint strict (torch 1.13.1, CPU) |
 | NPR 2.9e-6 (320 crops of 10 UniDataPro videos) | 2026-12-25 | upstream `resnet50` and `NPR.pth` strict, `test.py`'s transform (torch 1.13.1, CPU) |
 | Forensics Adapter 1.8e-5 (320 crops of 10 UniDataPro videos) | 2026-12-25 | upstream `DS` from `config/test.yaml`, `ckpt_best.pth` with every key matching, the untrained layer seeded the same on both sides (torch 1.13.1, timm 0.6.12, CPU) |
+| TALL-Swin 5.7e-7 (154 runs of four crops of 20 MAVOS-DD Hindi videos) | 2026-12-25 | the fork's `TALLDetector` as committed, `TALL_best.pth` strict, its test transform (torch 1.13.1, timm 0.6.12, CPU) |
+| AVFF 4.6e-6 (20 MAVOS-DD Hindi videos) | 2026-12-25 | upstream `VideoCAVMAEFT` and `avff_mavos.pth` strict, the `eval` transforms of `mavosdd_dataset.py` (torch 2.3.1, timm 0.4.5, CPU) |
+| MRDF 1.4e-6 (20 MAVOS-DD Hindi videos) | 2026-12-25 | upstream `MRDF_CE` on its own AV-HuBERT and fairseq 0.12.2, `MRDF_CE.ckpt` strict, `MAVOSDDDataset`'s transforms (torch 1.13.1, CPU) |
 
 NPR gives nearly every one of those crops a score of 0 or 1, so only about 5% of them, 17 crops, test the match closely.
 
 DeepfakeBench's reference shares the adapter's import stand-ins (and RECCE's and FFD's build stand-ins), so a pass there covers weights, numerics and transform, not upstream's imports; the strict load covers the architecture.
 
-LipForensics' and HAVIC's references start from the adapter's mouth and face crops, so they check the network, weights and transform, not upstream's landmark and RetinaFace pipelines.
+LipForensics' and HAVIC's references start from the adapter's mouth and face crops, so they check the network, weights and transform, not upstream's landmark and RetinaFace pipelines. The same goes for TALL-Swin's face crops, and for AVFF and MRDF, whose references start from our decoded frames and audio.
 
 ## Status
 
-All 40 detectors (11 audio, 23 face video, DeMamba and D3 for generated video, 4 audio-visual) pass [parity](#parity). Nes2Net-X, NPR and Forensics Adapter are new and have no published runs yet. The table's status is the model's config status (`ready` or `workable`: scoring is possible), and "wave 1" marks the models brought in first.
+All 43 detectors (11 audio, 24 face video, DeMamba and D3 for generated video, 6 audio-visual) pass [parity](#parity). Nes2Net-X, NPR, Forensics Adapter, TALL-Swin, AVFF and MRDF are new and have no published runs yet. The table's status is the model's config status (`ready` or `workable`: scoring is possible), and "wave 1" marks the models brought in first.
 
 | Models | Modality | Status | Score direction |
 | --- | --- | --- | --- |
 | Xception, EfficientNet-B4, SBI, GenD (CLIP L/14) | video | ready, wave 1 | settled |
-| Forensics Adapter, NPR | video | workable | not yet |
+| Forensics Adapter, NPR, TALL-Swin | video | workable | not yet |
 | GenD (PE L/14), UCF, F3Net, SPSL, RECCE, SRM, CORE, FFD, Effort, UnivFD, LAA-Net, DFDC winner (7 x B7), FTCN, FakeSTormer, RealForensics, LipForensics | video | workable | settled |
 | DeMamba (GenVideo-100K checkpoint), D3 | video | workable | settled (GenVideo-Val) |
 | GenConViT (ED) | video | workable | settled on the scorable part of GenVideo-Val |
-| HAVIC, AVH-Align, LipFD, AVAD | audio-video | workable | not yet |
+| HAVIC, AVH-Align, LipFD, AVAD, AVFF, MRDF | audio-video | workable | not yet |
 | Nes2Net-X | audio | workable | not yet |
 | AASIST, AASIST-L | audio | ready, wave 1 | settled |
 | XLS-R + AASIST | audio | workable, wave 1 | settled |
 | XLS-R + SLS, XLSR-Mamba, AASIST3, AntiDeepfake MMS-300M and w2v2 small, DF Arena 500M and 1B | audio | workable | settled |
 
-A score direction is settled once the model scores above chance on a reproduction evalset, so a high score really means fake. Nes2Net-X (In-the-Wild), NPR and Forensics Adapter (Celeb-DF v2) haven't been run on theirs. The reproduction sets:
+A score direction is settled once the model scores above chance on a reproduction evalset, so a high score really means fake. Nes2Net-X (In-the-Wild), NPR, Forensics Adapter and TALL-Swin (Celeb-DF v2) haven't been run on theirs. The reproduction sets:
 
 - **Video models:** Celeb-DF v2's official test list, where the 20 video models scored there reach AUC 0.68 to 0.98 ([Results](results.md#reproductions)).
 - **DeMamba and D3**, which read whole frames of generated video: GenVideo-Val (0.969 and 0.937).
 - **GenConViT** trained on Celeb-DF v2, FF++ and DFDC, so the contamination guard refuses it on all of them. On the 9,968 GenVideo-Val clips with usable faces, its AUC is 0.523 (95% interval 0.509 to 0.536). This clears the score direction check but says little about detection accuracy.
-- **The four audio-visual models** wait on an audio-visual reproduction set. FakeAVCeleb is on request ([how to get it](catalog.md#dataset-fakeavceleb)), and HAVIC, trained on part of it, is refused there.
+- **The six audio-visual models** wait on an audio-visual reproduction set. FakeAVCeleb is on request ([how to get it](catalog.md#dataset-fakeavceleb)), and HAVIC, trained on part of it, is refused there, as is MRDF, whose starting checkpoint was probably trained on it.
 
-## Candidates, not yet configured
+## Left out
 
-| Candidate | Why not yet |
+Nothing is tracked here without an adapter. Looked at and dropped:
+
+| Detector | Why |
 | --- | --- |
-| MAVOS-DD baselines (TALL, AVFF, MRDF) | fine-tuned on MAVOS-DD, so the guard refuses them there, and no licence is declared for the weights; AVFF and MRDF would each be a large port |
-| Referee | scores a clip against a real clip of the same speaker, and no evalset pairs them |
-| CLIPping the Deception | a third GAN-image detector on CLIP beside UnivFD; its weights are one 8.8 GB zip |
-
-Left out: detectors whose weights can't be openly downloaded (AltFreezing, TALL, ExposeAnyone, the AI-Face fairness checkpoints), and Hugging Face community classifiers with undisclosed training data.
+| Referee | scores a clip against another real clip of the same speaker, which none of our sets can supply |
+| CLIPping the Deception | a third detector of GAN images, trained on the same ProGAN images as UnivFD and on the same CLIP |
+| AltFreezing, ExposeAnyone, the AI-Face fairness checkpoints | their weights can't be openly downloaded |
+| Hugging Face community classifiers | undisclosed training data |
 
 ## Per model
 
@@ -306,3 +311,18 @@ What a reader of each adapter's scores should know: where the weights come from,
 | P(fake) | the delay-distribution score only (`lam` 0, upstream's default), so `pca.pkl` and the feature model stay pinned but unused |
 | Input | video is mapped to 25 fps, which upstream assumes, and the first 50 windows are read |
 | Face crops | as for LipFD: SyncNet's face crop cut by `preprocess/tracks.py`, a choice of ours |
+
+### TALL-Swin, AVFF, MRDF (MAVOS-DD)
+
+| | |
+| --- | --- |
+| Weights | the MAVOS-DD authors' own fine-tuned checkpoints (`TALL_best.pth`, `avff_mavos.pth`, `MRDF_CE.ckpt` in their Google Drive folder), with no licence declared |
+| Training | MAVOS-DD's training split: Arabic, English, Mandarin, Romanian, Russian and Spanish. Hindi and German are test only, so the guard lets all three run on them, with a `source_overlap` warning: they know most of the generators, so these aren't zero-shot results. The paper starts from public pre-trained models without naming their data; we assume FF++ for TALL and FakeAVCeleb for MRDF, and refuse them there |
+| P(fake) | TALL-Swin index 1, AVFF and MRDF **index 0** |
+| TALL-Swin's input | 32 evenly spaced aligned face crops in runs of four, each run tiled into one 2 x 2 picture. `patches/MAVOS-DD/` replaces two hard-coded `.cuda()` calls. Under 20 faced frames, upstream spaces the runs slightly differently |
+| TALL-Swin's crops | upstream has two cropping scripts. The one its README gives cuts the test split into DeepfakeBench's aligned crops, and we follow it. The other covers the training split and saves small unaligned box crops, so the model was most likely trained on different crops than it was tested on. Switching between the two moved a video's score by up to 0.62 |
+| AVFF's input | 16 whole frames spread over the video, no face crop, and the whole audio track at the file's own sample rate. The code is OpenAVFF, an unofficial version. Its filterbanks span each file's whole band, so a set whose real and fake videos differ in sample rate can mislead it |
+| Video reading | AVFF's and MRDF's frames are decoded with PyAV, which gives the pixels upstream's decord gives. The harness's usual OpenCV reads HD video with slightly different colours, and that alone moved one AVFF score by 0.19 |
+| MRDF's input | 30 whole frames spread over the video and only the first 1.2 seconds of audio, as upstream has it |
+| MRDF's network | **no transformer layers**, though the paper describes twelve. Upstream passes AV-HuBERT's settings as a class, so the copy meant for its small encoders is the same object, and setting that to zero layers empties the main encoder too. The checkpoint was trained that way, and the adapter runs what was trained |
+| Runs without | fairseq and PyTorch Lightning. MRDF's AV-HuBERT part is the rebuilt encoder AVH-Align uses, under the same Meta licence question |

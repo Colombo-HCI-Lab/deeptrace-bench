@@ -1,0 +1,22 @@
+diff --git a/DeepfakeBench/training/detectors/tall_detector.py b/DeepfakeBench/training/detectors/tall_detector.py
+index 2fe0b14..401bd9f 100644
+--- a/DeepfakeBench/training/detectors/tall_detector.py
++++ b/DeepfakeBench/training/detectors/tall_detector.py
+@@ -707,7 +707,7 @@ class SwinTransformer(nn.Module):
+     def pad_frames(self, x):
+         frame_num = self.duration - self.frame_padding
+         x = x.view((-1, 3 * frame_num) + x.size()[2:])
+-        x_padding = torch.zeros((x.shape[0], 3 * self.frame_padding) + x.size()[2:]).cuda()
++        x_padding = torch.zeros((x.shape[0], 3 * self.frame_padding) + x.size()[2:]).to(x.device)
+         x = torch.cat((x, x_padding), dim=1)
+         assert x.shape[1] == 3 * self.duration, 'frame number %d not the same as adjusted input size %d' % (
+             x.shape[1], 3 * self.duration)
+@@ -720,7 +720,7 @@ class SwinTransformer(nn.Module):
+         _, _, T = self.frame_pos_embed.shape  # (1, 4, embed)
+         rows = img_rows // self.thumbnail_rows  # 28
+         cols = img_cols // (self.duration // self.thumbnail_rows)  # 28
+-        img_pos_embed = torch.zeros(img_rows, img_cols, T).cuda()  # [56, 56, embed]
++        img_pos_embed = torch.zeros(img_rows, img_cols, T).to(self.frame_pos_embed.device)  # [56, 56, embed]
+         for i in range(self.duration):
+             r_indx = (i // self.thumbnail_rows) * rows
+             c_indx = (i % self.thumbnail_rows) * cols

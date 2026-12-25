@@ -163,6 +163,33 @@ def unwrap_state(state: Mapping[str, Any]) -> Mapping[str, Any]:
     return state
 
 
+def without_copies(
+    state: Mapping[str, Any], copies: Mapping[str, str], source: str
+) -> dict[str, Any]:
+    """``state`` without the tensors a network registers a second time under another name.
+
+    Args:
+        state: a checkpoint's tensors.
+        copies: a copy's key prefix -> the original's prefix.
+        source: the checkpoint's name, for the error.
+
+    Raises:
+        ValueError: if a copy differs from the original, so dropping it would change the model.
+    """
+    import torch
+
+    kept = {}
+    for key, value in state.items():
+        prefix = next((p for p in copies if key.startswith(p)), None)
+        if prefix is None:
+            kept[key] = value
+            continue
+        original = state.get(copies[prefix] + key.removeprefix(prefix))
+        if original is None or not torch.equal(original, value):
+            raise ValueError(f"{source}: {key} isn't a copy of {copies[prefix]}*")
+    return kept
+
+
 def _converted_from(path: Path) -> tuple[str | None, str | None, str | None]:
     from safetensors import safe_open
 

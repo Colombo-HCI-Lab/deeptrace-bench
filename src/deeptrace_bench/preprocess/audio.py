@@ -33,6 +33,19 @@ def load_audio(path: Path, sample_rate: int = SAMPLE_RATE) -> np.ndarray:
         PreprocessError: ``unreadable`` if the file can't be decoded, ``no_audio`` for a
             video without an audio track, ``empty_audio`` if there are no samples.
     """
+    wave, sr = load_channels(path)
+    mono = wave.mean(axis=1)
+    if sr != sample_rate:
+        mono = soxr.resample(mono, sr, sample_rate).astype(np.float32)
+    return mono
+
+
+def load_channels(path: Path) -> tuple[np.ndarray, int]:
+    """Read a file as float32 ``[samples, channels]`` at its own rate, and that rate.
+
+    Raises:
+        PreprocessError: as ``load_audio``.
+    """
     try:
         if Path(path).suffix.lower() in CONTAINER_SUFFIXES:
             wave, sr = _decode_container(Path(path))
@@ -44,10 +57,7 @@ def load_audio(path: Path, sample_rate: int = SAMPLE_RATE) -> np.ndarray:
         raise PreprocessError("unreadable", f"{path}: {exc}") from exc
     if wave.size == 0:
         raise PreprocessError("empty_audio", str(path))
-    mono = wave.mean(axis=1)
-    if sr != sample_rate:
-        mono = soxr.resample(mono, sr, sample_rate).astype(np.float32)
-    return mono
+    return wave, sr
 
 
 def _decode_container(path: Path) -> tuple[np.ndarray, int]:

@@ -52,6 +52,7 @@ Subclass `deeptrace_bench.models.base.Detector` in `src/deeptrace_bench/models/<
 | audio | an array of windows |
 | audio-visual (`modality: audio_video`) | a dict of face crops, audio and frame counts |
 | lip (`input.inputs: mouths`) | an array of grayscale mouth crops |
+| whole-frame audio-visual (`input.inputs: whole_frames_audio`) | a dict of whole frames, the audio and its sample rate |
 
 Import upstream code from the checkout (`self.upstream_dir`) through `models/_upstream.py`, never by copying it (compatibility fixes go in `patches/<repo>/`):
 
@@ -97,8 +98,9 @@ Upstream's side of a parity check runs in upstream's own stack. For the newer ch
 
 | For | Python | Pins | Notes |
 | --- | --- | --- | --- |
-| DeepfakeBench's nine, SBI (`sbi.py`), NPR (`npr.py`), Forensics Adapter (`forensics_adapter.py`) | 3.9 | recipe `dfb` below | at `$DTB_ROOT/parity/envs/dfb`. Forensics Adapter also needs ftfy, regex and `setuptools<70` |
-| AntiDeepfake (`antideepfake.py`) | 3.9 | recipe `fairseq` below | on a local disk |
+| DeepfakeBench's nine, SBI (`sbi.py`), NPR (`npr.py`), Forensics Adapter (`forensics_adapter.py`), TALL-Swin (`tall.py`) | 3.9 | recipe `dfb` below | at `$DTB_ROOT/parity/envs/dfb`. Forensics Adapter also needs ftfy, regex and `setuptools<70`; TALL-Swin needs einops |
+| AntiDeepfake (`antideepfake.py`), MRDF (`mrdf.py`) | 3.9 | recipe `fairseq` below | on a local disk. MRDF also needs python_speech_features, scipy, `opencv-python-headless<4.9`, pillow and tqdm |
+| AVFF (`avff.py`) | 3.10 | `torch==2.3.1`, `torchaudio==2.3.1`, `torchvision==0.18.1`, `timm==0.4.5`, `numpy<2`, einops, pillow | at `$DTB_ROOT/parity/envs/avff` |
 | The XLS-R wrapper models (`ssl_xlsr.py`) | 3.9 | recipe `fairseq-tak` below | on a local disk. They need upstream's own stack, since fairseq 0.12.2 rejects the config inside `xlsr2_300m.pt`; without that file the script builds fairseq's own network in the same configuration, so recipe `fairseq` works too (used for Nes2Net-X on Apple Silicon, which has no torch 1.8.1) |
 | FTCN | 3.8 | `torch==1.4.0+cpu`, `numpy<1.20`, `opencv-python-headless<4.6`, `fvcore==0.1.1.post20200716`, pyyaml, einops, termcolor, simplejson, psutil, `matplotlib<3.6` | Linux x86 only (torch 1.4 has no macOS arm64 wheels); set `DTB_PATH_MAP` when the run directory is mounted at another path |
 | GenConViT | 3.9 | `torch==1.13.1`, `torchvision==0.14.1`, `numpy<1.24`, `timm==0.6.5`, pyyaml | at `$DTB_ROOT/parity/envs/genconvit` |

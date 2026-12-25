@@ -126,6 +126,11 @@
    "title": "GenConViT: Deepfake Video Detection Using Generative Convolutional Vision Transformer",
    "year": 2023
   },
+  "ARXIV:2307.07494": {
+   "citations": 188,
+   "title": "TALL: Thumbnail Layout for Deepfake Video Detection",
+   "year": 2023
+  },
   "ARXIV:2311.15308": {
    "citations": 168,
    "title": "AV-Deepfake1M: A Large-Scale LLM-Driven Audio-Visual Deepfake Dataset",
@@ -135,6 +140,11 @@
    "citations": 83,
    "title": "Rethinking the Up-Sampling Operations in CNN-based Generative Network for Generalizable Deepfake Detection",
    "year": 2023
+  },
+  "ARXIV:2401.05746": {
+   "citations": 62,
+   "title": "Cross-Modality and Within-Modality Regularization for Audio-Visual Deepfake Detection",
+   "year": 2024
   },
   "ARXIV:2401.09512": {
    "citations": 212,
@@ -149,6 +159,11 @@
   "ARXIV:2405.19707": {
    "citations": 130,
    "title": "DeMamba: AI-Generated Video Detection on Million-Scale GenVideo Benchmark",
+   "year": 2024
+  },
+  "ARXIV:2406.02951": {
+   "citations": 170,
+   "title": "AVFF: Audio-Visual Feature Fusion for Video Deepfake Detection",
    "year": 2024
   },
   "ARXIV:2408.17352": {

@@ -9,7 +9,7 @@ description: "What each experiment asked, what the zero-shot runs so far show, a
 - **Zero-shot.** No model was trained or fine-tuned on these [evalsets](method.md#key-terms).
 - **Some numbers are provisional.** The evaluation setup isn't settled ([decision 5](progress.md#open-decisions-that-shape-the-results)), so even published numbers can move.
 - **A clean contamination check isn't proof the data is new to a model.** It compares datasets, not the generators behind them ([verdicts](evaluation.md#contamination-verdicts)).
-- **All 23 video models pass the [score direction](method.md#key-terms) check.** Twenty score above chance on Celeb-DF v2. DeMamba and D3 pass on GenVideo-Val, and GenConViT passes on the clips with usable faces. The four audio-visual models still lack a reproduction set.
+- **All 23 video models scored so far pass the [score direction](method.md#key-terms) check.** Twenty score above chance on Celeb-DF v2. DeMamba and D3 pass on GenVideo-Val, and GenConViT passes on the clips with usable faces. The four audio-visual models still lack a reproduction set.
 
 ## Experiments
 

@@ -84,10 +84,14 @@ What it refuses today:
 | Models | Refused on | Why |
 | --- | --- | --- |
 | HAVIC | FakeAVCeleb | fine-tuned on an unpublished 70% of it |
+| MRDF | FakeAVCeleb | fine-tuned from a public checkpoint whose data isn't named, most likely this set |
 | GenConViT | Celeb-DF v2 (`celeb_df_v2_test`) | trained on a random split of it, so the official test videos may be among them |
 | GenConViT | FaceForensics++ (`ffpp_test`) | trained on it, with no training split recorded |
+| TALL-Swin | FaceForensics++ (`ffpp_test`) | as MRDF: its starting checkpoint most likely saw this set |
 | AASIST3, DF Arena 500M and 1B, both AntiDeepfake models | MLAAD (`mlaad_*`) | trained on it |
 | DF Arena 500M and 1B, both AntiDeepfake models | ASVspoof 2019 LA eval | DF Arena doesn't name its training partitions; AntiDeepfake trained on all of it |
+
+TALL-Swin, AVFF and MRDF get `source_overlap` on both MAVOS-DD subsets: they trained on its other languages, so they know most of its generators but none of its Hindi or German videos.
 
 Its blind spot: it compares datasets, not generators, so a model that trained (through some other dataset) on the TTS system behind an evalset's fakes still gets `clean`. Our own fine-tuned checkpoints list their training items (`items_file`), so the guard covers them exactly.
 

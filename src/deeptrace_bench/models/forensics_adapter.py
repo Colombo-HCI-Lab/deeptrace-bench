@@ -20,7 +20,7 @@ them to 224 for CLIP itself. Output: the softmax at index 1, P(fake), per frame.
 from __future__ import annotations
 
 import logging
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -28,7 +28,7 @@ from typing import Any
 import numpy as np
 
 from ._upstream import load_module, load_package, scoped_modules
-from .base import Detector, resolve_device, unwrap_state
+from .base import Detector, resolve_device, unwrap_state, without_copies
 
 log = logging.getLogger(__name__)
 
@@ -57,26 +57,6 @@ _NETWORK = {
 }
 
 
-def without_shared(state: Mapping[str, Any]) -> dict[str, Any]:
-    """The checkpoint without its second copy of CLIP's image encoder.
-
-    Raises:
-        ValueError: if a copy differs from the original, so dropping it would change the model.
-    """
-    import torch
-
-    kept = {}
-    for key, value in state.items():
-        prefix = next((p for p in _SHARED if key.startswith(p)), None)
-        if prefix is None:
-            kept[key] = value
-            continue
-        original = state.get(_SHARED[prefix] + key.removeprefix(prefix))
-        if original is None or not torch.equal(original, value):
-            raise ValueError(f"{_SOURCE}: {key} isn't a copy of CLIP's own weight")
-    return kept
-
-
 class ForensicsAdapterDetector(Detector):
     """Upstream's ``DS`` network, its untrained fusion layer seeded."""
 
@@ -88,7 +68,7 @@ class ForensicsAdapterDetector(Detector):
             return self.converted_path
         state = torch.load(self.weights_dir / _SOURCE, map_location="cpu", weights_only=True)
         state = {k.removeprefix("module."): v for k, v in unwrap_state(state).items()}
-        return self.save_converted(without_shared(state), _SOURCE)
+        return self.save_converted(without_copies(state, _SHARED, _SOURCE), _SOURCE)
 
     def _build(self, clip_state: dict[str, Any]) -> Any:
         """Upstream's network around a CLIP built from the checkpoint's own weights."""

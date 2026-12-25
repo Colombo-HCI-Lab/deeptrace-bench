@@ -1,0 +1,26 @@
+id: tall_mavos
+name: TALL-Swin (MAVOS-DD)
+modality: video
+status: workable
+licence: "none declared for the weights; the code is from DeepfakeBench, CC BY-NC 4.0"
+paper: "Xu et al., TALL: Thumbnail Layout for Deepfake Video Detection, ICCV 2023; weights from Croitoru et al., MAVOS-DD, arXiv 2505.11109 (2025)"
+upstream:
+  repo: CroitoruAlin/MAVOS-DD
+  commit: 1b74ca30ca5e6c9bfba0c778a7183fd27616aec6
+weights:
+  - name: TALL_best.pth
+    kind: gdrive
+    drive_id: 1KvGauRxoEWKWqEX8LOA25IVwEE9dIlkS
+    size_bytes: 357694330
+training_data:
+  - {dataset: imagenet, level: pretrain, note: "Swin-B"}
+  - {dataset: ffpp, level: finetune, note: "assumed: the paper fine-tunes a public pre-trained TALL without naming its data, and TALL's is FF++"}
+  - {dataset: mavos_dd, level: finetune, note: "the training split: six languages (not Hindi or German) and the generators EchoMimic, Memo, LivePortrait, Inswapper and one group of voice converters"}
+adapter: deeptrace_bench.models.tall:TALLDetector
+input:
+  detector: tall                  # DeepfakeBench/training/config/config/detector/<name>.yaml
+  inputs: frame_groups            # preprocess.frame_groups.FrameGroupLoader
+  crop: {size: 256, margin: 1.3, align: five_point}   # as the fork's preprocess.py cuts the test split
+  frames_per_clip: 32
+  group_frames: 4                 # clip_size: one 2 x 2 thumbnail
+notes: TALL's authors released no weights; this is the MAVOS-DD paper's baseline, fine-tuned on MAVOS-DD's training languages. Hindi and German were held out, so MAVOS-DD Hindi tests whether training on the same generators in other languages carries over. It is not zero-shot there, since the generators are familiar. Video only, so it can't see a cloned voice. Adapter written 2026-12-25; not run on a reproduction set yet.

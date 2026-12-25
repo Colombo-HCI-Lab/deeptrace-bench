@@ -30,7 +30,7 @@ from .models.base import Detector
 from .paths import dataset_dir, weights_dir
 from .preprocess import PreprocessError
 from .preprocess.audio import load_audio, segment
-from .preprocess.av import AudioVideoLoader, MouthAudioLoader
+from .preprocess.av import AudioVideoLoader, MouthAudioLoader, WholeFrameAudioLoader
 from .preprocess.clips import FaceClipLoader
 from .preprocess.faces import FaceLoader
 from .preprocess.frame_clips import FrameClipLoader
@@ -42,6 +42,9 @@ from .registry import Modality, ModelConfig, Registry
 from .upstream import checkout_dir
 
 log = logging.getLogger(__name__)
+
+# ``input.inputs`` kinds that read whole frames, so no face detector takes part in the run
+WHOLE_FRAME_INPUTS = ("frame_clips", "whole_frames_audio")
 
 PROGRESS_EVERY_S = 60
 
@@ -241,6 +244,9 @@ def build_loader(
     if model.input.get("inputs") == "frame_clips":
         # a detector of generated video reads whole frames, with no face detection
         return FrameClipLoader(model.input), registry.eval.video["aggregation"]
+    if model.input.get("inputs") == "whole_frames_audio":
+        # AVFF and MRDF read whole frames and the audio track, also with no face detection
+        return WholeFrameAudioLoader(model.input), registry.eval.video["aggregation"]
     loader = FaceLoader.from_registry(
         registry, model, save_crops_to=crops_dir, save_crops=save_crops, part_prefix=prefix
     )

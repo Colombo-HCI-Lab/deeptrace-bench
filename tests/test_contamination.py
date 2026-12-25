@@ -140,3 +140,18 @@ def test_df_arena_is_refused_where_it_trained_and_clean_elsewhere(registry, mode
 def test_youtube_sourced_mavos_is_clean_for_ffpp_models(registry):
     verdict = check(registry.model("xception"), registry.evalset("mavos_dd_hi_video"), registry)
     assert verdict.verdict == Verdict.CLEAN, verdict.reasons
+
+
+@pytest.mark.parametrize("model_id", ["tall_mavos", "avff_mavos", "mrdf_mavos"])
+def test_mavos_baselines_may_run_on_the_languages_held_out_of_their_training(registry, model_id):
+    """Hindi and German are test only in MAVOS-DD, but its generators were in training."""
+    model = registry.model(model_id)
+    evalsets = ["mavos_dd_hi_video", "mavos_dd_de_video_quick"]
+    for evalset_id in evalsets:
+        verdict = check(model, registry.evalset(evalset_id), registry).verdict
+        assert verdict == Verdict.SOURCE_OVERLAP, evalset_id
+
+
+def test_mrdf_is_refused_on_fakeavceleb(registry):
+    result = check(registry.model("mrdf_mavos"), registry.evalset("fakeavceleb"), registry)
+    assert result.verdict == Verdict.CONTAMINATED

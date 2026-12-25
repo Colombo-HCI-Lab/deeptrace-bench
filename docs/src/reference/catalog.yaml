@@ -217,6 +217,30 @@ models:
       which one the released weights used is unverified) and scores how surprising a video's
       audio-visual synchronisation is. Unsupervised, so it carries no bias from fake-side
       training data.
+  avff_mavos:
+    catches: [talking_head, reenactment, face_swap, vc]
+    cue: whether the picture and the sound predict each other
+    why: >-
+      The strongest of the MAVOS-DD paper's own detectors, trained on six of its languages with
+      Hindi held out. It shows how far training on the same generators in other languages carries
+      over to Hindi, which no other audio-visual model here can.
+    s2_id: ARXIV:2406.02951
+    venue: CVPR 2024
+    published:
+      - {test: "MAVOS-DD, languages in training", metric: AUC, value: "0.97", source: paper, cite: "MAVOS-DD paper, Table IV"}
+      - {test: "MAVOS-DD, plus Hindi and German", metric: AUC, value: "0.93", source: paper, cite: "MAVOS-DD paper, Table IV"}
+      - {test: "MAVOS-DD, plus unseen generators, Hindi and German", metric: AUC, value: "0.93", source: paper, cite: "MAVOS-DD paper, Table IV"}
+    summary: >-
+      Audio and video transformers that predict each other's features, with a classifier on both;
+      OpenAVFF's version, fine-tuned on MAVOS-DD.
+    architecture: >-
+      16 whole frames (224 px) and the audio track as 128 filterbanks, a 12-layer transformer for
+      each, cross-modal prediction networks, MLP classifier, one score per video
+    description: >-
+      AVFF (Oorloff et al., CVPR 2024) learns how a real speaker's face and voice go together, then
+      looks for videos where they don't. Its authors released no code, so this is OpenAVFF, an
+      unofficial version, with the weights the MAVOS-DD authors fine-tuned. It reads whole frames,
+      not face crops.
   avh_align:
     catches: [lip_sync, talking_head]
     cue: audio-visual alignment in AV-HuBERT features
@@ -641,6 +665,53 @@ models:
       Central here because lip-sync fakes are a focus. Caveats: users report its FF++ numbers do not
       reproduce, it needs 25 consecutive frames with a detectable face. It passes parity against
       upstream's network and transform.
+  mrdf_mavos:
+    catches: [talking_head, reenactment, face_swap, vc]
+    cue: picture and sound together, on AV-HuBERT's architecture
+    why: >-
+      The lighter audio-visual detector the MAVOS-DD authors trained, second to AVFF in their paper.
+      Beside AVFF it shows whether what carries over to Hindi comes from the training data or from
+      one network.
+    s2_id: ARXIV:2401.05746
+    venue: ICASSP 2024
+    published:
+      - {test: "MAVOS-DD, languages in training", metric: AUC, value: "0.92", source: paper, cite: "MAVOS-DD paper, Table IV"}
+      - {test: "MAVOS-DD, plus Hindi and German", metric: AUC, value: "0.89", source: paper, cite: "MAVOS-DD paper, Table IV"}
+      - {test: "MAVOS-DD, plus unseen generators, Hindi and German", metric: AUC, value: "0.83", source: paper, cite: "MAVOS-DD paper, Table IV"}
+    summary: >-
+      ResNet-18 video and filterbank audio features joined and classified, with losses that keep the
+      two consistent; fine-tuned on MAVOS-DD.
+    architecture: >-
+      30 whole colour frames (224 px) through a 3D convolution and ResNet-18, stacked log
+      filterbanks through a linear layer, joined, one position convolution, MLP classifier, one
+      score per video. The released weights have no transformer layers
+    description: >-
+      MRDF (Zou et al., ICASSP 2024) trains audio and video features to agree within and across the
+      two. The MAVOS-DD authors fine-tuned it on six languages. Because of a bug in its code, the
+      released model lacks the transformer the paper describes, and it hears only a video's first
+      1.2 seconds.
+  tall_mavos:
+    catches: [talking_head, reenactment, face_swap]
+    cue: how a face changes across four frames laid out as one picture
+    why: >-
+      A strong video-only design whose own authors released no weights. The MAVOS-DD authors trained
+      it on six of their languages with Hindi held out, so it tests whether a face detector that knows
+      today's generators copes with Hindi speakers.
+    s2_id: ARXIV:2307.07494
+    venue: ICCV 2023
+    published:
+      - {test: "MAVOS-DD, languages in training", metric: AUC, value: "0.85", source: paper, cite: "MAVOS-DD paper, Table IV"}
+      - {test: "MAVOS-DD, plus Hindi and German", metric: AUC, value: "0.78", source: paper, cite: "MAVOS-DD paper, Table IV"}
+      - {test: "MAVOS-DD, plus unseen generators, Hindi and German", metric: AUC, value: "0.72", source: paper, cite: "MAVOS-DD paper, Table IV"}
+    summary: >-
+      Swin-B on a 2 x 2 thumbnail of four face crops; fine-tuned on MAVOS-DD.
+    architecture: >-
+      256 px aligned face crops, 32 per video in runs of four, each run tiled into one 224 px
+      picture, Swin-B with larger windows, mean over runs
+    description: >-
+      TALL (Xu et al., ICCV 2023) lays four frames of a face out as one picture, so an image network
+      can see change over time. These weights are the MAVOS-DD authors', fine-tuned on their
+      dataset's six training languages. It can't hear a cloned voice.
   realforensics:
     catches: [face_swap, reenactment]
     cue: mouth and face motion learned from real talking faces

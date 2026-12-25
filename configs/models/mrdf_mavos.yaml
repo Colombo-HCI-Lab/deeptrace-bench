@@ -1,0 +1,22 @@
+id: mrdf_mavos
+name: MRDF (MAVOS-DD)
+modality: audio_video
+status: workable
+licence: "none declared for the weights; MRDF's code is Apache-2.0"
+paper: "Zou et al., Cross-Modality and Within-Modality Regularization for Audio-Visual DeepFake Detection, ICASSP 2024; weights from Croitoru et al., MAVOS-DD, arXiv 2505.11109 (2025)"
+upstream:
+  repo: CroitoruAlin/MAVOS-DD
+  commit: 1b74ca30ca5e6c9bfba0c778a7183fd27616aec6
+weights:
+  - name: MRDF_CE.ckpt
+    kind: gdrive
+    drive_id: 1s3psXXloC6oWWjdkMI508maecSa8cQ7_
+    size_bytes: 234730375
+training_data:
+  - {dataset: fakeavceleb, level: finetune, note: "assumed: the paper fine-tunes a public pre-trained MRDF without naming its data, and MRDF's is FakeAVCeleb"}
+  - {dataset: mavos_dd, level: finetune, note: "the training split: six languages (not Hindi or German) and the generators EchoMimic, Memo, LivePortrait, Inswapper and one group of voice converters"}
+adapter: deeptrace_bench.models.mrdf:MRDFDetector
+input:
+  inputs: whole_frames_audio      # preprocess.av.WholeFrameAudioLoader: no face crop
+  clip_frames: 30
+notes: The released checkpoint has no transformer layers, although the paper describes twelve, because upstream's code sets the count to zero by accident, and the adapter runs what was trained. It pairs 30 frames spread over the video with only the first 1.2 seconds of sound, as upstream does. Hindi and German were held out of training but the generators weren't, so MAVOS-DD Hindi isn't zero-shot. The network follows AV-HuBERT, whose licence question is recorded in avh_align.yaml; Oshan's acceptance there was for AVH-Align. Adapter written 2026-12-25; not run on a reproduction set yet.

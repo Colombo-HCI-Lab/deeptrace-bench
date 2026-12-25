@@ -1,0 +1,30 @@
+{
+  "model": "tall_mavos",
+  "checked_utc": "2026-12-25T03:30:55+00:00",
+  "evalset": "mavos_dd_hi_video_quick",
+  "namespace": "smoke",
+  "items": 20,
+  "n": 154,
+  "max_abs_diff": 5.662441253662109e-07,
+  "mean_abs_diff": 8.504970797470638e-08,
+  "tolerance": 0.001,
+  "passed": true,
+  "upstream": {
+    "host": "github",
+    "repo": "CroitoruAlin/MAVOS-DD",
+    "commit": "1b74ca30ca5e6c9bfba0c778a7183fd27616aec6"
+  },
+  "weights_sha256": {
+    "TALL_best.pth": "4411b95061663c79361562c8f653af0020db6d02263b1ceb04277e70a190ca42"
+  },
+  "adapter_env": {
+    "python": "3.12.12",
+    "torch": "2.8.0"
+  },
+  "reference_env": {
+    "python": "3.9.6",
+    "torch": "1.13.1",
+    "timm": "0.6.12"
+  },
+  "reference": "the fork's TALLDetector and TALL_best.pth strict, its test transform"
+}

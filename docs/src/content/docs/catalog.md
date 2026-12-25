@@ -251,7 +251,7 @@ XLSR-Mamba (Xiao and Das, IEEE SPL 2024) replaces the attention back end with fo
 | Licence | MIT |
 | Status here | adapter written, parity checked, scored on 26 evalsets |
 
-### Video (25)
+### Video (26)
 
 <a id="model-core"></a>
 
@@ -410,7 +410,7 @@ FakeSTormer (Nguyen et al., ICCV 2025) extends self-blended training to video. I
 | Kinds of fake it trained on | Face swap, Reenactment |
 | What it looks at | spatial and temporal artefacts of blending |
 | How it works | Face clip, spatio-temporal transformer with artefact-focused auxiliary heads, binary head |
-| Input | 256 px face-box crops, 32 frames per video |
+| Input | 256 px face-box crops, 32 frames per video in runs of 4 |
 | Paper | no paper |
 | Training | pretrained on ImageNet-1k; trained on FaceForensics++ (train split) |
 | Reported by the authors | Celeb-DF v2: AUC 0.928 (paper) |
@@ -710,6 +710,25 @@ SRM (Luo et al., CVPR 2021) adds a stream of SRM-filtered high-frequency noise, 
 | Licence | CC BY-NC 4.0 (DeepfakeBench) |
 | Status here | adapter written, parity checked, scored on 16 evalsets |
 
+<a id="model-tall_mavos"></a>
+
+#### TALL-Swin
+
+TALL (Xu et al., ICCV 2023) lays four frames of a face out as one picture, so an image network can see change over time. These weights are the MAVOS-DD authors', fine-tuned on their dataset's six training languages. It can't hear a cloned voice.
+
+| | |
+| --- | --- |
+| Why it's here | A strong video-only design whose own authors released no weights. The MAVOS-DD authors trained it on six of their languages with Hindi held out, so it tests whether a face detector that knows today's generators copes with Hindi speakers. |
+| Kinds of fake it trained on | Talking head, Reenactment, Face swap |
+| What it looks at | how a face changes across four frames laid out as one picture |
+| How it works | 256 px aligned face crops, 32 per video in runs of four, each run tiled into one 224 px picture, Swin-B with larger windows, mean over runs |
+| Input | 256 px aligned face crops, 32 frames per video in runs of 4 |
+| Paper | [TALL: Thumbnail Layout for Deepfake Video Detection](https://arxiv.org/abs/2307.07494), ICCV 2023 · 188 citations |
+| Training | pretrained on ImageNet-1k; fine-tuned on FaceForensics++; fine-tuned on MAVOS-DD |
+| Reported by the authors | MAVOS-DD, languages in training: AUC 0.85 (paper); MAVOS-DD, plus Hindi and German: AUC 0.78 (paper); MAVOS-DD, plus unseen generators, Hindi and German: AUC 0.72 (paper) |
+| Licence | none declared for the weights; the code is from DeepfakeBench, CC BY-NC 4.0 |
+| Status here | adapter written, parity checked |
+
 <a id="model-ucf"></a>
 
 #### UCF
@@ -773,7 +792,7 @@ The face-forgery detector from the FaceForensics++ paper (Rossler et al., ICCV 2
 | Licence | CC BY-NC 4.0 (DeepfakeBench) |
 | Status here | adapter written, parity checked, scored on 16 evalsets |
 
-### Audio-visual (4)
+### Audio-visual (6)
 
 <a id="model-avad"></a>
 
@@ -793,6 +812,25 @@ AVAD (Feng, Chen and Owens, CVPR 2023) learns only from real talking faces (LRS2
 | Our runs | `fakeavceleb_av_quick`: AUC 0.807, EER 28.1%; `indeepfake_av_quick`: AUC 0.640, EER 39.6%; `mavos_dd_hi_av`: AUC 0.433, EER 54.5%; `mavos_dd_hi_av_quick`: AUC 0.422, EER 56.4% |
 | Licence | MIT |
 | Status here | adapter written, parity checked, scored on 4 evalsets |
+
+<a id="model-avff_mavos"></a>
+
+#### AVFF
+
+AVFF (Oorloff et al., CVPR 2024) learns how a real speaker's face and voice go together, then looks for videos where they don't. Its authors released no code, so this is OpenAVFF, an unofficial version, with the weights the MAVOS-DD authors fine-tuned. It reads whole frames, not face crops.
+
+| | |
+| --- | --- |
+| Why it's here | The strongest of the MAVOS-DD paper's own detectors, trained on six of its languages with Hindi held out. It shows how far training on the same generators in other languages carries over to Hindi, which no other audio-visual model here can. |
+| Kinds of fake it trained on | Talking head, Reenactment, Face swap, Voice conversion |
+| What it looks at | whether the picture and the sound predict each other |
+| How it works | 16 whole frames (224 px) and the audio track as 128 filterbanks, a 12-layer transformer for each, cross-modal prediction networks, MLP classifier, one score per video |
+| Input | 16 whole frames at 224 px, spread over the video, with its audio |
+| Paper | [AVFF: Audio-Visual Feature Fusion for Video Deepfake Detection](https://arxiv.org/abs/2406.02951), CVPR 2024 · 170 citations |
+| Training | pretrained on Kinetics-400; trained on Global Multimedia Deepfake Detection challenge, audio-video track; fine-tuned on MAVOS-DD |
+| Reported by the authors | MAVOS-DD, languages in training: AUC 0.97 (paper); MAVOS-DD, plus Hindi and German: AUC 0.93 (paper); MAVOS-DD, plus unseen generators, Hindi and German: AUC 0.93 (paper) |
+| Licence | none declared (neither OpenAVFF nor the MAVOS-DD repo) |
+| Status here | adapter written, parity checked |
 
 <a id="model-avh_align"></a>
 
@@ -853,6 +891,25 @@ LipFD (Liu et al., NeurIPS 2024) compares lip motion with audio over time. Its t
 | Our runs | `fakeavceleb_av_quick`: AUC 0.756, EER 30.3%; `indeepfake_av_quick`: AUC 0.873, EER 20.3%; `mavos_dd_hi_av`: AUC 0.544, EER 46.9%; `mavos_dd_hi_av_quick`: AUC 0.552, EER 46.2% |
 | Licence | none stated; code imported from the pinned checkout, never copied |
 | Status here | adapter written, parity checked, scored on 4 evalsets |
+
+<a id="model-mrdf_mavos"></a>
+
+#### MRDF
+
+MRDF (Zou et al., ICASSP 2024) trains audio and video features to agree within and across the two. The MAVOS-DD authors fine-tuned it on six languages. Because of a bug in its code, the released model lacks the transformer the paper describes, and it hears only a video's first 1.2 seconds.
+
+| | |
+| --- | --- |
+| Why it's here | The lighter audio-visual detector the MAVOS-DD authors trained, second to AVFF in their paper. Beside AVFF it shows whether what carries over to Hindi comes from the training data or from one network. |
+| Kinds of fake it trained on | Talking head, Reenactment, Face swap, Voice conversion |
+| What it looks at | picture and sound together, on AV-HuBERT's architecture |
+| How it works | 30 whole colour frames (224 px) through a 3D convolution and ResNet-18, stacked log filterbanks through a linear layer, joined, one position convolution, MLP classifier, one score per video. The released weights have no transformer layers |
+| Input | 30 whole frames at 224 px, spread over the video, with its audio |
+| Paper | [Cross-Modality and Within-Modality Regularization for Audio-Visual Deepfake Detection](https://arxiv.org/abs/2401.05746), ICASSP 2024 · 62 citations |
+| Training | fine-tuned on FakeAVCeleb; fine-tuned on MAVOS-DD |
+| Reported by the authors | MAVOS-DD, languages in training: AUC 0.92 (paper); MAVOS-DD, plus Hindi and German: AUC 0.89 (paper); MAVOS-DD, plus unseen generators, Hindi and German: AUC 0.83 (paper) |
+| Licence | none declared for the weights; MRDF's code is Apache-2.0 |
+| Status here | adapter written, parity checked |
 
 ## Datasets
 
@@ -1294,7 +1351,7 @@ Fake-only speech in 12 Indian languages from XTTS-v2, VITS and FreeVC24, cloning
 | Get it from | https://huggingface.co/datasets/vdivyasharma/IndicSynth |
 | Catch | The default fetch is Hindi, Bengali and Urdu; `--languages` picks others. |
 | Fetch it | `uv run scripts/setup_datasets.py indicsynth --manifest` |
-| Used in evalsets | `indicsynth_bn`, `indicsynth_hi`, `indicsynth_pa`, `indicsynth_ur` |
+| Used in evalsets | `indicsynth_bn`, `indicsynth_gu`, `indicsynth_hi`, `indicsynth_kn`, `indicsynth_ml`, `indicsynth_mr`, `indicsynth_or`, `indicsynth_pa`, `indicsynth_sa`, `indicsynth_ta`, `indicsynth_te`, `indicsynth_ur` |
 
 Note: Fake only, made from IndicSUPERB speakers, so its evalsets pair the two by speaker as [same-corpus](method.md#key-terms). Scored as a seeded sample of fakes ([Results](results.md#the-datasets)). Shards are sorted by generator, so small samples may miss some.
 
@@ -1593,7 +1650,8 @@ LLM-rewritten transcripts with TTS and lip-sync over VoxCeleb2 speakers, with te
 | How | Submit the [registration form](https://deepfakes1m.github.io/2024/registration), email the signed EULA to deepfakes1mchallenge@gmail.com, then request access on [Hugging Face](https://huggingface.co/datasets/ControlNet/AV-Deepfake1M), which the authors review by hand. AV-Deepfake1M++ is a separate request with its own 2025 form and EULA. |
 | Who can ask | any team member, who signs the EULA |
 | Catch | About 404 GB. The EULA bans redistribution without the licensors' written approval, so ask them before mirroring it, and it passes on VoxCeleb2's terms. The Hugging Face gate also asks for agreement to a terms file that can't be read before access. |
-| Fetch it | `uv run scripts/setup_datasets.py av_deepfake1m --from /path/to/copy` |
+| Fetch it | `uv run scripts/setup_datasets.py av_deepfake1m --from /path/to/copy --manifest` |
+| Used in evalsets | `av_deepfake1m_audio_quick`, `av_deepfake1m_av_quick`, `av_deepfake1m_video_quick` |
 
 Note: English VoxCeleb2 speakers.
 
@@ -1650,7 +1708,8 @@ Celeb-DF v2's 590 real videos with 53,196 fakes from 22 face-swap, reenactment a
 | How | Fill in the request form linked from the repo. The preferred one is on Tencent WeSurvey (a Google Form is the fallback) and asks for an academic email, name, affiliation, city, country, a purpose, a webpage and a signature drawn on screen. Submitting it shows the Baidu and OneDrive links with no review, although the form says they are emailed. |
 | Who can ask | any team member |
 | Catch | Keep the download links out of this repo. The terms bind the signer's institution too and forbid copying the videos or derived data, so settle that before mirroring them. |
-| Fetch it | `uv run scripts/setup_datasets.py celeb_df_pp --from /path/to/copy` |
+| Fetch it | `uv run scripts/setup_datasets.py celeb_df_pp --from /path/to/copy --manifest` |
+| Used in evalsets | `celeb_df_pp_test` |
 
 Note: Real side about 88% Caucasian and 5% Asian.
 
@@ -1678,7 +1737,8 @@ Face-swap videos of 3,426 consenting paid actors from eight methods, the largest
 | How | Join the [Kaggle competition](https://www.kaggle.com/competitions/deepfake-detection-challenge/data) and accept its rules, which unlocks the training set's 50 zips (about 470 GB) on its Data tab. Meta's page hands out the same data through AWS and needs an AWS account. |
 | Who can ask | each person who needs the data |
 | Catch | The rules forbid passing the data to anyone who hasn't accepted them. |
-| Fetch it | `uv run scripts/setup_datasets.py dfdc --from /path/to/copy` |
+| Fetch it | `uv run scripts/setup_datasets.py dfdc --from /path/to/copy --manifest` |
+| Used in evalsets | `dfdc_video_quick` |
 
 Note: No ethnicity labels released, though its actors are far more varied than FF++'s.
 
@@ -1893,7 +1953,7 @@ Real read speech in 12 Indian languages (Kathbath); the real counterpart for Ind
 | Get it from | https://github.com/AI4Bharat/IndicSUPERB |
 | Catch | It can only be sampled from a full copy. |
 | Fetch it | `uv run scripts/setup_datasets.py indicsuperb --manifest` |
-| Used in evalsets | `indicsynth_bn`, `indicsynth_hi`, `indicsynth_pa`, `indicsynth_ur`, `mlaad_bn`, `mlaad_hi`, `speechfake_bn`, `speechfake_ml`, `speechfake_mr`, `speechfake_ta` |
+| Used in evalsets | `indicsynth_bn`, `indicsynth_gu`, `indicsynth_hi`, `indicsynth_kn`, `indicsynth_ml`, `indicsynth_mr`, `indicsynth_or`, `indicsynth_pa`, `indicsynth_sa`, `indicsynth_ta`, `indicsynth_te`, `indicsynth_ur`, `mlaad_bn`, `mlaad_hi`, `speechfake_bn`, `speechfake_ml`, `speechfake_mr`, `speechfake_ta` |
 
 Note: Only the clean test splits are fetched; the 85 GB train split is left out.
 

@@ -138,3 +138,9 @@
 - id: genvideo_100k
   name: GenVideo-100K (the lightweight GenVideo training split)
   note: DeMamba's training data (10,000 clips per generator plus Kinetics-400 and Youku reals); GenVideo-Val, its validation split, is a separate set.
+- id: mavos_dd
+  name: MAVOS-DD (all eight languages)
+  note: Training data of the TALL, AVFF and MRDF checkpoints its authors released. They trained on six languages; Hindi and German, the two subsets we evaluate, are test only.
+- id: multi_ffdv
+  name: Global Multimedia Deepfake Detection challenge, audio-video track (Kaggle multi-ffdv, 2024)
+  note: Training data of OpenAVFF, the unofficial AVFF.
