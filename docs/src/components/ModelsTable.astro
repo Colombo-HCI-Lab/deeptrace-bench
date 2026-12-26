@@ -43,9 +43,9 @@ const trained = (m: Model) =>
               <td>
                 <Kinds ids={m.catches} />
               </td>
-              <td class="cue clip" title={m.cue}>{m.cue || <span class="dim">·</span>}</td>
+              <td class="cue">{m.cue || <span class="dim">·</span>}</td>
               <td title={m.trained_on.join(", ")}>{m.trained_on.length ? trained(m) : <span class="dim">·</span>}</td>
-              <td class="lic clip" title={m.licence}>{shortLicence(m.licence)}</td>
+              <td class="lic" title={m.licence}>{shortLicence(m.licence)}</td>
               <td class="nowrap">
                 <AucStrip runs={southAsianRuns(m.id)} />
               </td>

@@ -252,6 +252,7 @@ nav.index a:hover { color: var(--ink); }
 .exp .st { font: 400 11.5px/1.4 var(--mono); color: var(--muted); }
 .tbl.dsets { min-width: 980px; }
 .tbl.dsets td.name { white-space: nowrap; }
+.tbl.dsets td.num { white-space: normal; min-width: 150px; }
 .ci { position: relative; height: 26px; }
 .ci::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--rule); }
 .ci .bar { position: absolute; top: 50%; height: 8px; min-width: 2px; background: var(--ink); transform: translateY(-50%); }
@@ -275,19 +276,16 @@ nav.index a:hover { color: var(--ink); }
 .terms-dl dd { margin: 0; }
 
 /* Reference tables: runs, reproductions, models, datasets, compute */
-.tbl { width: 100%; font-size: 0.9rem; }
-.tbl th { font: 500 12px/1.3 var(--mono); color: var(--muted); text-align: left; padding: 0 14px 8px 0; border-bottom: 1px solid var(--ink); vertical-align: bottom; }
-.tbl td { white-space: nowrap; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.tbl { width: 100%; font-size: 0.86rem; }
+.tbl th { font: 500 12px/1.3 var(--mono); color: var(--muted); text-align: left; padding: 0 12px 6px 0; border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+.tbl td { padding: 6px 12px 6px 0; line-height: 1.4; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .tbl th:last-child, .tbl td:last-child { padding-right: 0; }
-.tbl .num { text-align: right; white-space: nowrap; }
-.tbl td.num { font: 400 12.5px/1.5 var(--mono); }
+.tbl .num { text-align: right; }
+.tbl td.num { font: 400 12px/1.6 var(--mono); white-space: nowrap; }
 .tbl td.nowrap { white-space: nowrap; }
-/* One line per row: long text is cut, the full text is in the cell's title. */
-.tbl td.clip { max-width: 36ch; overflow: hidden; text-overflow: ellipsis; }
-.tbl tr.group td { padding: 22px 0 8px; border-bottom: 1px solid var(--ink); font-weight: 600; font-size: 1.05rem; }
+.tbl tr.group td { padding: 16px 0 6px; border-bottom: 1px solid var(--ink); font-weight: 600; font-size: 1.05rem; }
 .tbl tr.group .per { margin-left: 10px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
 .tbl .name { font-weight: 600; color: var(--ink); }
-.tbl td.wide { min-width: 320px; width: 34%; }
 .tbl.repro { font-size: 0.93rem; min-width: 760px; }
 .tbl.repro td.num { font-size: 13px; line-height: 1.4; }
 .tbl.repro td.diff { font-weight: 500; }
@@ -295,36 +293,32 @@ nav.index a:hover { color: var(--ink); }
 .tbl.race th, .tbl.race td { padding-left: 6px; padding-right: 12px; }
 .tbl.race td { padding-block: 9px; white-space: nowrap; }
 .tbl.race td.hot { background: color-mix(in oklab, var(--bad) 18%, var(--paper)); font-weight: 600; }
-.tbl.models { min-width: 1360px; }
-.tbl.models td.wide { min-width: 280px; width: 24%; }
-.tbl td.cue { font-size: 0.86rem; line-height: 1.45; color: var(--ink-2); min-width: 150px; }
-.tbl td.lic { font-size: 0.84rem; line-height: 1.45; color: var(--ink-2); min-width: 100px; max-width: 170px; }
-.tbl td.size { font-size: 0.86rem; line-height: 1.45; min-width: 140px; }
+.tbl td.cue { font-size: 0.82rem; color: var(--ink-2); min-width: 160px; }
+.tbl td.lic { font-size: 0.82rem; color: var(--ink-2); min-width: 100px; max-width: 170px; }
+.tbl td.size { font-size: 0.82rem; min-width: 130px; }
 .tbl .venue { margin-left: 8px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
 .tbl td.res { font-size: 0.84rem; line-height: 1.45; min-width: 230px; }
 .tbl td.res > span + span { margin-top: 3px; }
 .tbl td.res > span { display: block; }
 .tbl td.res b { font: 500 12px/1.45 var(--mono); white-space: nowrap; }
 .tbl td.res i { font-style: normal; color: var(--muted); font-size: 0.78rem; }
-.tbl.datasets { min-width: 1320px; }
 /* Kinds of fake: tags in the catalog tables (video outlined, audio filled) and the kinds table */
 .kinds { display: flex; flex-wrap: wrap; gap: 4px; min-width: 120px; }
-.tbl .kinds { flex-wrap: nowrap; }
 .kind { font: 400 11.5px/1 var(--mono); padding: 4px 6px; border: 1px solid var(--rule-2); white-space: nowrap; color: var(--ink); text-decoration: none; }
 .kind.audio { background: var(--tint-2); border-color: var(--tint-2); }
 .kind.any { color: var(--muted); border-style: dashed; }
 a.kind:hover { border-color: var(--ink); color: var(--ink); }
-.tbl.kindtbl { min-width: 1240px; }
-.kindtbl td.prose-cell { font-size: 0.87rem; line-height: 1.45; min-width: 210px; max-width: 36ch; }
-.kindtbl td.dlist { font-size: 0.86rem; line-height: 1.4; min-width: 150px; }
-.kindtbl td.dlist > * { display: inline; margin-right: 10px; }
-.kindtbl td.dlist > * + * { margin-top: 5px; }
+.tbl.kindtbl { min-width: 900px; }
+.kindtbl td.prose-cell { font-size: 0.82rem; min-width: 170px; max-width: 36ch; }
+.kindtbl td.dlist { font-size: 0.82rem; min-width: 150px; }
+.kindtbl td.dlist > * { display: inline-block; margin-right: 10px; }
 .kindtbl td.dlist .hold { font: 400 12px/1.35 var(--mono); align-items: baseline; }
 .kindtbl .gap { font: 500 12px/1.4 var(--mono); color: var(--bad); }
 .tbl.compute { min-width: 760px; }
 .tbl.est { min-width: 680px; }
 .tbl.est th.num { color: var(--ink); }
 .tbl.est th.num span { color: var(--muted); font-weight: 400; }
+.tbl.est .ran { display: block; color: var(--muted); }
 .tbl td.evs { font: 400 12px/1.6 var(--mono); }
 
 /* Timeline: open decisions and the plan in grey, today, then the rounds newest first */
@@ -457,7 +451,7 @@ a.kind:hover { border-color: var(--ink); color: var(--ink); }
 .stats .bad dd { color: var(--bad); }
 .tbl.cat.models { min-width: 900px; }
 .tbl.cat.datasets { min-width: 880px; }
-.tbl.cat td.wide { min-width: 340px; width: 46%; }
+.tbl.cat td.wide { min-width: 170px; }
 .tbl.cat .sum { max-width: 62ch; }
 .tbl tr.group .about { margin-left: 12px; font: 400 0.86rem/1.4 var(--sans); color: var(--muted); }
 .hold { display: inline-flex; align-items: center; gap: 7px; font: 400 12.5px/1.4 var(--mono); }
@@ -471,7 +465,7 @@ a.kind:hover { border-color: var(--ink); color: var(--ink); }
 .hold.dead { color: var(--muted); }
 .legend i.sq { min-width: 0; width: 14px; height: 14px; }
 .strip { display: inline-flex; align-items: center; gap: 10px; }
-.strip-track { position: relative; width: 132px; height: 14px; }
+.strip-track { position: relative; width: 100px; height: 14px; }
 .strip-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--rule-2); }
 .strip-track b { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed var(--rule-3); }
 .strip-track i { position: absolute; top: 50%; width: 8px; height: 8px; transform: translate(-50%, -50%); outline: 1px solid var(--paper); }

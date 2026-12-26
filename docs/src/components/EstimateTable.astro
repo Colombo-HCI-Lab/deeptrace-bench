@@ -17,7 +17,7 @@ const rows = D.models
       {
         sized.map((e) => (
           <th class="num">
-            {e.id}
+            {e.id.split("_").map((part, i) => (i ? <Fragment>_<wbr />{part}</Fragment> : part))}
             <br />
             <span class="dim">{int(e.size!.items)} clips</span>
           </th>
@@ -37,7 +37,7 @@ const rows = D.models
             return (
               <td class="num">
                 {x == null ? <span class="dim">·</span> : dur(x)}
-                {r && r.wall_s ? <span class="dim"> · ran {dur(r.wall_s)}</span> : null}
+                {r && r.wall_s ? <span class="ran">ran {dur(r.wall_s)}</span> : null}
               </td>
             );
           })}

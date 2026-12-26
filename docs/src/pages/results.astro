@@ -165,7 +165,7 @@ const topics: [string, string[][]][] = [
               R.datasets.rows.map((r) => (
                 <tr>
                   {r.map((c, i) => (
-                    <td class={i === 0 ? "name" : i === 4 ? "num" : "clip"} title={c}>{c}</td>
+                    <td class={i === 0 ? "name" : i === 4 ? "num" : undefined}>{c}</td>
                   ))}
                 </tr>
               ))

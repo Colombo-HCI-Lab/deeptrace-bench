@@ -31,8 +31,8 @@ const TRACK: Record<string, string> = { video: "video", audio: "audio", any: "ei
           <td class="nowrap" title={TRACK[t.modality]}>
             <span class={`kind ${t.modality}`}>{t.label}</span>
           </td>
-          <td class="prose-cell clip" title={t.changed}>{t.changed}</td>
-          <td class="prose-cell clip" title={t.trace}>{t.trace}</td>
+          <td class="prose-cell">{t.changed}</td>
+          <td class="prose-cell">{t.trace}</td>
           {[southAsian, other].map((list) => (
             <td class="dlist">
               {list.length ? (

@@ -49,8 +49,8 @@ const langs = (codes: string[]) => {
                 <td title={d.languages.map((l) => LANG[l] || l).join(", ")}>
                   {d.languages.length ? langs(d.languages) : <span class="dim">·</span>}
                 </td>
-                <td class="size clip" title={d.scale}>{d.scale || <span class="dim">·</span>}</td>
-                <td class="lic clip" title={d.licence}>{shortLicence(d.licence)}</td>
+                <td class="size">{d.scale || <span class="dim">·</span>}</td>
+                <td class="lic" title={d.licence}>{shortLicence(d.licence)}</td>
                 <td class="num">{n || <span class="dim">·</span>}</td>
               </tr>
             );
