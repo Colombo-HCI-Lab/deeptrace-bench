@@ -1,0 +1,25 @@
+{
+  "run_id": "forensics_adapter__mavos_dd_hi_video__f0a58a8c",
+  "model_id": "forensics_adapter",
+  "evalset_id": "mavos_dd_hi_video",
+  "upstream_commit": "a4cc94fa4255d2baa85cb26989fb884b098010e3",
+  "weights_sha256": {
+    "ckpt_best.pth": "3d87f9bfabb2a4ab3ad5fa0c2bf43bd0b41377b7546fdad0a9b61a1d4adfbddb",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "b2a9c179fc993c8d9e7e7240c09a916b77c5b30a369c7d0c656f49506b78d38f",
+    "model": "b96b46f38ac8c9eab23940ffbd3363c87a8d333e5ea00dab196efcbe5ba681af"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-25T11:10:02+00:00",
+  "last_started_utc": "2026-12-25T11:10:02+00:00",
+  "repo_commits": [
+    "719b9528e0f50b12a79a21bfaad65b5b5fa1d7ef"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

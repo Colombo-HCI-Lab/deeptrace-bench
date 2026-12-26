@@ -1,0 +1,88 @@
+{
+  "run_id": "aasist3__indeepfake_av_quick__624236d2",
+  "model": "aasist3",
+  "evalset": "indeepfake_av_quick",
+  "role": "south_asian",
+  "namespace": null,
+  "pairing": "same_corpus",
+  "verdict": "clean",
+  "verdict_reasons": [],
+  "score_direction_ok": false,
+  "eval_config_status": "proposed",
+  "parity_passed": true,
+  "overall": {
+    "n": 2100,
+    "n_real": 300,
+    "n_fake": 1800,
+    "n_failed": 6,
+    "auc": 0.47737829803047194,
+    "eer": 0.5186246418338109,
+    "threshold": 0.9985751708348592,
+    "auc_lo": 0.44097208286882206,
+    "auc_hi": 0.515031842251951,
+    "eer_lo": 0.4888517279821628,
+    "eer_hi": 0.5440356744704571,
+    "fpr": 0.52,
+    "fnr": 0.5183946488294314,
+    "acc": 0.4813753581661891,
+    "bal_acc": 0.48080267558528433,
+    "ap": 0.847942854128245,
+    "tpr_at_fpr01": 0.0,
+    "tpr_at_fpr05": 0.043478260869565216
+  },
+  "unscored_items": 0,
+  "failures": {
+    "too_short": 6
+  },
+  "compute": {
+    "measured": true,
+    "sessions": 1,
+    "sessions_completed": 1,
+    "wall_s": 293.5,
+    "phases_s": {
+      "build_loader": 0.024,
+      "load_model": 7.314,
+      "score": 286.191
+    },
+    "items_timed": 2100,
+    "items_per_s": 7.338,
+    "load_ms": {
+      "mean": 34.4,
+      "p50": 29.95,
+      "p95": 70.76
+    },
+    "infer_ms": {
+      "mean": 101.95,
+      "p50": 91.89,
+      "p95": 161.6
+    },
+    "windows": 7574,
+    "window_unit": "4.04 s audio window",
+    "windows_per_s": 35.48,
+    "realtime_factor": 106.85,
+    "cuda_max_allocated_gb": 3.08,
+    "cuda_max_reserved_gb": 7.233,
+    "gpu_mem_used_max_gb": 8.316,
+    "peak_rss_gb": 3.311,
+    "gpu_util_mean": 66.2,
+    "power_mean_w": 170.0,
+    "temp_max_c": 57.0,
+    "energy_wh": 14.191,
+    "energy_wh_per_1k_items": 6.758,
+    "env": {
+      "device": "cuda",
+      "python": "3.12.12",
+      "torch": "2.8.0+cu128",
+      "cuda_runtime": "12.8",
+      "cudnn": 91002,
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7402 24-Core Processor",
+      "cpu_count": 48,
+      "ram_gb": 540.5,
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "gpu_memory_gb": 42.4,
+      "driver": "580.196.11",
+      "compute_capability": "8.0"
+    }
+  }
+}

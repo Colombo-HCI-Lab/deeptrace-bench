@@ -1,0 +1,25 @@
+{
+  "run_id": "xception__celeb_df_pp_test__662117a6",
+  "model_id": "xception",
+  "evalset_id": "celeb_df_pp_test",
+  "upstream_commit": "f188b1c105465e2e5377eb536a95022ae0e4522d",
+  "weights_sha256": {
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+    "xception_best.pth": "dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "fbaae3b94668631f25526e2393490a14ea2923babf16612c3c081476e86728fa",
+    "model": "b126868c2712957f51253cf6e638fa9a4c3bbcb208259bd6f6d48cc9bb8d803c"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-25T15:15:42+00:00",
+  "last_started_utc": "2026-12-25T15:15:42+00:00",
+  "repo_commits": [
+    "719b9528e0f50b12a79a21bfaad65b5b5fa1d7ef"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

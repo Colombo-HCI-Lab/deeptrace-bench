@@ -1,0 +1,24 @@
+{
+  "run_id": "antideepfake_mms_300m__av_deepfake1m_audio_quick__4566a24b",
+  "model_id": "antideepfake_mms_300m",
+  "evalset_id": "av_deepfake1m_audio_quick",
+  "upstream_commit": "0dea622bde8f064c8ee5a557f2598643123fc6b6",
+  "weights_sha256": {
+    "mms-300m-anti-deepfake.safetensors": "9bd5d9785bf72f91dfca8508651354946c4b307921cb358505e1b94035102224"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "47b3bfa148896e5a3647b70645273a2e3652924f0d87ccf5cd89ae392e4f47d7",
+    "model": "73b9dff3a5b5c22d6218c9d0f25126251c86eb0da184d96046f07508422a66d9"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-25T17:33:46+00:00",
+  "last_started_utc": "2026-12-25T17:33:46+00:00",
+  "repo_commits": [
+    "719b9528e0f50b12a79a21bfaad65b5b5fa1d7ef"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

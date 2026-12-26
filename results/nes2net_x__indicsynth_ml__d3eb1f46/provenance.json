@@ -1,0 +1,25 @@
+{
+  "run_id": "nes2net_x__indicsynth_ml__d3eb1f46",
+  "model_id": "nes2net_x",
+  "evalset_id": "indicsynth_ml",
+  "upstream_commit": "c9fe1177f44040f002cb40def928332d2e261f1e",
+  "weights_sha256": {
+    "wav2vec2_Nes2Net_X_e100_bz12_lr2.5e_07_algo4_seed12345_avg_ckpt_ep68_74_76_90_100.pth": "0d363bd8514e81e6c0ed4c69fe15aa230eb2228865b4e65270984357bcabbc1e",
+    "xls-r-300m-config/config.json": "0bffa0d0e98153e883b828d86491f3c6062cb563dc9d7a9cfd1790da30c286ac"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "f00d1e2e5f4c111628403d3f2a60d72bb64f49ae43e52a17a36e134704e4d385",
+    "model": "df1dbf50b6e593cd34b8b492d10ab98c748d7cb8751445b78d614d22ea1d73f1"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-25T06:50:23+00:00",
+  "last_started_utc": "2026-12-25T06:50:23+00:00",
+  "repo_commits": [
+    "719b9528e0f50b12a79a21bfaad65b5b5fa1d7ef"
+  ],
+  "repo_dirty": true,
+  "devices": [
+    "cuda"
+  ]
+}

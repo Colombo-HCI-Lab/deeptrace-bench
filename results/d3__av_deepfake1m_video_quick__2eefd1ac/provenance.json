@@ -1,0 +1,25 @@
+{
+  "run_id": "d3__av_deepfake1m_video_quick__2eefd1ac",
+  "model_id": "d3",
+  "evalset_id": "av_deepfake1m_video_quick",
+  "upstream_commit": "c798fbc57fe0c4198d63a73732c2c0f9e4b4816c",
+  "weights_sha256": {
+    "xclip-base-patch16/config.json": "43d49d757dc8a3ef3dfd242d7ebe0c2effcfa0404f9343864e50c45245f99d3a",
+    "xclip-base-patch16/model.safetensors": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "567746c797a52c4f0ed50990eb1ee5066f8f9e4320027e31e8b80d062141379a",
+    "model": "fd8d25aa5304cb610cc91968949f2e2ea0461b6aea997190f827016f8caec835"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-25T18:28:38+00:00",
+  "last_started_utc": "2026-12-25T18:28:38+00:00",
+  "repo_commits": [
+    "719b9528e0f50b12a79a21bfaad65b5b5fa1d7ef"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

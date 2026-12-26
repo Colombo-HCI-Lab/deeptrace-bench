@@ -1,0 +1,4 @@
+group,n,n_real,n_fake,n_failed,auc,eer,threshold,auc_lo,auc_hi,eer_lo,eer_hi,fpr,fnr,acc,bal_acc,ap,tpr_at_fpr01,tpr_at_fpr05,small
+<null>,4816,4816,0,0,,,0.8643669784069061,,,,,0.3274501661129568,,0.6725498338870431,0.6725498338870433,,,,True
+freevc24,5000,0,5000,0,,,0.8643669784069061,,,,,,0.5512,0.4488,0.4488,,,,True
+xtts_v2,5000,0,5000,0,,,0.8643669784069061,,,,,,0.103,0.897,0.897,,,,True

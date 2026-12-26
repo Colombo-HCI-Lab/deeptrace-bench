@@ -36,4 +36,4 @@ input:
   checkpoint: wav2vec2_Nes2Net_X_e100_bz12_lr2.5e_07_algo4_seed12345_avg_ckpt_ep68_74_76_90_100.pth
   backbone_config: xls-r-300m-config
   fake_index: 0                   # upstream labels bona fide 1 and scores batch_out[:, 1]
-notes: The XLS-R + AASIST front end and training set with a nested Res2Net back end. The authors chose this checkpoint among seeds by its In-the-Wild EER, so our In-the-Wild number reproduces theirs and isn't an unseen test. They score whole utterances there; the harness averages 64,600-sample windows. Adapter written 2026-12-25. Parity passed 2026-12-25; not run on its reproduction set yet.
+notes: The XLS-R + AASIST front end and training set with a nested Res2Net back end. The authors chose this checkpoint among seeds by its In-the-Wild EER, so our In-the-Wild number reproduces theirs and isn't an unseen test. They score whole utterances there; the harness averages 64,600-sample windows. Adapter written 2026-12-25. Parity passed 2026-12-25; In-the-Wild EER 7.34% against the README's 5.52%.

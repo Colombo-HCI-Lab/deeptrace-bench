@@ -19,4 +19,4 @@ input:
   crop: {size: 256, margin: 1.3, align: five_point}   # DeepfakeBench's preprocessing
   frames_per_clip: 32
   fusion_seed: 0
-notes: A CLIP detector steered by a small network trained to find blending boundaries. The released code makes an untrained layer on every forward pass, so upstream's scores are random (at most 0.014 per crop over five seeds); fusion_seed fixes it. The checkpoint includes CLIP. Adapter written 2026-12-25. Parity passed 2026-12-25; not run on its reproduction set yet.
+notes: A CLIP detector steered by a small network trained to find blending boundaries. The released code makes an untrained layer on every forward pass, so upstream's scores are random (at most 0.014 per crop over five seeds); fusion_seed fixes it. The checkpoint includes CLIP. Adapter written 2026-12-25. Parity passed 2026-12-25; Celeb-DF v2 AUC 0.953 against the README's 0.957.

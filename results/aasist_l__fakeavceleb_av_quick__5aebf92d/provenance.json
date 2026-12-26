@@ -1,0 +1,24 @@
+{
+  "run_id": "aasist_l__fakeavceleb_av_quick__5aebf92d",
+  "model_id": "aasist_l",
+  "evalset_id": "fakeavceleb_av_quick",
+  "upstream_commit": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+  "weights_sha256": {
+    "AASIST-L.pth": "814331d088032bb4c3fa61cc014789eadeed464209dd094ab3a2dd6ffbdce27a"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "b4740ce2511b4aa8c6a4aeddec94aeabcdbf7846a3b4219ba1a3249ed355ee5d",
+    "model": "6cee8b58c40bbb34c6f5aaef34db061fe236bd5ab9e115e9ae123cb5270d8225"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-25T03:27:57+00:00",
+  "last_started_utc": "2026-12-25T03:27:57+00:00",
+  "repo_commits": [
+    "719b9528e0f50b12a79a21bfaad65b5b5fa1d7ef"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

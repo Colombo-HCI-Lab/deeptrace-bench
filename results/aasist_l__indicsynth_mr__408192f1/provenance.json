@@ -1,0 +1,24 @@
+{
+  "run_id": "aasist_l__indicsynth_mr__408192f1",
+  "model_id": "aasist_l",
+  "evalset_id": "indicsynth_mr",
+  "upstream_commit": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+  "weights_sha256": {
+    "AASIST-L.pth": "814331d088032bb4c3fa61cc014789eadeed464209dd094ab3a2dd6ffbdce27a"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "0048e255d76eca5f15b78b10aff313d2d052fce75dc57425396ffd99f614f104",
+    "model": "6cee8b58c40bbb34c6f5aaef34db061fe236bd5ab9e115e9ae123cb5270d8225"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-25T06:33:18+00:00",
+  "last_started_utc": "2026-12-25T06:33:18+00:00",
+  "repo_commits": [
+    "719b9528e0f50b12a79a21bfaad65b5b5fa1d7ef"
+  ],
+  "repo_dirty": true,
+  "devices": [
+    "cuda"
+  ]
+}
