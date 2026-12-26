@@ -11,21 +11,26 @@ import Compare from "../components/Compare.astro";
 
 const R = buildResults((await getEntry("docs", "results"))!.body ?? "");
 const views = [
-  ["report", "Findings"],
-  ["all-runs", "Compare"],
+  ["all-runs", "Results"],
+  ["findings", "Findings"],
   ["analyses", "Analyses"],
-  ["reading-the-numbers", "Metric guide"],
 ];
-const analyses = [
-  ["insights", "All findings"],
-  ["audio-south-asian-speech", "South Asian speech by language"],
-  ["video-hidf", "False alarms by group on HiDF"],
-  ...R.more.map((m) => [m.id, m.title]),
-  ["reproductions", "Reproducing published results"],
-  ["experiments", "Experiments"],
-  ["the-datasets", "Test datasets"],
-  ["read-this-first", "Evaluation caveats"],
-  ["what-the-results-cant-say-yet", "Limitations"],
+// The write-ups that aren't about faces and video, by heading id: the rest are listed there.
+const SPEECH = ["cross-corpus-audio", "audio-models-on-audio-visual-sets"];
+const CHECKS = ["the-language-control-mavos-dd-german", "generator-level-contamination-check", "the-shortcut-probe"];
+const lost = [...SPEECH, ...CHECKS].filter((id) => !R.more.some((m) => m.id === id));
+if (lost.length) throw new Error("No such section in results.md, fix the topic groups in results.astro: " + lost.join(", "));
+const more = (test: (id: string) => boolean) => R.more.filter((m) => test(m.id)).map((m) => [m.id, m.title]);
+const topics: [string, string[][]][] = [
+  ["Speech", [["audio-south-asian-speech", "South Asian speech by language"], ...more((id) => SPEECH.includes(id))]],
+  ["Faces and video", [["video-hidf", "False alarms by group on HiDF"], ...more((id) => !SPEECH.includes(id) && !CHECKS.includes(id))]],
+  ["Checks", [["reproductions", "Reproducing published results"], ...more((id) => CHECKS.includes(id))]],
+  ["About the tests", [
+    ["experiments", "Experiments"],
+    ["the-datasets", "Test datasets"],
+    ["read-this-first", "Evaluation caveats"],
+    ["what-the-results-cant-say-yet", "Limitations"],
+  ]],
 ];
 ---
 
@@ -42,13 +47,72 @@ const analyses = [
     <nav class="views" aria-label="Results views">
       {views.map(([id, title]) => <a href={"#" + id}>{title}</a>)}
     </nav>
-    <ResearchReport video={R.video} />
-    <Compare grids={R.grids} />
+    <Compare grids={R.grids}>
+      <details id="reading-the-numbers" class="guide">
+        <summary>How to read the scores</summary>
+        <p>A detector gives every clip a fake score from 0 to 1. AUC is the chance that a random fake scores above a random real clip. EER is the error rate at the threshold where false alarms and missed fakes are equal.</p>
+        <figure class="fig" style="margin: 0; max-width: none">
+          <div class="frame">
+            <div class="panels">
+              {
+                panels.map((p) => (
+                  <div>
+                    <div class="head"><span style={`background: ${p.bg}; color: ${p.fg}`}>AUC {p.auc}</span><span>EER {p.eer}</span></div>
+                    <div class="hist" aria-hidden="true">
+                      <div class="bars">
+                        {p.bars.map((b) => <span><span style={`height: ${b.r}; background: ${b.rbg}`} /><span /><span style={`height: ${b.f}; background: ${b.fbg}`} /></span>)}
+                        <span class="axis0" />
+                        <span class="thr" style={`left: ${p.thr}`} />
+                      </div>
+                      <div class="ends"><span>0</span><span>fake score</span><span>1</span></div>
+                    </div>
+                    <div class="note2"><strong>{p.label}.</strong> {p.note}</div>
+                  </div>
+                ))
+              }
+            </div>
+            <div class="swatches">
+              <span><i style="background: var(--real)"></i>Real clips, above the axis</span>
+              <span><i style="background: var(--fake)"></i>Fake clips, below</span>
+              <span><i style="background: var(--muted)"></i><i style="margin-left: -6px; background: var(--bad)"></i>Wrong side of the threshold: false alarms and missed fakes</span>
+              <span><i style="width: 0; height: 14px; border-left: 1.5px dashed var(--ink)"></i>Threshold at the EER point</span>
+            </div>
+          </div>
+          <figcaption><strong>Four detectors, four AUCs.</strong> The more the two piles overlap, the closer AUC falls to 0.5 and the more clips land on the wrong side of any threshold. The tables below use the same colours.</figcaption>
+        </figure>
+      </details>
+    </Compare>
+    <section id="findings">
+      <ResearchReport video={R.video} />
+      <div id="insights" class="block">
+        <header>
+          <h2>All findings</h2>
+        </header>
+        <ol class="insights">
+          {
+            R.insights.map((it) => (
+              <li>
+                <span class="n">{it.n}</span>
+                <div>
+                  <strong>{it.label}</strong>
+                  <div class="snip" set:html={it.body} />
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
     <section id="analyses" class="block">
       <header><h2>Detailed analyses</h2></header>
-      <div class="topics">
-        {analyses.map(([id, title]) => <a href={"#" + id}>{title} →</a>)}
-      </div>
+      {topics.map(([group, links]) => (
+        <div>
+          <h3>{group}</h3>
+          <div class="topics">
+            {links.map(([id, title]) => <a href={"#" + id}>{title} →</a>)}
+          </div>
+        </div>
+      ))}
     </section>
 
     <section id="read-this-first" class="firstbox">
@@ -63,43 +127,6 @@ const analyses = [
           ))
         }
       </div>
-    </section>
-
-    <section id="reading-the-numbers" class="block">
-      <header>
-        <div class="kicker">Primer</div>
-        <h2>Reading AUC and EER</h2>
-        <p>A detector gives every clip a fake score from 0 to 1. AUC is the chance that a random fake scores above a random real clip. EER is the error rate at the threshold where false alarms and missed fakes are equal.</p>
-      </header>
-      <figure class="fig" style="margin: 0; max-width: none">
-        <div class="frame">
-          <div class="panels">
-            {
-              panels.map((p) => (
-                <div>
-                  <div class="head"><span style={`background: ${p.bg}; color: ${p.fg}`}>AUC {p.auc}</span><span>EER {p.eer}</span></div>
-                  <div class="hist" aria-hidden="true">
-                    <div class="bars">
-                      {p.bars.map((b) => <span><span style={`height: ${b.r}; background: ${b.rbg}`} /><span /><span style={`height: ${b.f}; background: ${b.fbg}`} /></span>)}
-                      <span class="axis0" />
-                      <span class="thr" style={`left: ${p.thr}`} />
-                    </div>
-                    <div class="ends"><span>0</span><span>fake score</span><span>1</span></div>
-                  </div>
-                  <div class="note2"><strong>{p.label}.</strong> {p.note}</div>
-                </div>
-              ))
-            }
-          </div>
-          <div class="swatches">
-            <span><i style="background: var(--real)"></i>Real clips, above the axis</span>
-            <span><i style="background: var(--fake)"></i>Fake clips, below</span>
-            <span><i style="background: var(--muted)"></i><i style="margin-left: -6px; background: var(--bad)"></i>Wrong side of the threshold: false alarms and missed fakes</span>
-            <span><i style="width: 0; height: 14px; border-left: 1.5px dashed var(--ink)"></i>Threshold at the EER point</span>
-          </div>
-        </div>
-        <figcaption><strong>Four detectors, four AUCs.</strong> The more the two piles overlap, the closer AUC falls to 0.5 and the more clips land on the wrong side of any threshold. Each example uses the same colour scale as the <a href="#all-runs">comparison grid</a>.</figcaption>
-      </figure>
     </section>
 
     <section id="experiments" class="block">
@@ -147,27 +174,6 @@ const analyses = [
         </table>
       </div>
       <div class="snip text muted" set:html={R.datasets.note} />
-    </section>
-
-    <section id="insights" class="block">
-      <header>
-        <div class="kicker">Findings</div>
-        <h2>Insights</h2>
-        <p>Explore the <a href="#all-runs">comparison grid</a> or choose an <a href="#analyses">analysis</a> for details.</p>
-      </header>
-      <ol class="insights">
-        {
-          R.insights.map((it) => (
-            <li>
-              <span class="n">{it.n}</span>
-              <div>
-                <strong>{it.label}</strong>
-                <div class="snip" set:html={it.body} />
-              </div>
-            </li>
-          ))
-        }
-      </ol>
     </section>
 
     <section id="audio-south-asian-speech" class="block">
@@ -334,6 +340,7 @@ const analyses = [
   // Keep the original section addresses, including nested language and grid links.
   // Without JS the page remains a continuous document.
   const sections = document.querySelectorAll<HTMLElement>(".stack > section");
+  const grid = document.getElementById("all-runs")!;
   const report = document.getElementById("report")!;
   const views = document.querySelectorAll<HTMLAnchorElement>(".views a");
   const stories = report.querySelectorAll<HTMLAnchorElement>("nav a");
@@ -347,15 +354,16 @@ const analyses = [
 
   function showResult() {
     const target = document.getElementById(location.hash.slice(1));
-    const page = target?.closest<HTMLElement>(".stack > section") ?? report;
+    const page = target?.closest<HTMLElement>(".stack > section") ?? grid;
     const story = target?.closest("#report article") ?? report.querySelector("article");
     const view = [...views].find((a) => a.hash === "#" + page.id)?.hash ?? "#analyses";
     for (const section of sections) section.hidden = page !== section;
     for (const article of report.querySelectorAll("article")) article.hidden = article !== story;
     current(views, view);
     current(stories, "#" + story?.id);
-    document.querySelector(".mast h1")!.textContent = page === report ? "What we found" : "Results";
-    if (page !== report && target && target !== page) target.scrollIntoView();
+    document.querySelector(".mast h1")!.textContent = page.id === "findings" ? "What we found" : "Results";
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    if (target && target !== page && !report.contains(target)) target.scrollIntoView();
     else window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", showResult);
@@ -368,6 +376,12 @@ const analyses = [
   .views a { padding: 8px 0; font: 500 13px/1.4 var(--mono); color: var(--muted); text-decoration: none; }
   .views a[aria-current] { color: var(--accent-ink); border-bottom: 2px solid var(--accent); }
   .views a:hover { color: var(--ink); }
+  #findings { display: grid; gap: 56px; }
+  #analyses h3 { font-size: 1.1rem; }
+  .guide { border-block: 1px solid var(--rule); }
+  .guide summary { padding: 10px 0; cursor: pointer; font-weight: 500; }
+  .guide > p { max-width: 66ch; margin-bottom: 14px; color: var(--muted); }
+  .guide > figure { padding-bottom: 18px; }
   .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 0 32px; }
   .topics a { padding: 15px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
   @container main (max-width: 719px) {

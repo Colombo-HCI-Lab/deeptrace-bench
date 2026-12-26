@@ -7,8 +7,9 @@ const { grids } = Astro.props;
 <section id="all-runs" class="block">
   <header>
     <h2>Compare detectors</h2>
-    <p>Each row is a detector and each column is a test set. Blue means the detector tells real from fake, brown means it does worse than chance. Scroll a table sideways for more test sets, and select a score for its confidence interval, sample size, run time and caveats. <a href="#reading-the-numbers">How to read the scores</a></p>
+    <p>Each row is a detector and each column is a test set. Blue means the detector tells real from fake, brown means it does worse than chance. Scroll a table sideways for more test sets, and select a score for its confidence interval, sample size, run time and caveats.</p>
   </header>
+  <slot />
   <div class="metric-row" hidden>
     <div class="toggle" role="group" aria-label="Metric">
       <button type="button" data-metric="auc" aria-pressed="true">AUC</button>
