@@ -1,73 +1,96 @@
 ---
+// The home page and the Timeline: a short introduction, then progress.md laid out, its only page.
+// One line through time: open decisions and the plan ahead of today in grey, the rounds of work
+// below it, newest first. Where things stand, the doc's first section, is above the timeline.
 import { getEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
-import { buildResults } from "../lib/guide";
-import { hiDF, stories } from "../lib/report";
+import { buildProgress } from "../lib/guide";
 import { href } from "../lib/nav";
 
-const { video } = buildResults((await getEntry("docs", "results"))!.body ?? "");
-const { indian, flagged, low, high } = hiDF(video);
-const results = href("results");
+const P = buildProgress((await getEntry("docs", "progress"))!.body ?? "");
+// The plan reads upward to today: the next step sits just above the line.
+const ahead = P.next.slice().reverse();
 ---
-<Base title="deeptrace-bench" description="How well do deepfake detectors work on South Asian faces and voices?" current="overview">
+
+<Base
+  title="deeptrace-bench"
+  description="How well do deepfake detectors work on South Asian faces and voices? What each round of work found, and what comes next."
+  current="timeline"
+>
   <div class="stack">
-    <header class="lead">
-      <div class="mast">
-        <div class="kicker">South Asia / Deepfake detection</div>
-        <h1>Do deepfake detectors work for South Asia?</h1>
-        <p class="lede">Some perform well. Others struggle with unfamiliar speech. Even a strong detector can flag genuine faces more often in one group than another.</p>
-        <a class="action" href={results}>Read the findings <span aria-hidden="true">→</span></a>
-      </div>
-      <figure>
-        <div class="kicker">01 · GenD on HiDF · False alarms</div>
-        <div class="count"><strong>{flagged}</strong> of {indian.real}</div>
-        <div class="dots" aria-hidden="true">
-          {Array.from({ length: indian.real }, (_, i) => <i class:list={[{ flagged: i < flagged }]} />)}
-        </div>
-        <figcaption>GenD flagged {indian.rates[0]}% of genuine examples in HiDF’s Indian group as fake. In the other groups, it flagged {low}% to {high}%.</figcaption>
-      </figure>
+    <header class="mast">
+      <div class="kicker">South Asia / Deepfake detection</div>
+      <h1>Do deepfake detectors work for South Asia?</h1>
+      <p class="lede">
+        We test open video and audio detectors on South Asian faces and voices. Some perform well. Others struggle with unfamiliar speech, or flag genuine faces more often in one group than another.
+      </p>
+      <a class="action" href={href("results")}>Read the findings <span aria-hidden="true">→</span></a>
     </header>
-    <section class="block" id="findings">
-      <header><h2 class="kicker">More findings</h2></header>
+    <section id="where-things-stand" class="firstbox">
+      <h2>Where things stand</h2>
       <div class="cols-2">
-        {stories.slice(1).map((story, i) => (
-          <a class="story" href={results + "#" + story.id}>
-            <span class="kicker">0{i + 2}</span><span>{story.title}</span><span aria-hidden="true">→</span>
-          </a>
-        ))}
+        {P.stand.map(b => <div class="item"><strong>{b.label}</strong><div class="snip" set:html={b.body} /></div>)}
       </div>
     </section>
-    <nav id="where-next" aria-label="Explore the benchmark">
-      <a href={results + "#all-runs"}>Compare detectors</a>
-      <a href={href("method")}>How we test</a>
-      <a id="where-things-stand" href={href("timeline") + "#where-things-stand"}>Project status</a>
-      <a href={href("evaluation")}>Provisional evaluation rules</a>
-    </nav>
+    <section id="timeline">
+      <header>
+        <h2>Timeline</h2>
+        <p>Open decisions and the plan, then what each round found, newest first.</p>
+      </header>
+      <div id="open-decisions-that-shape-the-results">
+        {
+          P.decisions.map((d) => (
+            <article class="tl ahead decision">
+              <span class="mark" aria-hidden="true" />
+              <div class="when"><span>Open decision</span></div>
+              <div>
+                {d.code ? <code>{d.label}</code> : <h3>{d.label}</h3>}
+                <div class="snip" set:html={d.body} />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <div id="next">
+        {
+          ahead.map((n) => (
+            <article class={`tl ahead${n.now ? " now" : ""}`}>
+              <span class="mark" aria-hidden="true" />
+              <div class="when">{n.now ? <span class="chip">Now</span> : <span>Planned</span>}</div>
+              <div>
+                <h3>{n.label}</h3>
+                <div class="snip" set:html={n.body} />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <div class="tl today">
+        <span class="mark" aria-hidden="true" />
+        <span>Today</span>
+        <span>As of {P.asOf}</span>
+      </div>
+      {
+        P.timeline.map((t) => (
+          <article class="tl">
+            <span class="mark" aria-hidden="true" />
+            <div class="when">
+              <time datetime={t.date}>{t.date}</time>
+              {t.latest && <span class="tag">Latest</span>}
+            </div>
+            <div>
+              <h3>{t.title}</h3>
+              {t.commits && <div class="snip commits" set:html={t.commits} />}
+              <div class="snip" set:html={t.body} />
+            </div>
+          </article>
+        ))
+      }
+    </section>
   </div>
 </Base>
 
 <style>
-  .lead { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 6cqw; }
-  .mast h1 { font-size: clamp(2.2rem, 5.9cqw, 3.8rem); }
-  .mast .lede { color: var(--muted); }
-  .block header .kicker, .kicker { font: 500 12px/1.4 var(--mono); color: var(--accent-ink); text-transform: uppercase; letter-spacing: .03em; }
   .action { display: flex; gap: 26px; justify-self: start; padding: 11px 18px; color: white; background: var(--accent-ink); font-size: .95rem; font-weight: 600; text-decoration: none; }
   .action:hover { background: var(--ink); }
-  figure { display: grid; gap: 16px; margin: 0; padding: clamp(20px, 3.3cqw, 42px); background: var(--tint-2); max-width: 520px; }
-  .count { font-size: clamp(2rem, 4.3cqw, 3.25rem); font-weight: 600; line-height: 1.1; letter-spacing: -.04em; }
-  .count strong { color: var(--accent-ink); font-weight: inherit; }
-  .dots { display: grid; grid-template-columns: repeat(15, 1fr); gap: clamp(4px, .65cqw, 10px); }
-  .dots i { aspect-ratio: 1; background: var(--rule-2); border-radius: 50%; }
-  .dots .flagged { background: var(--accent-ink); }
-  figcaption { font-size: .95rem; line-height: 1.45; }
-  .cols-2 { gap: 4cqw; }
-  .story { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; color: var(--ink); text-decoration: none; font-size: clamp(1.2rem, 2.4cqw, 1.55rem); line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
-  .story span:nth-child(2) { text-wrap: balance; }
-  .story:hover { color: var(--accent-ink); }
-  nav { display: flex; flex-wrap: wrap; gap: 8px 24px; border-top: 1px solid var(--rule); padding-top: 18px; }
-  @container main (max-width: 719px) {
-    .lead { grid-template-columns: 1fr; gap: 24px; }
-    .stack { gap: 32px; }
-    .cols-2 { gap: 22px; }
-  }
 </style>

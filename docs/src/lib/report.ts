@@ -5,7 +5,7 @@ import { runs } from "./status";
 
 export const stories = [
   { id: "false-alarms", label: "False alarms", title: "Similar rankings, different false alarms" },
-  { id: "speech-transfer", label: "Speech transfer", title: "AASIST scored below chance on Bangla voices" },
+  { id: "speech-transfer", label: "Speech transfer", title: "AASIST struggled on new speech" },
   { id: "pretraining", label: "Pretraining", title: "The multilingual model scored higher on three speech tests" },
 ];
 
@@ -25,8 +25,7 @@ export function hiDF(video: Results["video"]) {
   const indian = groups.find((g) => g.name === "Indian");
   if (!indian || indian.real !== Number(count?.[2]) || Math.round(100 * flagged / indian.real) !== indian.rates[0])
     throw new Error("Check the HiDF false alarm count (flagged/real) against the group table in results.md");
-  const others = groups.filter((g) => g !== indian).map((g) => g.rates[0]);
-  return { groups, indian, flagged, low: Math.min(...others), high: Math.max(...others) };
+  return { groups, indian, flagged };
 }
 
 export function speechScore(model: string, set: string, label: string) {
