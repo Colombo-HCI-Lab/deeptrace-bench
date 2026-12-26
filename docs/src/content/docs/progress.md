@@ -9,7 +9,7 @@ As of 2026-12-26:
 
 - **Models.** 43 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 11 audio, 24 video, 2 built for generated video and 6 audio-visual. All 43 now have published runs.
 - **Data.** The benchmark now includes the FaceForensics++ c23 test split and SEA-Spoof in Hindi and Tamil. [DF-Platter](catalog.md#dataset-dfplatter) and [ILLUSION](catalog.md#dataset-illusion) are the only sets still waiting on access. The newest sets are [Celeb-DF++](catalog.md#dataset-celeb_df_pp), [AV-Deepfake1M](catalog.md#dataset-av_deepfake1m) and IndicSynth in eight more languages, which completes its twelve.
-- **Runs.** The [Results](results.md) grid lists completed runs. Every detector is scored on every set it can read, except where it may have trained on the same clips. The only blanks left wait on DF-Platter.
+- **Runs.** The [Results](results.md) grid lists completed runs. Every detector is scored on every set planned for it, except where it may have trained on the same clips. The detectors that read voice and face together skip the face-only sets, and each dash in the grid says why. The only runs left wait on DF-Platter.
 - **Scores point the right way.** Every audio and video model except NPR has a settled [score direction](method.md#key-terms). Of the audio-visual ones, HAVIC, LipFD, AVAD and MRDF pass on AV-Deepfake1M, and AVFF and AVH-Align don't have one ([Models](models.md#status)).
 - **Cross-corpus audio is in doubt.** A trivial classifier tells real from fake on every cross-corpus audio set, so which of those numbers count is the team's call ([Results](results.md#the-shortcut-probe)).
 - **Rules.** The evaluation setup is still proposed (decision 5, below), so every number can still move. Runs use the DESI lab's SPARK cluster and UNIL's Curnagl cluster ([Where to run](spark.md)).
@@ -18,7 +18,7 @@ As of 2026-12-26:
 
 ### 2026-12-26 · Every pair scored, and 13 datasets dropped
 
-- **The grid is complete.** 109 new results fill every blank: TALL-Swin, AVFF and MRDF on every set they can read, the 19 detectors trained on FF++ on its test split, and the video and audio models on the audio-visual shares of InDeepFake and AV-Deepfake1M. 72 of them [reuse scores](evaluation.md#reused-scores) the detector had already given the same clips.
+- **The grid is complete.** 109 new results fill every blank: TALL-Swin, AVFF and MRDF on every set planned for them, the 19 detectors trained on FF++ on its test split, and the video and audio models on the audio-visual shares of InDeepFake and AV-Deepfake1M. 72 of them [reuse scores](evaluation.md#reused-scores) the detector had already given the same clips.
 - [MAVOS-DD's own detectors](results.md#detectors-trained-on-mavos-dds-other-languages) show that knowing the generators helps in a new language: AVFF leads the Hindi audio-visual set (0.860). They fail almost everywhere else, partly because AVFF reads low-rate sound as fake.
 - [On FF++, their home set](results.md#face-swaps-and-reenactment-faceforensics), the 19 detectors have a median of 0.919, against 0.603 on MAVOS-DD Hindi. Even there, most miss the one method they weren't trained on.
 - [AV-Deepfake1M's files give its fakes away](results.md#edits-of-a-fraction-of-a-second-av-deepfake1m): the fakes were saved with a different version of ffmpeg from the real clips. MRDF's 0.988 there is probably that.

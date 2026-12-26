@@ -354,6 +354,45 @@ const colName = (ev: string): [string, string] => {
   return GRID_NAMES[ev] ?? [ev, ""];
 };
 
+// Why the detectors that read voice and face together skip a face-only column. The first map names
+// the column that scores the same dataset with its sound. Sound tracks checked 2026-12-26 on samples.
+const WITH_VOICE: Record<string, string> = {
+  av_deepfake1m_video_quick: "av_deepfake1m_av_quick",
+  fakeavceleb: "fakeavceleb_av_quick",
+  fakeavceleb_video_quick: "fakeavceleb_av_quick",
+  indeepfake: "indeepfake_av_quick",
+  indeepfake_video_quick: "indeepfake_av_quick",
+  mavos_dd_hi_video: "mavos_dd_hi_av",
+  mavos_dd_hi_video_quick: "mavos_dd_hi_av_quick",
+};
+const NO_SOUND = "These clips have no sound, and this detector compares the voice with the face.";
+const FACE_ONLY: Record<string, string> = {
+  ffpp_test: NO_SOUND,
+  celeb_df_v2_test: NO_SOUND,
+  indiface: NO_SOUND,
+  celeb_df_pp_test: "The real clips have no sound, so this detector has no real voice to compare with the face.",
+  genvideo_val: "Almost none of these clips have sound, and this detector compares the voice with the face.",
+  counterfactual_t2v_quick:
+    "The real clips have sound but two of the four generators make silent video, so missing sound alone would mark a fake.",
+  hidf_video:
+    "These clips have sound, but this set is only run as a face test, so detectors that also use the voice aren't scored on it.",
+  mavos_dd_de_video_quick:
+    "These clips have sound, but this set only checks whether the face detectors' drop on Hindi is about the language, so detectors that also use the voice aren't scored on it.",
+};
+
+function skipReason(id: string, ev: string): string {
+  const av = WITH_VOICE[ev];
+  if (av) {
+    if (D.cells[`${id}|${av}`] === "guard") return "It may have trained on this dataset, so it isn't scored here.";
+    const smaller = av.endsWith("_quick") && !ev.endsWith("_quick") ? " on a smaller sample" : "";
+    if (runs.has(`${id}|${av}`))
+      return `Scored${smaller} in the ${colName(av).join(" ").trim()} column instead. This column only counts changes to the face, not the voice.`;
+  }
+  const why = FACE_ONLY[ev] ?? FACE_ONLY[ev.replace(/_quick$/, "")];
+  if (!why) throw new Error(`guide.ts: no reason why ${id} skips ${ev}`);
+  return why;
+}
+
 function buildGrid() {
   const trainedOn = (modelId: string, ev: string) => {
     const m = D.models.find((x) => x.id === modelId);
@@ -397,7 +436,7 @@ function buildGrid() {
       return { kind: "trained", text: "trained", title: "Trained on this dataset, so it isn't scored here" };
     const audio = (x?: string) => x === "audio";
     if (D.cells[`${id}|${ev}`] === "na" || (m && e && audio(m.modality) !== audio(e.modality)))
-      return { kind: "na", text: "–", title: "It can't read this set" };
+      return { kind: "na", text: "–", title: skipReason(id, ev) };
     const t = m && e ? estimate(m, e) : null;
     const gpu = t == null ? "" : `: about ${dur(t)} of GPU time for ${int(e!.size!.items)} clips`;
     return { kind: "todo", text: "·", title: `Not run yet${gpu}` };
