@@ -1,0 +1,24 @@
+{
+  "run_id": "spsl__indeepfake_av_quick__3fd79c30",
+  "model_id": "spsl",
+  "evalset_id": "indeepfake_av_quick",
+  "upstream_commit": "f188b1c105465e2e5377eb536a95022ae0e4522d",
+  "weights_sha256": {
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+    "spsl_best.pth": "7305d660c68aa6ac138f8d59c068832a43244f390fa6e54355f211d81bc246bd"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "f9eb1f9d0c180b0b7064ba2629738279109d9351d55e745d3d367930c4f1a8df",
+    "model": "911fa6b2823b740d7ca3d9adebf936e5da90dff676a5c5701b995a52de69fb34"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-26T09:41:59+00:00",
+  "last_started_utc": "2026-12-26T09:41:59+00:00",
+  "repo_commits": [
+    "b5bcb0a0ae1f5426a0fc79de2dfa17584e3d348e"
+  ],
+  "repo_dirty": false,
+  "devices": [],
+  "scores_from": "spsl__indeepfake__6d646953"
+}

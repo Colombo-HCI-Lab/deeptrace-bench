@@ -1,0 +1,24 @@
+{
+  "run_id": "ucf__av_deepfake1m_av_quick__1ee31f91",
+  "model_id": "ucf",
+  "evalset_id": "av_deepfake1m_av_quick",
+  "upstream_commit": "f188b1c105465e2e5377eb536a95022ae0e4522d",
+  "weights_sha256": {
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+    "ucf_best.pth": "4afa2517feeb473024e1b73049bfa61ce446eb4da14d17c864f2e2a76b3223e5"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "6395d45e702ca2e3b4913677e45fc933069781ef88d410fb1319ab27c3129755",
+    "model": "dfc77e216a118f80ce53e00bb11e2a682c801667917699c110551f4aa3fcc68d"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-26T09:42:05+00:00",
+  "last_started_utc": "2026-12-26T09:42:05+00:00",
+  "repo_commits": [
+    "b5bcb0a0ae1f5426a0fc79de2dfa17584e3d348e"
+  ],
+  "repo_dirty": false,
+  "devices": [],
+  "scores_from": "ucf__av_deepfake1m_video_quick__db506092"
+}

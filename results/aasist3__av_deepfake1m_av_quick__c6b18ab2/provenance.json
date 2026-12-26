@@ -1,0 +1,25 @@
+{
+  "run_id": "aasist3__av_deepfake1m_av_quick__c6b18ab2",
+  "model_id": "aasist3",
+  "evalset_id": "av_deepfake1m_av_quick",
+  "upstream_commit": "33c39c24525c871225ad3abe3c8ec3b0e1ce86de",
+  "weights_sha256": {
+    "aasist3.safetensors": "a06d43d8d4a7e11b62fb4fa833f13a598fee23be7c368c416df4bec2e44e664f",
+    "aasist3_config.json": "0bd97c713c1d4b1f2a9be60cc0eb7183f49789f8af95fa8319b3113e6392ba81",
+    "xlsr-53-config/config.json": "48576e4a1b0f02c7770f57e236747169459db9a8b9a529bbd7a58bbbf52c45b5"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "6395d45e702ca2e3b4913677e45fc933069781ef88d410fb1319ab27c3129755",
+    "model": "c0b6548317655a160731d3ad5388578772fa0538393a25e7acb866e552b7faaf"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-26T09:41:22+00:00",
+  "last_started_utc": "2026-12-26T09:41:22+00:00",
+  "repo_commits": [
+    "b5bcb0a0ae1f5426a0fc79de2dfa17584e3d348e"
+  ],
+  "repo_dirty": false,
+  "devices": [],
+  "scores_from": "aasist3__av_deepfake1m_audio_quick__cb7560f9"
+}

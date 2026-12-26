@@ -1,0 +1,25 @@
+{
+  "run_id": "tall_mavos__counterfactual_t2v_quick__49762db6",
+  "model_id": "tall_mavos",
+  "evalset_id": "counterfactual_t2v_quick",
+  "upstream_commit": "1b74ca30ca5e6c9bfba0c778a7183fd27616aec6",
+  "weights_sha256": {
+    "TALL_best.pth": "4411b95061663c79361562c8f653af0020db6d02263b1ceb04277e70a190ca42",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "b463c54daa2b037914d3ec44203cfe0b9cfde6fb5c4770e12f191988358b42db",
+    "model": "ae6bfaf6392968e2d3b6235d797766b0806c2fcf4f4ce3185beb0210c02de3d9"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-26T09:31:22+00:00",
+  "last_started_utc": "2026-12-26T09:31:22+00:00",
+  "repo_commits": [
+    "83f954632b10ab8a81cd22855c6360cda690575f"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

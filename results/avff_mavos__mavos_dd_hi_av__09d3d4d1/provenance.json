@@ -1,0 +1,24 @@
+{
+  "run_id": "avff_mavos__mavos_dd_hi_av__09d3d4d1",
+  "model_id": "avff_mavos",
+  "evalset_id": "mavos_dd_hi_av",
+  "upstream_commit": "1b74ca30ca5e6c9bfba0c778a7183fd27616aec6",
+  "weights_sha256": {
+    "avff_mavos.pth": "aa84bc8ebd184439369c6df2fc5240a50ee349824a7eb61684fc9bba3957c0be"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "52fdc6dee089030821452bf35e6a7f1985f10161fa77189dc3f29edc9a5c2110",
+    "model": "86eff90cdbcedcecda201755df31eaefe7bf33fd01a58aeb3ee5fa405563f80f"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-26T09:33:13+00:00",
+  "last_started_utc": "2026-12-26T09:33:13+00:00",
+  "repo_commits": [
+    "83f954632b10ab8a81cd22855c6360cda690575f"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "run_id": "tall_mavos__fakeavceleb_av_quick__78f1962e",
+  "model": "tall_mavos",
+  "evalset": "fakeavceleb_av_quick",
+  "role": "south_asian",
+  "namespace": null,
+  "pairing": "same_corpus",
+  "verdict": "clean",
+  "verdict_reasons": [],
+  "score_direction_ok": true,
+  "eval_config_status": "proposed",
+  "parity_passed": true,
+  "overall": {
+    "n": 2000,
+    "n_real": 500,
+    "n_fake": 1500,
+    "n_failed": 3,
+    "auc": 0.5111738831468009,
+    "eer": 0.4909819639278557,
+    "threshold": 0.38276611641049385,
+    "auc_lo": 0.4832910982177974,
+    "auc_hi": 0.5391636912008261,
+    "eer_lo": 0.46292585170340683,
+    "eer_hi": 0.520043391188251,
+    "fpr": 0.4909819639278557,
+    "fnr": 0.49065420560747663,
+    "acc": 0.5092638958437656,
+    "bal_acc": 0.5091819152323338,
+    "ap": 0.7558338416801047,
+    "tpr_at_fpr01": 0.004672897196261682,
+    "tpr_at_fpr05": 0.05941255006675567
+  },
+  "unscored_items": 0,
+  "failures": {
+    "no_face": 3
+  },
+  "compute": {
+    "measured": false,
+    "sessions": 0,
+    "sessions_completed": 0,
+    "wall_s": null,
+    "phases_s": {},
+    "items_timed": 2000,
+    "items_per_s": null,
+    "load_ms": {
+      "mean": 24.96,
+      "p50": 23.41,
+      "p95": 37.76
+    },
+    "infer_ms": {
+      "mean": 80.81,
+      "p50": 80.36,
+      "p95": 84.61
+    },
+    "windows": 15976,
+    "window_unit": "face frame",
+    "windows_per_s": 99.0,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": null,
+    "cuda_max_reserved_gb": null,
+    "gpu_mem_used_max_gb": null,
+    "peak_rss_gb": null,
+    "gpu_util_mean": null,
+    "power_mean_w": null,
+    "temp_max_c": null,
+    "energy_wh": null,
+    "energy_wh_per_1k_items": null,
+    "env": null
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "run_id": "fakestormer__indeepfake_av_quick__2335253a",
+  "model_id": "fakestormer",
+  "evalset_id": "indeepfake_av_quick",
+  "upstream_commit": "c5b5f75100b878212a192c00013275f275f86182",
+  "weights_sha256": {
+    "fakestormer.pth": "761fe9c8fde5c1f02876ccd664fa0b6e833f96153799d8b03846bef3f8fae117",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "f9eb1f9d0c180b0b7064ba2629738279109d9351d55e745d3d367930c4f1a8df",
+    "model": "25d66628fc34af5ae56cd8b372daa35f4c2ed9f25002d792506e94ddb83237ad"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-26T09:41:36+00:00",
+  "last_started_utc": "2026-12-26T09:41:36+00:00",
+  "repo_commits": [
+    "b5bcb0a0ae1f5426a0fc79de2dfa17584e3d348e"
+  ],
+  "repo_dirty": false,
+  "devices": [],
+  "scores_from": "fakestormer__indeepfake__a7876ce9"
+}

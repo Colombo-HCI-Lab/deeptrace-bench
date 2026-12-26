@@ -1,0 +1,24 @@
+{
+  "run_id": "ftcn__av_deepfake1m_av_quick__1d125d2c",
+  "model_id": "ftcn",
+  "evalset_id": "av_deepfake1m_av_quick",
+  "upstream_commit": "853256a888bd5c4879955c06a4c5a666740f91a4",
+  "weights_sha256": {
+    "ftcn_tt.pth": "3d08fc78174bbfdb3fbede317b95dcac9095202ed7113649eecf6e2ef5ee77d8",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "6395d45e702ca2e3b4913677e45fc933069781ef88d410fb1319ab27c3129755",
+    "model": "ee79944485a29c9dbe601a5fc37affe32b8f2df213c7bcd3a7d1c3e79e0a47bb"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-26T09:41:45+00:00",
+  "last_started_utc": "2026-12-26T09:41:45+00:00",
+  "repo_commits": [
+    "b5bcb0a0ae1f5426a0fc79de2dfa17584e3d348e"
+  ],
+  "repo_dirty": false,
+  "devices": [],
+  "scores_from": "ftcn__av_deepfake1m_video_quick__860ab332"
+}

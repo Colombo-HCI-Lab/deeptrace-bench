@@ -1,0 +1,23 @@
+{
+  "run_id": "aasist_l__av_deepfake1m_av_quick__83c02c64",
+  "model_id": "aasist_l",
+  "evalset_id": "av_deepfake1m_av_quick",
+  "upstream_commit": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+  "weights_sha256": {
+    "AASIST-L.pth": "814331d088032bb4c3fa61cc014789eadeed464209dd094ab3a2dd6ffbdce27a"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "6395d45e702ca2e3b4913677e45fc933069781ef88d410fb1319ab27c3129755",
+    "model": "6cee8b58c40bbb34c6f5aaef34db061fe236bd5ab9e115e9ae123cb5270d8225"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-26T09:41:22+00:00",
+  "last_started_utc": "2026-12-26T09:41:22+00:00",
+  "repo_commits": [
+    "b5bcb0a0ae1f5426a0fc79de2dfa17584e3d348e"
+  ],
+  "repo_dirty": false,
+  "devices": [],
+  "scores_from": "aasist_l__av_deepfake1m_audio_quick__a4a11999"
+}

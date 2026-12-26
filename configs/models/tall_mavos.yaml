@@ -23,4 +23,4 @@ input:
   crop: {size: 256, margin: 1.3, align: five_point}   # as the fork's preprocess.py cuts the test split
   frames_per_clip: 32
   group_frames: 4                 # clip_size: one 2 x 2 thumbnail
-notes: TALL's authors released no weights; this is the MAVOS-DD paper's baseline, fine-tuned on MAVOS-DD's training languages. Hindi and German were held out, so MAVOS-DD Hindi tests whether training on the same generators in other languages carries over. It is not zero-shot there, since the generators are familiar. Video only, so it can't see a cloned voice. Adapter written 2026-12-25; not run on a reproduction set yet.
+notes: TALL's authors released no weights; this is the MAVOS-DD paper's baseline, fine-tuned on MAVOS-DD's training languages. Hindi and German were held out, so MAVOS-DD Hindi tests whether training on the same generators in other languages carries over. It is not zero-shot there, since the generators are familiar. Video only, so it can't see a cloned voice. Adapter written 2026-12-25. At chance on Celeb-DF v2 (0.506, 2026-12-26).

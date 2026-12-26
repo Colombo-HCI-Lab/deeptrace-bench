@@ -1,0 +1,25 @@
+{
+  "run_id": "forensics_adapter__ffpp_test__1a406a00",
+  "model_id": "forensics_adapter",
+  "evalset_id": "ffpp_test",
+  "upstream_commit": "a4cc94fa4255d2baa85cb26989fb884b098010e3",
+  "weights_sha256": {
+    "ckpt_best.pth": "3d87f9bfabb2a4ab3ad5fa0c2bf43bd0b41377b7546fdad0a9b61a1d4adfbddb",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "38ce70a18ec00ca9c978786c7a5ccb287c57e1075309f12ef6225816574748c3",
+    "model": "fe29b497c21d7e8c9943dc6ffe04dc9d02ce6e09f61494ef1517e75115ceeb61"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-26T11:13:11+00:00",
+  "last_started_utc": "2026-12-26T11:13:11+00:00",
+  "repo_commits": [
+    "83f954632b10ab8a81cd22855c6360cda690575f"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

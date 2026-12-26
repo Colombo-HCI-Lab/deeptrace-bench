@@ -1,0 +1,25 @@
+{
+  "run_id": "ftcn__ffpp_test__80911bbd",
+  "model_id": "ftcn",
+  "evalset_id": "ffpp_test",
+  "upstream_commit": "853256a888bd5c4879955c06a4c5a666740f91a4",
+  "weights_sha256": {
+    "ftcn_tt.pth": "3d08fc78174bbfdb3fbede317b95dcac9095202ed7113649eecf6e2ef5ee77d8",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "38ce70a18ec00ca9c978786c7a5ccb287c57e1075309f12ef6225816574748c3",
+    "model": "ee79944485a29c9dbe601a5fc37affe32b8f2df213c7bcd3a7d1c3e79e0a47bb"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-26T09:42:54+00:00",
+  "last_started_utc": "2026-12-26T09:42:54+00:00",
+  "repo_commits": [
+    "83f954632b10ab8a81cd22855c6360cda690575f"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

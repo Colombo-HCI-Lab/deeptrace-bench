@@ -1,0 +1,23 @@
+{
+  "run_id": "mrdf_mavos__mavos_dd_hi_av_quick__9709cee0",
+  "model_id": "mrdf_mavos",
+  "evalset_id": "mavos_dd_hi_av_quick",
+  "upstream_commit": "1b74ca30ca5e6c9bfba0c778a7183fd27616aec6",
+  "weights_sha256": {
+    "MRDF_CE.ckpt": "fa1130801dae16104f8289662d8e282d37bd45ea63c24059ee0ee3e6bc977040"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "4b7956f542a7642c284e93ae3de9c19b7d698d36b893ac94cf434fca61d266d4",
+    "model": "2a4cb64346bf775434dd71a16189058d8d53f474b6a8ca3dee1e20566d07a8b6"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-26T11:44:56+00:00",
+  "last_started_utc": "2026-12-26T11:44:56+00:00",
+  "repo_commits": [
+    "b5bcb0a0ae1f5426a0fc79de2dfa17584e3d348e"
+  ],
+  "repo_dirty": false,
+  "devices": [],
+  "scores_from": "mrdf_mavos__mavos_dd_hi_av__e5b5ac1f"
+}

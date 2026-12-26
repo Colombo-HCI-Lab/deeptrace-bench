@@ -7,14 +7,23 @@ description: "Where the benchmark stands, what each round of work added, and wha
 
 As of 2026-12-26:
 
-- **Models.** 43 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 11 audio, 24 video, 2 built for generated video and 6 audio-visual. Nes2Net-X, Forensics Adapter and NPR now have runs. TALL-Swin, AVFF and MRDF have none published yet. No detector is tracked without an adapter.
+- **Models.** 43 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 11 audio, 24 video, 2 built for generated video and 6 audio-visual. All 43 now have published runs.
 - **Data.** The benchmark now includes the FaceForensics++ c23 test split and SEA-Spoof in Hindi and Tamil. [DF-Platter](catalog.md#dataset-dfplatter) and [ILLUSION](catalog.md#dataset-illusion) are the only sets still waiting on access. The newest sets are [Celeb-DF++](catalog.md#dataset-celeb_df_pp), [AV-Deepfake1M](catalog.md#dataset-av_deepfake1m) and IndicSynth in eight more languages, which completes its twelve.
-- **Runs.** The [Results](results.md) grid lists completed runs. The latest 232 add Nes2Net-X, Forensics Adapter and NPR across the existing sets, the three new sets above, and the ten earlier speech detectors on two audio-visual sets.
-- **Scores point the right way.** Every audio and video model scored so far except NPR has a settled [score direction](method.md#key-terms). HAVIC, LipFD and AVAD now pass too, narrowly, on AV-Deepfake1M. AVH-Align trained on that set and still needs another ([Models](models.md#status)).
+- **Runs.** The [Results](results.md) grid lists completed runs. Every detector is scored on every set it can read, except where it may have trained on the same clips. The only blanks left wait on DF-Platter.
+- **Scores point the right way.** Every audio and video model except NPR has a settled [score direction](method.md#key-terms). Of the audio-visual ones, HAVIC, LipFD, AVAD and MRDF pass on AV-Deepfake1M, and AVFF and AVH-Align don't have one ([Models](models.md#status)).
 - **Cross-corpus audio is in doubt.** A trivial classifier tells real from fake on every cross-corpus audio set, so which of those numbers count is the team's call ([Results](results.md#the-shortcut-probe)).
 - **Rules.** The evaluation setup is still proposed (decision 5, below), so every number can still move. Runs use the DESI lab's SPARK cluster and UNIL's Curnagl cluster ([Where to run](spark.md)).
 
 ## Timeline
+
+### 2026-12-26 · Every pair scored, and 13 datasets dropped
+
+- **The grid is complete.** 109 new results fill every blank: TALL-Swin, AVFF and MRDF on every set they can read, the 19 detectors trained on FF++ on its test split, and the video and audio models on the audio-visual shares of InDeepFake and AV-Deepfake1M. 72 of them [reuse scores](evaluation.md#reused-scores) the detector had already given the same clips.
+- [MAVOS-DD's own detectors](results.md#detectors-trained-on-mavos-dds-other-languages) show that knowing the generators helps in a new language: AVFF leads the Hindi audio-visual set (0.860). They fail almost everywhere else, partly because AVFF reads low-rate sound as fake.
+- [On FF++, their home set](results.md#face-swaps-and-reenactment-faceforensics), the 19 detectors have a median of 0.919, against 0.603 on MAVOS-DD Hindi. Even there, most miss the one method they weren't trained on.
+- [AV-Deepfake1M's files give its fakes away](results.md#edits-of-a-fraction-of-a-second-av-deepfake1m): the fakes were saved with a different version of ffmpeg from the real clips. MRDF's 0.988 there is probably that.
+- **13 datasets we won't score are no longer tracked** ([why](catalog.md#looked-at-and-left-out)). DF-Platter and ILLUSION stay until 2027-01-10, then go too if the data isn't in hand.
+- Two checks are closed. SBI's gap to the Celeb-DF++ paper seems to come from the paper's own SBI, which is also weaker on Celeb-DF v2, and OpenCV and PyAV decode our videos identically on the cluster.
 
 ### 2026-12-26 · Three new detectors, Celeb-DF++, AV-Deepfake1M and all of IndicSynth
 
@@ -170,18 +179,17 @@ As of 2026-12-26:
 
 ## Next
 
-In order:
+The scoring is finished, so what's left is agreeing on how to report it:
 
-1. **Settle the evaluation setup** (decision 5). The audio question has a concrete case: average 4-second windows or score each utterance whole, which may explain MMS-300M's In-the-Wild gap ([Models](models.md#antideepfake-mms-300m-and-wav2vec-20-small)).
-2. **Generators they haven't seen.** Per-generator numbers on MLAAD Hindi's 2026 systems, once the team agrees the guard carve-out below, and on SEA-Spoof by source model. The desk check is done ([Results](results.md#generator-level-contamination-check)).
-3. **Check the audio of MAVOS-DD's face-only fakes.** The audio models flag them far more often than real clips ([Results](results.md#faces-and-talking-heads-mavos-dd-hindi)). The shortcut probe now also reads an audio-visual set's audio track, with each fake method against the real clips. On MAVOS-DD Hindi it finds a sample-rate trace for HifiFace, Roop and LivePortrait but none for InSwapper ([Results](results.md#the-shortcut-probe)). What else in InSwapper's audio the models pick up is still open; comparing its audio with the source clips' would settle it.
-4. **Decide which cross-corpus audio numbers count** (E5). The shortcut probe separates every cross-corpus set by trivial features; the options are in [Results](results.md#the-shortcut-probe).
-5. **Fine-tuned baselines** (E6) on [identity-safe splits](evaluation.md#fine-tuning-splits). Waits on the team choosing the models and training data (Oshan); no training code exists yet.
-6. **deeptrace's own data** (E7), once collection starts.
+1. **Settle the evaluation setup** (decision 5). Proposal: adopt the current settings as final, since any change means scoring all 968 runs again.
+2. **Settle which cross-corpus audio numbers count** (E5). Proposal: none in the headline, all reported beside [the shortcut probe](results.md#the-shortcut-probe) as diagnostics.
+3. **Define the fairness number** (`group_gap`) and decision 4. Proposal: the false-alarm rate of the worst group against the rest, at one threshold, worked out from the scores we have.
+4. **DF-Platter and ILLUSION**, only if the data arrives by 2027-01-10.
+
+Two later phases build on this one: **fine-tuned baselines** (E6) on [identity-safe splits](evaluation.md#fine-tuning-splits), which wait on choosing the models and training data, and **deeptrace's own data** (E7), once collection starts.
 
 ## Open decisions that shape the results
 
 - **Decision 4**, the rule for keeping an attribute. As proposed it uses AUC only. On HiDF one group's AUC barely moves while its false-positive rate doubles ([Results](results.md#video-hidf)), so a false-positive-rate rule at a fixed threshold may be needed too ([the rule](evaluation.md#metrics)).
 - **Decision 5**, the evaluation setup in [`configs/eval/default.yaml`](/configs/eval/default.yaml): due 2026-10-09, still open. The settings in question are in [Evaluation](evaluation.md#settings-still-open).
 - **`group_gap`**, the headline fairness number, is still undefined ([evaluation.md](evaluation.md#metrics)).
-- **A per-generator guard carve-out.** Let a model trained on MLAAD be scored on MLAAD systems released after its training (Voxtral, OmniVoice and VoxCPM2 in Hindi), as a diagnostic outside the headline numbers. The guard refuses the whole dataset today ([Results](results.md#generator-level-contamination-check)).

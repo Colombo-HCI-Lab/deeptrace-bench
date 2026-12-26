@@ -96,6 +96,10 @@ TALL-Swin, AVFF and MRDF get `source_overlap` on both MAVOS-DD subsets: they tra
 
 Its blind spot: it compares datasets, not generators, so a model that trained (through some other dataset) on the TTS system behind an evalset's fakes still gets `clean`. Our own fine-tuned checkpoints list their training items (`items_file`), so the guard covers them exactly.
 
+## Reused scores
+
+Some evalsets hold the same clips and differ only in which track decides the label, or are a sample of a full set. A detector's score for a clip doesn't depend on the label, so `scripts/reuse_scores.py` copies the scores it already gave those clips and `evaluate.py` applies the new labels. The run's `provenance.json` names the source run (`scores_from`), and its compute numbers are blank. Checked on 25 video models on InDeepFake: every AUC matched the one from scoring the same clips separately, to three decimals.
+
 ## Shortcut probe
 
 For every cross-corpus evalset: a cross-validated logistic regression on trivial features only, its AUC reported next to the detectors'. If the probe alone scores high, the evalset measures the corpus, not fakeness. Code: `src/deeptrace_bench/eval/shortcut.py`, `scripts/shortcut.py`; it runs on SPARK as deeptrace-experiments' `shortcut` stage.

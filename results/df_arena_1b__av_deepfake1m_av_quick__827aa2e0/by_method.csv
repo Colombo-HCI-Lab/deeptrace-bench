@@ -1,0 +1,5 @@
+group,n,n_real,n_fake,n_failed,auc,eer,threshold,auc_lo,auc_hi,eer_lo,eer_hi,fpr,fnr,acc,bal_acc,ap,tpr_at_fpr01,tpr_at_fpr05,small
+<null>,500,500,0,0,,,0.013585008680820465,,,,,0.326,,0.674,0.6739999999999999,,,,True
+audio_modified,500,0,500,0,,,0.013585008680820465,,,,,,0.278,0.722,0.722,,,,True
+both_modified,500,0,500,0,,,0.013585008680820465,,,,,,0.304,0.696,0.696,,,,True
+visual_modified,500,0,500,0,,,0.013585008680820465,,,,,,0.392,0.608,0.608,,,,True

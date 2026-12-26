@@ -1,0 +1,24 @@
+{
+  "run_id": "npr__av_deepfake1m_av_quick__ef4c9b16",
+  "model_id": "npr",
+  "evalset_id": "av_deepfake1m_av_quick",
+  "upstream_commit": "781ced3f7ca2cdc69ec9dd4ef27e8d0b3c07752a",
+  "weights_sha256": {
+    "NPR.pth": "3939297e9399e0b992f87211610769d87d899de50d56da0204d6cbda2d483a53",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "6395d45e702ca2e3b4913677e45fc933069781ef88d410fb1319ab27c3129755",
+    "model": "36463c131cbca4689b38cf4ffa5166ea04c433750d8048ad737ee8a84ee496cc"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-26T09:41:55+00:00",
+  "last_started_utc": "2026-12-26T09:41:55+00:00",
+  "repo_commits": [
+    "b5bcb0a0ae1f5426a0fc79de2dfa17584e3d348e"
+  ],
+  "repo_dirty": false,
+  "devices": [],
+  "scores_from": "npr__av_deepfake1m_video_quick__3cbd2bc3"
+}
