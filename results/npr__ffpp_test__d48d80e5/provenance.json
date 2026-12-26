@@ -1,0 +1,25 @@
+{
+  "run_id": "npr__ffpp_test__d48d80e5",
+  "model_id": "npr",
+  "evalset_id": "ffpp_test",
+  "upstream_commit": "781ced3f7ca2cdc69ec9dd4ef27e8d0b3c07752a",
+  "weights_sha256": {
+    "NPR.pth": "3939297e9399e0b992f87211610769d87d899de50d56da0204d6cbda2d483a53",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "38ce70a18ec00ca9c978786c7a5ccb287c57e1075309f12ef6225816574748c3",
+    "model": "4c9825445c27d01b3c2ff138bb6ae133b637b1911922b75dac9e3d122e063076"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-25T17:56:23+00:00",
+  "last_started_utc": "2026-12-25T17:56:23+00:00",
+  "repo_commits": [
+    "719b9528e0f50b12a79a21bfaad65b5b5fa1d7ef"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

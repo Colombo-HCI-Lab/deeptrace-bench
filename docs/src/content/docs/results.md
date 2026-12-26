@@ -9,7 +9,7 @@ description: "What each experiment asked, what the zero-shot runs so far show, a
 - **Zero-shot.** No model was trained or fine-tuned on these [evalsets](method.md#key-terms).
 - **Some numbers are provisional.** The evaluation setup isn't settled ([decision 5](progress.md#open-decisions-that-shape-the-results)), so even published numbers can move.
 - **A clean contamination check isn't proof the data is new to a model.** It compares datasets, not the generators behind them ([verdicts](evaluation.md#contamination-verdicts)).
-- **All 24 video models with published runs pass the [score direction](method.md#key-terms) check.** Twenty-one score above chance on Celeb-DF v2. DeMamba and D3 pass on GenVideo-Val, and GenConViT passes on the clips with usable faces. HAVIC, LipFD and AVAD pass on AV-Deepfake1M, but only just (AUC 0.53 to 0.55, intervals above 0.5). AVH-Align trained on it and still lacks a reproduction set.
+- **24 of the 25 video models with published runs pass the [score direction](method.md#key-terms) check.** Twenty-one score above chance on Celeb-DF v2. DeMamba and D3 pass on GenVideo-Val, and GenConViT passes on the clips with usable faces. HAVIC, LipFD and AVAD pass on AV-Deepfake1M, but only just (AUC 0.53 to 0.55, intervals above 0.5). AVH-Align trained on it and still lacks a reproduction set. NPR is at chance on Celeb-DF v2 (0.501), for a [known reason](#npr-compression-removes-the-trace-it-reads).
 
 ## Experiments
 
@@ -17,7 +17,7 @@ Each experiment is a set of model and evalset pairs that answers one question. W
 
 | Experiment | Question | Models | Evalsets | Status |
 | --- | --- | --- | --- | --- |
-| E1: reproductions | Do our adapters reproduce published figures? | the eleven audio models and 24 video models | ASVspoof 2019 LA eval or In-the-Wild for audio, Celeb-DF v2, GenVideo-Val and the FF++ test split for video | GenConViT, HAVIC, LipFD and AVAD pass the direction check only, and AVH-Align needs a reproduction set |
+| E1: reproductions | Do our adapters reproduce published figures? | the eleven audio models and 25 video models | ASVspoof 2019 LA eval or In-the-Wild for audio, Celeb-DF v2, GenVideo-Val and the FF++ test split for video | GenConViT, HAVIC, LipFD and AVAD pass the direction check only, and AVH-Align needs a reproduction set |
 | E2: zero-shot audio | Do detectors trained on English spoofing data hold up on South Asian speech? Does multilingual pretraining help? | the eleven audio models | the nineteen same-corpus South Asian audio sets below | done |
 | E3: zero-shot video on HiDF | Do accuracy or false alarms on real faces differ by race? | the 21 video models with weights; the race breakdown so far for Xception, SBI and GenD | HiDF | done |
 | E4: talking heads on MAVOS-DD Hindi | Do face detectors hold up on Hindi video, including talking heads? Do audio-visual detectors catch what they miss? | the 21 video models, the four audio-visual ones (HAVIC, AVH-Align, LipFD, AVAD), and the ten audio models on the audio-visual set | MAVOS-DD Hindi video and audio-visual sets, [below](#faces-and-talking-heads-mavos-dd-hindi) | done |
@@ -29,8 +29,8 @@ Each experiment is a set of model and evalset pairs that answers one question. W
 | E9: face swaps, lip-sync and cloned voices | Does FakeAVCeleb's South Asian group fare worse, for fakes caught or real videos wrongly flagged? | every audio model, the 23 video models and the audio-visual models AVH-Align, LipFD and AVAD | FakeAVCeleb quick shares and full video set, [below](#face-swaps-lip-sync-and-cloned-voices-fakeavceleb) | quick shares complete, 23 detectors on the full video set |
 | E10: Indian lip-sync with cloned voices | Do detectors catch face swaps and Wav2Lip lip-sync driven by Indian-language TTS, on Indian YouTube video? | every audio model, the video models and the audio-visual models | InDeepFake audio, video and audio-visual quick shares and full video set, [below](#indian-face-swaps-and-cloned-voices-indeepfake) | 23 detectors on the full video set |
 | E11: Indian faces swapped onto Indian video | Do face detectors hold up when both the source face and the video are Indian? | the 23 video models | INDIFACE, [below](#indian-faces-swapped-onto-indian-video-indiface) | done |
-| E12: newer generators, same real videos | How do face detectors do on newer face swaps, reenactment and talking faces made from Celeb-DF v2's videos? | 22 video models, DeMamba and D3 included, and Forensics Adapter | Celeb-DF++, [below](#newer-fakes-on-familiar-videos-celeb-df) | done, but the file format gives most fakes away |
-| E13: edits of a fraction of a second | Can detectors that score a whole clip find a changed word? | eleven audio, 24 video and three audio-visual models | AV-Deepfake1M (quick shares), [below](#edits-of-a-fraction-of-a-second-av-deepfake1m) | done |
+| E12: newer generators, same real videos | How do face detectors do on newer face swaps, reenactment and talking faces made from Celeb-DF v2's videos? | 24 video models, DeMamba and D3 included | Celeb-DF++, [below](#newer-fakes-on-familiar-videos-celeb-df) | done, but the file format gives most fakes away |
+| E13: edits of a fraction of a second | Can detectors that score a whole clip find a changed word? | eleven audio, 25 video and three audio-visual models | AV-Deepfake1M (quick shares), [below](#edits-of-a-fraction-of-a-second-av-deepfake1m) | done |
 
 ## The datasets
 
@@ -459,6 +459,7 @@ Celeb-DF++ (Li et al., 2025) keeps Celeb-DF v2's 178 real test videos and adds f
 | DeMamba | 0.594 | 0.510 | 0.483 | 0.631 | 0.658 |  |
 | SBI | 0.521 | 0.930 | 0.834 | 0.248 | 0.428 | 0.734 |
 | D3 | 0.512 | 0.524 | 0.592 | 0.499 | 0.465 |  |
+| NPR | 0.481 | 0.501 | 0.528 | 0.579 | 0.381 |  |
 
 - **File format gives most of the fakes away, so read the high scores with care.** Every real video is MPEG-4, while 4,500 of the 5,240 fakes are H.264. No real video is square, while 1,200 of the 1,400 reenactment fakes and 2,071 of the 2,100 talking faces are, most of them 256 or 512 pixels wide. No detector reads the file format, but a face cropped from a small or re-encoded video looks different. How much that moves each score isn't tested.
 - **The models that read motion come out on top, but not on the older fakes.** RealForensics (0.975), FTCN (0.947) and LipForensics (0.918) lead, yet on Celeb-DF v2's own fakes they score 0.72 to 0.83, as they do on [Celeb-DF v2](#reproductions). A real gain on newer generators and the format difference would both look like this.
@@ -469,7 +470,7 @@ Celeb-DF++ (Li et al., 2025) keeps Celeb-DF v2's 178 real test videos and adds f
 
 AV-Deepfake1M (Cai et al., ACM MM 2024) changes a word or two in a real English clip and regenerates only that moment, in the voice, the lips or both. A typical fake differs from its original for about 0.35 seconds out of 7.5. The quick shares take 2,000 validation clips, 500 for each combination of real and edited tracks.
 
-- **Face detectors are close to chance.** The 24 video models score 0.46 (FTCN) to 0.59 (GenD PE-L). The three audio-visual models do no better (HAVIC 0.549, AVAD 0.534, LipFD 0.533). AVH-Align trained on this dataset, so the guard refuses it.
+- **Face detectors are close to chance.** The 25 video models score 0.46 (FTCN, NPR) to 0.59 (GenD PE-L). The three audio-visual models do no better (HAVIC 0.549, AVAD 0.534, LipFD 0.533). AVH-Align trained on this dataset, so the guard refuses it.
 - **Audio detectors do a little better.** DF Arena 500M leads at 0.740, then AntiDeepfake MMS-300M at 0.698; the AASIST pair is at chance. The leaders improve as more of the clip is edited: DF Arena 500M goes from 0.69 on the third of fakes with the smallest edited share to 0.80 on the third with the largest.
 - **The authors find the same.** Their zero-shot detectors score 0.50 to 0.62 on the test split (SBI 0.551, against 0.552 here, though the splits and labels differ).
 - **This is about the scoring, not only the detectors.** Everything here averages one score over the whole clip, which buries a short edit. Finding such edits needs a detector that scores each moment, and none here does.
@@ -480,6 +481,21 @@ Forensics Adapter reproduces on Celeb-DF v2 (0.953) and does well on face swaps:
 
 - **It misses what isn't a swap.** On MAVOS-DD Hindi (0.642) it misses 6 to 22% of the face swaps but 77 to 91% of the EchoMimic, MEMO and Sonic talking heads. On Counterfactual-Deepfake-Bench it is below chance (0.286), with Effort, UnivFD and the DFDC winner.
 - **It flags South Asian faces more often, like most detectors here.** At its overall equal-error threshold it flags 26% of real South Asian videos on the full FakeAVCeleb set, against 14% on average for the other four groups, and 38% of real Indian faces on HiDF against 16%. HiDF has only 90 real Indian clips.
+
+## NPR: compression removes the trace it reads
+
+NPR (Tan et al., CVPR 2024) detects generated images from the pixel pattern that up-sampling leaves. It was trained on ProGAN images and never saw a face swap. It is scored on 19 sets: the 18 that Forensics Adapter is, and the FF++ test split.
+
+- **It is at or below chance on most of them.** Seventeen of the 19 runs score 0.27 to 0.56. The other two are InDeepFake (0.633 on the full set, 0.627 on the quick share). On the full set it catches 88% or more of the lip-sync clips but misses 48 to 85% of the face swaps.
+- **The model isn't broken or reversed.** On 200 real and 200 fake images from each of two sets it was built for, it does well. Saving the same images as JPEG, even at high quality, takes the score to chance:
+
+| Images | As published | JPEG quality 95 | JPEG quality 75 |
+| --- | ---: | ---: | ---: |
+| ProGAN | 1.000 | 0.462 | 0.462 |
+| BigGAN | 0.931 | 0.481 | 0.498 |
+
+- **So read its scores as a compression result.** Every video here is compressed, and so is nearly everything shared online. A low NPR score says nothing about how hard a set's fakes are. The check used JPEG, not video compression, and face crops are also resized, which disturbs the same pattern.
+- **Below chance isn't a hidden signal.** On Counterfactual-Deepfake-Bench (0.270) and GenVideo-Val (0.306) it rates real videos as faker than generated ones. The real and generated clips come from different sources there, so this may be the sources rather than the fakes.
 
 ## Audio models on audio-visual sets
 

@@ -66,12 +66,13 @@ LipForensics' and HAVIC's references start from the adapter's mouth and face cro
 
 ## Status
 
-All 43 detectors (11 audio, 24 face video, DeMamba and D3 for generated video, 6 audio-visual) pass [parity](#parity). NPR, TALL-Swin, AVFF and MRDF are new and have no published runs yet. The table's status is the model's config status (`ready` or `workable`: scoring is possible), and "wave 1" marks the models brought in first.
+All 43 detectors (11 audio, 24 face video, DeMamba and D3 for generated video, 6 audio-visual) pass [parity](#parity). TALL-Swin, AVFF and MRDF are new and have no published runs yet. The table's status is the model's config status (`ready` or `workable`: scoring is possible), and "wave 1" marks the models brought in first.
 
 | Models | Modality | Status | Score direction |
 | --- | --- | --- | --- |
 | Xception, EfficientNet-B4, SBI, GenD (CLIP L/14) | video | ready, wave 1 | settled |
-| NPR, TALL-Swin | video | workable | not yet |
+| NPR | video | workable | not on video; checked on [its own images](results.md#npr-compression-removes-the-trace-it-reads) |
+| TALL-Swin | video | workable | not yet |
 | Forensics Adapter, GenD (PE L/14), UCF, F3Net, SPSL, RECCE, SRM, CORE, FFD, Effort, UnivFD, LAA-Net, DFDC winner (7 x B7), FTCN, FakeSTormer, RealForensics, LipForensics | video | workable | settled |
 | DeMamba (GenVideo-100K checkpoint), D3 | video | workable | settled (GenVideo-Val) |
 | GenConViT (ED) | video | workable | settled on the scorable part of GenVideo-Val |
@@ -81,7 +82,7 @@ All 43 detectors (11 audio, 24 face video, DeMamba and D3 for generated video, 6
 | XLS-R + AASIST | audio | workable, wave 1 | settled |
 | XLS-R + SLS, XLSR-Mamba, Nes2Net-X, AASIST3, AntiDeepfake MMS-300M and w2v2 small, DF Arena 500M and 1B | audio | workable | settled |
 
-A score direction is settled once the model scores above chance on a reproduction evalset, so a high score really means fake. NPR and TALL-Swin (Celeb-DF v2) have no published run on theirs. The reproduction sets:
+A score direction is settled once the model scores above chance on a reproduction evalset, so a high score really means fake. NPR is at chance on Celeb-DF v2 (0.501), so its runs keep the "score direction unchecked" caveat. TALL-Swin has no run there yet. The reproduction sets:
 
 - **Video models:** Celeb-DF v2's official test list, where the 21 video models scored there reach AUC 0.68 to 0.98 ([Results](results.md#reproductions)).
 - **DeMamba and D3**, which read whole frames of generated video: GenVideo-Val (0.969 and 0.937).
@@ -210,6 +211,7 @@ What a reader of each adapter's scores should know: where the weights come from,
 | Weights | `NPR.pth` in the upstream repo, trained on ProGAN images of four object classes |
 | Input | 256 px face crops, the size upstream's test script resizes to; the network halves the image, so the side must be even |
 | Note | its cue is the pixel pattern left by up-sampling, which resizing a face crop and compressing a video both disturb |
+| Checked on its own images | 200 real and 200 fake images from each set: AUC 1.000 on ProGAN and 0.931 on BigGAN as published, so a high score does mean fake. Saved as JPEG at quality 95, the same images give 0.462 and 0.481 ([Results](results.md#npr-compression-removes-the-trace-it-reads)) |
 
 ### LAA-Net
 

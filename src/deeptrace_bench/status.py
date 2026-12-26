@@ -45,6 +45,11 @@ _COMPUTE = ("items_per_s", "windows_per_s", "realtime_factor", "cuda_max_allocat
 _COMPUTE += ("gpu_util_mean", "energy_wh", "energy_wh_per_1k_items")
 
 
+def settles_direction(evalset: EvalsetConfig, summary: dict[str, Any]) -> bool:
+    """Whether a run shows the model's score isn't inverted: a coin-flip AUC of 0.501 doesn't."""
+    return evalset.role == "reproduction" and summary["overall"]["auc_lo"] > 0.5
+
+
 def run_flags(
     summary: dict[str, Any],
     evalset: EvalsetConfig,
@@ -194,7 +199,7 @@ def scored_runs(registry: Registry) -> list[dict[str, Any]]:
     directed = {
         model_id
         for (model_id, evalset_id), (_, summary, _) in best.items()
-        if registry.evalset(evalset_id).role == "reproduction" and summary.get("score_direction_ok")
+        if settles_direction(registry.evalset(evalset_id), summary)
     }
     rows = []
     for (model_id, evalset_id), (_, summary, in_store) in sorted(best.items()):

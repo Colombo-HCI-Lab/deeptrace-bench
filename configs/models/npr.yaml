@@ -18,4 +18,4 @@ adapter: deeptrace_bench.models.npr:NPRDetector
 input:
   crop: {size: 256, margin: 1.3, align: box}   # test.py resizes to 256 x 256 without a crop; the side must be even
   frames_per_clip: 32
-notes: Reads the difference between an image and its half-size nearest-neighbour copy, the trace a generator's up-sampling leaves. Trained on GAN images, not faces, so like UnivFD it tests a generic AI-image detector. Resizing a face crop and video compression both disturb that trace, so expect a weak floor. Adapter written 2026-12-25. Parity passed 2026-12-25; not run on its reproduction set yet.
+notes: Reads the difference between an image and its half-size nearest-neighbour copy, the trace a generator's up-sampling leaves. Trained on GAN images, not faces, so like UnivFD it tests a generic AI-image detector. Resizing a face crop and video compression both disturb that trace, so expect a weak floor. Adapter written 2026-12-25. Parity passed 2026-12-25; at chance on Celeb-DF v2 (AUC 0.501), but 1.000 on its own ProGAN images until they are saved as JPEG.

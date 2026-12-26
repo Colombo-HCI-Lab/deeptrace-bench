@@ -68,7 +68,7 @@ The store's full tree is in [The store](store_layout.md).
 | Adapter | the wrapper that runs a detector's upstream code in this repo's one environment |
 | Parity | the adapter scores the same items as the authors' code; the first of the checks above |
 | Reproduction | a detector scored on its own paper's test set and compared with the published number |
-| Score direction | settled once a reproduction lands above chance, so a high score really means fake |
+| Score direction | settled once a reproduction lands above chance, its whole 95% interval included, so a high score really means fake |
 | Contamination guard | refuses to score a model on data it trained on; the second check |
 | Provisional | a run whose model lacks a parity check or a settled score direction |
 | Publish guard | keeps pipeline tests, the smoke namespace and per-item tables out of the repo; the third check |

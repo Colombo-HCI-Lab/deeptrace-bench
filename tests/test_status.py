@@ -20,6 +20,7 @@ from deeptrace_bench.status import (
     run_flags,
     run_timing,
     scored_runs,
+    settles_direction,
     write_data,
 )
 
@@ -244,3 +245,11 @@ def test_evalset_size_is_unknown_while_one_side_is_missing(registry, monkeypatch
 
     monkeypatch.setattr(status.evalsets, "load_items", one_sided)
     assert evalset_size(registry.evalset("indicsynth_bn"), []) is None
+
+
+def test_a_coin_flip_on_a_reproduction_set_settles_no_direction(registry):
+    celeb, hidf = registry.evalset("celeb_df_v2_test"), registry.evalset("hidf_video")
+    low, high = {"overall": {"auc_lo": 0.449}}, {"overall": {"auc_lo": 0.9}}
+    assert not settles_direction(celeb, low)
+    assert settles_direction(celeb, high)
+    assert not settles_direction(hidf, high)

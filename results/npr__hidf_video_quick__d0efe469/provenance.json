@@ -1,0 +1,25 @@
+{
+  "run_id": "npr__hidf_video_quick__d0efe469",
+  "model_id": "npr",
+  "evalset_id": "hidf_video_quick",
+  "upstream_commit": "781ced3f7ca2cdc69ec9dd4ef27e8d0b3c07752a",
+  "weights_sha256": {
+    "NPR.pth": "3939297e9399e0b992f87211610769d87d899de50d56da0204d6cbda2d483a53",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "2c5cbd7296e5b1f948a422517a3c47115fc3a3720e9a02d2c599cf6929cb4850",
+    "model": "4c9825445c27d01b3c2ff138bb6ae133b637b1911922b75dac9e3d122e063076"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-25T18:55:51+00:00",
+  "last_started_utc": "2026-12-25T18:55:51+00:00",
+  "repo_commits": [
+    "719b9528e0f50b12a79a21bfaad65b5b5fa1d7ef"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

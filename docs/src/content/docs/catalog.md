@@ -601,8 +601,9 @@ NPR (Tan et al., CVPR 2024) looks for the local pixel pattern a generator's up-s
 | Input | 256 px face-box crops, 32 frames per video |
 | Paper | [Rethinking the Up-Sampling Operations in CNN-based Generative Network for Generalizable Deepfake Detection](https://arxiv.org/abs/2312.10461), CVPR 2024 · 83 citations |
 | Training | trained on ProGAN images from ForenSynths |
+| Our runs | `av_deepfake1m_video_quick`: AUC 0.460, EER 51.3%; `celeb_df_pp_test`: AUC 0.481, EER 48.5%; `celeb_df_v2_test`: AUC 0.501, EER 48.8%; `counterfactual_t2v_quick`: AUC 0.270, EER 62.9%; `fakeavceleb`: AUC 0.436, EER 54.2%; `fakeavceleb_av_quick`: AUC 0.502, EER 49.7%; `fakeavceleb_video_quick`: AUC 0.419, EER 55.7%; `ffpp_test`: AUC 0.531, EER 47.9%; `genvideo_val`: AUC 0.306, EER 62.2%; `hidf_video`: AUC 0.443, EER 55.0%; `hidf_video_quick`: AUC 0.429, EER 54.9%; `indeepfake`: AUC 0.633, EER 39.8%; `indeepfake_video_quick`: AUC 0.627, EER 40.2%; `indiface`: AUC 0.481, EER 51.0%; `mavos_dd_de_video_quick`: AUC 0.556, EER 42.9%; `mavos_dd_hi_av`: AUC 0.460, EER 54.3%; `mavos_dd_hi_av_quick`: AUC 0.457, EER 53.9%; `mavos_dd_hi_video`: AUC 0.467, EER 53.9%; `mavos_dd_hi_video_quick`: AUC 0.477, EER 53.3% |
 | Licence | none declared |
-| Status here | adapter written, parity checked |
+| Status here | adapter written, parity checked, scored on 19 evalsets |
 
 <a id="model-realforensics"></a>
 
