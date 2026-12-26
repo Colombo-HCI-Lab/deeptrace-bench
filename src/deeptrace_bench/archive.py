@@ -25,7 +25,17 @@ from deeptrace_bench.registry import Registry
 
 # Datasets whose terms rule out copies beyond their own store (data_policy.md, licence clauses).
 # Anything derived from one of them stays too, and so does a run whose evalset isn't configured.
-NO_COPY = frozenset({"dfplatter", "deephy", "indeepfake", "unidatapro_videos", "svarah"})
+NO_COPY = frozenset(
+    {
+        "dfplatter",
+        "deephy",
+        "indeepfake",
+        "unidatapro_videos",
+        "svarah",
+        "celeb_df_pp",
+        "av_deepfake1m",
+    }
+)
 
 INDEX_COLUMNS = [
     "run_id",

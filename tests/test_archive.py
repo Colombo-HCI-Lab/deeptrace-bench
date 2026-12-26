@@ -4,7 +4,7 @@ import csv
 import json
 import os
 
-from deeptrace_bench.archive import archive
+from deeptrace_bench.archive import _restricted, archive
 
 
 def _run(root, run_id, evalset, auc=0.9, mtime=None):
@@ -83,3 +83,8 @@ def test_datasets_derived_from_restricted_ones_stay(registry, tmp_path, monkeypa
     store, dest = tmp_path / "store", tmp_path / "archive"
     _run(store, "aasist__urdu_csalt__eeee0000", "urdu_csalt")
     assert archive([store], dest, registry, published=set()).skipped_licence
+
+
+def test_sets_whose_terms_forbid_copies_stay_in_their_store(registry):
+    assert all(_restricted(registry, e) for e in ("celeb_df_pp_test", "av_deepfake1m_av_quick"))
+    assert not _restricted(registry, "celeb_df_v2_test")
