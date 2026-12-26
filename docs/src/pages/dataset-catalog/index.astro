@@ -2,6 +2,7 @@
 // Datasets, one page: every dataset on one table, what the roster lacks, the South Asian languages
 // it covers and the features the built ones record. Each name opens a page of its own, which says
 // how to get it.
+import { getEntry } from "astro:content";
 import DatasetsTable from "../../components/DatasetsTable.astro";
 import FeatureMatrix from "../../components/FeatureMatrix.astro";
 import KindsTable from "../../components/KindsTable.astro";
@@ -9,9 +10,11 @@ import LangMatrix from "../../components/LangMatrix.astro";
 import Stats from "../../components/Stats.astro";
 import Base from "../../layouts/Base.astro";
 import { DATASETS, datasetHref, holding } from "../../lib/catalog";
+import { buildTestSets } from "../../lib/guide";
 import { inline } from "../../lib/md";
 import { D } from "../../lib/status";
 
+const sets = buildTestSets((await getEntry("docs", "results"))!.body ?? "");
 const real = DATASETS.filter((d) => d.role !== "pipeline_test");
 const held = (key: string) => real.filter((d) => holding(d).key === key).length;
 ---
@@ -23,7 +26,7 @@ const held = (key: string) => real.filter((d) => holding(d).key === key).length;
 >
   <div class="page">
     <header class="mast">
-      <div class="kicker">Models and datasets</div>
+      <div class="kicker">The benchmark</div>
       <h1>Datasets</h1>
       <p class="lede">
         Every dataset, why it's here and whether we have it. Each name opens its own page, with how to get it. Access
@@ -41,6 +44,28 @@ const held = (key: string) => real.filter((d) => holding(d).key === key).length;
     />
     <section class="panel" id="all-datasets">
       <div class="scroll"><DatasetsTable /></div>
+    </section>
+    <section class="table-sec" id="the-datasets">
+      <h2>Test sets</h2>
+      <div class="scroll">
+        <table class="tbl dsets">
+          <thead>
+            <tr>{sets.head.map((h, i) => <th class={i === 4 ? "num" : undefined}>{h}</th>)}</tr>
+          </thead>
+          <tbody>
+            {
+              sets.rows.map((r) => (
+                <tr>
+                  {r.map((c, i) => (
+                    <td class={i === 0 ? "name" : i === 4 ? "num" : undefined}>{c}</td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="snip text muted" set:html={sets.note} />
     </section>
     <section class="table-sec" id="gaps">
       <h2>Gaps worth knowing</h2>

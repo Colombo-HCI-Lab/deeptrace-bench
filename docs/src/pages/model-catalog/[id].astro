@@ -2,6 +2,7 @@
 // One detector: why it is here, the facts in a table, our runs as AUC bars beside what its
 // authors report, the longer description and its porting notes.
 import AucBars from "../../components/AucBars.astro";
+import Writeups from "../../components/Writeups.astro";
 import Base from "../../layouts/Base.astro";
 import { DATASETS, FAKE, LEVEL, MODELS, datasetHref, modelHref, modelRuns, siblings } from "../../lib/catalog";
 import { portingNotes } from "../../lib/docs";
@@ -117,6 +118,7 @@ const facts: [string, string | string[] | null][] = [
         )
       }
     </section>
+    <Writeups page={`model-catalog/${m.id}/`} />
     {
       m.published.length > 0 && (
         <section class="table-sec">

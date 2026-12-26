@@ -2,7 +2,7 @@
 // between them (FIGS in figures.ts), and its sections.
 import { getEntry } from "astro:content";
 import { NOTES } from "./links.mjs";
-import { PAGES, RAIL_GROUP, RENAME, groupOf, mdLabels } from "./nav";
+import { RENAME, groupOf, mdLabels } from "./nav";
 
 export interface Block {
   html: string;
@@ -91,16 +91,18 @@ export async function portingNotes(model: string): Promise<{ html: string; share
   return { html, shared: hit[1].filter((id) => id !== model) };
 }
 
-// What the sidebar lists under a page in the Models and datasets group.
+// What the sidebar lists under Models and Datasets, on every page.
 export async function railSections(id: string): Promise<Section[]> {
   if (id === "model-catalog") {
     // Models sets its own tables among the sections of models.md; Per model shows on each model's page.
     const [why, ...rest] = (await docView("models")).sections.filter((s) => s.href !== "#per-model");
-    return [{ href: "#all-models", text: "All models" }, why, { href: "#compute-cost", text: "Compute cost" }, ...rest];
+    const repro = { href: "#reproductions", text: "Reproductions" };
+    return [{ href: "#all-models", text: "All models" }, why, { href: "#compute-cost", text: "Compute cost" }, ...rest.flatMap((s) => (s.href === "#parity" ? [s, repro] : [s]))];
   }
   if (id === "dataset-catalog") {
     return [
       { href: "#all-datasets", text: "All datasets" },
+      { href: "#the-datasets", text: "Test sets" },
       { href: "#gaps", text: "Gaps worth knowing" },
       { href: "#kinds", text: "Kinds of fake" },
       { href: "#languages", text: "South Asian languages" },
@@ -108,6 +110,5 @@ export async function railSections(id: string): Promise<Section[]> {
       { href: "#checked-but-not-added", text: "Checked but not added" },
     ];
   }
-  if (groupOf(id) !== RAIL_GROUP || PAGES.includes(id)) return [];
-  return (await docView(id)).sections;
+  return [];
 }

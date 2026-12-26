@@ -1,13 +1,15 @@
 ---
 // The home page and the Timeline: a short introduction, then progress.md laid out, its only page.
 // One line through time: open decisions and the plan ahead of today in grey, the rounds of work
-// below it, newest first. Where things stand, the doc's first section, is above the timeline.
+// below it, newest first. Where things stand, the doc's first section, is above the
+// timeline, then the experiments from results.md, folded.
 import { getEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
-import { buildProgress } from "../lib/guide";
+import { buildExperiments, buildProgress } from "../lib/guide";
 import { href } from "../lib/nav";
 
 const P = buildProgress((await getEntry("docs", "progress"))!.body ?? "");
+const E = buildExperiments((await getEntry("docs", "results"))!.body ?? "");
 // The plan reads upward to today: the next step sits just above the line.
 const ahead = P.next.slice().reverse();
 ---
@@ -32,6 +34,23 @@ const ahead = P.next.slice().reverse();
         {P.stand.map(b => <div class="item"><strong>{b.label}</strong><div class="snip" set:html={b.body} /></div>)}
       </div>
     </section>
+    <details class="guide">
+      <summary id="experiments">Experiments: the {E.cards.length} questions behind the runs</summary>
+      <div class="snip" set:html={E.intro} />
+      <div class="exps">
+        {
+          E.cards.map((e) => (
+            <div class={`exp ${e.kind}`}>
+              <div class="top"><span>{e.id}</span><span>{e.chip}</span></div>
+              <strong>{e.title}</strong>
+              <span class="q">{e.q}</span>
+              <span class="st">{e.status}</span>
+            </div>
+          ))
+        }
+      </div>
+      <div class="snip prose text" set:html={E.after} />
+    </details>
     <section id="timeline">
       <header>
         <h2>Timeline</h2>

@@ -233,6 +233,13 @@ nav.index a:hover { color: var(--ink); }
 .gridkey li { display: flex; align-items: center; gap: 7px; }
 .gridkey .sw { display: inline-grid; place-items: center; width: 22px; height: 16px; font-size: 12px; }
 .gridkey .sw.home { outline: 2px dashed var(--ink); outline-offset: -3px; }
+/* A table in a snippet scrolls on its own, not the page */
+.snip table { display: block; overflow-x: auto; }
+/* A folded section: how to read the scores on Results, the experiments on the Timeline */
+.guide { border-block: 1px solid var(--rule); }
+.guide > summary { padding: 10px 0; cursor: pointer; font-weight: 500; }
+.guide > p, .guide > .snip { max-width: 66ch; margin-bottom: 14px; color: var(--muted); }
+.guide > figure, .guide > .exps { margin-bottom: 18px; }
 .insights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
 .insights li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--rule); }
 .insights .n { font: 500 13px/1 var(--mono); width: 26px; height: 26px; display: grid; place-items: center; background: var(--ink); color: var(--paper); }
@@ -253,21 +260,6 @@ nav.index a:hover { color: var(--ink); }
 .tbl.dsets { min-width: 980px; }
 .tbl.dsets td.name { white-space: nowrap; }
 .tbl.dsets td.num { white-space: normal; min-width: 150px; }
-.ci { position: relative; height: 26px; }
-.ci::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--rule); }
-.ci .bar { position: absolute; top: 50%; height: 8px; min-width: 2px; background: var(--ink); transform: translateY(-50%); }
-.ci .dot { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--card); transform: translate(-50%, -50%); z-index: 1; }
-.axis { position: relative; height: 14px; font: 400 12px/1 var(--mono); color: var(--muted); }
-.axis span { position: absolute; white-space: nowrap; }
-.axis span:nth-child(1) { left: 0; }
-.axis span:nth-child(2) { left: 50%; transform: translateX(-50%); }
-.axis span:nth-child(3) { right: 0; }
-.cirows { border: 1px solid var(--rule); background: var(--card); padding: 16px 20px; display: grid; gap: 12px; min-width: 0; }
-.cirows .row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 230px; gap: 4px 16px; align-items: center; }
-.cirows .row > span:first-child { font-size: 0.97rem; }
-.cirows .val { font: 400 13px/1.3 var(--mono); font-variant-numeric: tabular-nums; }
-.cirows .val b { font-weight: 500; }
-.cirows .axisrow { gap: 0 16px; }
 .auc-pill { display: inline-block; min-width: 4.4em; padding: 5px 6px; text-align: center; font: 500 12.5px/1 var(--mono); }
 .flagtag { font: 400 11.5px/1 var(--mono); padding: 4px 6px; border: 1px solid var(--rule-2); white-space: nowrap; }
 .flaglist { display: flex; gap: 4px; }
@@ -289,10 +281,6 @@ nav.index a:hover { color: var(--ink); }
 .tbl.repro { font-size: 0.93rem; min-width: 760px; }
 .tbl.repro td.num { font-size: 13px; line-height: 1.4; }
 .tbl.repro td.diff { font-weight: 500; }
-.tbl.race { font-size: 0.93rem; min-width: 760px; }
-.tbl.race th, .tbl.race td { padding-left: 6px; padding-right: 12px; }
-.tbl.race td { padding-block: 9px; white-space: nowrap; }
-.tbl.race td.hot { background: color-mix(in oklab, var(--bad) 18%, var(--paper)); font-weight: 600; }
 .tbl td.cue { font-size: 0.82rem; color: var(--ink-2); min-width: 160px; }
 .tbl td.lic { font-size: 0.82rem; color: var(--ink-2); min-width: 100px; max-width: 170px; }
 .tbl td.size { font-size: 0.82rem; min-width: 130px; }
@@ -536,8 +524,7 @@ a.kind:hover { border-color: var(--ink); color: var(--ink); }
   .facts th { width: 120px; }
   .cols-2, .terms-dl, .insights { grid-template-columns: minmax(0, 1fr); }
   .panels { grid-template-columns: minmax(0, 1fr); }
-  .cirows .row, .tl { grid-template-columns: minmax(0, 1fr); }
-  .cirows .axisrow > span:empty { display: none; }
+  .tl { grid-template-columns: minmax(0, 1fr); }
   nav.index ol { flex-wrap: nowrap; }
   .fig { --f-two: minmax(0, 1fr); --f-rec: minmax(0, 1fr); --f-win: minmax(0, 1fr); --f-thr: minmax(0, 1fr); --f-pd: 112px minmax(0, 1fr) 50px; --f-smp: minmax(0, 1fr); --f-job: minmax(0, 1fr); }
   .fig .arr3::before { content: "↓"; }

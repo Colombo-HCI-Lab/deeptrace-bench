@@ -4,6 +4,7 @@
 //   evaluation.md#metrics             another doc       -> <base>evaluation/#metrics
 //   results.md, progress.md, models.md  a guided page   -> <base>results/, <base>, model-catalog/
 //   models.md#sbi                     a porting note    -> <base>model-catalog/sbi/#porting-notes
+//   results.md#video-hidf             a write-up        -> <base>dataset-catalog/hidf/#video-hidf
 //   catalog.md#model-<id>             a model's page    -> <base>model-catalog/<id>/
 //   catalog.md#dataset-<id>           a dataset's page  -> <base>dataset-catalog/<id>/
 //   /configs/eval/default.yaml        a file in the repo -> its page on GitHub
@@ -69,7 +70,32 @@ function modelsTarget(frag) {
   if (note) return `model-catalog/${note[0]}/#porting-notes`;
   return docPath("models") + (frag === "#per-model" ? "" : frag);
 }
-const target = (slug, frag) => (slug === "catalog" ? catalogTarget(frag) : slug === "models" ? modelsTarget(frag) : docPath(slug) + frag);
+// Where each section of results.md shows, by heading, when that isn't Results itself: a write-up sits
+// on the page of the dataset or model it's about. A section not named here shows on Results.
+// guide.ts fails the build when a heading here is gone.
+export const WRITEUPS = {
+  experiments: "",
+  "the-datasets": "dataset-catalog/",
+  reproductions: "model-catalog/",
+  "video-hidf": "dataset-catalog/hidf/",
+  "face-swaps-and-reenactment-faceforensics": "dataset-catalog/ffpp/",
+  "faces-and-talking-heads-mavos-dd-hindi": "dataset-catalog/mavos_dd_hi/",
+  "detectors-trained-on-mavos-dds-other-languages": "dataset-catalog/mavos_dd_hi/",
+  "the-language-control-mavos-dd-german": "dataset-catalog/mavos_dd_de/",
+  "fully-generated-video-counterfactual-deepfake-bench": "dataset-catalog/counterfactual_deepfake_bench/",
+  "face-swaps-lip-sync-and-cloned-voices-fakeavceleb": "dataset-catalog/fakeavceleb/",
+  "indian-face-swaps-and-cloned-voices-indeepfake": "dataset-catalog/indeepfake/",
+  "indian-faces-swapped-onto-indian-video-indiface": "dataset-catalog/indiface/",
+  "newer-fakes-on-familiar-videos-celeb-df": "dataset-catalog/celeb_df_pp/",
+  "edits-of-a-fraction-of-a-second-av-deepfake1m": "dataset-catalog/av_deepfake1m/",
+  "forensics-adapter-beside-the-other-face-detectors": "model-catalog/forensics_adapter/",
+  "npr-compression-removes-the-trace-it-reads": "model-catalog/npr/",
+  "generator-level-contamination-check": "evaluation/",
+  "cross-corpus-audio": "evaluation/",
+  "the-shortcut-probe": "evaluation/",
+};
+const resultsTarget = (frag) => (WRITEUPS[frag.slice(1)] ?? docPath("results")) + frag;
+const target = (slug, frag) => (slug === "catalog" ? catalogTarget(frag) : slug === "models" ? modelsTarget(frag) : slug === "results" ? resultsTarget(frag) : docPath(slug) + frag);
 // Where the anchors of the old Porting and parity page (/models/) went, for its forwarding stubs.
 export const modelsRoutes = (base) => [
   ["^#reference-environments$", `${base}adding_a_model/`],
@@ -82,7 +108,7 @@ export const modelsRoutes = (base) => [
 export const MOVED = {
   overview: "method/",
   smoke_test: "getting_started/",
-  experiments: "results/#experiments",
+  experiments: "#experiments",
   cluster: "spark/#curnagl",
   coverage: "results/#all-runs",
   compute: "model-catalog/#compute-cost",

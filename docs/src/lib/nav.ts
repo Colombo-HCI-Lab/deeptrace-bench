@@ -10,26 +10,20 @@ export type Group = { label: string; items: Item[] };
 const leaf = (id: string, label: string): Leaf => ({ id, label });
 
 export const NAV: Group[] = [
-  { label: "Findings", items: [leaf("timeline", "Timeline"), leaf("results", "Results")] },
   {
-    label: "Method",
-    items: [leaf("method", "How it works"), leaf("evaluation", "Evaluation rules"), leaf("data_policy", "Data policy")],
+    label: "The benchmark",
+    items: [leaf("timeline", "Timeline"), leaf("results", "Results"), leaf("model-catalog", "Models"), leaf("dataset-catalog", "Datasets")],
   },
-  {
-    label: "Models and datasets",
-    items: [
-      leaf("model-catalog", "Models"),
-      leaf("dataset-catalog", "Datasets"),
-    ],
-  },
+  { label: "How we test", items: [leaf("method", "How it works"), leaf("evaluation", "Evaluation rules")] },
   {
     label: "Run it yourself",
     items: [
       leaf("getting_started", "Getting started"),
+      leaf("spark", "Where to run"),
       leaf("adding_a_model", "Adding a model"),
       leaf("adding_a_dataset", "Adding a dataset"),
       leaf("store_layout", "The store"),
-      leaf("spark", "Where to run"),
+      leaf("data_policy", "Data policy"),
     ],
   },
 ];
@@ -41,9 +35,6 @@ export const PAGES = ["timeline", "results", "method", "model-catalog", "dataset
 // The docs a guided page stands in for. catalog.md, generated for reading on GitHub, is the two
 // catalogs' source text there.
 export const STANDS_IN: Record<string, string> = { progress: "timeline", results: "results", method: "method", models: "model-catalog", catalog: "model-catalog" };
-// Docs in this group list their headings in the sidebar, on every page; the rest show them in a bar
-// above the text.
-export const RAIL_GROUP = "Models and datasets";
 // Docs whose nav label differs from their title: the page heading follows the nav.
 export const RENAME: Record<string, string> = {
   evaluation: "Evaluation rules",

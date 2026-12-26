@@ -1,7 +1,8 @@
 ---
-// One dataset: why it is here, the facts in a table, how to get it, and every model scored on it as
-// AUC bars.
+// One dataset: why it is here, the facts in a table, how to get it, every model scored on it as
+// AUC bars, and what those runs showed.
 import AucBars from "../../components/AucBars.astro";
+import Writeups from "../../components/Writeups.astro";
 import Base from "../../layouts/Base.astro";
 import { DATASETS, FAKE, ROLE_ABOUT, ROLE_LABEL, datasetHref, datasetRuns, holding, modelHref, requestLine, siblings } from "../../lib/catalog";
 import { evName } from "../../lib/guide";
@@ -132,5 +133,6 @@ const request = requestLine(a);
         )
       }
     </section>
+    <Writeups page={`dataset-catalog/${d.id}/`} />
   </div>
 </Base>

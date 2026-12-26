@@ -1,6 +1,7 @@
 ---
-// One doc: its group, title and description, a bar of its sections (unless the nav lists them),
+// One doc: its group, title and description, a bar of its sections,
 // and the Markdown, with the doc's figures (lib/figures.ts) set between its blocks.
+import { getEntry } from "astro:content";
 import MeasuredTable from "../components/MeasuredTable.astro";
 import Crops from "../components/figures/Crops.astro";
 import Faces from "../components/figures/Faces.astro";
@@ -18,7 +19,8 @@ import Verdicts from "../components/figures/Verdicts.astro";
 import Windows from "../components/figures/Windows.astro";
 import { docView } from "../lib/docs";
 import { FIGS, recipe } from "../lib/figures";
-import { RAIL_GROUP } from "../lib/nav";
+import { writeups } from "../lib/guide";
+import { docPath } from "../lib/links.mjs";
 import Base from "./Base.astro";
 
 interface Props {
@@ -26,10 +28,13 @@ interface Props {
 }
 
 const v = await docView(Astro.props.slug);
+// The sections of results.md that belong with this doc, after its own.
+const found = writeups((await getEntry("docs", "results"))!.body ?? "", docPath(v.slug));
+const sections = [...v.sections, ...found.map((w) => ({ href: `#${w.id}`, text: w.title }))];
 // A title may carry a code span, as `DTB_ROOT` does.
 const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!);
 const titleHtml = esc(v.title).replace(/`([^`]+)`/g, "<code>$1</code>");
-const showSections = v.sections.length > 1 && v.group !== RAIL_GROUP;
+const showSections = sections.length > 1;
 
 // Cut the blocks wherever a figure goes; each piece carries the figures that follow it.
 const at = new Map<number, string[]>();
@@ -80,7 +85,7 @@ const R = recipe(v.slug, v.sections);
       showSections && (
         <nav class="index" aria-label="On this page">
           <ol>
-            {v.sections.map((h) => (
+            {sections.map((h) => (
               <li>
                 <a href={h.href}>{h.text}</a>
               </li>
@@ -107,6 +112,7 @@ const R = recipe(v.slug, v.sections);
           </Fragment>
         ))
       }
+      {found.map((w) => <Fragment><h2 id={w.id}>{w.title}</h2><Fragment set:html={w.body} /></Fragment>)}
     </article>
   </div>
 </Base>

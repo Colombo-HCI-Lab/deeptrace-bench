@@ -1,0 +1,20 @@
+---
+// The write-ups from results.md about one dataset or model, on its own page.
+import { getEntry } from "astro:content";
+import { writeups } from "../lib/guide";
+
+interface Props {
+  // The page's path, as WRITEUPS in lib/links.mjs has it.
+  page: string;
+}
+const found = writeups((await getEntry("docs", "results"))!.body ?? "", Astro.props.page);
+---
+
+{
+  found.map((w) => (
+    <section class="table-sec">
+      <h2 id={w.id}>{w.title}</h2>
+      <div class="prose" set:html={w.body} />
+    </section>
+  ))
+}

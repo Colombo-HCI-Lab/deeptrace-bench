@@ -2,7 +2,7 @@
 // results.md and method.md by heading, joined with status.json, and the diverging AUC colour
 // scale. The Markdown stays the source; these pages only lay it out.
 import { markdownToHtml } from "satteri";
-import { links } from "./links.mjs";
+import { WRITEUPS, links } from "./links.mjs";
 import { mdLabels } from "./nav";
 import { D, dur, estimate, int } from "./status";
 
@@ -252,7 +252,7 @@ export function buildProgress(body: string) {
   const secs = split(body, 2);
   const standT = section(secs, /^Where things stand/).text;
   const timeline = split(section(secs, /^Timeline/).text, 3).map((s, i) => {
-    const m = s.title.match(/^(\d{4}-\d{2}-\d{2}):\s*(.*)$/) ?? [null, "", s.title];
+    const m = s.title.match(/^(\d{4}-\d{2}-\d{2})\s*[:·]\s*(.*)$/) ?? [null, "", s.title];
     const ps = paras(s.text);
     const ci = ps.findIndex((p) => /^Commits?\b/.test(p));
     const commits = ci >= 0 ? ps.splice(ci, 1)[0] : "";
@@ -521,7 +521,6 @@ const RESULTS_LAID_OUT = [
   /^Insights/,
   /^Reproductions/,
   /^Audio: South Asian/,
-  /^Video: HiDF/,
   /^What the results can/,
 ];
 // A heading's anchor, as the docs' Markdown makes it, so links like results.md#<heading> land.
@@ -531,20 +530,85 @@ const anchor = (title: string) =>
     .replace(/[^\p{L}\p{N} -]/gu, "")
     .replace(/ /g, "-");
 
-export function buildResults(body: string) {
-  const secs = split(body, 2);
-  const get = (re: RegExp) => section(secs, re).text;
-  const more = secs
-    .filter((s) => !RESULTS_LAID_OUT.some((re) => re.test(s.title)))
-    .map((s) => ({ id: anchor(s.title), title: plain(s.title), short: plain(s.title).split(":")[0], body: md(s.text) }));
+// The sections of results.md. Its own #anchors go through the link rules too, since each may show on
+// another page (WRITEUPS in links.mjs).
+const resultsSections = (body: string) => split(body.replaceAll("](#", "](results.md#"), 2);
+// A write-up's title where the page it sits on would make its own misleading: Evaluation rules has a
+// Shortcut probe section of its own.
+const RETITLE: Record<string, string> = { "the-shortcut-probe": "What the shortcut probe found" };
 
-  const dsT = get(/^The datasets/);
+// The write-ups shown on one page, by its path.
+export const writeups = (body: string, page: string) =>
+  resultsSections(body)
+    .map((s) => ({ id: anchor(s.title), s }))
+    .filter(({ id }) => WRITEUPS[id as keyof typeof WRITEUPS] === page)
+    .map(({ id, s }) => ({ id, title: RETITLE[id] ?? plain(s.title), body: md(s.text) }));
+
+// The parts of results.md with a layout of their own on another page: the test sets on Datasets, the
+// reproductions on Models and the experiments on the Timeline.
+export function buildTestSets(body: string) {
+  const dsT = section(resultsSections(body), /^The datasets/).text;
   const dsTable = tables(dsT)[0];
-  const datasets = {
+  return {
     head: (dsTable?.head ?? []).map(plain),
     rows: (dsTable?.rows ?? []).map((r) => r.map(plain)),
     note: md(prose(dsT)),
   };
+}
+
+export function buildReproductions(body: string) {
+  // The audio table and its notes come first; each ### subsection after them (video) shows as markdown.
+  const repAll = section(resultsSections(body), /^Reproductions/).text;
+  const repT = repAll.split(/^### /m)[0];
+  const more = split(repAll, 3).map((s) => ({ title: plain(s.title), body: md(s.text) }));
+  const rt = tables(repT)[0];
+  const num = (s: string) => {
+    const m = s.match(/(\d+(?:\.\d+)?)%/);
+    return m ? parseFloat(m[1]) : null;
+  };
+  const rows = (rt ? rt.rows : []).map((r) => {
+    const ours = num(r[2]);
+    const pub = num(r[4]);
+    const d = ours != null && pub != null ? ours - pub : null;
+    return {
+      model: plain(r[0]),
+      evalset: plain(r[1]),
+      eer: plain(r[2]),
+      auc: plain(r[3]),
+      published: plain(r[4]),
+      diff: d == null ? "·" : `${d > 0.005 ? "+" : d < -0.005 ? "−" : "±"}${Math.abs(d).toFixed(2)}`,
+    };
+  });
+  return { rows, body: md(prose(repT)), more };
+}
+
+export function buildExperiments(body: string) {
+  // Each row of the experiments table becomes a card: solid once it has runs, dashed while planned.
+  const expT = section(resultsSections(body), /^Experiments/).text;
+  const expRows = tables(expT)[0]?.rows ?? [];
+  return {
+    intro: md(paras(expT)[0] ?? ""),
+    cards: expRows.map((r) => {
+      const [id, title = ""] = plain(r[0]).split(/:\s*/);
+      const status = plain(r[4]);
+      const kind = /provisional/i.test(status) ? "prov" : /\bdone\b/i.test(status) ? "run" : "plan";
+      const chip = kind === "prov" ? "Provisional" : kind === "plan" ? "Planned" : /^done\b/i.test(status) ? "Done" : "Partly done";
+      return { id, title: cap(title), q: plain(r[1]), status, kind, chip };
+    }),
+    after: md(paras(expT).slice(1).filter((p) => !p.startsWith("|")).join("\n\n")),
+  };
+}
+
+export function buildResults(body: string) {
+  const secs = resultsSections(body);
+  const ids = secs.map((s) => anchor(s.title));
+  const lost = Object.keys(WRITEUPS).filter((id) => !ids.includes(id));
+  if (lost.length) throw new Error("No such section in results.md, fix WRITEUPS in links.mjs: " + lost.join(", "));
+  const get = (re: RegExp) => section(secs, re).text;
+  const more = secs
+    .filter((s) => !RESULTS_LAID_OUT.some((re) => re.test(s.title)) && !(anchor(s.title) in WRITEUPS))
+    .map((s) => ({ id: anchor(s.title), title: plain(s.title), body: md(s.text) }));
+
   const grids = buildGrid();
   // A run can cross modalities, e.g. audio detectors on an audio-visual test.
   const shown = new Set<string>();
@@ -575,88 +639,19 @@ export function buildResults(body: string) {
     .filter((s) => !/^(Three tiers|Language matters)/.test(s.title))
     .map((s) => ({ id: anchor(s.title), title: plain(s.title), body: md(s.text) }));
 
-  // The audio table and its notes come first; each ### subsection after them (video) shows as markdown.
-  const repAll = get(/^Reproductions/);
-  const repT = repAll.split(/^### /m)[0];
-  const reproMore = split(repAll, 3).map((s) => ({ title: plain(s.title), body: md(s.text) }));
-  const rt = tables(repT)[0];
-  const num = (s: string) => {
-    const m = s.match(/(\d+(?:\.\d+)?)%/);
-    return m ? parseFloat(m[1]) : null;
-  };
-  const repro = (rt ? rt.rows : []).map((r) => {
-    const ours = num(r[2]);
-    const pub = num(r[4]);
-    const d = ours != null && pub != null ? ours - pub : null;
-    return {
-      model: plain(r[0]),
-      evalset: plain(r[1]),
-      eer: plain(r[2]),
-      auc: plain(r[3]),
-      published: plain(r[4]),
-      diff: d == null ? "·" : `${d > 0.005 ? "+" : d < -0.005 ? "−" : "±"}${Math.abs(d).toFixed(2)}`,
-    };
-  });
-
-  const vidT = get(/^Video: HiDF/);
-  const raceT = tables(vidT).find((t) => /group/i.test(t.head[0]));
-  const vP = paras(vidT).filter((p) => !/^(\||[-*] )/.test(p));
-  const video = {
-    intro: md(vP[0] ?? ""),
-    raceIntro: md(vP[1] ?? ""),
-    points: items(vidT)
-      .map(lead)
-      .map((b) => ({ label: b.label, body: md(b.rest) })),
-    rows: D.runs
-      .filter((r) => r.evalset === "hidf_video")
-      .sort((a, b) => b.auc - a.auc)
-      .map((r) => ({
-        name: name(r.model),
-        left: pos(r.auc, 0.5, 1),
-        ciLeft: pos(r.auc_lo, 0.5, 1),
-        ciWidth: (200 * (r.auc_hi - r.auc_lo)).toFixed(2) + "%",
-        auc: fmt3(r.auc),
-        ci: `${fmt3(r.auc_lo)}–${fmt3(r.auc_hi)}`,
-        eer: pct(r.eer),
-        dot: tone(r.auc).solid,
-      })),
-    // A bold cell in the doc's race table is the gap it calls out.
-    race: raceT
-      ? {
-          head: raceT.head.map(plain),
-          rows: raceT.rows.map((r) => r.map((c) => ({ text: plain(c), hot: /^\*\*.*\*\*$/.test(c) }))),
-        }
-      : { head: [] as string[], rows: [] as { text: string; hot: boolean }[][] },
-  };
-
-  // Each row of the experiments table becomes a card: solid once it has runs, dashed while planned.
-  const expT = get(/^Experiments/);
-  const expRows = tables(expT)[0]?.rows ?? [];
-  const experiments = {
-    intro: md(paras(expT)[0] ?? ""),
-    cards: expRows.map((r) => {
-      const [id, title = ""] = plain(r[0]).split(/:\s*/);
-      const status = plain(r[4]);
-      const kind = /provisional/i.test(status) ? "prov" : /\bdone\b/i.test(status) ? "run" : "plan";
-      const chip = kind === "prov" ? "Provisional" : kind === "plan" ? "Planned" : /^done\b/i.test(status) ? "Done" : "Partly done";
-      return { id, title: cap(title), q: plain(r[1]), status, kind, chip };
-    }),
-    after: md(paras(expT).slice(1).filter((p) => !p.startsWith("|")).join("\n\n")),
-  };
+  // HiDF's rates by group, for the featured finding.
+  const raceT = tables(get(/^Video: HiDF/)).find((t) => /group/i.test(t.head[0]));
+  if (!raceT) throw new Error("No table by group under Video: HiDF in results.md");
+  const race = { head: raceT.head.map(plain), rows: raceT.rows.map((r) => r.map(plain)) };
 
   return {
-    experiments,
     asOf: firstT.match(/as of (\d{4}-\d{2}-\d{2})/)?.[1] ?? D.built,
     first,
-    datasets,
     grids,
     insights,
     lang: { id: anchor(langS.title), title: plain(langS.title), ...heat(tables(langS.text)[0]), intro: md(langP[0] ?? ""), after: md(langP.slice(1).join("\n\n")) },
     notes,
-    repro,
-    reproBody: md(prose(repT)),
-    reproMore,
-    video,
+    race,
     gaps: md(get(/^What the results can/)),
     more,
   };

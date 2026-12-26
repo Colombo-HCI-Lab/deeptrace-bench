@@ -1,6 +1,7 @@
 ---
 // Models, one page: every detector on one table, each opening a page of its own, then what they
-// cost to run (from status.json) set among the sections of models.md. That doc's porting notes
+// cost to run (from status.json) and the reproductions (from results.md) set among the sections of
+// models.md. That doc's porting notes
 // ("Per model") show on each model's page instead.
 import { getEntry } from "astro:content";
 import ComputeTable from "../../components/ComputeTable.astro";
@@ -12,6 +13,7 @@ import Base from "../../layouts/Base.astro";
 import { MODELS, modelHref } from "../../lib/catalog";
 import { docView, railSections, under } from "../../lib/docs";
 import { parityDots } from "../../lib/figures";
+import { buildReproductions } from "../../lib/guide";
 import { D } from "../../lib/status";
 
 const base = import.meta.env.BASE_URL;
@@ -19,6 +21,7 @@ const scored = new Set(D.runs.map((r) => r.model));
 const gpu = D.models.find((m) => m.profile?.gpu)?.profile;
 const v = await docView("models");
 const dots = parityDots((await getEntry("docs", "models"))!.body ?? "");
+const repro = buildReproductions((await getEntry("docs", "results"))!.body ?? "");
 const html = (id: string, from = 0, to?: number) =>
   under(v.blocks, id)
     .slice(from, to)
@@ -34,7 +37,7 @@ const [, why, , ...rest] = await railSections("model-catalog");
 >
   <div class="page">
     <header class="mast">
-      <div class="kicker">Models and datasets</div>
+      <div class="kicker">The benchmark</div>
       <h1>Models</h1>
       <p class="lede">Every detector: why it's here, what it costs to run, whether its port matches the original, and how it does on South Asian data.</p>
     </header>
@@ -76,6 +79,45 @@ const [, why, , ...rest] = await railSections("model-catalog");
               <Fragment set:html={html(id, 0, 2)} />
               <ParityDots dots={dots} />
               <Fragment set:html={html(id, 2)} />
+            </Fragment>
+          ) : id === "reproductions" ? (
+            <Fragment>
+              <h2 id="reproductions">Reproductions: do our numbers match the papers?</h2>
+              <p>Each detector on its own paper's test set. Difference in EER percentage points; positive means we measure more errors.</p>
+              <div class="scroll">
+                <table class="tbl repro">
+                  <thead>
+                    <tr>
+                      <th>Detector</th><th>Evalset</th><th class="num">Our EER (95% interval)</th><th>Published</th><th
+                        class="num">Difference</th
+                      ><th class="num">AUC</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      repro.rows.map((r) => (
+                        <tr>
+                          <td class="nowrap">{r.model}</td>
+                          <td class="nowrap">{r.evalset}</td>
+                          <td class="num">{r.eer}</td>
+                          <td class="dim">{r.published}</td>
+                          <td class="num diff">{r.diff}</td>
+                          <td class="num">{r.auc}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </div>
+              <div class="snip text" set:html={repro.body} />
+              {
+                repro.more.map((m) => (
+                  <>
+                    <h3>{m.title}</h3>
+                    <div class="snip text prose" set:html={m.body} />
+                  </>
+                ))
+              }
             </Fragment>
           ) : (
             <Fragment set:html={html(id)} />

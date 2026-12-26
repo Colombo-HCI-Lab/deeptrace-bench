@@ -1,37 +1,16 @@
 ---
-// What the runs show: results.md laid out as tables and charts, joined with every run in
-// status.json. This is results.md's only page: sections without a layout of their own show as
-// prose (R.more).
+// What the runs show, on one page: every score, the findings, South Asian speech and the caveats,
+// from results.md and every run in status.json. The write-ups about one dataset, model or check show
+// on that page (WRITEUPS in links.mjs); any other section of results.md shows here as prose (R.more).
 import { getEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
 import { panels } from "../lib/figures";
 import { buildResults } from "../lib/guide";
+import { WRITEUPS } from "../lib/links.mjs";
 import ResearchReport from "../components/ResearchReport.astro";
 import Compare from "../components/Compare.astro";
 
 const R = buildResults((await getEntry("docs", "results"))!.body ?? "");
-const views = [
-  ["all-runs", "Results"],
-  ["findings", "Findings"],
-  ["analyses", "Analyses"],
-];
-// The write-ups that aren't about faces and video, by heading id: the rest are listed there.
-const SPEECH = ["cross-corpus-audio", "audio-models-on-audio-visual-sets"];
-const CHECKS = ["the-language-control-mavos-dd-german", "generator-level-contamination-check", "the-shortcut-probe"];
-const lost = [...SPEECH, ...CHECKS].filter((id) => !R.more.some((m) => m.id === id));
-if (lost.length) throw new Error("No such section in results.md, fix the topic groups in results.astro: " + lost.join(", "));
-const more = (test: (id: string) => boolean) => R.more.filter((m) => test(m.id)).map((m) => [m.id, m.title]);
-const topics: [string, string[][]][] = [
-  ["Speech", [["audio-south-asian-speech", "South Asian speech by language"], ...more((id) => SPEECH.includes(id))]],
-  ["Faces and video", [["video-hidf", "False alarms by group on HiDF"], ...more((id) => !SPEECH.includes(id) && !CHECKS.includes(id))]],
-  ["Checks", [["reproductions", "Reproducing published results"], ...more((id) => CHECKS.includes(id))]],
-  ["About the tests", [
-    ["experiments", "Experiments"],
-    ["the-datasets", "Test datasets"],
-    ["read-this-first", "Evaluation caveats"],
-    ["what-the-results-cant-say-yet", "Limitations"],
-  ]],
-];
 ---
 
 <Base
@@ -41,12 +20,12 @@ const topics: [string, string[][]][] = [
 >
   <div class="stack">
     <header class="mast">
-      <div class="kicker">Results / Research report · Provisional</div>
-      <h1>What we found</h1>
+      <div class="kicker">The benchmark</div>
+      <h1>Results</h1>
+      <p class="lede">
+        Every detector on every test set, then what the scores show. The numbers are provisional: read the <a href="#read-this-first">caveats and limits</a> before quoting one.
+      </p>
     </header>
-    <nav class="views" aria-label="Results views">
-      {views.map(([id, title]) => <a href={"#" + id}>{title}</a>)}
-    </nav>
     <Compare grids={R.grids}>
       <details id="reading-the-numbers" class="guide">
         <summary>How to read the scores</summary>
@@ -83,7 +62,7 @@ const topics: [string, string[][]][] = [
       </details>
     </Compare>
     <section id="findings">
-      <ResearchReport video={R.video} />
+      <ResearchReport race={R.race} />
       <div id="insights" class="block">
         <header>
           <h2>All findings</h2>
@@ -103,79 +82,6 @@ const topics: [string, string[][]][] = [
         </ol>
       </div>
     </section>
-    <section id="analyses" class="block">
-      <header><h2>Detailed analyses</h2></header>
-      {topics.map(([group, links]) => (
-        <div>
-          <h3>{group}</h3>
-          <div class="topics">
-            {links.map(([id, title]) => <a href={"#" + id}>{title} →</a>)}
-          </div>
-        </div>
-      ))}
-    </section>
-
-    <section id="read-this-first" class="firstbox">
-      <h2>Read this first</h2>
-      <div class="cols-2">
-        {
-          R.first.map((b) => (
-            <div class="item">
-              <strong>{b.label}</strong>
-              <div class="snip" set:html={b.body} />
-            </div>
-          ))
-        }
-      </div>
-    </section>
-
-    <section id="experiments" class="block">
-      <header>
-        <div class="kicker">The questions</div>
-        <h2>Experiments</h2>
-        <div class="snip" style="max-width: 66ch; color: var(--muted)" set:html={R.experiments.intro} />
-      </header>
-      <div class="exps">
-        {
-          R.experiments.cards.map((e) => (
-            <div class={`exp ${e.kind}`}>
-              <div class="top"><span>{e.id}</span><span>{e.chip}</span></div>
-              <strong>{e.title}</strong>
-              <span class="q">{e.q}</span>
-              <span class="st">{e.status}</span>
-            </div>
-          ))
-        }
-      </div>
-      <div class="snip prose text" set:html={R.experiments.after} />
-    </section>
-
-    <section id="the-datasets" class="block">
-      <header>
-        <div class="kicker">What we tested</div>
-        <h2>The datasets</h2>
-      </header>
-      <div class="scroll">
-        <table class="tbl dsets">
-          <thead>
-            <tr>{R.datasets.head.map((h, i) => <th class={i === 4 ? "num" : undefined}>{h}</th>)}</tr>
-          </thead>
-          <tbody>
-            {
-              R.datasets.rows.map((r) => (
-                <tr>
-                  {r.map((c, i) => (
-                    <td class={i === 0 ? "name" : i === 4 ? "num" : undefined}>{c}</td>
-                  ))}
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-      <div class="snip text muted" set:html={R.datasets.note} />
-    </section>
-
     <section id="audio-south-asian-speech" class="block">
       <header>
         <div class="kicker">Detail · audio</div>
@@ -224,96 +130,6 @@ const topics: [string, string[][]][] = [
       }
     </section>
 
-    <section id="reproductions" class="block">
-      <header>
-        <div class="kicker">Sanity check</div>
-        <h2>Reproductions: do our numbers match the papers?</h2>
-        <p>Each detector on its own paper's test set. Difference in EER percentage points; positive means we measure more errors.</p>
-      </header>
-      <div class="scroll">
-        <table class="tbl repro">
-          <thead>
-            <tr>
-              <th>Detector</th><th>Evalset</th><th class="num">Our EER (95% interval)</th><th>Published</th><th
-                class="num">Difference</th
-              ><th class="num">AUC</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              R.repro.map((r) => (
-                <tr>
-                  <td class="nowrap">{r.model}</td>
-                  <td class="nowrap">{r.evalset}</td>
-                  <td class="num">{r.eer}</td>
-                  <td class="dim">{r.published}</td>
-                  <td class="num diff">{r.diff}</td>
-                  <td class="num">{r.auc}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-      <div class="snip text" set:html={R.reproBody} />
-      {
-        R.reproMore.map((m) => (
-          <>
-            <h3>{m.title}</h3>
-            <div class="snip text prose" set:html={m.body} />
-          </>
-        ))
-      }
-    </section>
-
-    <section id="video-hidf" class="block">
-      <header>
-        <div class="kicker">Video</div>
-        <h2>Faces: HiDF</h2>
-        <div class="snip" style="max-width: 66ch; color: var(--muted)" set:html={R.video.intro} />
-      </header>
-      <div class="cirows">
-        {
-          R.video.rows.map((v) => (
-            <div class="row">
-              <span>{v.name}</span>
-              <div class="ci">
-                <span class="bar" aria-hidden="true" style={`left: ${v.ciLeft}; width: ${v.ciWidth}`} />
-                <span class="dot" style={`left: ${v.left}; background: ${v.dot}`} />
-              </div>
-              <span class="val"><b>{v.auc}</b> <span class="dim">({v.ci}) · EER {v.eer}</span></span>
-            </div>
-          ))
-        }
-        <div class="row axisrow">
-          <span></span>
-          <div class="axis"><span>0.5</span><span>0.75</span><span>1.0 AUC</span></div>
-          <span></span>
-        </div>
-      </div>
-      <div class="snip text" set:html={R.video.raceIntro} />
-      <div class="scroll">
-        <table class="tbl race">
-          <thead>
-            <tr>{R.video.race.head.map((h) => <th>{h}</th>)}</tr>
-          </thead>
-          <tbody>
-            {R.video.race.rows.map((r) => <tr>{r.map((c) => <td class={c.hot ? "hot" : undefined}>{c.text}</td>)}</tr>)}
-          </tbody>
-        </table>
-      </div>
-      <div class="cols-3">
-        {
-          R.video.points.map((p) => (
-            <div class="card" style="font-size: 0.9rem">
-              <strong style="font-size: 1rem">{p.label}</strong>
-              <div class="snip" set:html={p.body} />
-            </div>
-          ))
-        }
-      </div>
-    </section>
-
     {
       R.more.map((m) => (
         <section id={m.id} class="block">
@@ -326,67 +142,34 @@ const topics: [string, string[][]][] = [
       ))
     }
 
-    <section id="what-the-results-cant-say-yet" class="block" style="gap: 16px">
-      <header>
-        <div class="kicker">Not covered yet</div>
-        <h2>What the results can't say yet</h2>
-      </header>
-      <div class="snip" style="max-width: 72ch" set:html={R.gaps} />
+    <section id="read-this-first" class="firstbox">
+      <h2>Caveats and limits</h2>
+      <div class="cols-2">
+        {
+          R.first.map((b) => (
+            <div class="item">
+              <strong>{b.label}</strong>
+              <div class="snip" set:html={b.body} />
+            </div>
+          ))
+        }
+      </div>
+      <h2 id="what-the-results-cant-say-yet">What the results can't say yet</h2>
+      <div class="snip" style="font-size: 0.92rem" set:html={R.gaps} />
     </section>
   </div>
 </Base>
 
-<script>
-  // Keep the original section addresses, including nested language and grid links.
-  // Without JS the page remains a continuous document.
-  const sections = document.querySelectorAll<HTMLElement>(".stack > section");
-  const grid = document.getElementById("all-runs")!;
-  const report = document.getElementById("report")!;
-  const views = document.querySelectorAll<HTMLAnchorElement>(".views a");
-  const stories = report.querySelectorAll<HTMLAnchorElement>("nav a");
-
-  function current(links: NodeListOf<HTMLAnchorElement>, hash: string) {
-    for (const link of links) {
-      if (link.hash === hash) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    }
-  }
-
-  function showResult() {
-    const target = document.getElementById(location.hash.slice(1));
-    const page = target?.closest<HTMLElement>(".stack > section") ?? grid;
-    const story = target?.closest("#report article") ?? report.querySelector("article");
-    const view = [...views].find((a) => a.hash === "#" + page.id)?.hash ?? "#analyses";
-    for (const section of sections) section.hidden = page !== section;
-    for (const article of report.querySelectorAll("article")) article.hidden = article !== story;
-    current(views, view);
-    current(stories, "#" + story?.id);
-    document.querySelector(".mast h1")!.textContent = page.id === "findings" ? "What we found" : "Results";
-    if (target instanceof HTMLDetailsElement) target.open = true;
-    if (target && target !== page && !report.contains(target)) target.scrollIntoView();
-    else window.scrollTo(0, 0);
-  }
-  window.addEventListener("hashchange", showResult);
-  showResult();
+<script is:inline define:vars={{ base: import.meta.env.BASE_URL, moved: WRITEUPS }}>
+  // Links to a write-up from when Results held them all open the page it's on now.
+  const forward = () => {
+    const id = location.hash.slice(1);
+    if (id in moved) location.replace(base + moved[id] + location.hash);
+  };
+  addEventListener("hashchange", forward);
+  forward();
 </script>
 
 <style is:global>
-  .wrap [hidden] { display: none !important; }
-  .views { display: flex; flex-wrap: wrap; gap: 0 24px; margin-block: -28px; align-self: start; }
-  .views a { padding: 8px 0; font: 500 13px/1.4 var(--mono); color: var(--muted); text-decoration: none; }
-  .views a[aria-current] { color: var(--accent-ink); border-bottom: 2px solid var(--accent); }
-  .views a:hover { color: var(--ink); }
   #findings { display: grid; gap: 56px; }
-  #analyses h3 { font-size: 1.1rem; }
-  .guide { border-block: 1px solid var(--rule); }
-  .guide summary { padding: 10px 0; cursor: pointer; font-weight: 500; }
-  .guide > p { max-width: 66ch; margin-bottom: 14px; color: var(--muted); }
-  .guide > figure { padding-bottom: 18px; }
-  .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 0 32px; }
-  .topics a { padding: 15px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
-  @container main (max-width: 719px) {
-    .stack:has(#report) { gap: 34px; }
-    .views { gap: 0 14px; margin-block: -18px; }
-    .views a { font-size: 12px; }
-  }
 </style>

@@ -82,6 +82,16 @@ const { prev, next } = siblings ?? pager(current);
           addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
           mark();
         }
+        // A link into a folded section opens it.
+        const unfold = () => {
+          const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          const fold = target?.closest("details.guide");
+          if (!fold || fold.open) return;
+          fold.open = true;
+          target.scrollIntoView();
+        };
+        addEventListener("hashchange", unfold);
+        unfold();
         // The nav is taller than most screens: scroll it just enough to show the current page.
         const side = document.querySelector(".side > nav");
         const here = side.querySelector("[aria-current]");

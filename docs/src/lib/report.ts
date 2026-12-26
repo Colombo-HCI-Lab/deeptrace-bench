@@ -4,23 +4,22 @@ import type { buildResults } from "./guide";
 import { runs } from "./status";
 
 export const stories = [
-  { id: "false-alarms", label: "False alarms", title: "Similar rankings, different false alarms" },
-  { id: "speech-transfer", label: "Speech transfer", title: "AASIST struggled on new speech" },
-  { id: "pretraining", label: "Pretraining", title: "The multilingual model scored higher on three speech tests" },
+  { id: "false-alarms", title: "Similar rankings, different false alarms" },
+  { id: "speech-transfer", title: "AASIST struggled on new speech" },
+  { id: "pretraining", title: "The multilingual model scored higher on three speech tests" },
 ];
 
 type Results = ReturnType<typeof buildResults>;
 
-export function hiDF(video: Results["video"]) {
-  const { head, rows } = video.race;
+export function hiDF({ head, rows }: Results["race"]) {
   const groups = rows.map((row) => ({
-    name: row[0].text,
-    real: parseInt(row[1].text.replaceAll(",", ""), 10),
-    rates: ["GenD", "SBI", "Xception"].map((model) => parseFloat(row[head.indexOf(model + " FPR")].text)),
+    name: row[0],
+    real: parseInt(row[1].replaceAll(",", ""), 10),
+    rates: ["GenD", "SBI", "Xception"].map((model) => parseFloat(row[head.indexOf(model + " FPR")])),
   })).sort((a, b) => b.rates[0] - a.rates[0]);
   // Show exact counts from the table, never reconstruct them from rounded rates.
-  const row = rows.find((r) => r[0].text === "Indian");
-  const count = row?.[head.indexOf("GenD FPR")].text.match(/\((\d+)\/(\d+)\)/);
+  const row = rows.find((r) => r[0] === "Indian");
+  const count = row?.[head.indexOf("GenD FPR")].match(/\((\d+)\/(\d+)\)/);
   const flagged = Number(count?.[1]);
   const indian = groups.find((g) => g.name === "Indian");
   if (!indian || indian.real !== Number(count?.[2]) || Math.round(100 * flagged / indian.real) !== indian.rates[0])

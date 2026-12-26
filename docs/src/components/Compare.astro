@@ -1,5 +1,6 @@
 ---
 import type { buildResults } from "../lib/guide";
+import { rewrite } from "../lib/links.mjs";
 import RunGrid from "./RunGrid.astro";
 interface Props { grids: ReturnType<typeof buildResults>["grids"] }
 const { grids } = Astro.props;
@@ -26,7 +27,7 @@ const { grids } = Astro.props;
     <div class="score-data"></div>
   </dialog>
   {grids.map((grid) => <RunGrid grid={grid} prefix="grid" />)}
-  <p class="note">Failed clips count toward the results. Columns marked “quick” use a smaller, fixed sample. Cross-corpus tests can reveal the recording source and are excluded from headline findings. <a href="#the-shortcut-probe">See why</a>.</p>
+  <p class="note">Failed clips count toward the results. Columns marked “quick” use a smaller, fixed sample. Cross-corpus tests can reveal the recording source and are excluded from headline findings. <a href={rewrite("results.md#the-shortcut-probe", import.meta.env.BASE_URL)}>See why</a>.</p>
   <ul class="gridkey">
     <li><span class="sw g-trained"></span>trained on it, so not scored</li>
     <li><span class="sw home"></span>scored on the held-out part of its own training set</li>
