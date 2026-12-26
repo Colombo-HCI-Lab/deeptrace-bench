@@ -231,6 +231,8 @@ class DatasetConfig(_Strict):
     languages: list[str] = []
     size_gb: float | None = None
     derived_from: list[str] = []
+    # Datasets whose own clips are among these, so training on one is training on this set.
+    includes: list[str] = []
     builder: str | None = Field(default=None, pattern=r"^[\w.]+:\w+$")
     notes: str | None = None
 
@@ -473,9 +475,9 @@ class Registry:
                 found.extend(_check_import(f"model {m.id}", m.adapter))
 
         for d in self.datasets.values():
-            for src in d.derived_from:
+            for src in [*d.derived_from, *d.includes]:
                 if src not in sources:
-                    found.append(f"dataset {d.id}: derived_from {src!r} is unknown")
+                    found.append(f"dataset {d.id}: source {src!r} is unknown")
             if d.access.kind in ("hf", "hf_gated") and not d.access.repo:
                 found.append(f"dataset {d.id}: access kind {d.access.kind} needs a repo")
             if d.access.kind == "url" and not d.access.urls:

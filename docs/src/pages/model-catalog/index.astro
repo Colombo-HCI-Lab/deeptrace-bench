@@ -43,7 +43,6 @@ const [, why, , ...rest] = await railSections("model-catalog");
         { n: MODELS.length, label: "detectors" },
         { n: MODELS.filter((m) => m.parity).length, label: "pass parity" },
         { n: MODELS.filter((m) => scored.has(m.id)).length, label: "scored" },
-        { n: MODELS.filter((m) => m.cut).length, label: "cut candidates", tone: "bad" },
       ]}
     />
     <article class="prose">
@@ -55,8 +54,7 @@ const [, why, , ...rest] = await railSections("model-catalog");
         hold it, is under <a href={`${base}dataset-catalog/#kinds`}>Kinds of fake</a>. South Asian AUC: one dot per
         South Asian evalset scored, on a 0 to 1 axis with chance marked; hover a dot for
         its evalset. Every number is in
-        <a href={`${base}results/#all-runs`}>all runs</a>. Cut candidates add little the others don't show; the team
-        decides (<a href={`${base}timeline/#open-decisions-that-shape-the-results`}>open decisions</a>).
+        <a href={`${base}results/#all-runs`}>all runs</a>.
       </p>
       <Fragment set:html={html(why.href.slice(1))} />
       <h2 id="compute-cost">Compute cost</h2>

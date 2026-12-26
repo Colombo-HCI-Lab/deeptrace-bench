@@ -84,7 +84,6 @@
    "licence": "MIT",
    "summary": "Raw-waveform sinc filters and residual encoder, then spectral and temporal graph attention joined by a max graph operation; trained on ASVspoof 2019 LA only.",
    "why": "The most-cited open audio detector, trained only on English ASVspoof speech: it stands for the off-the-shelf detector a South Asian platform would deploy today, and is the classic half of the probe's audio pair.",
-   "cut": false,
    "catches": [
     "tts",
     "vc"
@@ -146,7 +145,6 @@
    "licence": "CC BY-NC-ND 4.0 (repo LICENSE; the model card says CC BY-NC 4.0)",
    "summary": "AASIST on wav2vec 2.0 XLSR-53 features with Kolmogorov-Arnold (KAN) layers; the released weights are not the paper's and are weak.",
    "why": "Picked as the only AASIST variant trained with multilingual fakes (MLAAD, which has Hindi, Bengali, Tamil, Urdu and Sinhala). The released weights aren't the paper's and score far below it, so they can't answer that question, and the guard refuses them on every MLAAD evalset.",
-   "cut": true,
    "catches": [
     "tts",
     "vc"
@@ -256,7 +254,6 @@
    "licence": "MIT",
    "summary": "The lightweight AASIST configuration (about 85k parameters): same raw-waveform graph attention, trained on ASVspoof 2019 LA only.",
    "why": "Picked as the phone-sized AASIST, for detection on cheap devices. On every South Asian set so far it scores within a few hundredths of AASIST, so it shows nothing the bigger model doesn't.",
-   "cut": true,
    "catches": [
     "tts",
     "vc"
@@ -318,7 +315,6 @@
    "licence": "CC BY-NC-SA 4.0 (checkpoint); code BSD-3",
    "summary": "MMS-300M wav2vec 2.0 front end, mean pooling and a linear head, post-trained on 74k hours of real and fake speech in over 100 languages.",
    "why": "Half of the cleanest test of the language question: the same post-training as the w2v2 small model on a backbone pretrained on about 1,400 languages. Its post-training heard Hindi, Bengali, Urdu, Tamil and Nepali but no Sinhala, so a Sinhala set would show what an unheard South Asian language does.",
-   "cut": false,
    "catches": [
     "tts",
     "vc"
@@ -580,7 +576,6 @@
    "licence": "CC BY-NC-SA 4.0 (checkpoint); code BSD-3",
    "summary": "English-pretrained wav2vec 2.0 base (95M parameters) with the same AntiDeepfake post-training; the cheap counterpart to MMS-300M.",
    "why": "The other half of that pair: the same post-training on an English-only backbone, so its gap to MMS-300M on South Asian speech comes from the pretraining languages alone.",
-   "cut": false,
    "catches": [
     "tts",
     "vc"
@@ -817,7 +812,6 @@
    "licence": "MIT",
    "summary": "Audio-visual synchronisation features from real videos, scored by an autoregressive model of their sequence; anomalies read as fakes.",
    "why": "Never trained on a fake: it flags videos whose lip motion and sound a model of real speech finds unlikely. A fake-free detector tests whether training-set faces bias detection, and audio-driven talking heads are MAVOS-DD's main manipulation.",
-   "cut": false,
    "catches": [
     "lip_sync",
     "talking_head"
@@ -860,7 +854,6 @@
    "licence": "none declared (neither OpenAVFF nor the MAVOS-DD repo)",
    "summary": "Audio and video transformers that predict each other's features, with a classifier on both; OpenAVFF's version, fine-tuned on MAVOS-DD.",
    "why": "The strongest of the MAVOS-DD paper's own detectors, trained on six of its languages with Hindi held out. It shows how far training on the same generators in other languages carries over to Hindi, which no other audio-visual model here can.",
-   "cut": false,
    "catches": [
     "talking_head",
     "reenactment",
@@ -938,7 +931,6 @@
    "licence": "CC BY-NC-SA 4.0 (README)",
    "summary": "Small alignment network over frozen AV-HuBERT audio and visual features, trained on real AV-Deepfake1M videos; misalignment reads as fake.",
    "why": "Its paper shows supervised audio-visual detectors learn dataset shortcuts; it learns alignment from real videos only. The strongest unsupervised candidate for MAVOS-DD's audio-driven talking heads.",
-   "cut": false,
    "catches": [
     "lip_sync",
     "talking_head"
@@ -991,7 +983,6 @@
    "licence": "CC BY-NC 4.0 (DeepfakeBench)",
    "summary": "Xception frame classifier trained with a consistency loss between representations of augmented views; DeepfakeBench weights, FF++ c23.",
    "why": "Trained for representations that stay consistent across augmented views, so it tests whether that robustness survives South Asian faces and the recompression of forwarded clips. Like every DeepfakeBench detector here it trained on FF++, so each reads a different cue on the same faces; second tier, worth running once South Asian video arrives.",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -1073,7 +1064,6 @@
    "licence": "MIT (code); X-CLIP weights MIT",
    "summary": "The spread of second differences between consecutive frozen X-CLIP-B/16 frame embeddings; real video's is larger.",
    "why": "Training-free, so it can't have overfitted to any generator or face: a check of whether generated video's too-smooth motion holds up on the requested Indian cell.",
-   "cut": false,
    "catches": [
     "fully_synthetic"
    ],
@@ -1127,7 +1117,6 @@
    "licence": "Apache-2.0 (checkpoint and evaluator); DeMamba's code is the authors'",
    "summary": "X-CLIP-B/16 frame features, fine-tuned, read across 8 frames by a bidirectional Mamba block; the checkpoint is a third party's training with the authors' code on GenVideo-100K.",
    "why": "The strongest open detector of fully generated video on the Counterfactual-Deepfake-Bench authors' own run, so it shows what a detector built for this type does on the requested Indian cell.",
-   "cut": false,
    "catches": [
     "fully_synthetic"
    ],
@@ -1188,7 +1177,6 @@
    "licence": "non-commercial (custom LICENSE.txt in the model repo)",
    "summary": "XLS-R 1B front end, attention pooling over every hidden layer and a conformer head; the top open model on the Speech DF Arena.",
    "why": "The strongest open audio detector, so it sets the ceiling South Asian results are read against. Its training includes MLAAD, whose generators recur in South Asian sets, so part of its score there may be familiarity.",
-   "cut": false,
    "catches": [
     "tts",
     "vc"
@@ -1337,7 +1325,6 @@
    "licence": "non-commercial (custom LICENSE.txt in the model repo)",
    "summary": "The XLS-R 300M sibling of DF Arena 1B: same all-layer attention pooling, conformer head and broad training mix.",
    "why": "Picked to test whether size helps on South Asian speech. The 1B model isn't consistently better, so with that reported the smaller one is redundant.",
-   "cut": true,
    "catches": [
     "tts",
     "vc"
@@ -1486,7 +1473,6 @@
    "licence": "MIT",
    "summary": "EfficientNet-B7 (Noisy Student) frame classifier from the DFDC first-place ensemble; DFDC training data only.",
    "why": "Trained only on DFDC's paid actors, who are far more varied in skin tone than FF++'s YouTube faces. Every DeepfakeBench model here saw FF++ only, so this is the cleanest test of whether more varied training faces help on South Asian ones.",
-   "cut": false,
    "catches": [
     "face_swap"
    ],
@@ -1527,7 +1513,6 @@
    "licence": "CC BY-NC 4.0 (DeepfakeBench)",
    "summary": "Plain EfficientNet-B4 frame classifier on aligned face crops; DeepfakeBench's single-network version, trained on FF++ c23.",
    "why": "Picked as a second classic video baseline beside Xception. It reads the same texture cue from the same FF++ training, so it is unlikely to show anything about South Asian faces that Xception doesn't.",
-   "cut": true,
    "catches": [
     "face_swap",
     "reenactment"
@@ -1609,7 +1594,6 @@
    "licence": "none published (README badge says CC BY-NC 4.0; issue 3 asks for a licence file)",
    "summary": "CLIP ViT-L/14 adapted by SVD: principal singular components frozen, residual tuned; DeepfakeBench detector on FF++ c23.",
    "why": "The probe's original foundation-model video detector, the partner to Xception. Its weights were blocked until 2026-10-28, so GenD took its place in the first round; it now runs beside it.",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -1680,7 +1664,6 @@
    "licence": "CC BY-NC 4.0 (DeepfakeBench)",
    "summary": "DCT frequency-band decomposition (12 input channels) into Xception, for artefacts that survive compression; DeepfakeBench weights, FF++ c23.",
    "why": "Reads frequency bands chosen to survive compression, the cue most likely to matter for South Asian clips that circulate recompressed on messaging apps. Like every DeepfakeBench detector here it trained on FF++, so each reads a different cue on the same faces; second tier, worth running once South Asian video arrives.",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -1762,7 +1745,6 @@
    "licence": "SnT academic licence (research use only)",
    "summary": "Spatio-temporal transformer on face clips, trained on FF++ real videos with video-level pseudo-fakes.",
    "why": "The 2025 spatio-temporal counterpart of SBI and LAA-Net: trained on real videos with synthetic video-level fakes, so it sees no particular generator.",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -1813,7 +1795,6 @@
    "licence": "CC BY-NC 4.0 (DeepfakeBench)",
    "summary": "Xception with a learned attention map over manipulated regions that reweights features before classification; DeepfakeBench weights, FF++ c23.",
    "why": "Learns where on the face the manipulation is, so it shows whether its attention transfers to South Asian faces. Like every DeepfakeBench detector here it trained on FF++, so each reads a different cue on the same faces; second tier, worth running once South Asian video arrives.",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -1895,7 +1876,6 @@
    "licence": "CC BY-NC 4.0",
    "summary": "Frozen CLIP ViT-L/14 whose attention is biased by a small ViT trained to find blending boundaries; FF++ c23.",
    "why": "A CLIP detector told where to look (the blending boundary) beside GenD and Effort, which only tune CLIP on the same FF++ faces. It shows whether that prior helps or hurts on South Asian faces and on fakes with no pasted boundary.",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -1966,7 +1946,6 @@
    "licence": "none stated (upstream issue 16 asks for one); code imported from the pinned checkout, never copied",
    "summary": "Fully temporal 3D convolutional network plus a temporal transformer on face clips; FF++ c23.",
    "why": "Purely temporal: spatial kernels are cut to 1, so it reads how the face moves, not its texture. If skin tone and face shape drive the South Asian drop, a motion-only model should drop least.",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -2018,7 +1997,6 @@
    "licence": "MIT code; CC BY-NC 4.0 weights (model card)",
    "summary": "ConvNeXt and Swin features combined with an autoencoder and a VAE whose reconstructions feed the classifier; trained on DFDC, FF++, DeepfakeTIMIT, TrustedMedia and Celeb-DF v2.",
    "why": "Trained on DFDC as well as FF++, so it pairs with the DFDC winner to test whether more varied training faces carry over to South Asian ones.",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -2090,7 +2068,6 @@
    "licence": "MIT",
    "summary": "CLIP ViT-L/14 with only LayerNorm tuned, L2-normalised features and metric learning; frame probabilities averaged per video. Trained on FF++.",
    "why": "The foundation-model half of the video pair, in Effort's place. Its backbone was pretrained on far more varied faces than FF++, which tests whether that removes skin-tone bias; on HiDF it flagged real Indian faces most often, so it is the first model to check on South Asian faces.",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -2171,7 +2148,6 @@
    "licence": "MIT",
    "summary": "The GenD recipe (LayerNorm-only tuning, L2-normalised features) on Meta's Perception Encoder L/14 instead of CLIP.",
    "why": "The same GenD recipe on Meta's Perception Encoder instead of CLIP: whether the pretraining behind the backbone changes how it treats South Asian faces. Second tier, run beside GenD (CLIP).",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -2252,7 +2228,6 @@
    "licence": "MIT",
    "summary": "Audio and video transformers pretrained on real videos for audio-visual coherence, fused to score 16-frame windows; fine-tuned on FakeAVCeleb.",
    "why": "The only open audio-visual detector. v1 focuses on lip-sync with cloned voices, which only a model that checks whether voice and mouth agree can catch; MAVOS-DD Hindi is its South Asian test, and it is refused on FakeAVCeleb, which it was fine-tuned on.",
-   "cut": false,
    "catches": [
     "face_swap",
     "lip_sync",
@@ -2334,7 +2309,6 @@
    "licence": "SnT academic licence (research use only)",
    "summary": "Localised artefact attention with heatmap and self-consistency heads, trained on FF++ real frames with blended pseudo-fakes.",
    "why": "SBI is the second most robust model on full MAVOS-DD here, so its newer relative, trained the same way on real faces only, is the natural next test.",
-   "cut": false,
    "catches": [
     "face_swap"
    ],
@@ -2390,7 +2364,6 @@
    "licence": "none stated; code imported from the pinned checkout, never copied",
    "summary": "Audio-visual detector of lip-audio inconsistency, trained on AVLips (Wav2Lip, MakeItTalk and TalkLip fakes over LRS3).",
    "why": "Built for lip-sync fakes specifically, v1's focus; MAVOS-DD has none, so its scores there test talking heads instead.",
-   "cut": false,
    "catches": [
     "lip_sync"
    ],
@@ -2432,7 +2405,6 @@
    "licence": "MIT (FAN landmarks from face-alignment, BSD-3)",
    "summary": "Lipreading-pretrained ResNet-18 and multi-scale temporal CNN on grayscale mouth crops, flagging unnatural mouth motion; LRW, then FF++ c23.",
    "why": "Looks only at the mouth, where lip-sync fakes, v1's focus, are edited. Tests whether FF++ face-swap detectors miss mouth-only edits on South Asian talking heads.",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -2513,7 +2485,6 @@
    "licence": "none declared for the weights; MRDF's code is Apache-2.0",
    "summary": "ResNet-18 video and filterbank audio features joined and classified, with losses that keep the two consistent; fine-tuned on MAVOS-DD.",
    "why": "The lighter audio-visual detector the MAVOS-DD authors trained, second to AVFF in their paper. Beside AVFF it shows whether what carries over to Hindi comes from the training data or from one network.",
-   "cut": false,
    "catches": [
     "talking_head",
     "reenactment",
@@ -2586,7 +2557,6 @@
    "licence": "Apache-2.0 (README statement, no licence file; checked 2026-12-25)",
    "summary": "Fine-tuned XLS-R 300M with a nested Res2Net back end (511k parameters) and mean pooling; ASVspoof 2019 LA only.",
    "why": "A fourth back end on the same XLS-R front end and training set as XLS-R + AASIST, SLS and Mamba, so it adds one more check on whether a South Asian failure comes from the training data rather than the head.",
-   "cut": false,
    "catches": [
     "tts",
     "vc"
@@ -2663,7 +2633,6 @@
    "licence": "none declared",
    "summary": "Truncated ResNet-50 on the difference between an image and its half-size nearest-neighbour copy, trained on ProGAN real and fake images.",
    "why": "A second generic is-this-AI-made image detector beside UnivFD, reading pixel traces rather than CLIP's features. If both fail on South Asian faces, the cause is the training on GAN images, not one model's cue.",
-   "cut": false,
    "catches": [
     "fully_synthetic"
    ],
@@ -2705,7 +2674,6 @@
    "licence": "MIT (FAN landmarks from face-alignment, BSD-3)",
    "summary": "Video encoder pretrained self-supervised on LRW talking faces (video and audio), then trained on FF++ c23; scores from video alone.",
    "why": "LipForensics' successor from the same author, pretrained on real talking faces with their audio. Lip cues are the likeliest to transfer across faces, and LipForensics is already among the stronger models here.",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -2762,7 +2730,6 @@
    "licence": "CC BY-NC 4.0 (DeepfakeBench)",
    "summary": "Xception encoder-decoder that reconstructs real faces only; reconstruction differences guide the classifier. DeepfakeBench weights, FF++ c23.",
    "why": "Learns to reconstruct real faces only, so it tests whether its idea of a real face, learned from FF++, holds for South Asian faces. Like every DeepfakeBench detector here it trained on FF++, so each reads a different cue on the same faces; second tier, worth running once South Asian video arrives.",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -2844,7 +2811,6 @@
    "licence": "research use only (commercial use needs a licence from the authors)",
    "summary": "EfficientNet-B4 trained on self-blended images (a real face blended with an altered copy of itself); real FF++ videos only, c23 checkpoint.",
    "why": "Trained on real faces blended into themselves, never on real deepfakes, so it depends least on its training set's faces and generators. The probe's test of whether that generalises better to South Asian faces and unseen generators.",
-   "cut": false,
    "catches": [
     "face_swap"
    ],
@@ -2924,7 +2890,6 @@
    "licence": "CC BY-NC 4.0 (DeepfakeBench)",
    "summary": "Xception with the grey image's phase spectrum as a fourth input channel, where upsampling leaves traces; DeepfakeBench weights, FF++ c23.",
    "why": "Reads the phase spectrum, where upsampling leaves traces whatever the face, so it tests a cue that shouldn't depend on skin tone. Like every DeepfakeBench detector here it trained on FF++, so each reads a different cue on the same faces; second tier, worth running once South Asian video arrives.",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -3006,7 +2971,6 @@
    "licence": "CC BY-NC 4.0 (DeepfakeBench)",
    "summary": "Two-stream Xception: RGB plus SRM high-frequency noise residuals, coupled by cross-stream attention; DeepfakeBench weights, FF++ c23.",
    "why": "Reads high-frequency noise residuals, a cue sensitive to the phone cameras and compression typical of South Asian social media. Like every DeepfakeBench detector here it trained on FF++, so each reads a different cue on the same faces; second tier, worth running once South Asian video arrives.",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -3088,7 +3052,6 @@
    "licence": "none declared for the weights; the code is from DeepfakeBench, CC BY-NC 4.0",
    "summary": "Swin-B on a 2 x 2 thumbnail of four face crops; fine-tuned on MAVOS-DD.",
    "why": "A strong video-only design whose own authors released no weights. The MAVOS-DD authors trained it on six of their languages with Hindi held out, so it tests whether a face detector that knows today's generators copes with Hindi speakers.",
-   "cut": false,
    "catches": [
     "talking_head",
     "reenactment",
@@ -3165,7 +3128,6 @@
    "licence": "CC BY-NC 4.0 (DeepfakeBench)",
    "summary": "Xception encoders disentangle content, method-specific and common forgery features; only the common-forgery head scores. DeepfakeBench weights, FF++ c23.",
    "why": "Built to find forgery traces common to every generator, so it tests generalisation to the generators actually used in South Asia. Like every DeepfakeBench detector here it trained on FF++, so each reads a different cue on the same faces; second tier, worth running once South Asian video arrives.",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -3247,7 +3209,6 @@
    "licence": "MIT",
    "summary": "Linear probe on frozen CLIP ViT-L/14 image features, trained on ProGAN real and fake images.",
    "why": "A generic is-this-AI-made image detector, trained on GAN images rather than faces. It tests whether the general detectors circulating publicly work on South Asian face video at all.",
-   "cut": false,
    "catches": [
     "fully_synthetic"
    ],
@@ -3294,7 +3255,6 @@
    "licence": "CC BY-NC 4.0 (DeepfakeBench)",
    "summary": "Xception (depthwise separable CNN) frame classifier on aligned face crops; the FF++ baseline, DeepfakeBench weights trained on c23.",
    "why": "The most-cited video detector and the classic half of the video pair. Its training set, FF++, is dominated by lighter-skinned faces, so it measures what a standard detector does on South Asian skin tones.",
-   "cut": false,
    "catches": [
     "face_swap",
     "reenactment"
@@ -3376,7 +3336,6 @@
    "licence": "MIT",
    "summary": "Fine-tuned XLS-R 300M front end with an AASIST graph-attention back end on its last layer; trained on ASVspoof 2019 LA only.",
    "why": "The same training data as AASIST on a backbone pretrained on 128 languages: whether multilingual pretraining alone, with English-only fakes, carries over to South Asian speech. The foundation-model half of the probe's audio pair.",
-   "cut": false,
    "catches": [
     "tts",
     "vc"
@@ -3469,7 +3428,6 @@
    "licence": "MIT",
    "summary": "Fine-tuned XLS-R 300M features read by a dual-column bidirectional Mamba back end instead of attention; trained on ASVspoof 2019 LA only.",
    "why": "The same backbone and training as XLS-R + AASIST with a Mamba back end, so a failure the two share on South Asian speech points at the training data, not the head. Second tier.",
-   "cut": false,
    "catches": [
     "tts",
     "vc"
@@ -3570,7 +3528,6 @@
    "licence": "none declared (code and weights); a Hugging Face mirror re-hosts the weights as MIT",
    "summary": "Fine-tuned XLS-R 300M with learned attention pooling over all 24 layers (Sensitive Layer Selection) and a small MLP; ASVspoof 2019 LA only.",
    "why": "The same backbone and training as XLS-R + AASIST with a back end that pools every layer, so a failure the two share on South Asian speech points at the training data, not the head. Second tier.",
-   "cut": false,
    "catches": [
     "tts",
     "vc"
@@ -3685,7 +3642,6 @@
    "licence": "see LICENSE_text.txt on the DataShare page",
    "summary": "English VCTK speech, bona fide plus 19 TTS and voice-conversion attacks; the standard logical-access anti-spoofing benchmark.",
    "why": "Not South Asian. The reproduction set for the detectors trained on it: an adapter must match its published numbers here, and settle its score direction, before its South Asian numbers count, so a low South Asian AUC reads as a real failure rather than a flipped sign.",
-   "cut": false,
    "scale": "7.6 GB; train, dev and eval with disjoint speakers",
    "contains": [
     "real",
@@ -3750,7 +3706,6 @@
    "licence": "AV-Deepfake1M EULA (research only)",
    "summary": "LLM-rewritten transcripts with TTS and lip-sync over VoxCeleb2 speakers, with temporal localisation labels.",
    "why": "The in-domain anchor for the audio-visual models and the guard's record of AVH-Align's training data.",
-   "cut": false,
    "scale": "about 1M videos (the ++ edition about 2M)",
    "contains": [
     "real",
@@ -3805,7 +3760,6 @@
    "licence": "CC BY 4.0",
    "summary": "Bangla read speech from 75 Bangladeshi speakers, each of 30 sentences read once and faked once, so every fake has a real twin.",
    "why": "Bangladeshi Bengali with every fake paired to the same speaker's real clip and a gender label, so it separates the fake from speaker and recording differences and gives the gender comparison.",
-   "cut": false,
    "scale": "4,500 clips, 2 to 5 s each",
    "contains": [
     "real",
@@ -3861,7 +3815,6 @@
    "licence": "none declared",
    "summary": "Bengali real speech and VITS text-to-speech fakes in three sub-corpora (sust, mozilla, news).",
    "why": "The largest open Bengali set, with sub-corpora recorded in different ways, so results can be split by recording condition.",
-   "cut": false,
    "scale": "13,796 real and 12,796 fake clips",
    "contains": [
     "real",
@@ -3926,7 +3879,6 @@
    "licence": "CC BY 4.0",
    "summary": "Bangla real and fake speech by Bangladeshi speakers, grouped male, female and third gender; the only set with a third-gender group.",
    "why": "Bangladeshi speech with a third-gender group, which Bangladesh, India, Nepal and Pakistan recognise in law: the only set that tests gender beyond male and female. Cross-corpus until its file formats are checked, since they may give the label away.",
-   "cut": false,
    "scale": "13,566 clips, 18.7 h",
    "contains": [
     "real",
@@ -3957,62 +3909,6 @@
    ]
   },
   {
-   "id": "casual_conversations_v2",
-   "name": "Casual Conversations v2",
-   "modality": "video",
-   "role": "real_reference",
-   "status": "request",
-   "access": {
-    "page": "https://ai.meta.com/datasets/casual-conversations-v2-dataset/",
-    "steps": "Request access on the dataset page and accept Meta's licence.",
-    "applicant": "any team member",
-    "state": "granted",
-    "date": "2026-12-08",
-    "catch": "The download links expire about a month after the grant, so download before then. Some labels are licensed for evaluation only.",
-    "command": "uv run scripts/setup_datasets.py casual_conversations_v2 --from /path/to/copy --manifest"
-   },
-   "languages": [
-    "hi",
-    "ta",
-    "te",
-    "en"
-   ],
-   "licence": "Casual Conversations v2 licence (Meta)",
-   "summary": "Real video only: consenting participants in seven countries (India the largest), with self-reported and annotated demographics; for false positives on real faces.",
-   "why": "Real video only, with India its largest country and self-reported demographics: how often detectors flag real South Asian faces as fake, the harm that falls on real people.",
-   "cut": false,
-   "scale": "5,567 participants",
-   "contains": [
-    "real"
-   ],
-   "fakes": [],
-   "generators": [],
-   "annotations": [
-    "participant id",
-    "age (self-reported)",
-    "gender (self-reported)",
-    "language and dialect (self-reported)",
-    "country and region",
-    "disability, adornments and physical attributes (self-reported)",
-    "skin tone: Fitzpatrick and Monk scales (annotated)",
-    "voice timbre (annotated)",
-    "recording setup: scripted or unscripted",
-    "per-second activity labels"
-   ],
-   "format": "video, 26,467 recordings, about 674 h in all",
-   "notes": "Real videos only, for false-positive rates on real Indian faces.",
-   "recorded": null,
-   "languages_held": null,
-   "paper": {
-    "title": "The Casual Conversations v2 Dataset : A diverse, large benchmark for measuring fairness and robustness in audio/vision/speech models",
-    "year": 2023,
-    "citations": 6,
-    "venue": "CVPRW 2023",
-    "url": "https://arxiv.org/abs/2303.04838"
-   },
-   "evalsets": []
-  },
-  {
    "id": "celeb_df_pp",
    "name": "Celeb-DF++",
    "modality": "video",
@@ -4031,7 +3927,6 @@
    "licence": "CC BY-NC 4.0 plus the dataset's terms of use",
    "summary": "Celeb-DF v2's 590 real videos with 53,196 fakes from 22 face-swap, reenactment and talking-face methods.",
    "why": "Newer generators over the same real videos as Celeb-DF v2, so a drop from v2 to ++ is generator age, not faces.",
-   "cut": false,
    "scale": "590 real and 53,196 fake videos",
    "contains": [
     "real",
@@ -4078,7 +3973,6 @@
    "licence": "Celeb-DF terms of use (research only)",
    "summary": "Celebrity face-swap videos from YouTube made with an improved DeepFake synthesis process; a standard cross-dataset video test.",
    "why": "Not South Asian (mostly Caucasian subjects). A video reproduction set: it or FF++ settles every video model's score direction, without which no video number counts.",
-   "cut": false,
    "scale": "890 real and 5,639 fake videos",
    "contains": [
     "real",
@@ -4134,7 +4028,6 @@
    "licence": "CC BY-NC 4.0",
    "summary": "Synthetic talking-head clips from four text-to-video generators in a 7 x 2 x 4 grid of perceived race, gender and age.",
    "why": "The only open set with an explicit Indian cell: the same generators and prompts across seven perceived-race groups, so a South Asian gap can be measured with everything else held fixed.",
-   "cut": false,
    "scale": "7,056 fake clips in 56 cells",
    "contains": [
     "fake"
@@ -4165,212 +4058,6 @@
    ]
   },
   {
-   "id": "deepfake_eval_2024",
-   "name": "Deepfake-Eval-2024",
-   "modality": "audio_video",
-   "role": "in_the_wild",
-   "status": "request",
-   "access": {
-    "page": "https://huggingface.co/datasets/nuriachandra/Deepfake-Eval-2024",
-    "steps": "Request access on its Hugging Face page (name, institution, intended use, a link to prior deepfake-detection work).",
-    "applicant": "any team member",
-    "state": "waiting",
-    "date": "2026-12-08",
-    "catch": "The maintainers approve by hand and reject often.",
-    "command": "uv run scripts/setup_datasets.py deepfake_eval_2024 --manifest"
-   },
-   "languages": [],
-   "licence": "CC BY-SA 4.0",
-   "summary": "In-the-wild real and fake video, audio and images collected from social media in 2024, in 52 languages.",
-   "why": "Picked as the only set of deepfakes that actually circulated online. It has no country field, so South Asian items can't be picked out, and access requests are often rejected.",
-   "cut": true,
-   "scale": "20.3 GB",
-   "contains": [
-    "real",
-    "fake"
-   ],
-   "fakes": [
-    "face_swap",
-    "lip_sync",
-    "fully_synthetic"
-   ],
-   "generators": [
-    "in the wild, unknown tools; manipulation types include lip-sync, face swap and diffusion (per the paper)"
-   ],
-   "annotations": [
-    "media type: video, audio, image",
-    "language (Whisper-detected, per the paper)",
-    "source website (per the paper)",
-    "manipulation type (per the paper)"
-   ],
-   "format": "video about 30 fps, average 576 x 720 px, about 80 s average; audio about 44.7 kHz, about 115 s average; images mostly 1024 x 1024",
-   "notes": "Evaluation only, no training on it; its metadata columns are unverified until access is granted.",
-   "recorded": null,
-   "languages_held": null,
-   "paper": {
-    "title": "Deepfake-Eval-2024: A Multi-Modal In-the-Wild Benchmark of Deepfakes Circulated in 2024",
-    "year": 2025,
-    "citations": 134,
-    "venue": "arXiv 2025",
-    "url": "https://arxiv.org/abs/2503.02857"
-   },
-   "evalsets": []
-  },
-  {
-   "id": "deepfakex",
-   "name": "DeepFakeX (South Asian and Urdu subset)",
-   "modality": "audio_video",
-   "role": "south_asian",
-   "status": "request",
-   "access": {
-    "page": "https://zenodo.org/records/14202454",
-    "steps": "Request access on the Zenodo record with a research purpose.",
-    "applicant": "any team member",
-    "state": "waiting",
-    "date": "2026-12-08",
-    "catch": "The authors may decline.",
-    "command": "uv run scripts/setup_datasets.py deepfakex --from /path/to/copy"
-   },
-   "languages": [
-    "en",
-    "ur"
-   ],
-   "licence": "CC BY-NC 4.0",
-   "summary": "Fake videos of public figures from face swaps, audio swaps, voice clones and their combination, with an Urdu subset.",
-   "why": "The only Urdu video deepfakes found, with South Asian subjects labelled among four ethnic groups.",
-   "cut": false,
-   "scale": "800 fake videos (real references not released)",
-   "contains": [
-    "fake"
-   ],
-   "fakes": [
-    "face_swap",
-    "lip_sync",
-    "tts",
-    "vc"
-   ],
-   "generators": [
-    "DeepFaceLab",
-    "SimSwap",
-    "Wav2Lip",
-    "ElevenLabs",
-    "PlayHT"
-   ],
-   "annotations": [
-    "ethnicity (South Asian, African, East Asian, Caucasian)",
-    "language",
-    "scenario"
-   ],
-   "format": "MP4",
-   "notes": "Fake only; an evalset needs real videos from another source.",
-   "recorded": null,
-   "languages_held": null,
-   "paper": null,
-   "evalsets": []
-  },
-  {
-   "id": "deephy",
-   "name": "DeePhy",
-   "modality": "video",
-   "role": "south_asian",
-   "status": "request",
-   "access": {
-    "page": "https://iab-rubric.org/deephy-database",
-    "steps": "Sign the [IAB Rubric licence for DeePhy](https://iab-rubric.org/images/pdf/LICENSE_AGREEMENTDB.pdf) and email it to databases@iab-rubric.org with the subject \"License agreement for DeePhy\". DF-Platter needs its own licence and email, but one signing round can cover both.",
-    "applicant": "someone with legal authority for the institution (for UCSC, the Director or Registrar)",
-    "state": "not_requested",
-    "date": null,
-    "catch": "The licence covers only the signing institution, and the team spans more than one: read [Data policy](data_policy.md#sharing-across-institutions) first.",
-    "command": "uv run scripts/setup_datasets.py deephy --from /path/to/copy --manifest"
-   },
-   "languages": [],
-   "licence": "IAB Rubric database licence",
-   "summary": "Face-swap videos with one to three successive swaps (FaceShifter, FaceSwap, FSGAN), for attributing the sequence of generators.",
-   "why": "Indian face swaps with up to three successive generators, so South Asian faces under several generators. With few real videos it measures misses more than false alarms.",
-   "cut": false,
-   "scale": "100 real and 5,040 fake videos",
-   "contains": [
-    "real",
-    "fake"
-   ],
-   "fakes": [
-    "face_swap"
-   ],
-   "generators": [
-    "FaceShifter",
-    "FaceSwap",
-    "FSGAN"
-   ],
-   "annotations": [
-    "swap succession: one, two or three successive swaps",
-    "sequence of generators used",
-    "gender",
-    "age group",
-    "skin tone",
-    "facial hair, spectacles, shades, mic and head or hair occlusion attributes"
-   ],
-   "format": "MP4, 720p, 25 fps, about 20 s",
-   "notes": "Only 100 real videos against 5,040 fakes.",
-   "recorded": null,
-   "languages_held": null,
-   "paper": {
-    "title": "DeePhy: On Deepfake Phylogeny",
-    "year": 2022,
-    "citations": 25,
-    "venue": "IJCB 2022",
-    "url": "https://arxiv.org/abs/2209.09111"
-   },
-   "evalsets": [
-    "deephy"
-   ]
-  },
-  {
-   "id": "dfdc",
-   "name": "DFDC (Deepfake Detection Challenge)",
-   "modality": "audio_video",
-   "role": "reproduction",
-   "status": "request",
-   "access": {
-    "page": "https://ai.meta.com/datasets/dfdc/",
-    "steps": "Join the [Kaggle competition](https://www.kaggle.com/competitions/deepfake-detection-challenge/data) and accept its rules, which unlocks the training set's 50 zips (about 470 GB) on its Data tab. Meta's page hands out the same data through AWS and needs an AWS account.",
-    "applicant": "each person who needs the data",
-    "state": "granted",
-    "date": "2026-12-08",
-    "catch": "The rules forbid passing the data to anyone who hasn't accepted them.",
-    "command": "uv run scripts/setup_datasets.py dfdc --from /path/to/copy --manifest"
-   },
-   "languages": [
-    "en"
-   ],
-   "licence": "DFDC data licence (research use)",
-   "summary": "Face-swap videos of 3,426 consenting paid actors from eight methods, the largest public face-swap set.",
-   "why": "In-domain anchor for the two DFDC-trained models, and the guard's record of their training data.",
-   "cut": false,
-   "scale": "about 124k videos",
-   "contains": [
-    "real",
-    "fake"
-   ],
-   "fakes": [
-    "face_swap",
-    "vc"
-   ],
-   "generators": [
-    "DFAE, MM/NN, NTH, FSGAN, StyleGAN-based and audio swaps (eight methods)"
-   ],
-   "annotations": [
-    "original video of each fake"
-   ],
-   "format": "MP4, 10 s",
-   "notes": "No ethnicity labels released, though its actors are far more varied than FF++'s.",
-   "recorded": null,
-   "languages_held": null,
-   "paper": null,
-   "evalsets": [
-    "dfdc_video_quick"
-   ]
-  },
-  {
    "id": "dfplatter",
    "name": "DF-Platter",
    "modality": "video",
@@ -4378,7 +4065,7 @@
    "status": "request",
    "access": {
     "page": "https://iab-rubric.org/df-platter-database",
-    "steps": "Sign the [IAB Rubric licence for DF-Platter](https://iab-rubric.org/images/pdf/license/LICENSE_AGREE_DB_df-platter.pdf) and email it to databases@iab-rubric.org with the subject \"License agreement for DF Platter\". They reply with a password for a Google Drive archive. DeePhy needs its own licence and email, but one signing round can cover both.",
+    "steps": "Sign the [IAB Rubric licence for DF-Platter](https://iab-rubric.org/images/pdf/license/LICENSE_AGREE_DB_df-platter.pdf) and email it to databases@iab-rubric.org with the subject \"License agreement for DF Platter\". They reply with a password for a Google Drive archive.",
     "applicant": "someone with legal authority for the institution (for UCSC, the Director or Registrar)",
     "state": "not_requested",
     "date": null,
@@ -4389,7 +4076,6 @@
    "licence": "IAB Rubric database licence",
    "summary": "Indian face-swap videos (FSGAN, FaceShifter, FaceSwap), single- and multi-subject, labelled by gender, age, skin tone and occlusion.",
    "why": "The largest Indian video set, labelled by skin tone, gender, age and occlusion: where skin- tone effects on South Asian faces can be measured directly.",
-   "cut": false,
    "scale": "133,260 videos, over 500 GB",
    "contains": [
     "real",
@@ -4448,7 +4134,6 @@
    "licence": "non-commercial research and education (site says CC BY 4.0; the GitHub README defers to the request form)",
    "summary": "VoxCeleb2 celebrity videos with fake video, fake audio or both, across five ethnic groups including 100 South Asian real videos.",
    "why": "The only set with a South Asian group beside four other ethnic groups under one recording setup, so it gives the probe's South Asian against others comparison. Its speech is English.",
-   "cut": false,
    "scale": "21,544 videos, 500 real and 500 with only the voice cloned",
    "contains": [
     "real",
@@ -4522,7 +4207,6 @@
    "licence": "FaceForensics++ terms of use (research only)",
    "summary": "1,000 real YouTube videos and their fakes from face-swap and face-reenactment methods; the standard video training set and in-domain test.",
    "why": "Not South Asian. Every video detector here trained on it, so its test split is where video adapters reproduce published numbers and settle score direction.",
-   "cut": false,
    "scale": "1,000 real videos plus fakes, about 40 GB",
    "contains": [
     "real",
@@ -4579,7 +4263,6 @@
    "licence": "CC BY-NC 4.0",
    "summary": "GenVideo's validation split: real MSR-VTT clips and fakes from ten text- and image-to-video generators.",
    "why": "The set DeMamba's checkpoint and D3's paper both report on, so it is where the detectors of generated video are reproduced. Generic scenes, no South Asian signal.",
-   "cut": false,
    "scale": "10,000 real and 8,584 fake videos",
    "contains": [
     "real",
@@ -4610,61 +4293,6 @@
    ]
   },
   {
-   "id": "hav_df",
-   "name": "HAV-DF (Hindi audio-video deepfakes)",
-   "modality": "audio_video",
-   "role": "south_asian",
-   "status": "request",
-   "access": {
-    "page": "https://arxiv.org/abs/2411.15457",
-    "steps": "Email the BML Munjal University authors (addresses on the first page of the [paper](https://arxiv.org/abs/2411.15457)). Ask for the release behind the splits later papers report, the official train and test lists and the per-track labels.",
-    "applicant": "any team member",
-    "state": "waiting",
-    "date": "2026-12-08",
-    "catch": "There is no public link: the Kaggle page is gone.",
-    "command": "uv run scripts/setup_datasets.py hav_df --from /path/to/copy"
-   },
-   "languages": [
-    "hi"
-   ],
-   "licence": "not stated (on request)",
-   "summary": "Hindi videos with face swaps, lip-sync and voice cloning, split by which track is fake.",
-   "why": "Hindi audio-visual deepfakes beside MAVOS-DD's Hindi, with face swaps that MAVOS-DD lacks.",
-   "cut": false,
-   "scale": "508 videos per the paper (200 real, 308 fake)",
-   "contains": [
-    "real",
-    "fake"
-   ],
-   "fakes": [
-    "face_swap",
-    "lip_sync",
-    "vc"
-   ],
-   "generators": [
-    "FSGAN",
-    "FaceSwap",
-    "DeepFaceLab",
-    "ReTalking",
-    "RVC"
-   ],
-   "annotations": [
-    "which track is fake (audio, video, both)"
-   ],
-   "format": "MP4, 1080p, 15 s",
-   "notes": "The released size is unverified.",
-   "recorded": null,
-   "languages_held": null,
-   "paper": {
-    "title": "Hindi audio-video-Deepfake (HAV-DF): A Hindi language-based Audio-video Deepfake Dataset",
-    "year": 2024,
-    "citations": 8,
-    "venue": "arXiv 2024",
-    "url": "https://arxiv.org/abs/2411.15457"
-   },
-   "evalsets": []
-  },
-  {
    "id": "hidf",
    "name": "HiDF (human-indistinguishable deepfakes), videos",
    "modality": "video",
@@ -4683,7 +4311,6 @@
    "licence": "CC BY-NC 4.0",
    "summary": "Commercial-tool face swaps selected because people cannot tell them from real, with race labels including an Indian group.",
    "why": "Not South Asian, but race-labelled with an Indian group: a stopgap check of false alarms on real faces by race until South Asian video arrives. Its Indian group is small, so it should step back once FakeAVCeleb or DF-Platter is in.",
-   "cut": false,
    "scale": "4,361 real and 4,361 fake videos",
    "contains": [
     "real",
@@ -4729,50 +4356,6 @@
    ]
   },
   {
-   "id": "iav_df",
-   "name": "IAV-DF",
-   "modality": "audio_video",
-   "role": "south_asian",
-   "status": "dead",
-   "access": {
-    "page": "https://github.com/Staffy15/IAV-DF",
-    "steps": null,
-    "applicant": null,
-    "state": null,
-    "date": null,
-    "catch": null,
-    "command": null
-   },
-   "languages": [],
-   "licence": "unknown",
-   "summary": "Indian audio-video deepfakes: motion-model reenactment, face swaps and Wav2Lip lip-sync with cloned voices.",
-   "why": "Picked because it is Indian lip-sync with cloned voices, exactly v1's type. Dropped: its only sample link is dead.",
-   "cut": false,
-   "scale": null,
-   "contains": [
-    "real",
-    "fake"
-   ],
-   "fakes": [
-    "face_swap",
-    "reenactment",
-    "lip_sync"
-   ],
-   "generators": [
-    "First Order Motion Model",
-    "Thin Plate Spline Motion Model",
-    "FaceApp face swap",
-    "Wav2Lip lip-sync with cloned voices"
-   ],
-   "annotations": null,
-   "format": null,
-   "notes": "Only a sample was ever released and its link is dead, so nothing can be downloaded.",
-   "recorded": null,
-   "languages_held": null,
-   "paper": null,
-   "evalsets": []
-  },
-  {
    "id": "illusion",
    "name": "ILLUSION",
    "modality": "audio_video",
@@ -4800,7 +4383,6 @@
    "licence": "IAB-RUBRIC database licence (academic only)",
    "summary": "Multi-modal, multilingual deepfakes from many generators, with a real-world subset.",
    "why": "The widest Indic coverage of any video set: its real-world Set D spans Hindi, Tamil, Kannada, Oriya, Punjabi, Gujarati and Sanskrit.",
-   "cut": false,
    "scale": "1.38M samples (Set D 4,385 real-world)",
    "contains": [
     "real",
@@ -4850,7 +4432,6 @@
    "licence": "CC BY-SA 4.0",
    "summary": "Real and fake English speech of public figures collected from the internet; the standard out-of-domain audio test.",
    "why": "Not South Asian. Real-world English deepfakes of public figures: the reproduction set where the guard refuses ASVspoof (DF Arena, AntiDeepfake), and the out-of-domain reference South Asian scores are compared with.",
-   "cut": false,
    "scale": "31,779 clips (19,963 real, 11,816 fake)",
    "contains": [
     "real",
@@ -4905,7 +4486,6 @@
    "licence": "InDeepFake access agreement",
    "summary": "Indian YouTube videos in seven languages with face swaps and text-to-speech plus Wav2Lip lip-sync fakes.",
    "why": "Indian YouTube video in seven languages with face swaps and TTS plus Wav2Lip lip-sync: South Asian talking heads with cloned voices, close to v1's type.",
-   "cut": false,
    "scale": "5,087 videos, 407 real and 4,680 fake",
    "contains": [
     "real",
@@ -4946,53 +4526,6 @@
    ]
   },
   {
-   "id": "indic_codecfake",
-   "name": "Indic-CodecFake",
-   "modality": "audio",
-   "role": "south_asian",
-   "status": "dead",
-   "access": {
-    "page": "https://helixometry.github.io/IndicFake/",
-    "steps": null,
-    "applicant": null,
-    "state": null,
-    "date": null,
-    "catch": null,
-    "command": null
-   },
-   "languages": [],
-   "licence": "CC BY 4.0 (arXiv)",
-   "summary": "Fakes made by re-encoding IndicSUPERB speech in 12 Indian languages with neural audio codecs (DAC, Encodec).",
-   "why": "Picked as Indian-language fakes from neural audio codecs, a kind of fake no other set covers. Dropped: no download exists.",
-   "cut": false,
-   "scale": null,
-   "contains": [
-    "fake"
-   ],
-   "fakes": [
-    "codec"
-   ],
-   "generators": [
-    "DAC neural audio codec (16, 24 and 44 kHz)",
-    "Encodec neural audio codec (24 and 48 kHz)"
-   ],
-   "annotations": [
-    "language (12 Indic languages)"
-   ],
-   "format": null,
-   "notes": "No download exists yet; its real side is IndicSUPERB.",
-   "recorded": null,
-   "languages_held": null,
-   "paper": {
-    "title": "Indic-CodecFake meets SATYAM: Towards Detecting Neural Audio Codec Synthesized Speech Deepfakes in Indic Languages",
-    "year": 2026,
-    "citations": 2,
-    "venue": "ACL 2026 Findings",
-    "url": "https://arxiv.org/abs/2604.19949"
-   },
-   "evalsets": []
-  },
-  {
    "id": "indicsuperb",
    "name": "IndicSUPERB (Kathbath)",
    "modality": "audio",
@@ -5024,7 +4557,6 @@
    "licence": "CC BY 4.0 (the Hugging Face card of ai4bharat/Kathbath; the IndicSUPERB code repo is Apache-2.0)",
    "summary": "Real read speech in 12 Indian languages (Kathbath); the real counterpart for IndicSynth, sharing its speaker ids.",
    "why": "Real read speech in 12 Indian languages from the speakers IndicSynth clones, so IndicSynth's evalsets pair each fake with real speech from the same speakers and corpus.",
-   "cut": false,
    "scale": "5.8 GB (test splits)",
    "contains": [
     "real"
@@ -5123,7 +4655,6 @@
    "licence": "CC BY-NC 4.0",
    "summary": "Fake-only speech in 12 Indian languages from XTTS-v2, VITS and FreeVC24, cloning IndicSUPERB speakers.",
    "why": "The largest open South Asian fake speech, with voice conversion (FreeVC24) beside TTS: the cloned-voice half of v1, with generator and gender labels.",
-   "cut": false,
    "scale": "4,000 h, 989 target speakers, 845 GB",
    "contains": [
     "fake"
@@ -5221,7 +4752,6 @@
    "licence": "CC BY 4.0",
    "summary": "Real and text-to-speech clips in 16 Indian languages, including Nepali, from a Hugging Face community challenge.",
    "why": "Sixteen Indian languages and the only labelled Nepali fakes in one set, so it is where language becomes a per-group attribute.",
-   "cut": false,
    "scale": "31,102 labelled training clips, 17.4 GB",
    "contains": [
     "real",
@@ -5274,61 +4804,6 @@
    ]
   },
   {
-   "id": "indiefake",
-   "name": "IndieFake",
-   "modality": "audio",
-   "role": "south_asian",
-   "status": "request",
-   "access": {
-    "page": "https://indie-fake-dataset.netlify.app/",
-    "steps": "Use the \"Request Dataset Access\" form on the site (name, email, organisation, reason).",
-    "applicant": "any team member",
-    "state": "waiting",
-    "date": "2026-12-08",
-    "catch": null,
-    "command": "uv run scripts/setup_datasets.py indiefake --from /path/to/copy --manifest"
-   },
-   "languages": [
-    "en"
-   ],
-   "licence": "CC BY 4.0 (site footer)",
-   "summary": "Indian-accented English from 50 speakers: real recordings and voice-cloned fakes of hypothetical, same-speaker and cross-speaker transcripts.",
-   "why": "Indian-accented English with voices cloned across speakers: voice-cloning scams in the English South Asian public figures often speak.",
-   "cut": false,
-   "scale": "27.17 h",
-   "contains": [
-    "real",
-    "fake"
-   ],
-   "fakes": [
-    "tts"
-   ],
-   "generators": [
-    "voice cloning with tools such as Amazon Polly, Play.ht or ElevenLabs"
-   ],
-   "annotations": [
-    "speaker id (50 speakers)",
-    "gender: 38 male, 12 female",
-    "age group (18 to 75)",
-    "background: celebrity, politician, academic, businessman, member of the public",
-    "region and accent",
-    "transcript type: hypothetical, same-speaker, cross-speaker",
-    "official 80/20 subject-independent train/test split"
-   ],
-   "format": "WAV, 16 kHz, about 5 s on average",
-   "notes": "Indian-accented English only, no South Asian languages.",
-   "recorded": null,
-   "languages_held": null,
-   "paper": {
-    "title": "IndieFake Dataset: A Benchmark Dataset for Audio Deepfake Detection",
-    "year": 2025,
-    "citations": 4,
-    "venue": "arXiv 2025",
-    "url": "https://arxiv.org/abs/2506.19014"
-   },
-   "evalsets": []
-  },
-  {
    "id": "indiface",
    "name": "INDIFACE",
    "modality": "video",
@@ -5347,7 +4822,6 @@
    "licence": "CC BY-NC 4.0 (gated; no redistribution)",
    "summary": "Indian faces swapped onto ten-second YouTube clips of Indian people.",
    "why": "An Indian-only face set, beside DF-Platter and DeePhy.",
-   "cut": false,
    "scale": "116 real clips from 39 videos and 1,836 fakes",
    "contains": [
     "real",
@@ -5380,107 +4854,6 @@
    ]
   },
   {
-   "id": "kodf",
-   "name": "KoDF (Korean deepfakes)",
-   "modality": "video",
-   "role": "reproduction",
-   "status": "request",
-   "access": {
-    "page": "https://deepbrainai-research.github.io/kodf/",
-    "steps": "Fill in the [Google Form](https://forms.gle/shMTScF3yBCiVnTe7) linked from the project page. After approval they send a Google Drive link that opens for a limited time.",
-    "applicant": "an applicant, naming a supervisor",
-    "state": "waiting",
-    "date": "2026-12-08",
-    "catch": "The applicant and institution indemnify DeepBrain AI, colleagues must agree to the terms before they get access, and no part of the data or anything derived from it may be copied or distributed, so settle any archive or mirror copy with kodf@deepbrainai.io first. Current releases are cropped to the face, re-encoded (H.264, CRF 23) and leave out the adversarially perturbed videos.",
-    "command": "uv run scripts/setup_datasets.py kodf --from /path/to/copy"
-   },
-   "languages": [
-    "ko"
-   ],
-   "licence": "KoDF terms (research only)",
-   "summary": "Korean subjects' videos with fakes from six face-swap, reenactment and lip-sync generators.",
-   "why": "The East Asian contrast group: a drop shared with KoDF is about non-Western faces in general, one seen only on South Asian sets is not.",
-   "cut": false,
-   "scale": "62,166 real and 175,776 fake videos",
-   "contains": [
-    "real",
-    "fake"
-   ],
-   "fakes": [
-    "face_swap",
-    "reenactment",
-    "lip_sync"
-   ],
-   "generators": [
-    "FaceSwap, DeepFaceLab, FSGAN, FOMM, ATFHP, Wav2Lip"
-   ],
-   "annotations": [
-    "generator"
-   ],
-   "format": "MP4 (re-encoded and cropped since 2025-09)",
-   "notes": null,
-   "recorded": null,
-   "languages_held": null,
-   "paper": null,
-   "evalsets": []
-  },
-  {
-   "id": "lrlspoof",
-   "name": "LRLspoof (low-resource language spoofs)",
-   "modality": "audio",
-   "role": "south_asian",
-   "status": "deferred",
-   "access": {
-    "page": "https://huggingface.co/datasets/lab260/LRLspoof",
-    "steps": null,
-    "applicant": null,
-    "state": null,
-    "date": null,
-    "catch": "One 462 GB tarball, so no language can be fetched alone.",
-    "command": null
-   },
-   "languages": [
-    "ne",
-    "hi",
-    "gu",
-    "ml",
-    "mr",
-    "or",
-    "te",
-    "as"
-   ],
-   "licence": "MIT",
-   "summary": "Fake-only speech in 66 low-resource languages, including Nepali and Assamese, from 24 open-source TTS systems; deferred.",
-   "why": "More Nepali and Assamese fakes from 24 TTS systems, where Nepali data is thinnest. Deferred: no language can be fetched without the whole 462 GB archive.",
-   "cut": false,
-   "scale": "1.3 million utterances, 462 GB",
-   "contains": [
-    "fake"
-   ],
-   "fakes": [
-    "tts"
-   ],
-   "generators": [
-    "24 open-source text-to-speech systems"
-   ],
-   "annotations": [
-    "language (66)",
-    "TTS model (from the folder)"
-   ],
-   "format": "WAV, shipped as one gzipped tarball in 47 parts",
-   "notes": "Spoof only, and no language can be fetched without the whole 462 GB archive.",
-   "recorded": null,
-   "languages_held": null,
-   "paper": {
-    "title": "When Spoof Detectors Travel: Evaluation Across 66 Languages in the Low-Resource Language Spoofing Corpus",
-    "year": 2026,
-    "citations": 4,
-    "venue": "Interspeech 2026 (arXiv)",
-    "url": "https://arxiv.org/abs/2603.02364"
-   },
-   "evalsets": []
-  },
-  {
    "id": "mavos_dd_de",
    "name": "MAVOS-DD, German subset",
    "modality": "audio_video",
@@ -5501,7 +4874,6 @@
    "licence": "CC BY-NC-SA 4.0",
    "summary": "German YouTube videos and fakes from the same eight generators as the Hindi subset, plus freevc voice conversion; scored only as a control, never as a result.",
    "why": "The language control for MAVOS-DD Hindi: the same generators on German speakers, so a video model's drop on Hindi can be told apart from the talking heads that make the set hard.",
-   "cut": false,
    "scale": "4,366 real and 5,935 fake videos",
    "contains": [
     "real",
@@ -5565,7 +4937,6 @@
    "licence": "CC BY-NC-SA 4.0",
    "summary": "Hindi YouTube videos and fakes from eight face-swap, talking-head, reenactment and voice-conversion generators; our one downloadable South Asian audio-video set.",
    "why": "The only South Asian video anyone can download: Hindi talking heads, face swaps and voice conversion, so it is the first test of v1's talking-head family (it has no lip-sync fakes), and HAVIC's only South Asian set.",
-   "cut": false,
    "scale": "3,632 real and 3,881 fake videos",
    "contains": [
     "real",
@@ -5642,7 +5013,6 @@
    "licence": "CC BY 4.0",
    "summary": "Face-crop frames of Bangladeshi and Indian people, real and faked with Roop and Akool.",
    "why": "Bangladeshi and Indian face crops faked with consumer tools: a pipeline test, used for video parity checks, never for results.",
-   "cut": false,
    "scale": "3,746 real and 106,948 fake frames",
    "contains": [
     "real",
@@ -5701,7 +5071,6 @@
    "licence": "CC BY-NC 4.0",
    "summary": "Fake-only text-to-speech in many languages (Hindi, Bengali, Tamil, Urdu, Sinhala and more), synthesised from M-AILABS source text.",
    "why": "The only Sinhala deepfake speech anywhere, plus Hindi, Bengali, Tamil and Urdu. Fake only, so its evalsets are cross-corpus and diagnostic until the shortcut probe clears them.",
-   "cut": false,
    "scale": "1,000 clips per language and generator, 9.5 GB",
    "contains": [
     "fake"
@@ -5767,7 +5136,6 @@
    "licence": "CC BY-SA 4.0",
    "summary": "Google's crowd-sourced Sinhala read speech, real only; the real half for MLAAD's Sinhala fakes.",
    "why": "Real Sinhala read speech, the real half for MLAAD's Sinhala fakes: the only way to test Sri Lanka's main language today.",
-   "cut": false,
    "scale": "11,550 clips used (full set 185k utterances)",
    "contains": [
     "real"
@@ -5823,7 +5191,6 @@
    "licence": "other (non-commercial academic research only; the paper says CC BY-NC-ND 4.0)",
    "summary": "Real and fake speech in seven languages (Hindi and Tamil used here) from six open TTS systems and four commercial voice tools.",
    "why": "Hindi and Tamil fakes from named commercial voice tools as well as open TTS, the kind of tools behind real scams.",
-   "cut": false,
    "scale": "Hindi 71,171 and Tamil 49,640 utterances",
    "contains": [
     "real",
@@ -5892,7 +5259,6 @@
    "licence": "CC BY 4.0 (README; ModelScope metadata says Apache-2.0)",
    "summary": "Multilingual real and fake speech; we use Hindi, Bengali, Tamil, Marathi and Malayalam, faked mostly with Edge-TTS, plus SeedVC for Hindi.",
    "why": "More Indic fakes (Hindi, Bengali, Tamil, Marathi, Malayalam) from a free, widely used TTS and from voice conversion. Cross-corpus, so diagnostic until the shortcut probe.",
-   "cut": false,
    "scale": "143 GB for the South Asian parts",
    "contains": [
     "real",
@@ -5940,109 +5306,6 @@
    ]
   },
   {
-   "id": "svarah",
-   "name": "Svarah (Indian-accented English)",
-   "modality": "audio",
-   "role": "real_reference",
-   "status": "click_through",
-   "access": {
-    "page": "https://huggingface.co/datasets/ai4bharat/Svarah",
-    "steps": "Accept the terms on [its Hugging Face page](https://huggingface.co/datasets/ai4bharat/Svarah), then put `HF_TOKEN` in `.env`.",
-    "applicant": null,
-    "state": null,
-    "date": null,
-    "catch": "The builder is a stub until the dataset's schema can be read.",
-    "command": "uv run scripts/setup_datasets.py svarah --manifest"
-   },
-   "languages": [
-    "en"
-   ],
-   "licence": "none declared on the Hugging Face card (AI4Bharat)",
-   "summary": "Real Indian-accented English from 117 speakers across India, labelled by gender, age, state and first language; for false positives.",
-   "why": "Real Indian-accented English from across India with gender, age, state and first language: false alarms on real South Asian voices, split by region.",
-   "cut": false,
-   "scale": "9.6 h, 117 speakers",
-   "contains": [
-    "real"
-   ],
-   "fakes": [],
-   "generators": [],
-   "annotations": [
-    "speaker id",
-    "gender",
-    "age group",
-    "native state and district",
-    "first language",
-    "transcript"
-   ],
-   "format": "audio embedded in parquet, test split only",
-   "notes": "Real speech only, for false-positive rates on real Indian voices. No licence is declared, so nothing derived from it is published yet.",
-   "recorded": null,
-   "languages_held": null,
-   "paper": {
-    "title": "Svarah: Evaluating English ASR Systems on Indian Accents",
-    "year": 2023,
-    "citations": 38,
-    "venue": "Interspeech 2023",
-    "url": "https://arxiv.org/abs/2305.15760"
-   },
-   "evalsets": []
-  },
-  {
-   "id": "talkingheadbench",
-   "name": "TalkingHeadBench",
-   "modality": "video",
-   "role": "reproduction",
-   "status": "open",
-   "access": {
-    "page": "https://huggingface.co/datasets/luchaoqi/TalkingHeadBench",
-    "steps": null,
-    "applicant": null,
-    "state": null,
-    "date": null,
-    "catch": null,
-    "command": "uv run scripts/setup_datasets.py talkingheadbench"
-   },
-   "languages": [],
-   "licence": "MIT (the real videos follow FFHQ, CelebV-HQ and FF++ terms)",
-   "summary": "Talking-head fakes from six recent generators over FFHQ, CelebV-HQ and FF++ identities.",
-   "why": "Recent talking-head generators on non-South-Asian faces: the modern-generator anchor for MAVOS-DD's talking heads.",
-   "cut": false,
-   "scale": "2,994 fake and 2,312 real clips",
-   "contains": [
-    "real",
-    "fake"
-   ],
-   "fakes": [
-    "talking_head",
-    "reenactment"
-   ],
-   "generators": [
-    "Hallo",
-    "Hallo2",
-    "AniPortrait",
-    "LivePortrait",
-    "EMOPortraits",
-    "MAGI-1 and Hallo3 (test only)"
-   ],
-   "annotations": [
-    "generator",
-    "official split"
-   ],
-   "format": "MP4",
-   "notes": "Its FF++-derived real videos overlap every FF++ model's training data.",
-   "recorded": null,
-   "languages_held": null,
-   "paper": {
-    "title": "TalkingHeadBench: A Multi-Modal Benchmark & Analysis of Talking-Head DeepFake Detection",
-    "year": 2025,
-    "citations": 24,
-    "venue": "WACV 2026",
-    "url": "https://arxiv.org/abs/2505.24866"
-   },
-   "evalsets": []
-  },
-  {
    "id": "unidatapro_videos",
    "name": "UniDataPro deepfake videos (free Hugging Face preview)",
    "modality": "audio_video",
@@ -6061,7 +5324,6 @@
    "licence": "CC BY-NC-ND 4.0",
    "summary": "Free preview: five real phone videos and five face-swap fakes made from them.",
    "why": "A tiny free preview of phone videos and their face swaps: a pipeline test, never reported.",
-   "cut": false,
    "scale": "10 videos, about 68 MB",
    "contains": [
     "real",
@@ -6112,7 +5374,6 @@
    "licence": "CC BY-NC 4.0",
    "summary": "Urdu speech from 17 speakers: real clips and matched fakes from two TTS systems (VITS and Tacotron).",
    "why": "Pakistan's Urdu with generator labels (VITS, Tacotron), the first South Asian set scored. It behaves unlike the others, which makes it the test case for recording artefacts.",
-   "cut": false,
    "scale": "6,794 clips (3,398 real, 3,396 fake)",
    "contains": [
     "real",
@@ -6158,26 +5419,30 @@
   }
  ],
  "gaps": [
-  "**South Asian video:** only MAVOS-DD's Hindi subset needs no request; it is MAVOS-DD's only South Asian language. Counterfactual-Deepfake-Bench is open but its \"Indian\" people are synthetic. Every other South Asian video set needs a request: HAV-DF (Hindi), DeepFakeX (Urdu, the only Urdu video found), ILLUSION (seven Indic languages in its real-world set) and the Indian sets. No Bangla, Sinhala, Nepali or Tamil face-video deepfake set was found.",
+  "**South Asian video:** only MAVOS-DD's Hindi subset needs no request; it is MAVOS-DD's only South Asian language. Counterfactual-Deepfake-Bench is open but its \"Indian\" people are synthetic. Every other South Asian video set needs a request. No Bangla, Sinhala, Nepali or Tamil face-video deepfake set was found, and the only Urdu one, DeepFakeX, has no real videos.",
   "**Sinhala:** the only deepfake audio is MLAAD's 1,000 Edge-TTS clips, paired with OpenSLR's real speech: cross-corpus, so diagnostic only.",
-  "**Nepali:** the only labelled real and fake is in the IndicTTS challenge set. LRLspoof has more Nepali fakes, but only inside its 462 GB tarball."
+  "**Nepali:** the only labelled real and fake is in the IndicTTS challenge set. LRLspoof has more Nepali fakes, but no real speech, and only as one 462 GB tarball."
  ],
  "not_added": [
   {
    "why": "Fake only or unknown provenance",
-   "datasets": "`satwc-reddy/indian-language-deepfake-speech` (Telugu, Tamil, Malayalam, Konkani; worth adding with IndicSUPERB reals if Telugu or Konkani voice conversion matters); a Nepali set with no README or licence"
+   "datasets": "`satwc-reddy/indian-language-deepfake-speech` (Telugu, Tamil, Malayalam, Konkani; worth adding with IndicSUPERB reals if Telugu or Konkani voice conversion matters); a Nepali set with no README or licence; DeepFakeX (Urdu) and LRLspoof, which have no real clips of their own"
   },
   {
    "why": "Not downloadable",
-   "datasets": "MLADDC and IndicFake (TMLR 2025) aren't released"
+   "datasets": "MLADDC, IndicFake (TMLR 2025) and Indic-CodecFake aren't released; IAV-DF's only link is dead"
   },
   {
    "why": "Real references only",
-   "datasets": "FairFace (\"Indian\" faces), FLEURS (AntiDeepfake trained on it), IndicVoices-R (gated, about 1 TB)"
+   "datasets": "FairFace (\"Indian\" faces), FLEURS (AntiDeepfake trained on it), IndicVoices-R (gated, about 1 TB), Svarah (no licence declared), Casual Conversations v2 (2.4 to 4.8 TB)"
   },
   {
    "why": "No South Asian class",
-   "datasets": "AI-Face, DeepSpeak (v2 is US residents only); PolyGlotFake (no Indic language)"
+   "datasets": "AI-Face, DeepSpeak (v2 is US residents only); PolyGlotFake (no Indic language); KoDF (Korean, restrictive terms); DFDC (kept as training data only); TalkingHeadBench (ships no real videos); Deepfake-Eval-2024 (no country field)"
+  },
+  {
+   "why": "Adds little to the sets already here",
+   "datasets": "DeePhy (Indian face swaps, but only 100 real videos); HAV-DF (508 Hindi videos, on request); IndieFake (Indian English speech, on request)"
   },
   {
    "why": "Images only, or no demographics",
@@ -6277,22 +5542,6 @@
    "modality": "video",
    "role": "south_asian",
    "pairing": "cross_corpus",
-   "status": "ready",
-   "size": null
-  },
-  {
-   "id": "deephy",
-   "modality": "video",
-   "role": "south_asian",
-   "pairing": "same_corpus",
-   "status": "pending_access",
-   "size": null
-  },
-  {
-   "id": "dfdc_video_quick",
-   "modality": "video",
-   "role": "reproduction",
-   "pairing": "same_corpus",
    "status": "ready",
    "size": null
   },
@@ -6716,8 +5965,6 @@
   "aasist|celeb_df_pp_test": "na",
   "aasist|celeb_df_v2_test": "na",
   "aasist|counterfactual_t2v_quick": "na",
-  "aasist|deephy": "na",
-  "aasist|dfdc_video_quick": "na",
   "aasist|dfplatter_sample": "na",
   "aasist|fakeavceleb": "na",
   "aasist|fakeavceleb_video_quick": "na",
@@ -6735,8 +5982,6 @@
   "aasist3|celeb_df_pp_test": "na",
   "aasist3|celeb_df_v2_test": "na",
   "aasist3|counterfactual_t2v_quick": "na",
-  "aasist3|deephy": "na",
-  "aasist3|dfdc_video_quick": "na",
   "aasist3|dfplatter_sample": "na",
   "aasist3|fakeavceleb": "na",
   "aasist3|fakeavceleb_video_quick": "na",
@@ -6757,8 +6002,6 @@
   "aasist_l|celeb_df_pp_test": "na",
   "aasist_l|celeb_df_v2_test": "na",
   "aasist_l|counterfactual_t2v_quick": "na",
-  "aasist_l|deephy": "na",
-  "aasist_l|dfdc_video_quick": "na",
   "aasist_l|dfplatter_sample": "na",
   "aasist_l|fakeavceleb": "na",
   "aasist_l|fakeavceleb_video_quick": "na",
@@ -6777,8 +6020,6 @@
   "antideepfake_mms_300m|celeb_df_pp_test": "na",
   "antideepfake_mms_300m|celeb_df_v2_test": "na",
   "antideepfake_mms_300m|counterfactual_t2v_quick": "na",
-  "antideepfake_mms_300m|deephy": "na",
-  "antideepfake_mms_300m|dfdc_video_quick": "na",
   "antideepfake_mms_300m|dfplatter_sample": "na",
   "antideepfake_mms_300m|fakeavceleb": "na",
   "antideepfake_mms_300m|fakeavceleb_video_quick": "na",
@@ -6800,8 +6041,6 @@
   "antideepfake_w2v_small|celeb_df_pp_test": "na",
   "antideepfake_w2v_small|celeb_df_v2_test": "na",
   "antideepfake_w2v_small|counterfactual_t2v_quick": "na",
-  "antideepfake_w2v_small|deephy": "na",
-  "antideepfake_w2v_small|dfdc_video_quick": "na",
   "antideepfake_w2v_small|dfplatter_sample": "na",
   "antideepfake_w2v_small|fakeavceleb": "na",
   "antideepfake_w2v_small|fakeavceleb_video_quick": "na",
@@ -6827,8 +6066,6 @@
   "avad|celeb_df_pp_test": "na",
   "avad|celeb_df_v2_test": "na",
   "avad|counterfactual_t2v_quick": "na",
-  "avad|deephy": "na",
-  "avad|dfdc_video_quick": "na",
   "avad|dfplatter_sample": "na",
   "avad|fakeavceleb": "na",
   "avad|fakeavceleb_audio_quick": "na",
@@ -6879,8 +6116,6 @@
   "avff_mavos|celeb_df_pp_test": "na",
   "avff_mavos|celeb_df_v2_test": "na",
   "avff_mavos|counterfactual_t2v_quick": "na",
-  "avff_mavos|deephy": "na",
-  "avff_mavos|dfdc_video_quick": "na",
   "avff_mavos|dfplatter_sample": "na",
   "avff_mavos|fakeavceleb": "na",
   "avff_mavos|fakeavceleb_audio_quick": "na",
@@ -6932,8 +6167,6 @@
   "avh_align|celeb_df_pp_test": "na",
   "avh_align|celeb_df_v2_test": "na",
   "avh_align|counterfactual_t2v_quick": "na",
-  "avh_align|deephy": "na",
-  "avh_align|dfdc_video_quick": "na",
   "avh_align|dfplatter_sample": "na",
   "avh_align|fakeavceleb": "na",
   "avh_align|fakeavceleb_audio_quick": "na",
@@ -7079,8 +6312,6 @@
   "df_arena_1b|celeb_df_pp_test": "na",
   "df_arena_1b|celeb_df_v2_test": "na",
   "df_arena_1b|counterfactual_t2v_quick": "na",
-  "df_arena_1b|deephy": "na",
-  "df_arena_1b|dfdc_video_quick": "na",
   "df_arena_1b|dfplatter_sample": "na",
   "df_arena_1b|fakeavceleb": "na",
   "df_arena_1b|fakeavceleb_video_quick": "na",
@@ -7102,8 +6333,6 @@
   "df_arena_500m|celeb_df_pp_test": "na",
   "df_arena_500m|celeb_df_v2_test": "na",
   "df_arena_500m|counterfactual_t2v_quick": "na",
-  "df_arena_500m|deephy": "na",
-  "df_arena_500m|dfdc_video_quick": "na",
   "df_arena_500m|dfplatter_sample": "na",
   "df_arena_500m|fakeavceleb": "na",
   "df_arena_500m|fakeavceleb_video_quick": "na",
@@ -7125,7 +6354,6 @@
   "dfdc_b7|bangla_voices": "na",
   "dfdc_b7|banglafake": "na",
   "dfdc_b7|bd_grf6": "na",
-  "dfdc_b7|dfdc_video_quick": "guard",
   "dfdc_b7|fakeavceleb_audio_quick": "na",
   "dfdc_b7|in_the_wild": "na",
   "dfdc_b7|indeepfake_audio": "na",
@@ -7390,8 +6618,8 @@
   "genconvit|bangla_voices": "na",
   "genconvit|banglafake": "na",
   "genconvit|bd_grf6": "na",
+  "genconvit|celeb_df_pp_test": "guard",
   "genconvit|celeb_df_v2_test": "guard",
-  "genconvit|dfdc_video_quick": "guard",
   "genconvit|fakeavceleb_audio_quick": "na",
   "genconvit|ffpp_test": "guard",
   "genconvit|in_the_wild": "na",
@@ -7496,8 +6724,6 @@
   "havic|celeb_df_pp_test": "na",
   "havic|celeb_df_v2_test": "na",
   "havic|counterfactual_t2v_quick": "na",
-  "havic|deephy": "na",
-  "havic|dfdc_video_quick": "na",
   "havic|dfplatter_sample": "na",
   "havic|fakeavceleb": "na",
   "havic|fakeavceleb_audio_quick": "na",
@@ -7582,8 +6808,6 @@
   "lipfd|celeb_df_pp_test": "na",
   "lipfd|celeb_df_v2_test": "na",
   "lipfd|counterfactual_t2v_quick": "na",
-  "lipfd|deephy": "na",
-  "lipfd|dfdc_video_quick": "na",
   "lipfd|dfplatter_sample": "na",
   "lipfd|fakeavceleb": "na",
   "lipfd|fakeavceleb_audio_quick": "na",
@@ -7667,8 +6891,6 @@
   "mrdf_mavos|celeb_df_pp_test": "na",
   "mrdf_mavos|celeb_df_v2_test": "na",
   "mrdf_mavos|counterfactual_t2v_quick": "na",
-  "mrdf_mavos|deephy": "na",
-  "mrdf_mavos|dfdc_video_quick": "na",
   "mrdf_mavos|dfplatter_sample": "na",
   "mrdf_mavos|fakeavceleb": "na",
   "mrdf_mavos|fakeavceleb_audio_quick": "na",
@@ -7715,8 +6937,6 @@
   "nes2net_x|celeb_df_pp_test": "na",
   "nes2net_x|celeb_df_v2_test": "na",
   "nes2net_x|counterfactual_t2v_quick": "na",
-  "nes2net_x|deephy": "na",
-  "nes2net_x|dfdc_video_quick": "na",
   "nes2net_x|dfplatter_sample": "na",
   "nes2net_x|fakeavceleb": "na",
   "nes2net_x|fakeavceleb_video_quick": "na",
@@ -8065,8 +7285,6 @@
   "xlsr_aasist|celeb_df_pp_test": "na",
   "xlsr_aasist|celeb_df_v2_test": "na",
   "xlsr_aasist|counterfactual_t2v_quick": "na",
-  "xlsr_aasist|deephy": "na",
-  "xlsr_aasist|dfdc_video_quick": "na",
   "xlsr_aasist|dfplatter_sample": "na",
   "xlsr_aasist|fakeavceleb": "na",
   "xlsr_aasist|fakeavceleb_video_quick": "na",
@@ -8084,8 +7302,6 @@
   "xlsr_mamba|celeb_df_pp_test": "na",
   "xlsr_mamba|celeb_df_v2_test": "na",
   "xlsr_mamba|counterfactual_t2v_quick": "na",
-  "xlsr_mamba|deephy": "na",
-  "xlsr_mamba|dfdc_video_quick": "na",
   "xlsr_mamba|dfplatter_sample": "na",
   "xlsr_mamba|fakeavceleb": "na",
   "xlsr_mamba|fakeavceleb_video_quick": "na",
@@ -8103,8 +7319,6 @@
   "xlsr_sls|celeb_df_pp_test": "na",
   "xlsr_sls|celeb_df_v2_test": "na",
   "xlsr_sls|counterfactual_t2v_quick": "na",
-  "xlsr_sls|deephy": "na",
-  "xlsr_sls|dfdc_video_quick": "na",
   "xlsr_sls|dfplatter_sample": "na",
   "xlsr_sls|fakeavceleb": "na",
   "xlsr_sls|fakeavceleb_video_quick": "na",

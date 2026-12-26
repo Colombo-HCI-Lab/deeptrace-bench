@@ -22,4 +22,5 @@ contains: [real, fake]
 size_gb: 58
 builder: deeptrace_bench.datasets.celeb_df_pp:build_manifest
 derived_from: [celeb_df_v2]
+includes: [celeb_df_v2]   # all its real videos and 340 test fakes are Celeb-DF v2's own
 notes: Li et al., arXiv 2507.18015. Extends Celeb-DF v2 to 53,196 fakes from 22 face-swap, reenactment and talking-face methods over the same 590 real videos (about 88% Caucasian, 5% Asian). A newer-generator contrast anchor; checked 2026-10-28.

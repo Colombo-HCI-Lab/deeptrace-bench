@@ -2,7 +2,6 @@
 # Descriptions rewritten 2026-10-12 against the configs, builders, docs and each paper;
 # published numbers checked 2026-10-12.
 #   why        why it was picked and what it tests for South Asia, in one or two sentences
-#   cut        true for a cut candidate: it adds little the others don't show; the team decides
 #   s2_id      Semantic Scholar id of the paper (ARXIV:, DOI: or a paperId); counts are
 #              fetched into results/citations.json by `scripts/build_site.py --citations`
 #   venue      short venue and year, as the page shows it
@@ -104,7 +103,6 @@ models:
       Picked as the only AASIST variant trained with multilingual fakes (MLAAD, which has Hindi,
       Bengali, Tamil, Urdu and Sinhala). The released weights aren't the paper's and score far below
       it, so they can't answer that question, and the guard refuses them on every MLAAD evalset.
-    cut: true
     s2_id: ARXIV:2408.17352
     venue: ASVspoof 2024 Workshop
     published:
@@ -130,7 +128,6 @@ models:
     why: >-
       Picked as the phone-sized AASIST, for detection on cheap devices. On every South Asian set so
       far it scores within a few hundredths of AASIST, so it shows nothing the bigger model doesn't.
-    cut: true
     s2_id: ARXIV:2110.01200
     venue: ICASSP 2022
     published:
@@ -317,7 +314,6 @@ models:
     why: >-
       Picked to test whether size helps on South Asian speech. The 1B model isn't consistently
       better, so with that reported the smaller one is redundant.
-    cut: true
     s2_id: ARXIV:2509.02859
     venue: Speech DF Arena 2025
     published:
@@ -358,7 +354,6 @@ models:
       Picked as a second classic video baseline beside Xception. It reads the same texture cue from
       the same FF++ training, so it is unlikely to show anything about South Asian faces that
       Xception doesn't.
-    cut: true
     s2_id: ARXIV:2004.07676
     venue: ICPR 2020
     published:
@@ -1158,32 +1153,6 @@ datasets:
       No generator or speakers named. Third-gender real clips are MP3 and female fakes WAV, so
       file format may give the label away. Treated as cross-corpus until every class is checked
       on the full download.
-  casual_conversations_v2:
-    fakes: []
-    why: >-
-      Real video only, with India its largest country and self-reported demographics: how often
-      detectors flag real South Asian faces as fake, the harm that falls on real people.
-    s2_id: ARXIV:2303.04838
-    venue: CVPRW 2023
-    summary: >-
-      Real video only: consenting participants in seven countries (India the largest), with self-reported
-      and annotated demographics; for false positives on real faces.
-    scale: 5,567 participants
-    generators: []
-    annotations:
-    - participant id
-    - age (self-reported)
-    - gender (self-reported)
-    - language and dialect (self-reported)
-    - country and region
-    - disability, adornments and physical attributes (self-reported)
-    - 'skin tone: Fitzpatrick and Monk scales (annotated)'
-    - voice timbre (annotated)
-    - 'recording setup: scripted or unscripted'
-    - per-second activity labels
-    format: video, 26,467 recordings, about 674 h in all
-    notes: >-
-      Real videos only, for false-positive rates on real Indian faces.
   celeb_df_pp:
     fakes: [face_swap, reenactment, talking_head]
     why: >-
@@ -1261,95 +1230,6 @@ datasets:
     - generator
     format: MP4, some GIF and MOV, one 13.9 GB zip
     notes: Fakes vary in size and frame rate by generator, reals are MSR-VTT web clips.
-  deepfake_eval_2024:
-    fakes: [face_swap, lip_sync, fully_synthetic]
-    why: >-
-      Picked as the only set of deepfakes that actually circulated online. It has no country field,
-      so South Asian items can't be picked out, and access requests are often rejected.
-    cut: true
-    s2_id: ARXIV:2503.02857
-    venue: arXiv 2025
-    summary: >-
-      In-the-wild real and fake video, audio and images collected from social media in 2024, in 52
-      languages.
-    scale: 20.3 GB
-    generators:
-    - >-
-      in the wild, unknown tools; manipulation types include lip-sync, face swap and diffusion (per
-      the paper)
-    annotations:
-    - 'media type: video, audio, image'
-    - language (Whisper-detected, per the paper)
-    - source website (per the paper)
-    - manipulation type (per the paper)
-    format: >-
-      video about 30 fps, average 576 x 720 px, about 80 s average; audio about 44.7 kHz, about 115
-      s average; images mostly 1024 x 1024
-    notes: >-
-      Evaluation only, no training on it; its metadata columns are unverified until access is granted.
-  deepfakex:
-    fakes: [face_swap, lip_sync, tts, vc]
-    why: >-
-      The only Urdu video deepfakes found, with South Asian subjects labelled among four
-      ethnic groups.
-    venue: Data 2026
-    summary: >-
-      Fake videos of public figures from face swaps, audio swaps, voice clones and their
-      combination, with an Urdu subset.
-    scale: 800 fake videos (real references not released)
-    generators:
-    - DeepFaceLab
-    - SimSwap
-    - Wav2Lip
-    - ElevenLabs
-    - PlayHT
-    annotations:
-    - ethnicity (South Asian, African, East Asian, Caucasian)
-    - language
-    - scenario
-    format: MP4
-    notes: >-
-      Fake only; an evalset needs real videos from another source.
-  deephy:
-    fakes: [face_swap]
-    why: >-
-      Indian face swaps with up to three successive generators, so South Asian faces under several
-      generators. With few real videos it measures misses more than false alarms.
-    s2_id: ARXIV:2209.09111
-    venue: IJCB 2022
-    summary: >-
-      Face-swap videos with one to three successive swaps (FaceShifter, FaceSwap, FSGAN), for attributing
-      the sequence of generators.
-    scale: 100 real and 5,040 fake videos
-    generators:
-    - FaceShifter
-    - FaceSwap
-    - FSGAN
-    annotations:
-    - 'swap succession: one, two or three successive swaps'
-    - sequence of generators used
-    - gender
-    - age group
-    - skin tone
-    - facial hair, spectacles, shades, mic and head or hair occlusion attributes
-    format: MP4, 720p, 25 fps, about 20 s
-    notes: Only 100 real videos against 5,040 fakes.
-  dfdc:
-    fakes: [face_swap, vc]
-    why: >-
-      In-domain anchor for the two DFDC-trained models, and the guard's record of their
-      training data.
-    venue: arXiv 2020
-    summary: >-
-      Face-swap videos of 3,426 consenting paid actors from eight methods, the largest public
-      face-swap set.
-    scale: about 124k videos
-    generators:
-    - DFAE, MM/NN, NTH, FSGAN, StyleGAN-based and audio swaps (eight methods)
-    annotations:
-    - original video of each fake
-    format: MP4, 10 s
-    notes: No ethnicity labels released, though its actors are far more varied than FF++'s.
   dfplatter:
     fakes: [face_swap]
     why: >-
@@ -1432,27 +1312,6 @@ datasets:
       for Deepfakes, Face2Face, FaceShifter, FaceSwap and NeuralTextures. Scores on these 840
       clips use a different denominator from four-method FF++ comparisons. Real videos come from
       977 YouTube videos, mostly frontal faces.
-  hav_df:
-    fakes: [face_swap, lip_sync, vc]
-    why: >-
-      Hindi audio-visual deepfakes beside MAVOS-DD's Hindi, with face swaps that MAVOS-DD
-      lacks.
-    s2_id: ARXIV:2411.15457
-    venue: arXiv 2024
-    summary: >-
-      Hindi videos with face swaps, lip-sync and voice cloning, split by which track is fake.
-    scale: 508 videos per the paper (200 real, 308 fake)
-    generators:
-    - FSGAN
-    - FaceSwap
-    - DeepFaceLab
-    - ReTalking
-    - RVC
-    annotations:
-    - which track is fake (audio, video, both)
-    format: MP4, 1080p, 15 s
-    notes: >-
-      The released size is unverified.
   hidf:
     fakes: [face_swap]
     why: >-
@@ -1478,20 +1337,6 @@ datasets:
       "Indian" covers 90 base videos. The clips are 512 px face crops, found only with the
       detector's padded retry ([Evaluation](evaluation.md#preprocessing)), and too short for
       HAVIC's 3.2 s windows. The 62k images are not fetched.
-  iav_df:
-    fakes: [face_swap, reenactment, lip_sync]
-    why: >-
-      Picked because it is Indian lip-sync with cloned voices, exactly v1's type. Dropped: its only
-      sample link is dead.
-    summary: >-
-      Indian audio-video deepfakes: motion-model reenactment, face swaps and Wav2Lip lip-sync with
-      cloned voices.
-    generators:
-    - First Order Motion Model
-    - Thin Plate Spline Motion Model
-    - FaceApp face swap
-    - Wav2Lip lip-sync with cloned voices
-    notes: Only a sample was ever released and its link is dead, so nothing can be downloaded.
   illusion:
     fakes: [face_swap, reenactment, lip_sync, talking_head, fully_synthetic, tts]
     why: >-
@@ -1549,22 +1394,6 @@ datasets:
     format: video excerpts of about 10 to 12 s from YouTube
     notes: >-
       Its files record gender and, for the Public collection, age group, but not the language.
-  indic_codecfake:
-    fakes: [codec]
-    why: >-
-      Picked as Indian-language fakes from neural audio codecs, a kind of fake no other set covers.
-      Dropped: no download exists.
-    s2_id: ARXIV:2604.19949
-    venue: ACL 2026 Findings
-    summary: >-
-      Fakes made by re-encoding IndicSUPERB speech in 12 Indian languages with neural audio codecs
-      (DAC, Encodec).
-    generators:
-    - DAC neural audio codec (16, 24 and 44 kHz)
-    - Encodec neural audio codec (24 and 48 kHz)
-    annotations:
-    - language (12 Indic languages)
-    notes: No download exists yet; its real side is IndicSUPERB.
   indicsuperb:
     fakes: []
     why: >-
@@ -1633,29 +1462,6 @@ datasets:
     notes: >-
       One female and one male voice per language. The card names neither the TTS system nor
       where the real speech comes from, and the English rows include LJSpeech and LibriSpeech.
-  indiefake:
-    fakes: [tts]
-    why: >-
-      Indian-accented English with voices cloned across speakers: voice-cloning scams in the English
-      South Asian public figures often speak.
-    s2_id: ARXIV:2506.19014
-    venue: arXiv 2025
-    summary: >-
-      Indian-accented English from 50 speakers: real recordings and voice-cloned fakes of hypothetical,
-      same-speaker and cross-speaker transcripts.
-    scale: 27.17 h
-    generators:
-    - voice cloning with tools such as Amazon Polly, Play.ht or ElevenLabs
-    annotations:
-    - speaker id (50 speakers)
-    - 'gender: 38 male, 12 female'
-    - age group (18 to 75)
-    - 'background: celebrity, politician, academic, businessman, member of the public'
-    - region and accent
-    - 'transcript type: hypothetical, same-speaker, cross-speaker'
-    - official 80/20 subject-independent train/test split
-    format: WAV, 16 kHz, about 5 s on average
-    notes: Indian-accented English only, no South Asian languages.
   indiface:
     fakes: [face_swap]
     why: >-
@@ -1675,39 +1481,6 @@ datasets:
     notes: >-
       The archive also holds blurred, noisy and brightness-shifted copies of the real clips, which
       the benchmark leaves out because no fake was altered that way.
-  kodf:
-    fakes: [face_swap, reenactment, lip_sync]
-    why: >-
-      The East Asian contrast group: a drop shared with KoDF is about non-Western faces in
-      general, one seen only on South Asian sets is not.
-    venue: ICCV 2021
-    summary: >-
-      Korean subjects' videos with fakes from six face-swap, reenactment and lip-sync
-      generators.
-    scale: 62,166 real and 175,776 fake videos
-    generators:
-    - FaceSwap, DeepFaceLab, FSGAN, FOMM, ATFHP, Wav2Lip
-    annotations:
-    - generator
-    format: MP4 (re-encoded and cropped since 2025-09)
-  lrlspoof:
-    fakes: [tts]
-    why: >-
-      More Nepali and Assamese fakes from 24 TTS systems, where Nepali data is thinnest. Deferred:
-      no language can be fetched without the whole 462 GB archive.
-    s2_id: ARXIV:2603.02364
-    venue: Interspeech 2026 (arXiv)
-    summary: >-
-      Fake-only speech in 66 low-resource languages, including Nepali and Assamese, from 24 open-source
-      TTS systems; deferred.
-    scale: 1.3 million utterances, 462 GB
-    generators:
-    - 24 open-source text-to-speech systems
-    annotations:
-    - language (66)
-    - TTS model (from the folder)
-    format: WAV, shipped as one gzipped tarball in 47 parts
-    notes: Spoof only, and no language can be fetched without the whole 462 GB archive.
   mavos_dd_hi:
     fakes: [face_swap, talking_head, reenactment, vc]
     why: >-
@@ -1887,51 +1660,6 @@ datasets:
       probe](results.md#the-shortcut-probe) shows what that costs. The paper promises
       transcripts and voice ids, but the metadata CSVs we read carry only label, generator kind,
       model and language.
-  svarah:
-    fakes: []
-    why: >-
-      Real Indian-accented English from across India with gender, age, state and first language:
-      false alarms on real South Asian voices, split by region.
-    s2_id: ARXIV:2305.15760
-    venue: Interspeech 2023
-    summary: >-
-      Real Indian-accented English from 117 speakers across India, labelled by gender, age, state
-      and first language; for false positives.
-    scale: 9.6 h, 117 speakers
-    generators: []
-    annotations:
-    - speaker id
-    - gender
-    - age group
-    - native state and district
-    - first language
-    - transcript
-    format: audio embedded in parquet, test split only
-    notes: >-
-      Real speech only, for false-positive rates on real Indian voices. No licence is declared,
-      so nothing derived from it is published yet.
-  talkingheadbench:
-    fakes: [talking_head, reenactment]
-    why: >-
-      Recent talking-head generators on non-South-Asian faces: the modern-generator anchor for
-      MAVOS-DD's talking heads.
-    s2_id: ARXIV:2505.24866
-    venue: WACV 2026
-    summary: >-
-      Talking-head fakes from six recent generators over FFHQ, CelebV-HQ and FF++ identities.
-    scale: 2,994 fake and 2,312 real clips
-    generators:
-    - Hallo
-    - Hallo2
-    - AniPortrait
-    - LivePortrait
-    - EMOPortraits
-    - MAGI-1 and Hallo3 (test only)
-    annotations:
-    - generator
-    - official split
-    format: MP4
-    notes: Its FF++-derived real videos overlap every FF++ model's training data.
   unidatapro_videos:
     fakes: [face_swap]
     why: >-
@@ -1974,29 +1702,35 @@ gaps:
   - >-
     **South Asian video:** only MAVOS-DD's Hindi subset needs no request; it is MAVOS-DD's only
     South Asian language. Counterfactual-Deepfake-Bench is open but its "Indian" people are
-    synthetic. Every other South Asian video set needs a request: HAV-DF (Hindi), DeepFakeX (Urdu,
-    the only Urdu video found), ILLUSION (seven Indic languages in its real-world set) and the
-    Indian sets. No Bangla, Sinhala, Nepali or Tamil face-video deepfake set was found.
+    synthetic. Every other South Asian video set needs a request. No Bangla, Sinhala, Nepali or
+    Tamil face-video deepfake set was found, and the only Urdu one, DeepFakeX, has no real videos.
   - >-
     **Sinhala:** the only deepfake audio is MLAAD's 1,000 Edge-TTS clips, paired with OpenSLR's real
     speech: cross-corpus, so diagnostic only.
   - >-
     **Nepali:** the only labelled real and fake is in the IndicTTS challenge set. LRLspoof has more
-    Nepali fakes, but only inside its 462 GB tarball.
+    Nepali fakes, but no real speech, and only as one 462 GB tarball.
 not_added:
   - why: Fake only or unknown provenance
     datasets: >-
       `satwc-reddy/indian-language-deepfake-speech` (Telugu, Tamil, Malayalam, Konkani; worth adding
       with IndicSUPERB reals if Telugu or Konkani voice conversion matters); a Nepali set with no
-      README or licence
+      README or licence; DeepFakeX (Urdu) and LRLspoof, which have no real clips of their own
   - why: Not downloadable
-    datasets: MLADDC and IndicFake (TMLR 2025) aren't released
+    datasets: MLADDC, IndicFake (TMLR 2025) and Indic-CodecFake aren't released; IAV-DF's only link is dead
   - why: Real references only
     datasets: >-
       FairFace ("Indian" faces), FLEURS (AntiDeepfake trained on it), IndicVoices-R (gated, about
-      1 TB)
+      1 TB), Svarah (no licence declared), Casual Conversations v2 (2.4 to 4.8 TB)
   - why: No South Asian class
-    datasets: AI-Face, DeepSpeak (v2 is US residents only); PolyGlotFake (no Indic language)
+    datasets: >-
+      AI-Face, DeepSpeak (v2 is US residents only); PolyGlotFake (no Indic language); KoDF (Korean,
+      restrictive terms); DFDC (kept as training data only); TalkingHeadBench (ships no real videos);
+      Deepfake-Eval-2024 (no country field)
+  - why: Adds little to the sets already here
+    datasets: >-
+      DeePhy (Indian face swaps, but only 100 real videos); HAV-DF (508 Hindi videos, on request);
+      IndieFake (Indian English speech, on request)
   - why: Images only, or no demographics
     datasets: >-
       FairFD and RWFS (images); DF40, WildDeepfake and RedFace (no demographic labels)

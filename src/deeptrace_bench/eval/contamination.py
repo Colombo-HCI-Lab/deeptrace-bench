@@ -4,8 +4,9 @@ Zero-shot results are meaningless on data the model saw in training, and the ove
 to miss (HAVIC was fine-tuned on 70% of FakeAVCeleb; AASIST3 was trained on MLAAD). Every
 result row carries the verdict, worst first:
 
-- ``contaminated``: an evalset dataset was in the model's train or finetune data and there
-  is no list of the items it saw. Refused unless forced, and never a headline number.
+- ``contaminated``: an evalset dataset, or one it ``includes``, was in the model's train or
+  finetune data and there is no list of the items it saw. Refused unless forced, and never a
+  headline number.
 - ``overlap_excluded``: it was, but ``items_file`` lists the items seen, so evaluation runs
   on the rest only.
 - ``source_overlap``: the model's pretraining data, or a corpus its training data was built
@@ -109,7 +110,14 @@ def check(model: ModelConfig, evalset: EvalsetConfig, registry: Registry) -> Che
                     )
                 continue
             shared = eval_lineage & _lineage(td.dataset, registry)
-            if shared:
+            included = td.dataset in registry.datasets[comp.dataset].includes
+            if included and td.level != "pretrain" and not td.split and not td.items_file:
+                result.raise_to(
+                    Verdict.CONTAMINATED,
+                    f"{model.id} {td.level} data includes {td.dataset}, whose clips are part of "
+                    f"{comp.dataset}",
+                )
+            elif shared:
                 result.raise_to(
                     Verdict.SOURCE_OVERLAP,
                     f"{model.id} {td.level} data {td.dataset} shares {sorted(shared)} with "

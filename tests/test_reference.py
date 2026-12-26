@@ -61,10 +61,10 @@ def test_render_anchors_every_model_and_dataset():
     assert "none: real clips only" in text and "Sinhala" in text
 
 
-def test_render_gives_the_reason_and_marks_cut_candidates():
+def test_render_gives_the_reason():
     model = {
         "id": "m", "name": "M", "modality": "audio", "licence": "MIT", "blocked": False,
-        "training": [], "parity": None, "why": "Tests Sinhala.", "cut": True,
+        "training": [], "parity": None, "why": "Tests Sinhala.",
     }  # fmt: skip
     dataset = {
         "id": "d", "name": "D", "modality": "audio", "role": "south_asian", "status": "open",
@@ -72,7 +72,7 @@ def test_render_gives_the_reason_and_marks_cut_candidates():
         "evalsets": [], "why": "The only Sinhala fakes.",
     }  # fmt: skip
     text = render({"built": "2026-10-26", "models": [model], "datasets": [dataset], "runs": []})
-    assert "| Why it's here | Cut candidate. Tests Sinhala. |" in text
+    assert "| Why it's here | Tests Sinhala. |" in text
     assert "| Why it's here | The only Sinhala fakes. |" in text
 
 
@@ -112,8 +112,7 @@ def test_each_dataset_says_how_to_get_it(registry):
     assert command("urdu_csalt") == f"{fetch} urdu_csalt --manifest"
     assert command("sea_spoof") == f"{fetch} sea_spoof --manifest"  # its gated repo serves it
     assert command("celeb_df_v2") == f"{fetch} celeb_df_v2 --from /path/to/copy --manifest"
-    assert command("kodf") == f"{fetch} kodf --from /path/to/copy"  # no builder yet
-    assert command("iav_df") is None and command("lrlspoof") is None
+    assert command("illusion") == f"{fetch} illusion --from /path/to/copy"  # no builder yet
     assert "Accept the terms" in how_to_get(registry.dataset("mlaad"))["steps"]
 
 

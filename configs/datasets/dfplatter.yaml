@@ -10,8 +10,7 @@ access:
     Sign the [IAB Rubric licence for
     DF-Platter](https://iab-rubric.org/images/pdf/license/LICENSE_AGREE_DB_df-platter.pdf) and
     email it to databases@iab-rubric.org with the subject "License agreement for DF Platter".
-    They reply with a password for a Google Drive archive. DeePhy needs its own licence and
-    email, but one signing round can cover both.
+    They reply with a password for a Google Drive archive.
   applicant: someone with legal authority for the institution (for UCSC, the Director or Registrar)
   request_state: not_requested
   catch: >-

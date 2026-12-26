@@ -77,7 +77,7 @@ Before scoring, the contamination guard (`eval.contamination.check`) compares th
 | `clean`            | no known overlap (training on a dataset's train split and testing on its test split is clean)  | normal                                   |
 | `source_overlap`   | pretraining data or a shared source corpus overlaps (e.g. Common Voice in XLS-R's pretraining) | reported with a warning                  |
 | `overlap_excluded` | the model trained on this dataset, but the items it saw are listed, so they're excluded        | evaluated on the rest                    |
-| `contaminated`     | the model trained on this dataset and the items it saw aren't known                            | refused unless `--force`; never headline |
+| `contaminated`     | the model trained on this dataset, or on one it includes, and the items it saw aren't known    | refused unless `--force`; never headline |
 
 What it refuses today:
 
@@ -86,6 +86,7 @@ What it refuses today:
 | HAVIC | FakeAVCeleb | fine-tuned on an unpublished 70% of it |
 | MRDF | FakeAVCeleb | fine-tuned from a public checkpoint whose data isn't named, most likely this set |
 | GenConViT | Celeb-DF v2 (`celeb_df_v2_test`) | trained on a random split of it, so the official test videos may be among them |
+| GenConViT | Celeb-DF++ (`celeb_df_pp_test`) | its real videos, and 340 of its fakes, are Celeb-DF v2's |
 | GenConViT | FaceForensics++ (`ffpp_test`) | trained on it, with no training split recorded |
 | TALL-Swin | FaceForensics++ (`ffpp_test`) | as MRDF: its starting checkpoint most likely saw this set |
 | AASIST3, DF Arena 500M and 1B, both AntiDeepfake models | MLAAD (`mlaad_*`) | trained on it |

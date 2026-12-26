@@ -37,7 +37,6 @@ const held = (key: string) => real.filter((d) => holding(d).key === key).length;
         { n: held("full"), label: "in hand" },
         { n: held("granted"), label: "access granted" },
         { n: held("request"), label: "no access yet" },
-        { n: real.filter((d) => d.cut).length, label: "cut candidates", tone: "bad" },
       ]}
     />
     <section class="panel" id="all-datasets">

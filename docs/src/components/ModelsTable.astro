@@ -35,7 +35,6 @@ const trained = (m: Model) =>
                   {m.name}
                 </a>
                 {m.paper && <span class="venue">{m.paper.venue || m.paper.year}</span>}
-                {m.cut && <span class="flagtag cut">cut candidate</span>}
               </td>
               <td class="num">{m.profile ? `${params(m.profile.params)} · ${dur(bulkCost(m)!)}` : <span class="dim">not measured</span>}</td>
               <td class="nowrap">

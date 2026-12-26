@@ -25,9 +25,17 @@ def test_havic_is_refused_on_fakeavceleb(registry):
     assert result.verdict == Verdict.CONTAMINATED
 
 
-def test_havic_is_clean_on_deephy(registry):
-    result = check(registry.model("havic"), registry.evalset("deephy"), registry)
+def test_havic_is_clean_on_dfplatter(registry):
+    result = check(registry.model("havic"), registry.evalset("dfplatter_sample"), registry)
     assert result.verdict == Verdict.CLEAN
+
+
+def test_training_on_an_included_dataset_is_refused(registry):
+    # Celeb-DF++'s real videos are Celeb-DF v2's, and GenConViT trained on a random split of those
+    result = check(registry.model("genconvit"), registry.evalset("celeb_df_pp_test"), registry)
+    assert result.verdict == Verdict.CONTAMINATED
+    clean = check(registry.model("xception"), registry.evalset("celeb_df_pp_test"), registry)
+    assert clean.verdict == Verdict.CLEAN
 
 
 def test_aasist3_is_refused_on_mlaad(registry):
@@ -118,8 +126,8 @@ def test_pretraining_on_the_evalset_dataset_is_a_warning(registry):
 
 def test_sets_that_both_draw_on_youtube_do_not_overlap(registry):
     # "From YouTube" names no particular videos, so FF++ training data says nothing about
-    # DeePhy's real videos; only a shared, identifiable corpus counts as overlap.
-    verdict = check(registry.model("xception"), registry.evalset("deephy"), registry)
+    # DF-Platter's real videos; only a shared, identifiable corpus counts as overlap.
+    verdict = check(registry.model("xception"), registry.evalset("dfplatter_sample"), registry)
     assert verdict.verdict == Verdict.CLEAN, verdict.reasons
 
 

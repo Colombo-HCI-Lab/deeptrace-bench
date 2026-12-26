@@ -42,7 +42,6 @@ export interface Model {
   blocked: boolean;
   summary: string | null;
   why: string | null;
-  cut: boolean;
   // Kinds of fake in its training data (FakeType ids) and what it looks at.
   catches: string[];
   cue: string | null;
@@ -79,7 +78,6 @@ export interface Dataset {
   languages: string[];
   summary: string | null;
   why: string | null;
-  cut: boolean;
   licence: string;
   contains: string[];
   // Kinds of fake it holds (FakeType ids); [] for real only, null when untagged.

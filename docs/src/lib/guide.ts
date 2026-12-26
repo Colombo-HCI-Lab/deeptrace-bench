@@ -326,7 +326,6 @@ const GRID_NAMES: Record<string, [string, string]> = {
   av_deepfake1m_video: ["AV-Deepfake1M video", "English"],
   av_deepfake1m_av: ["AV-Deepfake1M AV", "English"],
   fakeavceleb: ["FakeAVCeleb", "English"],
-  deephy: ["DeePhy", "Faces"],
   dfplatter_sample: ["DF-Platter", "Faces"],
   indeepfake: ["InDeepFake", "Faces"],
   indiface: ["INDIFACE", "Faces"],

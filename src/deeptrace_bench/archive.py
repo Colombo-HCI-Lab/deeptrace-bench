@@ -28,10 +28,8 @@ from deeptrace_bench.registry import Registry
 NO_COPY = frozenset(
     {
         "dfplatter",
-        "deephy",
         "indeepfake",
         "unidatapro_videos",
-        "svarah",
         "celeb_df_pp",
         "av_deepfake1m",
     }

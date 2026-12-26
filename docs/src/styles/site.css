@@ -301,7 +301,6 @@ nav.index a:hover { color: var(--ink); }
 .tbl td.lic { font-size: 0.84rem; line-height: 1.45; color: var(--ink-2); min-width: 100px; max-width: 170px; }
 .tbl td.size { font-size: 0.86rem; line-height: 1.45; min-width: 140px; }
 .tbl .venue { margin-left: 8px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
-.tbl .flagtag.cut { margin-left: 8px; color: var(--bad); border-color: var(--bad); }
 .tbl td.res { font-size: 0.84rem; line-height: 1.45; min-width: 230px; }
 .tbl td.res > span + span { margin-top: 3px; }
 .tbl td.res > span { display: block; }
@@ -479,7 +478,6 @@ a.kind:hover { border-color: var(--ink); color: var(--ink); }
 .strip-v { font: 400 12px/1 var(--mono); color: var(--ink-2); }
 .why { display: grid; gap: 8px; border-top: 1px solid var(--ink); padding-top: 14px; }
 .why .kicker { color: var(--accent-ink); }
-.why.cut .kicker { color: var(--bad); }
 .why p { max-width: 68ch; font-size: 1.08rem; line-height: 1.55; text-wrap: pretty; }
 .mast .kicker a { color: inherit; }
 .entry .table-sec { margin-top: 18px; }

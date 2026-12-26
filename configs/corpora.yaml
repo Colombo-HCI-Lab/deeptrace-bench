@@ -125,13 +125,12 @@
   note: UnivFD's linear probe and NPR train on it; GAN images of 20 LSUN classes, no faces.
 - id: celebv_hq
   name: CelebV-HQ (35k celebrity face videos)
-  note: Real side of TalkingHeadBench and Counterfactual-Deepfake-Bench.
+  note: Real side of Counterfactual-Deepfake-Bench.
 - id: celebv_text
   name: CelebV-Text (face videos with text descriptions)
   note: Identity source for ILLUSION's Set A.
 - id: ffhq
   name: FFHQ (Flickr faces)
-  note: Source images for TalkingHeadBench's portrait animations.
 - id: kinetics400
   name: Kinetics-400
   note: X-CLIP's video pretraining and the real side of GenVideo's training split.
@@ -144,3 +143,6 @@
 - id: multi_ffdv
   name: Global Multimedia Deepfake Detection challenge, audio-video track (Kaggle multi-ffdv, 2024)
   note: Training data of OpenAVFF, the unofficial AVFF.
+- id: dfdc
+  name: DFDC (Deepfake Detection Challenge)
+  note: Training data of GenConViT and the DFDC winner. We don't score it.

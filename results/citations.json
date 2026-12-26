@@ -91,11 +91,6 @@
    "title": "IndicSUPERB: A Speech Processing Universal Performance Benchmark for Indian languages",
    "year": 2022
   },
-  "ARXIV:2209.09111": {
-   "citations": 25,
-   "title": "DeePhy: On Deepfake Phylogeny",
-   "year": 2022
-  },
   "ARXIV:2301.01767": {
    "citations": 178,
    "title": "Self-Supervised Video Forensics by Audio-Visual Anomaly Detection",
@@ -106,19 +101,9 @@
    "title": "Towards Universal Fake Image Detectors that Generalize Across Generative Models",
    "year": 2023
   },
-  "ARXIV:2303.04838": {
-   "citations": 6,
-   "title": "The Casual Conversations v2 Dataset : A diverse, large benchmark for measuring fairness and robustness in audio/vision/speech models",
-   "year": 2023
-  },
   "ARXIV:2304.13949": {
    "citations": 428,
    "title": "UCF: Uncovering Common Features for Generalizable Deepfake Detection",
-   "year": 2023
-  },
-  "ARXIV:2305.15760": {
-   "citations": 38,
-   "title": "Svarah: Evaluating English ASR Systems on Indian Accents",
    "year": 2023
   },
   "ARXIV:2307.07036": {
@@ -176,11 +161,6 @@
    "title": "XLSR-Mamba: A Dual-Column Bidirectional State Space Model for Spoofing Attack Detection",
    "year": 2024
   },
-  "ARXIV:2411.15457": {
-   "citations": 8,
-   "title": "Hindi audio-video-Deepfake (HAV-DF): A Hindi language-based Audio-video Deepfake Dataset",
-   "year": 2024
-  },
   "ARXIV:2411.15633": {
    "citations": 199,
    "title": "Orthogonal Subspace Decomposition for Generalizable AI-Generated Image Detection",
@@ -196,11 +176,6 @@
    "title": "Circumventing shortcuts in audio-visual deepfake detection datasets with unsupervised learning",
    "year": 2024
   },
-  "ARXIV:2503.02857": {
-   "citations": 134,
-   "title": "Deepfake-Eval-2024: A Multi-Modal In-the-Wild Benchmark of Deepfakes Circulated in 2024",
-   "year": 2025
-  },
   "ARXIV:2504.05657": {
    "citations": 64,
    "title": "Nes2Net: A Lightweight Nested Architecture for Foundation Model Driven Speech Anti-Spoofing",
@@ -214,16 +189,6 @@
   "ARXIV:2505.11109": {
    "citations": 18,
    "title": "MAVOS-DD: Multilingual Audio-Video Open-Set Deepfake Detection Benchmark",
-   "year": 2025
-  },
-  "ARXIV:2505.24866": {
-   "citations": 24,
-   "title": "TalkingHeadBench: A Multi-Modal Benchmark & Analysis of Talking-Head DeepFake Detection",
-   "year": 2025
-  },
-  "ARXIV:2506.19014": {
-   "citations": 4,
-   "title": "IndieFake Dataset: A Benchmark Dataset for Audio Deepfake Detection",
    "year": 2025
   },
   "ARXIV:2506.21090": {
@@ -256,19 +221,9 @@
    "title": "SEA-Spoof: Bridging The Gap in Multilingual Audio Deepfake Detection for South-East Asian",
    "year": 2025
   },
-  "ARXIV:2603.02364": {
-   "citations": 4,
-   "title": "When Spoof Detectors Travel: Evaluation Across 66 Languages in the Low-Resource Language Spoofing Corpus",
-   "year": 2026
-  },
   "ARXIV:2603.23960": {
    "citations": 6,
    "title": "Leave No Stone Unturned: Uncovering Holistic Audio-Visual Intrinsic Coherence for Deepfake Detection",
-   "year": 2026
-  },
-  "ARXIV:2604.19949": {
-   "citations": 2,
-   "title": "Indic-CodecFake meets SATYAM: Towards Detecting Neural Audio Codec Synthesized Speech Deepfakes in Indic Languages",
    "year": 2026
   },
   "DOI:10.1016/j.csl.2020.101114": {

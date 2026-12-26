@@ -59,8 +59,8 @@ const facts: [string, string | string[] | null][] = [
     </header>
     {
       m.why && (
-        <section class={m.cut ? "why cut" : "why"}>
-          <div class="kicker">{m.cut ? "Why it's here · cut candidate" : "Why it's here"}</div>
+        <section class="why">
+          <div class="kicker">Why it's here</div>
           <p>{m.why}</p>
         </section>
       )

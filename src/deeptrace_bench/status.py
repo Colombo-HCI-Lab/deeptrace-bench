@@ -142,7 +142,8 @@ def _model_hashes(model: ModelConfig) -> set[str]:
     return hashes
 
 
-def _is_current(record: dict[str, Any], model: ModelConfig, evalset: EvalsetConfig) -> bool:
+def is_current(record: dict[str, Any], model: ModelConfig, evalset: EvalsetConfig) -> bool:
+    """Whether a run's model and evalset configs still measure what they did when it ran."""
     hashes = record["config_hashes"]
     model_ok = hashes["model"] == config_hash(model) or hashes["model"] in _model_hashes(model)
     return model_ok and hashes["evalset"] in _evalset_hashes(evalset)
@@ -189,7 +190,7 @@ def scored_runs(registry: Registry) -> list[dict[str, Any]]:
             continue
         if publish_refusal(evalset, summary["namespace"]):
             continue
-        if not _is_current(inputs, model, evalset):
+        if not is_current(inputs, model, evalset):
             continue
         if check(model, evalset, registry).verdict == Verdict.CONTAMINATED:
             continue  # the guard refuses the pair now, say after a training set came to light
@@ -391,7 +392,6 @@ def collect(registry: Registry) -> dict[str, Any]:
                 "licence": m.licence,
                 "summary": entry.get("summary"),
                 "why": entry.get("why"),
-                "cut": bool(entry.get("cut")),
                 "catches": entry.get("catches") or [],
                 "cue": entry.get("cue"),
                 "architecture": entry.get("architecture"),
@@ -451,7 +451,6 @@ def collect(registry: Registry) -> dict[str, Any]:
                 "licence": d.licence,
                 "summary": entry.get("summary"),
                 "why": entry.get("why"),
-                "cut": bool(entry.get("cut")),
                 "scale": entry.get("scale"),
                 "contains": d.contains,
                 "fakes": entry.get("fakes"),

@@ -25,4 +25,4 @@ input:
   window_frames: 16
   frame_stride: 2
   crop: {size: null, margin: 1.0, align: box}   # the raw face box; the adapter resizes to 224
-notes: The only open audio-visual detector; adapter written 2026-10-05 with two compatibility patches (patches/HAVIC). Scores MAVOS-DD Hindi once its terms are accepted, and DeePhy, DF-Platter or InDeepFake when they arrive; never FakeAVCeleb. Needs videos of at least 3.2 s with a face in 16 sampled frames (HiDF's 3 s clips are too short). Parity not run yet.
+notes: The only open audio-visual detector; adapter written 2026-10-05 with two compatibility patches (patches/HAVIC). Scores MAVOS-DD Hindi once its terms are accepted, and DF-Platter or InDeepFake when they arrive; never FakeAVCeleb. Needs videos of at least 3.2 s with a face in 16 sampled frames (HiDF's 3 s clips are too short). Parity not run yet.

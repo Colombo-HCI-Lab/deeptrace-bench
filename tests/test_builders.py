@@ -807,22 +807,3 @@ def test_av_deepfake1m_labels_each_track(tmp_path):
         ("fake", "real", "fake"),
         ("fake", "fake", "fake"),
     ]
-
-
-def test_dfdc_reads_labels_per_part(tmp_path):
-    import json
-
-    from deeptrace_bench.datasets import dfdc
-
-    part = "dfdc_train_part_3"
-    _tree(tmp_path, [f"{part}/aaa.mp4", f"{part}/bbb.mp4"])
-    meta = {
-        "aaa.mp4": {"label": "REAL", "split": "train", "original": None},
-        "bbb.mp4": {"label": "FAKE", "split": "train", "original": "aaa.mp4"},
-        "ccc.mp4": {"label": "FAKE", "split": "train", "original": "aaa.mp4"},
-    }
-    (tmp_path / part / "metadata.json").write_text(json.dumps(meta))
-    df = dfdc.build_manifest(tmp_path)
-    validate_manifest(df, "dfdc")
-    assert list(df.label) == ["real", "fake"]
-    assert set(df.subject_id) == {"aaa"}

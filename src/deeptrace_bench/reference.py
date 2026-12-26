@@ -214,12 +214,6 @@ def _table(rows: list[tuple[str, str]]) -> list[str]:
     return lines
 
 
-def _why(entry: dict[str, Any]) -> str:
-    """Why an entry is here, flagged when it is a cut candidate."""
-    why = entry.get("why") or ""
-    return f"Cut candidate. {why}" if entry.get("cut") else why
-
-
 def _published(rows: list[dict[str, Any]]) -> str:
     return "; ".join(f"{r['test']}: {r['metric']} {r['value']} ({r['source']})" for r in rows)
 
@@ -260,7 +254,7 @@ def _model(m: dict[str, Any], model_runs: list[dict[str, Any]], kinds: dict[str,
         status += f", scored on {runs} evalset{'s' if runs > 1 else ''}"
     out += _table(
         [
-            ("Why it's here", _why(m)),
+            ("Why it's here", m.get("why") or ""),
             ("Kinds of fake it trained on", _kinds(m.get("catches"), kinds)),
             ("What it looks at", m.get("cue") or ""),
             ("How it works", m.get("architecture") or ""),
@@ -295,7 +289,7 @@ def _dataset(d: dict[str, Any], kinds: dict[str, str]) -> list[str]:
         recorded_text = "not built yet"
     out += _table(
         [
-            ("Why it's here", _why(d)),
+            ("Why it's here", d.get("why") or ""),
             ("Media", f"{MODALITIES[d['modality']]}, {' and '.join(d['contains'])}"),
             ("Languages", _languages(d["languages"])),
             ("Size", d.get("scale") or ""),
