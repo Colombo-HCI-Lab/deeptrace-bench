@@ -73,7 +73,7 @@ def test_runs_hashed_before_the_subset_field_still_count(registry, tmp_path, mon
     monkeypatch.setattr(status, "PUBLISHED_RESULTS_DIR", tmp_path / "published")
     _store_run(tmp_path, registry, "aasist__urdu_csalt__old", "2026-10-01", auc=0.7)
     before = registry.evalset("urdu_csalt").model_dump(mode="json")
-    del before["subset"]
+    del before["subset"], before["voice_untouched"]
     record = tmp_path / "scores" / "aasist__urdu_csalt__old" / "run.json"
     data = json.loads(record.read_text())
     data["config_hashes"]["evalset"] = config_hash(before)

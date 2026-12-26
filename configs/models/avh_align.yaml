@@ -22,7 +22,7 @@ weights:
 training_data:
   - {dataset: lrs3, level: pretrain, note: "AV-HuBERT large"}
   - {dataset: voxceleb2, level: pretrain, note: "AV-HuBERT large"}
-  - {dataset: av_deepfake1m, level: train, note: "45,000 real videos only, no fakes"}
+  - {dataset: av_deepfake1m, level: train, items_file: splits/avh_align_av_deepfake1m.txt, note: "45,000 real videos of the training split, plus 5,000 to decide when to stop; no fakes. scripts/seen_clips.py makes the list from the authors' own"}
 adapter: deeptrace_bench.models.avh_align:AVHAlignDetector
 input:
   inputs: mouths                    # preprocess.mouths.MouthLoader, with the audio beside it

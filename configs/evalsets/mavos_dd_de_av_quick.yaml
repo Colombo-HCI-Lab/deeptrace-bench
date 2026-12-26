@@ -1,0 +1,13 @@
+id: mavos_dd_de_av_quick
+modality: audio_video
+role: control
+pairing: same_corpus
+components:
+  - dataset: mavos_dd_de
+group_by: [method]
+status: ready
+subset:
+  per_stratum: 300
+  strata: [method]
+  seed: 0
+notes: The same 2,701 videos as mavos_dd_de_video_quick, labelled for audio-visual models, so the voice-only fakes (knnvc, freevc) count as fake (2026-12-26). The language control for mavos_dd_hi_av_quick.

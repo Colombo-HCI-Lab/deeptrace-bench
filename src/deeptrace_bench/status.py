@@ -86,9 +86,11 @@ _ADDED_EVALSET_FIELDS = ("subset",)
 
 
 def _evalset_hashes(evalset: EvalsetConfig) -> set[str]:
-    data = evalset.model_dump(mode="json")
+    now = evalset.model_dump(mode="json")
+    # who may score the set, not what is in it (added 2026-12-26)
+    data = {k: v for k, v in now.items() if k != "voice_untouched"}
     older = {k: v for k, v in data.items() if not (k in _ADDED_EVALSET_FIELDS and v is None)}
-    return {config_hash(data), config_hash(older)}
+    return {config_hash(now), config_hash(data), config_hash(older)}
 
 
 # Model fields that describe a detector without changing what its runs measure. An edit to one of

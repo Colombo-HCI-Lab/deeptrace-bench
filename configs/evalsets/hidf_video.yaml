@@ -6,4 +6,5 @@ components:
   - dataset: hidf
 group_by: [g_race, g_gender, g_age]
 status: ready
+voice_untouched: true   # all but one clip have sound; 239 of 240 sampled fakes keep their original's (2026-12-26)
 notes: Each fake is a real video of the set with another face swapped in, so same-corpus. Not a South Asian dataset; it is here for its per-face race labels, whose "indian" group (90 base videos) is compared against the others.

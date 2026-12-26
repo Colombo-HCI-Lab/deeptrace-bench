@@ -51,6 +51,9 @@ def test_video_models_score_images_but_not_audio(registry):
     assert accepts(gend, registry.evalset("unidatapro_videos"))
     assert not accepts(gend, registry.evalset("urdu_csalt"))
     assert not accepts(registry.model("aasist"), registry.evalset("unidatapro_videos"))
+    # HiDF's fakes keep the real voice, so voice-and-face models may score it; FF++ has no sound
+    assert accepts(registry.model("avad"), registry.evalset("hidf_video"))
+    assert not accepts(registry.model("avad"), registry.evalset("ffpp_test"))
 
 
 def test_pipeline_test_data_stays_out_of_real_evalsets(registry):

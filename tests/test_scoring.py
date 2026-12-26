@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from deeptrace_bench.evalset import EvalsetError, load_items
+from deeptrace_bench.evalset import EvalsetError, drop_seen, load_items
 from deeptrace_bench.models.base import load_detector
 from deeptrace_bench.preprocess import PreprocessError
 from deeptrace_bench.preprocess.audio import segment
@@ -289,3 +289,13 @@ def test_tf32_follows_the_eval_config():
         assert not torch.backends.cuda.matmul.allow_tf32
     finally:
         torch.backends.cudnn.allow_tf32, torch.backends.cuda.matmul.allow_tf32 = before
+
+
+def test_drop_seen_leaves_out_listed_items_and_everything_below_a_listed_clip(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setenv("DTB_ROOT", str(tmp_path))
+    (tmp_path / "seen.txt").write_text("d/val/id1/a/00001\nd/x\n")
+    ids = ["d/val/id1/a/00001/fake", "d/val/id1/a/000010/fake", "d/x", "d/xy", "d/val/id1/b/1/real"]
+    kept = drop_seen(pd.DataFrame({"item_id": ids}), ["seen.txt"])
+    assert list(kept["item_id"]) == [ids[1], ids[3], ids[4]]

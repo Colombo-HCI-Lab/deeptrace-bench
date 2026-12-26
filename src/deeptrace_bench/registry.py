@@ -143,8 +143,9 @@ class TrainingData(_Strict):
     split: str | None = None
     items_file: str | None = Field(
         default=None,
-        description="Path under DTB_ROOT listing the item ids seen in training. When set, "
-        "evaluation can exclude them instead of refusing the dataset outright.",
+        description="Path under DTB_ROOT listing the item ids seen in training, or the start of "
+        "them (evalset.drop_seen). When set, those items are left out instead of refusing the "
+        "dataset outright.",
     )
     note: str | None = None
 
@@ -285,6 +286,9 @@ class EvalsetConfig(_Strict):
     group_by: list[str] = []
     status: Literal["ready", "pending_access", "needs_real_source"]
     subset: Subset | None = None
+    # A video evalset whose clips all keep their sound, with only the picture ever faked. Its labels
+    # then hold for a model that reads voice and face together, so such a model may score it too.
+    voice_untouched: bool = False
     notes: str | None = None
 
 
@@ -339,6 +343,8 @@ _ACCEPTS: dict[Modality, set[Modality]] = {
 
 def accepts(model: ModelConfig, evalset: EvalsetConfig) -> bool:
     """True if ``model`` can score ``evalset`` (a video model can't score audio, and so on)."""
+    if model.modality == Modality.AUDIO_VIDEO and evalset.voice_untouched:
+        return True
     return evalset.modality in _ACCEPTS[model.modality]
 
 

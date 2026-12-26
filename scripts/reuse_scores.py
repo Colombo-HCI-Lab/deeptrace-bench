@@ -40,7 +40,8 @@ def reuse(registry: Registry, model_id: str, evalset_id: str, source_id: str) ->
     model, evalset = registry.model(model_id), registry.evalset(evalset_id)
     if not accepts(model, evalset):
         raise ValueError(f"{model_id} can't read {evalset_id}")
-    if check(model, evalset, registry).verdict == Verdict.CONTAMINATED:
+    verdict = check(model, evalset, registry)
+    if verdict.verdict == Verdict.CONTAMINATED:
         raise ValueError(f"{model_id} on {evalset_id} is contaminated")
 
     eval_hash = config_hash(registry.eval)
@@ -56,6 +57,8 @@ def reuse(registry: Registry, model_id: str, evalset_id: str, source_id: str) ->
     source = records[0]
 
     items = evalsets.load_items(evalset)
+    if verdict.exclude_items_files:
+        items = evalsets.drop_seen(items, verdict.exclude_items_files)
     scores = read_scores(run_dir(source.run_id))
     if scores["item_id"].duplicated().any():
         raise ValueError(f"{source.run_id} scored some clips twice")

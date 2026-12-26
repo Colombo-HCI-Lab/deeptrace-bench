@@ -96,7 +96,9 @@ def main() -> int:
 
     items = evalsets.load_items(evalset)
     if verdict.exclude_items_files:
-        raise NotImplementedError("item exclusion lists aren't wired up yet")
+        total = len(items)
+        items = evalsets.drop_seen(items, verdict.exclude_items_files)
+        log.info("left out %d of %d items the model saw in training", total - len(items), total)
     index, count = (int(x) for x in args.shard.split("/"))
     items = shard_items(items, index, count)
     prefix = part_prefix(index, count)

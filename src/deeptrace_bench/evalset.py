@@ -7,6 +7,7 @@ import hashlib
 import pandas as pd
 
 from .manifest import read_manifest
+from .paths import dtb_root
 from .registry import EvalsetConfig, Subset
 
 
@@ -95,3 +96,23 @@ def load_items(
     if labels != {"real", "fake"}:
         raise EvalsetError(f"{evalset.id}: needs real and fake items, has only {labels}")
     return items
+
+
+def drop_seen(items: pd.DataFrame, items_files: list[str]) -> pd.DataFrame:
+    """The items a model didn't see in training, given the lists under ``DTB_ROOT`` of what it saw.
+
+    Each line is an item id, or the start of one up to a ``/``, which covers every item below it:
+    a fake made by editing a clip the model trained on is no fairer a test than the clip itself.
+    """
+    seen = {
+        line.strip()
+        for name in items_files
+        for line in (dtb_root() / name).read_text().splitlines()
+        if line.strip()
+    }
+
+    def was_seen(item_id: str) -> bool:
+        parts = item_id.split("/")
+        return any("/".join(parts[:n]) in seen for n in range(1, len(parts) + 1))
+
+    return items[~items["item_id"].map(was_seen).astype(bool)].reset_index(drop=True)

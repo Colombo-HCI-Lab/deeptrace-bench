@@ -114,6 +114,11 @@ def main() -> int:
     metric_cfg = registry.eval.metrics
 
     items = evalsets.load_items(evalset)
+    verdict = check(model, evalset, registry)
+    if verdict.exclude_items_files:
+        total = len(items)
+        items = evalsets.drop_seen(items, verdict.exclude_items_files)
+        verdict.reasons.append(f"{total - len(items)} of {total} items left out, seen in training")
     scores = read_scores(run_dir(run_id))
     df = items.merge(scores, on="item_id", how="inner")
     missing = len(items) - len(df)
@@ -127,7 +132,6 @@ def main() -> int:
         seed=metric_cfg["bootstrap"]["seed"],
         fpr_targets=fpr_targets,
     )
-    verdict = check(model, evalset, registry)
     ok = df[df["status"] == "ok"]
     audio = registry.eval.audio
     is_audio = model.modality == Modality.AUDIO
