@@ -71,6 +71,12 @@ def provenance(record: dict) -> dict:
         "repo_commits": sorted({s["repo_commit"] for s in sessions if s.get("repo_commit")}),
         "repo_dirty": any(s.get("repo_dirty") for s in sessions),
         "devices": sorted({s["device"] for s in sessions if s.get("device")}),
+    } | {
+        # The run whose scores this one reuses (scripts/reuse_scores.py), if any.
+        k: v
+        for s in sessions
+        for k, v in s.items()
+        if k == "scores_from"
     }
 
 

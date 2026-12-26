@@ -76,6 +76,11 @@ class RunRecord:
         return path
 
 
+def load_record(path: Path) -> RunRecord:
+    """Read a ``run.json``."""
+    return RunRecord(**json.loads(path.read_text()))
+
+
 def make_run_id(model_id: str, evalset_id: str, inputs: dict[str, Any]) -> str:
     """``<model>__<evalset>__<8 hex>``, the hex derived from everything that defines the run."""
     digest = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()[:8]
@@ -113,7 +118,7 @@ def start_run(
     directory = directory or run_dir(run_id)
     path = directory / "run.json"
     if path.exists():
-        record = RunRecord(**json.loads(path.read_text()))
+        record = load_record(path)
     else:
         record = RunRecord(
             run_id=run_id,
