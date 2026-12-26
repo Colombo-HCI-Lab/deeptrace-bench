@@ -5,16 +5,24 @@ description: "Where the benchmark stands, what each round of work added, and wha
 
 ## Where things stand
 
-As of 2026-12-25:
+As of 2026-12-26:
 
-- **Models.** 43 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 11 audio, 24 video, 2 built for generated video and 6 audio-visual. The newest six, Nes2Net-X, NPR, Forensics Adapter, TALL-Swin, AVFF and MRDF, haven't been scored yet. No detector is tracked without an adapter.
-- **Data.** The benchmark now includes the FaceForensics++ c23 test split and SEA-Spoof in Hindi and Tamil. [DeePhy](catalog.md#dataset-deephy) and [DF-Platter](catalog.md#dataset-dfplatter) still need access agreements. The newest sets are [INDIFACE](catalog.md#dataset-indiface) and IndicSynth Punjabi.
-- **Runs.** The [Results](results.md) grid lists completed runs. The latest 33 are the 23 video detectors on INDIFACE and the ten speech detectors on IndicSynth Punjabi.
-- **Scores point the right way.** Every audio and video model scored so far has a settled [score direction](method.md#key-terms). The audio-visual models still need a reproduction set ([Models](models.md#status)).
+- **Models.** 43 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 11 audio, 24 video, 2 built for generated video and 6 audio-visual. Nes2Net-X and Forensics Adapter now have runs. NPR, TALL-Swin, AVFF and MRDF have none published yet. No detector is tracked without an adapter.
+- **Data.** The benchmark now includes the FaceForensics++ c23 test split and SEA-Spoof in Hindi and Tamil. [DeePhy](catalog.md#dataset-deephy) and [DF-Platter](catalog.md#dataset-dfplatter) still need access agreements. The newest sets are [Celeb-DF++](catalog.md#dataset-celeb_df_pp), [AV-Deepfake1M](catalog.md#dataset-av_deepfake1m) and IndicSynth in eight more languages, which completes its twelve.
+- **Runs.** The [Results](results.md) grid lists completed runs. The latest 213 add Nes2Net-X and Forensics Adapter across the existing sets, the three new sets above, and the ten earlier speech detectors on two audio-visual sets.
+- **Scores point the right way.** Every audio and video model scored so far has a settled [score direction](method.md#key-terms). HAVIC, LipFD and AVAD now pass too, narrowly, on AV-Deepfake1M. AVH-Align trained on that set and still needs another ([Models](models.md#status)).
 - **Cross-corpus audio is in doubt.** A trivial classifier tells real from fake on every cross-corpus audio set, so which of those numbers count is the team's call ([Results](results.md#the-shortcut-probe)).
 - **Rules.** The evaluation setup is still proposed (decision 5, below), so every number can still move. Runs use the DESI lab's SPARK cluster and UNIL's Curnagl cluster ([Where to run](spark.md)).
 
 ## Timeline
+
+### 2026-12-26 · Two new detectors, Celeb-DF++, AV-Deepfake1M and all of IndicSynth
+
+- [Celeb-DF++](results.md#newer-fakes-on-familiar-videos-celeb-df) puts the models that read motion on top (RealForensics 0.975), but the file format gives most of its fakes away: every real video is MPEG-4 and 4,500 of the 5,240 fakes are H.264. Its scores need that caution.
+- On [AV-Deepfake1M](results.md#edits-of-a-fraction-of-a-second-av-deepfake1m), whose fakes change about 0.35 seconds of a clip, the face detectors are close to chance (0.46 to 0.59) and the best speech detector reaches 0.740.
+- [IndicSynth in eight more languages](results.md#indicsynth-in-eight-more-languages-the-tiers-hold) (Gujarati, Kannada, Malayalam, Marathi, Odia, Sanskrit, Tamil and Telugu) repeats the earlier four: the post-trained models score 0.990 or more and the AASIST pair is backwards.
+- [Nes2Net-X](results.md#nes2net-x-lands-with-the-other-xls-r-models) lands with the other XLS-R models. [Forensics Adapter](results.md#forensics-adapter-beside-the-other-face-detectors) is strong on face swaps, weak on talking heads, and flags real South Asian faces more often than others.
+- The records of 107 of these 213 runs say the code was modified (`repo_dirty`). The one changed file was a summary of the IndicSynth manifest, `results/manifests/indicsynth.json`, rewritten by a job preparing other languages. The code and configs matched the commit.
 
 ### 2026-12-25 · INDIFACE's scores aren't about compression
 

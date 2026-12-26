@@ -9,7 +9,7 @@ description: "What each experiment asked, what the zero-shot runs so far show, a
 - **Zero-shot.** No model was trained or fine-tuned on these [evalsets](method.md#key-terms).
 - **Some numbers are provisional.** The evaluation setup isn't settled ([decision 5](progress.md#open-decisions-that-shape-the-results)), so even published numbers can move.
 - **A clean contamination check isn't proof the data is new to a model.** It compares datasets, not the generators behind them ([verdicts](evaluation.md#contamination-verdicts)).
-- **All 23 video models scored so far pass the [score direction](method.md#key-terms) check.** Twenty score above chance on Celeb-DF v2. DeMamba and D3 pass on GenVideo-Val, and GenConViT passes on the clips with usable faces. The four audio-visual models still lack a reproduction set.
+- **All 24 video models with published runs pass the [score direction](method.md#key-terms) check.** Twenty-one score above chance on Celeb-DF v2. DeMamba and D3 pass on GenVideo-Val, and GenConViT passes on the clips with usable faces. HAVIC, LipFD and AVAD pass on AV-Deepfake1M, but only just (AUC 0.53 to 0.55, intervals above 0.5). AVH-Align trained on it and still lacks a reproduction set.
 
 ## Experiments
 
@@ -17,8 +17,8 @@ Each experiment is a set of model and evalset pairs that answers one question. W
 
 | Experiment | Question | Models | Evalsets | Status |
 | --- | --- | --- | --- | --- |
-| E1: reproductions | Do our adapters reproduce published figures? | the ten audio models and 23 video models | ASVspoof 2019 LA eval or In-the-Wild for audio, Celeb-DF v2, GenVideo-Val and the FF++ test split for video | GenConViT passes the direction check only, and the audio-visual models need a reproduction set |
-| E2: zero-shot audio | Do detectors trained on English spoofing data hold up on South Asian speech? Does multilingual pretraining help? | the ten audio models | the eleven same-corpus South Asian audio sets below | done |
+| E1: reproductions | Do our adapters reproduce published figures? | the eleven audio models and 24 video models | ASVspoof 2019 LA eval or In-the-Wild for audio, Celeb-DF v2, GenVideo-Val and the FF++ test split for video | GenConViT, HAVIC, LipFD and AVAD pass the direction check only, and AVH-Align needs a reproduction set |
+| E2: zero-shot audio | Do detectors trained on English spoofing data hold up on South Asian speech? Does multilingual pretraining help? | the eleven audio models | the nineteen same-corpus South Asian audio sets below | done |
 | E3: zero-shot video on HiDF | Do accuracy or false alarms on real faces differ by race? | the 21 video models with weights; the race breakdown so far for Xception, SBI and GenD | HiDF | done |
 | E4: talking heads on MAVOS-DD Hindi | Do face detectors hold up on Hindi video, including talking heads? Do audio-visual detectors catch what they miss? | the 21 video models, the four audio-visual ones (HAVIC, AVH-Align, LipFD, AVAD), and the ten audio models on the audio-visual set | MAVOS-DD Hindi video and audio-visual sets, [below](#faces-and-talking-heads-mavos-dd-hindi) | done |
 | E4b: the language control | Is the drop on MAVOS-DD Hindi about Hindi, or about the set's fakes? | the 21 video models with weights | MAVOS-DD German video against MAVOS-DD Hindi video (quick shares), [below](#the-language-control-mavos-dd-german) | done |
@@ -29,6 +29,8 @@ Each experiment is a set of model and evalset pairs that answers one question. W
 | E9: face swaps, lip-sync and cloned voices | Does FakeAVCeleb's South Asian group fare worse, for fakes caught or real videos wrongly flagged? | every audio model, the 23 video models and the audio-visual models AVH-Align, LipFD and AVAD | FakeAVCeleb quick shares and full video set, [below](#face-swaps-lip-sync-and-cloned-voices-fakeavceleb) | quick shares complete, 23 detectors on the full video set |
 | E10: Indian lip-sync with cloned voices | Do detectors catch face swaps and Wav2Lip lip-sync driven by Indian-language TTS, on Indian YouTube video? | every audio model, the video models and the audio-visual models | InDeepFake audio, video and audio-visual quick shares and full video set, [below](#indian-face-swaps-and-cloned-voices-indeepfake) | 23 detectors on the full video set |
 | E11: Indian faces swapped onto Indian video | Do face detectors hold up when both the source face and the video are Indian? | the 23 video models | INDIFACE, [below](#indian-faces-swapped-onto-indian-video-indiface) | done |
+| E12: newer generators, same real videos | How do face detectors do on newer face swaps, reenactment and talking faces made from Celeb-DF v2's videos? | 22 video models, DeMamba and D3 included, and Forensics Adapter | Celeb-DF++, [below](#newer-fakes-on-familiar-videos-celeb-df) | done, but the file format gives most fakes away |
+| E13: edits of a fraction of a second | Can detectors that score a whole clip find a changed word? | eleven audio, 24 video and three audio-visual models | AV-Deepfake1M (quick shares), [below](#edits-of-a-fraction-of-a-second-av-deepfake1m) | done |
 
 ## The datasets
 
@@ -46,6 +48,14 @@ The evalsets detectors were scored on. FF++ is also the training set of most vid
 | IndicSynth Bengali | Audio · TTS and voice conversion | South Asian | Bengali | 4,589 / 15,000 | XTTS-v2, VITS, FreeVC24 | generator, gender |
 | IndicSynth Urdu | Audio · TTS and voice conversion | South Asian | Urdu | 5,129 / 10,000 | XTTS-v2, FreeVC24 | generator, gender |
 | IndicSynth Punjabi | Audio · TTS and voice conversion | South Asian | Punjabi | 5,121 / 10,000 | XTTS-v2, FreeVC24 | generator, gender |
+| IndicSynth Gujarati | Audio · TTS and voice conversion | South Asian | Gujarati | 4,756 / 10,000 | XTTS-v2, FreeVC24 | generator, gender |
+| IndicSynth Kannada | Audio · TTS and voice conversion | South Asian | Kannada | 3,587 / 10,000 | XTTS-v2, FreeVC24 | generator, gender |
+| IndicSynth Malayalam | Audio · TTS and voice conversion | South Asian | Malayalam | 2,983 / 10,000 | XTTS-v2, FreeVC24 | generator, gender |
+| IndicSynth Marathi | Audio · voice conversion | South Asian | Marathi | 4,349 / 5,000 | FreeVC24 | generator, gender |
+| IndicSynth Odia | Audio · TTS and voice conversion | South Asian | Odia | 4,816 / 10,000 | XTTS-v2, FreeVC24 | generator, gender |
+| IndicSynth Sanskrit | Audio · TTS and voice conversion | South Asian | Sanskrit | 2,720 / 10,000 | XTTS-v2, FreeVC24 | generator, gender |
+| IndicSynth Tamil | Audio · TTS and voice conversion | South Asian | Tamil | 4,401 / 10,000 | XTTS-v2, FreeVC24 | generator, gender |
+| IndicSynth Telugu | Audio · TTS and voice conversion | South Asian | Telugu | 3,902 / 10,000 | XTTS-v2, FreeVC24 | generator, gender |
 | MAVOS-DD Hindi, audio | Audio · voice conversion | South Asian | Hindi | 3,632 / 831 | kNN-VC | generator |
 | SEA-Spoof Hindi | Audio · TTS | South Asian | Hindi | 21,248 / 49,923 | GPT-4o-mini-TTS, ElevenLabs, HeyGen, MiniMax, Edge-TTS, FastSpeech, Indic-TTS, VITS-MMS, XTTS-v2 | generator |
 | SEA-Spoof Tamil | Audio · TTS | South Asian | Tamil | 13,434 / 36,206 | GPT-4o-mini-TTS, ElevenLabs, HeyGen, MiniMax, Edge-TTS, FastSpeech, Indic-TTS, VITS | generator |
@@ -65,6 +75,8 @@ The evalsets detectors were scored on. FF++ is also the training set of most vid
 | FakeAVCeleb (quick share) | Video and audio · face swap, lip-sync, cloned voices | Race-labelled, South Asian one of five groups | English | 1,000 / 1,000 on each track | FaceSwap, FSGAN, Wav2Lip, RTVC | ethnicity, gender, method |
 | INDIFACE | Video · face swap | South Asian | n/a | 116 / 1,836 | SimSwap, Ghost | method |
 | FF++ (test split, c23) | Video · face swap and reenactment | Reproduction | n/a | 140 / 700 | Deepfakes, Face2Face, FaceShifter, FaceSwap, NeuralTextures | method |
+| Celeb-DF++ (test list) | Video · face swap, reenactment, talking faces | Reproduction | n/a | 178 / 5,240 | 21 newer methods and Celeb-DF v2's own | method |
+| AV-Deepfake1M (quick share) | Video and audio · lip-sync and voice edits | Reproduction | English | 1,000 / 1,000 on each track, 500 / 1,500 on both | short edits of either track or both | which track was edited |
 
 IndicSynth's fakes are a seeded sample of 5,000 per generator (from 205,938 in Hindi), since all of them would outnumber the real clips about 40 to 1 and cost about a day of GPU time per large model without changing AUC or EER.
 
@@ -98,8 +110,10 @@ MAVOS-DD's labels follow the track they judge. The video set counts the kNN-VC c
 | XLSR-Mamba              | In-the-Wild           | 6.29% (5.98 to 6.55)  | 0.981  | 6.71% (paper)           |
 | AASIST3                 | ASVspoof 2019 LA eval | 9.47% (9.21 to 9.75)  | 0.968  | weights aren't the paper's |
 | AASIST3                 | In-the-Wild           | 30.8% (30.3 to 31.3)  | 0.766  | 28 to 32% (Speech DF Arena) |
+| Nes2Net-X               | ASVspoof 2019 LA eval | 0.12% (0.08 to 0.17)  | 1.0000 | trained on its train split |
+| Nes2Net-X               | In-the-Wild           | 7.34% (7.05 to 7.62)  | 0.974  | 5.52% (repo README) |
 
-Every score direction here is settled. XLS-R + SLS and XLSR-Mamba land slightly better than their papers on In-the-Wild, and AASIST3's released weights match what the Speech DF Arena measured for them. The gaps to the published figures come from protocol differences, explained per model in [Models](models.md#per-model).
+Every score direction here is settled. XLS-R + SLS and XLSR-Mamba land slightly better than their papers on In-the-Wild, and AASIST3's released weights match what the Speech DF Arena measured for them. Nes2Net-X falls short of its README, which scores whole utterances where the harness averages four-second windows. The gaps to the published figures come from protocol differences, explained per model in [Models](models.md#per-model).
 
 Reruns on other machines matched: seven audio models on Urdu CSALT and IndicTTS within 0.001, GenD, SBI and Xception on HiDF, and Effort on MAVOS-DD across two GPUs within 1e-4.
 
@@ -112,6 +126,7 @@ Celeb-DF v2's official test list, 518 videos (178 real, 340 fake), scored zero-s
 | DFDC winner     | 0.977 (0.964 to 0.987) | 6.7%  | none; trained on DFDC only                  |
 | GenD (PE L/14)  | 0.958 (0.939 to 0.973) | 10.7% | 0.958 (paper, Table 2; 0.950 in Table 4)    |
 | GenD (CLIP L/14)| 0.955 (0.937 to 0.970) | 11.8% | 0.960 (paper, Table 2; 0.946 in Table 4)    |
+| Forensics Adapter | 0.953 (0.936 to 0.969) | 10.9% | 0.957 (repo README) |
 | LAA-Net         | 0.943 (0.922 to 0.961) | 12.6% | 0.954 (paper)                               |
 | SBI             | 0.930 (0.907 to 0.950) | 15.2% | 0.932 (paper)                               |
 | FakeSTormer     | 0.923 (0.898 to 0.945) | 15.6% | 0.924 to 0.928 (paper)                      |
@@ -129,8 +144,8 @@ Celeb-DF v2's official test list, 518 videos (178 real, 340 fake), scored zero-s
 | FFD             | 0.750 (0.704 to 0.793) | 32.0% | 0.744 frame-level                           |
 | LipForensics    | 0.720 (0.674 to 0.768) | 34.3% | 0.824 (paper)                               |
 
-- **All 20 score above chance,** so their score directions are settled and their other runs count as results, not provisional ones.
-- **The frame models reproduce.** SBI, both GenD models, LAA-Net and FakeSTormer land within 0.011 of their papers, and the six DeepfakeBench detectors with a per-video figure within 0.02. Xception, EfficientNet-B4 and FFD have only frame-level figures, which per-video averaging should beat, and does.
+- **All of them, and UnivFD (0.683), score above chance,** so their score directions are settled and their other runs count as results, not provisional ones.
+- **The frame models reproduce.** SBI, both GenD models, Forensics Adapter, LAA-Net and FakeSTormer land within 0.011 of their papers, and the six DeepfakeBench detectors with a per-video figure within 0.02. Xception, EfficientNet-B4 and FFD have only frame-level figures, which per-video averaging should beat, and does.
 - **The temporal models and Effort fall short.** FTCN is 0.041 below its paper, RealForensics 0.056 and LipForensics 0.104. All three match their upstream code, so the gap is in the protocol (frame and clip sampling, face or mouth cropping), which part is unchecked. Effort's 0.920 sits between its paper's 0.956 and the 0.885 others report rerunning upstream's checkpoint.
 - **The generated-video detectors are at chance here,** DeMamba 0.510 and D3 0.524, as expected of models that read whole frames for generation traces rather than face crops for blending. Their score directions are settled on GenVideo-Val instead ([Reproductions](#reproductions)).
 - **GenConViT is left out.** Its released weights trained on a random split of Celeb-DF v2, so its 0.901 was withdrawn and the contamination guard refuses the pair. GenVideo-Val provides a separate score direction check.
@@ -192,6 +207,33 @@ Training data matters more than model size.
 The ASVspoof-only AASIST pair is confidently backwards on Bengali (0.21 and 0.23) and Urdu (0.34 for both); XLS-R + AASIST is in between (0.65 and 0.78); every post-trained model scores 0.995 or more. Of the three models added last, XLS-R + SLS does best (0.80 and 0.94).
 
 Punjabi, scored on 2026-12-24, lands in the same place. The four post-trained models score 0.996 or more, XLS-R + SLS 0.930, AASIST3, XLS-R + AASIST and XLSR-Mamba 0.73 to 0.77, and the AASIST pair is backwards (0.31 and 0.33). At their equal-error thresholds XLS-R + AASIST, XLS-R + SLS and XLSR-Mamba miss 27 to 57% of the FreeVC24 voice conversions and 2 to 8% of the XTTS-v2 clips. AASIST3 does the reverse (3% and 64%). This is the only labelled Punjabi speech here, and like the other IndicSynth sets it is read speech.
+
+### IndicSynth in eight more languages: the tiers hold
+
+Scored on 2026-12-25, these complete IndicSynth's twelve languages. AUC:
+
+| Model | Gujarati | Kannada | Malayalam | Marathi | Odia | Sanskrit | Tamil | Telugu |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| AASIST | 0.285 | 0.391 | 0.322 | 0.229 | 0.337 | 0.441 | 0.288 | 0.423 |
+| AASIST-L | 0.295 | 0.347 | 0.308 | 0.174 | 0.295 | 0.395 | 0.278 | 0.373 |
+| XLS-R + AASIST | 0.787 | 0.798 | 0.793 | 0.671 | 0.737 | 0.816 | 0.726 | 0.782 |
+| XLSR-Mamba | 0.828 | 0.786 | 0.771 | 0.614 | 0.723 | 0.793 | 0.771 | 0.737 |
+| Nes2Net-X | 0.928 | 0.873 | 0.861 | 0.750 | 0.803 | 0.899 | 0.882 | 0.847 |
+| XLS-R + SLS | 0.965 | 0.948 | 0.935 | 0.902 | 0.880 | 0.962 | 0.933 | 0.927 |
+| AASIST3 | 0.758 | 0.802 | 0.777 | 0.980 | 0.746 | 0.812 | 0.756 | 0.804 |
+| AntiDeepfake w2v2 small | 0.990 | 0.995 | 0.999 | 1.000 | 0.996 | 0.998 | 0.994 | 0.995 |
+| AntiDeepfake MMS-300M | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| DF Arena 500M | 0.997 | 1.000 | 1.000 | 0.997 | 0.998 | 1.000 | 0.999 | 0.999 |
+| DF Arena 1B | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+- **The order barely changes with the language.** The four post-trained models score 0.990 or more in all eight, and the AASIST pair is backwards in all eight.
+- **Voice conversion is still the gap.** At their equal-error thresholds the four XLS-R models trained on ASVspoof miss 17 to 65% of the FreeVC24 clips and at most 13% of the XTTS-v2 ones. AASIST3 does the reverse: at most 7% and 51 to 65%.
+- **Marathi isn't comparable with the rest.** All its fakes are FreeVC24, so most of the models that miss voice conversion score lowest there and AASIST3 scores highest.
+- **Near-perfect scores don't mean solved.** Two generators make all of these fakes, and SEA-Spoof's commercial voices [get past the same models](#sea-spoof-commercial-voices-get-past-the-top-detectors).
+
+### Nes2Net-X lands with the other XLS-R models
+
+Nes2Net-X shares its front end and its training data with XLS-R + AASIST, XLS-R + SLS and XLSR-Mamba. On the nineteen same-corpus South Asian sets it scores 0.53 (Bangla voices) to 0.99 (MAVOS-DD Hindi), and it misses 90% (Hindi) and 93% (Tamil) of MiniMax's clips on SEA-Spoof. A new back end on the same training data doesn't change the picture, which fits [the tiers above](#training-data-sorts-the-audio-detectors-into-tiers). The sections about single sets, and their medians, were written before it was scored.
 
 ### Bengali is lowest on IndicSynth, mostly because of VITS
 
@@ -360,7 +402,7 @@ FakeAVCeleb v1.2 has English VoxCeleb2 interviews, 100 real videos per ethnic gr
 - **Lip-sync is what the video models miss.** At each model's equal-error threshold, the median video model catches every FaceSwap clip, 93% of FSGAN's and 69% of Wav2Lip's (46% for UnivFD to 95% for SBI), which changes only the mouth. LipForensics, which reads only the mouth, catches 87% of Wav2Lip's but 73% of FaceSwap's; RealForensics catches every face swap but only 49% of Wav2Lip's.
 - **South Asian faces get scored faker, real and fake alike.** South Asian AUC is the lowest of the five groups only for Effort (0.903 against 0.912 to 0.942), DFDC-B7 (0.849 against 0.889 and up) and UnivFD (0.683 against 0.687 and up). At each model's overall threshold, though, 20 of the 23 flag more real South Asian videos as fake than the other groups' average (median +4 points; Effort 33% against 12%, Core 22% against 11%, GenD 17% against 10%; not LAA-Net, DFDC-B7 or LipForensics) and 20 also catch more South Asian fakes (median +4 points; not DFDC-B7, UnivFD or RealForensics). That is the HiDF pattern ([insight 1](#insights)): ranking is even, the scores are shifted. The audio models show no such gap (median 0).
 - **The sample is small.** The 200 real South Asian videos are 100 source clips, each once with its real voice and once with a cloned one, so a gap under about 8 points is noise; Effort's (21 points) and Core's (10) are past it, GenD's (7) is borderline. Gender barely matters (female minus male AUC, median -0.01 for video, 0.00 for audio).
-- **The audio-visual models catch lip-sync, not cloned voices.** On the audio-visual share (fake if either track is), LipFD scores 0.76 and AVAD, which never saw a deepfake in training, 0.81. Both catch nearly every Wav2Lip clip (97% and 96%) but few cloned voices over real video (RTVC: 30% and 52%) and fewer face swaps without lip-sync (FSGAN: 60% and 28%). AVAD's South Asian AUC is the lowest of the five groups (0.74 against 0.80 to 0.86) and it flags 35% of real South Asian videos against 26%; LipFD flags fewer (21% against 33%). With only 100 real videos per group neither gap is past noise, and both models' score directions are unchecked.
+- **The audio-visual models catch lip-sync, not cloned voices.** On the audio-visual share (fake if either track is), LipFD scores 0.76 and AVAD, which never saw a deepfake in training, 0.81. Both catch nearly every Wav2Lip clip (97% and 96%) but few cloned voices over real video (RTVC: 30% and 52%) and fewer face swaps without lip-sync (FSGAN: 60% and 28%). AVAD's South Asian AUC is the lowest of the five groups (0.74 against 0.80 to 0.86) and it flags 35% of real South Asian videos against 26%; LipFD flags fewer (21% against 33%). With only 100 real videos per group neither gap is past noise.
 - **On the audio-visual subset, a third of the fakes have genuine video.** These clips pair cloned voices with unchanged faces. At their respective equal-error thresholds, the 20 face detectors miss 52% to 75% of these clips. The median miss rate is 65%, compared with 3% for FSGAN alone and 16% for Wav2Lip alone. Effort flags 49 of the 100 genuine South Asian clips as fake, compared with an average false-positive rate of 24% across the other four groups. Each group has only 100 genuine clips before preprocessing failures.
 - **On the full video set, lip-sync is harder to detect than face swaps.** Here a clip counts as fake only if the video track was manipulated. Across the 21 detectors that use face crops on 21,544 clips, the median miss rate at each detector’s equal-error threshold is 31% for Wav2Lip alone, 6% for FSGAN alone and 3% for FaceSwap alone. LipForensics, which reads only the mouth, reverses this: it misses 12% of Wav2Lip's clips and 28% of FaceSwap's. RealForensics misses 49% of Wav2Lip's. Each detector failed to score three to six clips.
 - **The false-alarm gap persists on the full set.** At each detector’s overall equal-error threshold, the median difference between the South Asian false-positive rate and the mean for the other four groups is 3.6 percentage points. It is above zero for 18 of the 21; LAA-Net, the DFDC winner and LipForensics go the other way. Effort flags 31.5% of genuine South Asian clips as fake, compared with 11.8% on average for the other groups. The full set includes the quick subset, so these comparisons share source clips.
@@ -372,7 +414,7 @@ InDeepFake (Das et al., Pattern Recognition Letters 2025, on request) has 10 to 
 - **Full-set results closely match the quick subset.** Across all 5,087 clips, 19 of the 21 detectors that use face crops score within 0.003 AUC of their quick-subset results. UnivFD shows the largest change, a drop of 0.007. At their full-set equal-error thresholds, 15 of 21 miss more FSGAN swaps than any other method. The median miss rate is 19% for FSGAN and at most 3% for each other method. The three temporal models differ: FTCN, LipForensics and RealForensics miss 20 to 28% of DeepFaceLab's clips, more than of FSGAN's (9 to 13%). They couldn't score 11 clips. The quick subset is part of the full set, so this comparison measures sensitivity to sampling.
 - **The face detectors score near the ceiling on the quick subset.** The 21 video models score 0.957 (UnivFD) to 0.999 (GenD). Among the first 13 (0.969 to 0.999), at each model's equal-error threshold the median one misses none of FaceSwap's clips and 2% of DeepFaceLab's and of each lip-sync method's. FSGAN is the one they miss (median 21%, from 6% for GenD to 34% for EfficientNet-B4). SBI is the exception: it catches every face swap but misses 13 to 19% of the lip-sync clips. Of the four scored later, FakeSTormer (0.976) follows the same pattern (FSGAN 24%, the rest 0 to 4%); FTCN (0.966) misses 28% of DeepFaceLab's and 12% of FSGAN's; UnivFD (0.957) and LAA-Net (0.974) miss lip-sync like SBI (17 to 19% and 10 to 15%). The DFDC winner (0.997) and GenConViT (0.991, score direction unsettled) miss mostly FSGAN (9% and 21%, the rest 0 to 3%). LipForensics (0.971), which reads only the mouth, misses at most 0.3% of the lip-sync clips but 29% of DeepFaceLab's and 11% of FSGAN's. RealForensics (0.978), also temporal, misses 21% of DeepFaceLab's and 8% of FSGAN's and at most 3% of the rest.
 - **The generated-video detectors struggle on both samples.** DeMamba stays below chance and D3 stays close to chance. D3 could not score 14 clips on the full set. On the quick subset, DeMamba misses about 73% of each lip-sync method's clips and 41 to 50% of the face swaps at its equal-error threshold, much as on Celeb-DF v2, where both are at chance, and HiDF, where DeMamba is.
-- **The audio-visual models catch the lip-sync, not the face swaps.** On the audio-visual share HAVIC scores 0.958 and misses almost none of the lip-sync or FaceSwap clips, but 48% of DeepFaceLab's and 16% of FSGAN's, flagging 11% of the real clips. AVH-Align is below chance (0.325, 95% CI 0.289 to 0.358) and misses 53 to 72% of every method at its equal-error threshold, as it sat at chance on MAVOS-DD Hindi: its English AV-Deepfake1M training doesn't carry over. LipFD (0.873, 95% CI 0.857 to 0.890) misses at most 1.3% of the lip-sync clips and 1% of FaceSwap's but 62% of DeepFaceLab's and 56% of FSGAN's, flagging 20% of the real clips. AVAD (0.640, 0.605 to 0.675), which learned only from real talking faces, misses 58 to 64% of each face swap, 23 to 25% of the E2 TTS and F5-TTS lip-sync and 6% of SV2TTS's, flagging 40% of the real clips. That is FakeAVCeleb's pattern ([above](#face-swaps-lip-sync-and-cloned-voices-fakeavceleb)). None of the four models' score directions is checked.
+- **The audio-visual models catch the lip-sync, not the face swaps.** On the audio-visual share HAVIC scores 0.958 and misses almost none of the lip-sync or FaceSwap clips, but 48% of DeepFaceLab's and 16% of FSGAN's, flagging 11% of the real clips. AVH-Align is below chance (0.325, 95% CI 0.289 to 0.358) and misses 53 to 72% of every method at its equal-error threshold, as it sat at chance on MAVOS-DD Hindi: its English AV-Deepfake1M training doesn't carry over. LipFD (0.873, 95% CI 0.857 to 0.890) misses at most 1.3% of the lip-sync clips and 1% of FaceSwap's but 62% of DeepFaceLab's and 56% of FSGAN's, flagging 20% of the real clips. AVAD (0.640, 0.605 to 0.675), which learned only from real talking faces, misses 58 to 64% of each face swap, 23 to 25% of the E2 TTS and F5-TTS lip-sync and 6% of SV2TTS's, flagging 40% of the real clips. That is FakeAVCeleb's pattern ([above](#face-swaps-lip-sync-and-cloned-voices-fakeavceleb)). AVH-Align's score direction is still unchecked.
 - **Lip-sync is easy here, unlike on FakeAVCeleb,** where the median video model misses 31% of Wav2Lip's clips ([above](#face-swaps-lip-sync-and-cloned-voices-fakeavceleb)). Why isn't checked: the reals are YouTube excerpts and the fakes went through the authors' pipeline, so the models may be picking up processing as well as the fakes; a shortcut probe on this set hasn't been run.
 - **The audio splits the models the way the South Asian speech sets do.** Both DF Arena models and both AntiDeepfake models score 0.989 to 0.999 and XLS-R + SLS 0.869; AASIST3, AASIST-L, AASIST, XLS-R + AASIST and XLSR-Mamba sit at 0.52 to 0.70, flagging 36 to 50% of the real clips. SV2TTS is the voice the AASIST pair misses most (60 and 67%), while XLS-R + AASIST and XLSR-Mamba miss E2 TTS and F5-TTS more (45 to 52%) than SV2TTS (11 to 20%).
 - **Gender barely moves the video models' ranking,** female minus male AUC from -0.016 (SBI) to +0.002, but at each model's overall threshold 10 of 13 flag more real women's videos as fake (median 7% against 4%; not Effort or either GenD). UnivFD is the video model gender moves most (0.940 for women against 0.973 for men). With 150 real videos a gender that is near noise. AASIST is the audio model gender moves most (0.750 for women against 0.608 for men).
@@ -387,6 +429,64 @@ INDIFACE (Kuckreja et al., FG 2024) swaps the faces of 19 consenting Indian part
 - **Simple traits don't give the fakes away overall, but Ghost's are easier.** A logistic regression on whole-picture sharpness, noise, blockiness, brightness, contrast and saturation reaches AUC 0.53, with the folds split by target video. File traits alone (size, length, frame rate, bits per pixel) reach 0.63. Those two sets plus the same picture traits measured on the face and on the background reach 0.64 together, 0.66 on SimSwap and 0.82 on Ghost. Real and fake files share one codec and have no sound.
 - **SimSwap and Ghost split the detectors.** At their equal-error thresholds FTCN, RealForensics and Effort miss 2 to 3% of Ghost's clips but 27 to 46% of SimSwap's. The DeepfakeBench detectors lean the other way (Xception misses 53% of Ghost's and 22% of SimSwap's). The two methods share no target video, so part of this gap is the videos.
 - **The set is small.** The real clips come from 39 videos. Resampling whole videos instead of clips widens GenD's 95% interval to 0.920 to 0.978 and Xception's to 0.599 to 0.722 (from 0.932 to 0.965 and 0.604 to 0.708). The gap between the best four and the DeepfakeBench group survives that; the order within each group doesn't. The set has no gender, age or skin tone labels.
+
+## Newer fakes on familiar videos: Celeb-DF++
+
+Celeb-DF++ (Li et al., 2025) keeps Celeb-DF v2's 178 real test videos and adds fakes from 21 newer methods: face swaps, reenactment and talking faces. All 5,418 videos on its test list are scored. The paper's figures are per video, for detectors trained on FF++ (its Table V). The second column scores only the 340 fakes that come from Celeb-DF v2.
+
+| Model | All fakes | Celeb-DF v2's own fakes | Newer face swaps | Reenactment | Talking faces | Paper, all fakes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| RealForensics | 0.975 | 0.809 | 0.982 | 0.992 | 0.985 |  |
+| FTCN | 0.947 | 0.828 | 0.930 | 0.937 | 0.983 |  |
+| LipForensics | 0.918 | 0.720 | 0.899 | 0.943 | 0.946 |  |
+| GenD (PE L/14) | 0.900 | 0.958 | 0.935 | 0.907 | 0.861 |  |
+| GenD (CLIP L/14) | 0.852 | 0.955 | 0.877 | 0.826 | 0.837 |  |
+| RECCE | 0.801 | 0.814 | 0.754 | 0.864 | 0.788 |  |
+| SRM | 0.797 | 0.837 | 0.773 | 0.836 | 0.780 |  |
+| Xception | 0.794 | 0.822 | 0.769 | 0.820 | 0.788 | 0.791 |
+| Effort | 0.786 | 0.920 | 0.859 | 0.699 | 0.774 | 0.851 |
+| UCF | 0.758 | 0.832 | 0.741 | 0.787 | 0.738 | 0.761 |
+| CORE | 0.756 | 0.818 | 0.758 | 0.770 | 0.735 |  |
+| Forensics Adapter | 0.754 | 0.953 | 0.872 | 0.688 | 0.686 | 0.751 |
+| F3Net | 0.748 | 0.806 | 0.725 | 0.783 | 0.732 |  |
+| SPSL | 0.733 | 0.801 | 0.714 | 0.715 | 0.747 |  |
+| EfficientNet-B4 | 0.732 | 0.818 | 0.701 | 0.725 | 0.743 |  |
+| DFDC winner | 0.715 | 0.977 | 0.680 | 0.733 | 0.683 |  |
+| FFD | 0.704 | 0.750 | 0.658 | 0.723 | 0.716 |  |
+| FakeSTormer | 0.684 | 0.923 | 0.770 | 0.629 | 0.625 |  |
+| LAA-Net | 0.648 | 0.943 | 0.857 | 0.507 | 0.555 |  |
+| UnivFD | 0.615 | 0.683 | 0.661 | 0.559 | 0.610 |  |
+| DeMamba | 0.594 | 0.510 | 0.483 | 0.631 | 0.658 |  |
+| SBI | 0.521 | 0.930 | 0.834 | 0.248 | 0.428 | 0.734 |
+| D3 | 0.512 | 0.524 | 0.592 | 0.499 | 0.465 |  |
+
+- **File format gives most of the fakes away, so read the high scores with care.** Every real video is MPEG-4, while 4,500 of the 5,240 fakes are H.264. No real video is square, while 1,200 of the 1,400 reenactment fakes and 2,071 of the 2,100 talking faces are, most of them 256 or 512 pixels wide. No detector reads the file format, but a face cropped from a small or re-encoded video looks different. How much that moves each score isn't tested.
+- **The models that read motion come out on top, but not on the older fakes.** RealForensics (0.975), FTCN (0.947) and LipForensics (0.918) lead, yet on Celeb-DF v2's own fakes they score 0.72 to 0.83, as they do on [Celeb-DF v2](#reproductions). A real gain on newer generators and the format difference would both look like this.
+- **Detectors that look for a pasted face lose most on fakes without one.** Forensics Adapter, LAA-Net and SBI score 0.83 to 0.87 on the newer face swaps, but 0.69, 0.51 and 0.25 on reenactment. SBI mostly rates reenacted faces as more real than the real videos.
+- **Three of the paper's five figures reproduce.** Xception, UCF and Forensics Adapter land within 0.003, and within 0.02 of the paper's averages for each type of fake. Effort is 0.065 lower and SBI 0.213 lower. Why isn't checked; the paper's SBI may not be the authors' released weights, which we use.
+
+## Edits of a fraction of a second: AV-Deepfake1M
+
+AV-Deepfake1M (Cai et al., ACM MM 2024) changes a word or two in a real English clip and regenerates only that moment, in the voice, the lips or both. A typical fake differs from its original for about 0.35 seconds out of 7.5. The quick shares take 2,000 validation clips, 500 for each combination of real and edited tracks.
+
+- **Face detectors are close to chance.** The 24 video models score 0.46 (FTCN) to 0.59 (GenD PE-L). The three audio-visual models do no better (HAVIC 0.549, AVAD 0.534, LipFD 0.533). AVH-Align trained on this dataset, so the guard refuses it.
+- **Audio detectors do a little better.** DF Arena 500M leads at 0.740, then AntiDeepfake MMS-300M at 0.698; the AASIST pair is at chance. The leaders improve as more of the clip is edited: DF Arena 500M goes from 0.69 on the third of fakes with the smallest edited share to 0.80 on the third with the largest.
+- **The authors find the same.** Their zero-shot detectors score 0.50 to 0.62 on the test split (SBI 0.551, against 0.552 here, though the splits and labels differ).
+- **This is about the scoring, not only the detectors.** Everything here averages one score over the whole clip, which buries a short edit. Finding such edits needs a detector that scores each moment, and none here does.
+
+## Forensics Adapter beside the other face detectors
+
+Forensics Adapter reproduces on Celeb-DF v2 (0.953) and does well on face swaps: 0.993 on the full InDeepFake set, 0.919 on HiDF and 0.891 on INDIFACE, fifth of the video models on each. The sections about those sets, and their medians, were written before it was scored.
+
+- **It misses what isn't a swap.** On MAVOS-DD Hindi (0.642) it misses 6 to 22% of the face swaps but 77 to 91% of the EchoMimic, MEMO and Sonic talking heads. On Counterfactual-Deepfake-Bench it is below chance (0.286), with Effort, UnivFD and the DFDC winner.
+- **It flags South Asian faces more often, like most detectors here.** At its overall equal-error threshold it flags 26% of real South Asian videos on the full FakeAVCeleb set, against 14% on average for the other four groups, and 38% of real Indian faces on HiDF against 16%. HiDF has only 90 real Indian clips.
+
+## Audio models on audio-visual sets
+
+The ten audio models scored earlier now also have results on the audio-visual shares of FakeAVCeleb and InDeepFake, and Nes2Net-X with them. A clip counts as fake there if either track is, so a detector that only hears must miss a face swap over a real voice.
+
+- **They catch the cloned voices.** On FakeAVCeleb the nine models other than the AASIST pair score 0.80 to 0.89 and miss at most 10% of the clips whose only fake part is the voice. On InDeepFake the four post-trained models miss at most 1% of the clips with cloned voices and score 0.74 to 0.75 overall.
+- **Wav2Lip leaves a trace in the sound.** On FakeAVCeleb the same nine flag 54 to 78% of the Wav2Lip clips whose voice is genuine, but only 18 to 30% of the face swaps. The voice wasn't cloned in either, so they are probably hearing how Wav2Lip's files were saved.
 
 ## What the results can't say yet
 

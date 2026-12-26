@@ -66,27 +66,28 @@ LipForensics' and HAVIC's references start from the adapter's mouth and face cro
 
 ## Status
 
-All 43 detectors (11 audio, 24 face video, DeMamba and D3 for generated video, 6 audio-visual) pass [parity](#parity). Nes2Net-X, NPR, Forensics Adapter, TALL-Swin, AVFF and MRDF are new and have no published runs yet. The table's status is the model's config status (`ready` or `workable`: scoring is possible), and "wave 1" marks the models brought in first.
+All 43 detectors (11 audio, 24 face video, DeMamba and D3 for generated video, 6 audio-visual) pass [parity](#parity). NPR, TALL-Swin, AVFF and MRDF are new and have no published runs yet. The table's status is the model's config status (`ready` or `workable`: scoring is possible), and "wave 1" marks the models brought in first.
 
 | Models | Modality | Status | Score direction |
 | --- | --- | --- | --- |
 | Xception, EfficientNet-B4, SBI, GenD (CLIP L/14) | video | ready, wave 1 | settled |
-| Forensics Adapter, NPR, TALL-Swin | video | workable | not yet |
-| GenD (PE L/14), UCF, F3Net, SPSL, RECCE, SRM, CORE, FFD, Effort, UnivFD, LAA-Net, DFDC winner (7 x B7), FTCN, FakeSTormer, RealForensics, LipForensics | video | workable | settled |
+| NPR, TALL-Swin | video | workable | not yet |
+| Forensics Adapter, GenD (PE L/14), UCF, F3Net, SPSL, RECCE, SRM, CORE, FFD, Effort, UnivFD, LAA-Net, DFDC winner (7 x B7), FTCN, FakeSTormer, RealForensics, LipForensics | video | workable | settled |
 | DeMamba (GenVideo-100K checkpoint), D3 | video | workable | settled (GenVideo-Val) |
 | GenConViT (ED) | video | workable | settled on the scorable part of GenVideo-Val |
-| HAVIC, AVH-Align, LipFD, AVAD, AVFF, MRDF | audio-video | workable | not yet |
-| Nes2Net-X | audio | workable | not yet |
+| HAVIC, LipFD, AVAD | audio-video | workable | settled, narrowly (AV-Deepfake1M) |
+| AVH-Align, AVFF, MRDF | audio-video | workable | not yet |
 | AASIST, AASIST-L | audio | ready, wave 1 | settled |
 | XLS-R + AASIST | audio | workable, wave 1 | settled |
-| XLS-R + SLS, XLSR-Mamba, AASIST3, AntiDeepfake MMS-300M and w2v2 small, DF Arena 500M and 1B | audio | workable | settled |
+| XLS-R + SLS, XLSR-Mamba, Nes2Net-X, AASIST3, AntiDeepfake MMS-300M and w2v2 small, DF Arena 500M and 1B | audio | workable | settled |
 
-A score direction is settled once the model scores above chance on a reproduction evalset, so a high score really means fake. Nes2Net-X (In-the-Wild), NPR, Forensics Adapter and TALL-Swin (Celeb-DF v2) haven't been run on theirs. The reproduction sets:
+A score direction is settled once the model scores above chance on a reproduction evalset, so a high score really means fake. NPR and TALL-Swin (Celeb-DF v2) have no published run on theirs. The reproduction sets:
 
-- **Video models:** Celeb-DF v2's official test list, where the 20 video models scored there reach AUC 0.68 to 0.98 ([Results](results.md#reproductions)).
+- **Video models:** Celeb-DF v2's official test list, where the 21 video models scored there reach AUC 0.68 to 0.98 ([Results](results.md#reproductions)).
 - **DeMamba and D3**, which read whole frames of generated video: GenVideo-Val (0.969 and 0.937).
 - **GenConViT** trained on Celeb-DF v2, FF++ and DFDC, so the contamination guard refuses it on all of them. On the 9,968 GenVideo-Val clips with usable faces, its AUC is 0.523 (95% interval 0.509 to 0.536). This clears the score direction check but says little about detection accuracy.
-- **The six audio-visual models** wait on an audio-visual reproduction set. FakeAVCeleb is on request ([how to get it](catalog.md#dataset-fakeavceleb)), and HAVIC, trained on part of it, is refused there, as is MRDF, whose starting checkpoint was probably trained on it.
+- **HAVIC, LipFD and AVAD** score 0.549, 0.533 and 0.534 on the audio-visual quick share of AV-Deepfake1M, with 95% intervals just above 0.5. This clears the score direction check but says little about detection accuracy.
+- **AVH-Align, AVFF and MRDF** wait on another audio-visual reproduction set: AVH-Align trained on AV-Deepfake1M. FakeAVCeleb is on request ([how to get it](catalog.md#dataset-fakeavceleb)), and HAVIC, trained on part of it, is refused there, as is MRDF, whose starting checkpoint was probably trained on it.
 
 ## Left out
 
