@@ -578,9 +578,9 @@ models:
     catches: [face_swap, lip_sync, tts]
     cue: whether voice and lips agree
     why: >-
-      The only open audio-visual detector. v1 focuses on lip-sync with cloned voices, which only a
-      model that checks whether voice and mouth agree can catch; MAVOS-DD Hindi is its South Asian
-      test, and it is refused on FakeAVCeleb, which it was fine-tuned on.
+      The first audio-visual detector added here. v1 focuses on lip-sync with cloned voices, which
+      only a model that checks whether voice and mouth agree can catch; MAVOS-DD Hindi and InDeepFake
+      are its South Asian tests, and it is refused on FakeAVCeleb, which it was fine-tuned on.
     s2_id: ARXIV:2603.23960
     venue: CVPR 2026 Findings
     published:
@@ -598,9 +598,9 @@ models:
       HAVIC (CVPR 2026 Findings) pretrains its audio and video encoders on real videos only (LRS2)
       to model temporal and cross-modal coherence, then fuses them to score clips whose lips, voice
       or expression disagree. It was fine-tuned on a random 70% of FakeAVCeleb with an unpublished
-      item list, so the contamination guard refuses it on FakeAVCeleb. The only open audio-visual
-      detector here; it needs at least 3.2 s of video with a face in all 16 sampled frames (too long
-      for HiDF), and it passes parity against upstream's own inference.
+      item list, so the contamination guard refuses it on FakeAVCeleb. It needs a face in 16
+      frames sampled at 5 per second, about 3 s of video, which 19% of HiDF's clips fall short of. It
+      passes parity against upstream's own inference.
   laa_net:
     catches: [face_swap]
     cue: localised blending artefacts

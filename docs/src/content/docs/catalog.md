@@ -860,11 +860,11 @@ AVH-Align (Smeu et al., CVPR 2025) trains only on 45,000 real AV-Deepfake1M vide
 
 #### HAVIC
 
-HAVIC (CVPR 2026 Findings) pretrains its audio and video encoders on real videos only (LRS2) to model temporal and cross-modal coherence, then fuses them to score clips whose lips, voice or expression disagree. It was fine-tuned on a random 70% of FakeAVCeleb with an unpublished item list, so the contamination guard refuses it on FakeAVCeleb. The only open audio-visual detector here; it needs at least 3.2 s of video with a face in all 16 sampled frames (too long for HiDF), and it passes parity against upstream's own inference.
+HAVIC (CVPR 2026 Findings) pretrains its audio and video encoders on real videos only (LRS2) to model temporal and cross-modal coherence, then fuses them to score clips whose lips, voice or expression disagree. It was fine-tuned on a random 70% of FakeAVCeleb with an unpublished item list, so the contamination guard refuses it on FakeAVCeleb. It needs a face in 16 frames sampled at 5 per second, about 3 s of video, which 19% of HiDF's clips fall short of. It passes parity against upstream's own inference.
 
 | | |
 | --- | --- |
-| Why it's here | The only open audio-visual detector. v1 focuses on lip-sync with cloned voices, which only a model that checks whether voice and mouth agree can catch; MAVOS-DD Hindi is its South Asian test, and it is refused on FakeAVCeleb, which it was fine-tuned on. |
+| Why it's here | The first audio-visual detector added here. v1 focuses on lip-sync with cloned voices, which only a model that checks whether voice and mouth agree can catch; MAVOS-DD Hindi and InDeepFake are its South Asian tests, and it is refused on FakeAVCeleb, which it was fine-tuned on. |
 | Kinds of fake it trained on | Face swap, Lip-sync, Text to speech |
 | What it looks at | whether voice and lips agree |
 | How it works | 16-frame windows of 224 px face frames plus 128-bin audio filterbank, audio and video transformer encoders pretrained on real videos, audio-visual interaction module, MLP classifier, one logit per window |

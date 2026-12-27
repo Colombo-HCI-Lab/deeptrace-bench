@@ -28,4 +28,4 @@ input:
   min_face_frames: 25
   clip_frames: 25
   landmarks: 2DFAN4-cd938726ad.zip
-notes: Adapter written 2026-10-05. Mouth crops follow upstream's own preprocessing (its warp and crop functions imported from the checkout) on FAN landmarks over the shared detector's boxes, where upstream suggests RetinaFace boxes. Users report its FF++ numbers don't reproduce (issue 9); parity not run yet. Relevant for lip-sync fakes, v1's focus.
+notes: Adapter written 2026-10-05. Mouth crops follow upstream's own preprocessing (its warp and crop functions imported from the checkout) on FAN landmarks over the shared detector's boxes, where upstream suggests RetinaFace boxes. Users report its FF++ numbers don't reproduce (issue 9); parity passed. Relevant for lip-sync fakes, v1's focus.
