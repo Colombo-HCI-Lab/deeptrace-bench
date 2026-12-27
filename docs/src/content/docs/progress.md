@@ -17,12 +17,13 @@ As of 2026-12-28:
 
 ## Timeline
 
-### 2026-12-28 · The shortcut probe on every South Asian speech set
+### 2026-12-28 · The shortcut probe on every South Asian speech set, and on two face sets
 
 - The [shortcut probe](results.md#the-shortcut-probe) now covers all 22 same-corpus South Asian audio sets, with a second score that leaves out the file's sample rate, which detectors never see. Eight sets stay at 0.87 or more, led by IndicSynth Marathi and Bangla voices (both 0.974); InDeepFake's audio is at 0.949.
 - SEA-Spoof (0.696 and 0.710) and IndicTTS (0.699) are the cleanest. On IndicTTS the best detector scores 0.997, so it hears more than loudness and silence.
 - **Decided:** every same-corpus set stays in the headline, with its probe score beside it as the first row of the speech grid.
 - IndicSynth's fakes are 3 to 9 dB louder than its real speech in all twelve languages.
+- The probe now reads video too. On [InDeepFake](results.md#indian-face-swaps-and-cloned-voices-indeepfake) each method leaves a processing trace (0.980 or more), but on [FakeAVCeleb](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb) the trace is stronger and detectors still miss its lip-sync, so processing doesn't look like why InDeepFake's lip-sync is easy.
 
 ### 2026-12-27 · Voice-and-face detectors on HiDF and German
 

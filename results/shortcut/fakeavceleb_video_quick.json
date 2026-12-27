@@ -1,0 +1,287 @@
+{
+  "evalset": "fakeavceleb_video_quick",
+  "pairing": "same_corpus",
+  "checked_utc": "2026-12-27T23:53:03+00:00",
+  "n": 2000,
+  "n_real": 1000,
+  "n_fake": 1000,
+  "n_failed": 0,
+  "failed_by_status": {},
+  "probe_auc": 0.980165,
+  "probe_auc_lo": 0.9720117749999999,
+  "probe_auc_hi": 0.987619525,
+  "file_auc": 0.959171,
+  "file_auc_lo": 0.948695575,
+  "file_auc_hi": 0.9687159000000001,
+  "picture_auc": 0.9790490000000001,
+  "picture_auc_lo": 0.9707484749999999,
+  "picture_auc_hi": 0.9865118249999999,
+  "edge_auc": 0.9666080000000001,
+  "edge_auc_lo": 0.957899975,
+  "edge_auc_hi": 0.974913575,
+  "folds": 5,
+  "seed": 0,
+  "model": "standardised logistic regression, out-of-fold scores",
+  "features": [
+    "width",
+    "height",
+    "fps",
+    "length_s",
+    "bits_per_pixel",
+    "sharpness",
+    "noise",
+    "blockiness",
+    "brightness",
+    "contrast",
+    "saturation",
+    "edge_sharpness",
+    "edge_noise",
+    "edge_blockiness",
+    "edge_brightness",
+    "edge_contrast",
+    "edge_saturation"
+  ],
+  "feature_auc": {
+    "width": 0.500985,
+    "height": 0.500987,
+    "fps": 0.5391564999999999,
+    "length_s": 0.69888,
+    "bits_per_pixel": 0.9550114999999999,
+    "sharpness": 0.5941285,
+    "noise": 0.5881095000000001,
+    "blockiness": 0.9787224999999999,
+    "brightness": 0.5257915,
+    "contrast": 0.5175895,
+    "saturation": 0.5510824999999999,
+    "edge_sharpness": 0.5442395,
+    "edge_noise": 0.5285875,
+    "edge_blockiness": 0.9598754999999999,
+    "edge_brightness": 0.5135185,
+    "edge_contrast": 0.5007455,
+    "edge_saturation": 0.5425015
+  },
+  "class_means": {
+    "fake": {
+      "width": 227.462,
+      "height": 227.152,
+      "fps": 25.0268,
+      "length_s": 5.1342,
+      "bits_per_pixel": 0.3829,
+      "sharpness": 4.4755,
+      "noise": 0.7006,
+      "blockiness": 1.2754,
+      "brightness": 91.5535,
+      "contrast": 52.285,
+      "saturation": 110.8492,
+      "edge_sharpness": 4.5293,
+      "edge_noise": 0.7295,
+      "edge_blockiness": 1.2976,
+      "edge_brightness": 90.421,
+      "edge_contrast": 54.5689,
+      "edge_saturation": 102.5712
+    },
+    "real": {
+      "width": 227.712,
+      "height": 227.108,
+      "fps": 24.9359,
+      "length_s": 6.5639,
+      "bits_per_pixel": 0.213,
+      "sharpness": 4.7355,
+      "noise": 0.7988,
+      "blockiness": 1.0537,
+      "brightness": 93.6723,
+      "contrast": 53.0007,
+      "saturation": 105.5882,
+      "edge_sharpness": 4.6827,
+      "edge_noise": 0.7823,
+      "edge_blockiness": 1.0675,
+      "edge_brightness": 91.8039,
+      "edge_contrast": 54.6486,
+      "edge_saturation": 97.5004
+    }
+  },
+  "by_method": {
+    "faceswap": {
+      "n_fake": 27,
+      "probe_auc": 0.8868518518518518,
+      "feature_auc": {
+        "width": 0.5124814814814814,
+        "height": 0.5124074074074073,
+        "fps": 0.5379999999999999,
+        "length_s": 0.5190370370370371,
+        "bits_per_pixel": 0.8241296296296297,
+        "sharpness": 0.5815370370370372,
+        "noise": 0.5999444444444444,
+        "blockiness": 0.6473888888888889,
+        "brightness": 0.5026111111111111,
+        "contrast": 0.5206481481481482,
+        "saturation": 0.6028333333333333,
+        "edge_sharpness": 0.5360925925925926,
+        "edge_noise": 0.5163518518518518,
+        "edge_blockiness": 0.5081296296296296,
+        "edge_brightness": 0.5227962962962963,
+        "edge_contrast": 0.5278333333333333,
+        "edge_saturation": 0.6072777777777778
+      }
+    },
+    "faceswap-wav2lip": {
+      "n_fake": 115,
+      "probe_auc": 0.9996956521739131,
+      "feature_auc": {
+        "width": 0.5070956521739132,
+        "height": 0.5071130434782609,
+        "fps": 0.5413391304347827,
+        "length_s": 0.7923695652173913,
+        "bits_per_pixel": 0.9681652173913045,
+        "sharpness": 0.6385304347826087,
+        "noise": 0.668495652173913,
+        "blockiness": 0.9962521739130434,
+        "brightness": 0.5028608695652175,
+        "contrast": 0.5458695652173913,
+        "saturation": 0.5373739130434783,
+        "edge_sharpness": 0.5833217391304348,
+        "edge_noise": 0.5918695652173913,
+        "edge_blockiness": 0.968,
+        "edge_brightness": 0.5125652173913043,
+        "edge_contrast": 0.516304347826087,
+        "edge_saturation": 0.5385217391304348
+      }
+    },
+    "fsgan": {
+      "n_fake": 196,
+      "probe_auc": 0.9981020408163265,
+      "feature_auc": {
+        "width": 0.506,
+        "height": 0.506,
+        "fps": 0.5379999999999999,
+        "length_s": 0.5164464285714285,
+        "bits_per_pixel": 0.9605663265306124,
+        "sharpness": 0.5523928571428571,
+        "noise": 0.522844387755102,
+        "blockiness": 0.9967142857142857,
+        "brightness": 0.542719387755102,
+        "contrast": 0.5201173469387755,
+        "saturation": 0.5720357142857142,
+        "edge_sharpness": 0.5195867346938775,
+        "edge_noise": 0.5181326530612245,
+        "edge_blockiness": 0.9742806122448979,
+        "edge_brightness": 0.5319540816326531,
+        "edge_contrast": 0.5057755102040816,
+        "edge_saturation": 0.5487295918367348
+      }
+    },
+    "fsgan-wav2lip": {
+      "n_fake": 167,
+      "probe_auc": 0.9997005988023953,
+      "feature_auc": {
+        "width": 0.506,
+        "height": 0.506,
+        "fps": 0.5379999999999999,
+        "length_s": 0.7801736526946108,
+        "bits_per_pixel": 0.9837964071856287,
+        "sharpness": 0.6153892215568861,
+        "noise": 0.6074311377245509,
+        "blockiness": 0.9976826347305389,
+        "brightness": 0.5420538922155689,
+        "contrast": 0.542383233532934,
+        "saturation": 0.58162874251497,
+        "edge_sharpness": 0.5502395209580839,
+        "edge_noise": 0.5237305389221557,
+        "edge_blockiness": 0.9818443113772455,
+        "edge_brightness": 0.5188922155688622,
+        "edge_contrast": 0.515059880239521,
+        "edge_saturation": 0.559934131736527
+      }
+    },
+    "wav2lip": {
+      "n_fake": 495,
+      "probe_auc": 0.9998282828282828,
+      "feature_auc": {
+        "width": 0.5000808080808081,
+        "height": 0.5000767676767677,
+        "fps": 0.539560606060606,
+        "length_s": 0.7338565656565657,
+        "bits_per_pixel": 0.9825434343434343,
+        "sharpness": 0.5938525252525253,
+        "noise": 0.5881121212121212,
+        "blockiness": 0.9952808080808081,
+        "brightness": 0.5201939393939394,
+        "contrast": 0.5037393939393939,
+        "saturation": 0.5328424242424242,
+        "edge_sharpness": 0.5433414141414141,
+        "edge_noise": 0.5346909090909091,
+        "edge_blockiness": 0.9703999999999999,
+        "edge_brightness": 0.5066080808080808,
+        "edge_contrast": 0.5111434343434343,
+        "edge_saturation": 0.5315454545454545
+      }
+    }
+  },
+  "by_method_edge": {
+    "faceswap": {
+      "n_fake": 27,
+      "probe_auc": 0.48148148148148145,
+      "feature_auc": {
+        "edge_sharpness": 0.5360925925925926,
+        "edge_noise": 0.5163518518518518,
+        "edge_blockiness": 0.5081296296296296,
+        "edge_brightness": 0.5227962962962963,
+        "edge_contrast": 0.5278333333333333,
+        "edge_saturation": 0.6072777777777778
+      }
+    },
+    "faceswap-wav2lip": {
+      "n_fake": 115,
+      "probe_auc": 0.9724695652173914,
+      "feature_auc": {
+        "edge_sharpness": 0.5833217391304348,
+        "edge_noise": 0.5918695652173913,
+        "edge_blockiness": 0.968,
+        "edge_brightness": 0.5125652173913043,
+        "edge_contrast": 0.516304347826087,
+        "edge_saturation": 0.5385217391304348
+      }
+    },
+    "fsgan": {
+      "n_fake": 196,
+      "probe_auc": 0.9781122448979592,
+      "feature_auc": {
+        "edge_sharpness": 0.5195867346938775,
+        "edge_noise": 0.5181326530612245,
+        "edge_blockiness": 0.9742806122448979,
+        "edge_brightness": 0.5319540816326531,
+        "edge_contrast": 0.5057755102040816,
+        "edge_saturation": 0.5487295918367348
+      }
+    },
+    "fsgan-wav2lip": {
+      "n_fake": 167,
+      "probe_auc": 0.9851497005988024,
+      "feature_auc": {
+        "edge_sharpness": 0.5502395209580839,
+        "edge_noise": 0.5237305389221557,
+        "edge_blockiness": 0.9818443113772455,
+        "edge_brightness": 0.5188922155688622,
+        "edge_contrast": 0.515059880239521,
+        "edge_saturation": 0.559934131736527
+      }
+    },
+    "wav2lip": {
+      "n_fake": 495,
+      "probe_auc": 0.979810101010101,
+      "feature_auc": {
+        "edge_sharpness": 0.5433414141414141,
+        "edge_noise": 0.5346909090909091,
+        "edge_blockiness": 0.9703999999999999,
+        "edge_brightness": 0.5066080808080808,
+        "edge_contrast": 0.5111434343434343,
+        "edge_saturation": 0.5315454545454545
+      }
+    }
+  },
+  "codecs": {
+    "fake|FMP4": 973,
+    "fake|h264": 27,
+    "real|h264": 1000
+  }
+}

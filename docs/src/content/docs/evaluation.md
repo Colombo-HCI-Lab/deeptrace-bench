@@ -119,7 +119,11 @@ For every cross-corpus evalset, and every same-corpus South Asian one with sound
 | `spectral_bandwidth_hz` | mean spread around the spectral centroid, same frames |
 | `original_sample_rate` | the file's rate before resampling to 16 kHz |
 
-Five stratified folds (seed 0), standardised features, out-of-fold scores, a 95% bootstrap interval, and each feature's own AUC (as max(AUC, 1 − AUC)) so the giveaway can be named. The probe runs twice, with every feature and without `original_sample_rate`, since detectors hear every clip at 16 kHz (`audible_auc`; not yet run on the cross-corpus sets). Unreadable clips are counted by status. Per-item features stay in the store (`DTB_ROOT/shortcut/<evalset>/`); `--publish` writes the aggregates to `results/shortcut/<evalset>.json`.
+Five stratified folds (seed 0), standardised features, out-of-fold scores, a 95% bootstrap interval, and each feature's own AUC (as max(AUC, 1 − AUC)) so the giveaway can be named. The probe runs twice, with every feature and without `original_sample_rate`, since detectors hear every clip at 16 kHz (`audible_auc`; not yet run on the cross-corpus sets).
+
+A video evalset is probed on its picture instead, from eight evenly spread frames: the file's frame size, frame rate, length and bits per pixel, and the frames' sharpness, noise, blockiness, brightness, contrast and saturation. The probe scores all of them, the file's alone (`file_auc`), the picture's alone (`picture_auc`) and the picture's in the outer eighth of the frame alone (`edge_auc`), and each fake method against all the real clips. Frame size, rate and bits per pixel don't reach a detector directly, but they shape what a face crop looks like. It has run on InDeepFake and FakeAVCeleb.
+
+Unreadable clips are counted by status. Per-item features stay in the store (`DTB_ROOT/shortcut/<evalset>/`); `--publish` writes the aggregates to `results/shortcut/<evalset>.json`.
 
 ## Fine-tuning splits
 
