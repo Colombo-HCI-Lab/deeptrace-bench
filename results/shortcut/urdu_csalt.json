@@ -1,7 +1,7 @@
 {
   "evalset": "urdu_csalt",
   "pairing": "same_corpus",
-  "checked_utc": "2026-11-13T14:36:51+00:00",
+  "checked_utc": "2026-12-27T13:39:15+00:00",
   "n": 6794,
   "n_real": 3398,
   "n_fake": 3396,
@@ -10,6 +10,9 @@
   "probe_auc": 0.9452942422307585,
   "probe_auc_lo": 0.9385027008716413,
   "probe_auc_hi": 0.9517051229123206,
+  "audible_auc": 0.9321272438370521,
+  "audible_auc_lo": 0.9241975615636164,
+  "audible_auc_hi": 0.9394030412471552,
   "folds": 5,
   "seed": 0,
   "model": "standardised logistic regression, out-of-fold scores",

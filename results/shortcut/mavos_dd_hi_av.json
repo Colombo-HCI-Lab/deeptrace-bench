@@ -1,7 +1,7 @@
 {
   "evalset": "mavos_dd_hi_av",
   "pairing": "same_corpus",
-  "checked_utc": "2026-12-04T20:26:32+00:00",
+  "checked_utc": "2026-12-27T12:59:40+00:00",
   "n": 7513,
   "n_real": 3632,
   "n_fake": 3881,
@@ -10,6 +10,9 @@
   "probe_auc": 0.7454926973950808,
   "probe_auc_lo": 0.7340507472017181,
   "probe_auc_hi": 0.7565956971413881,
+  "audible_auc": 0.7070686060066721,
+  "audible_auc_lo": 0.6950403496305848,
+  "audible_auc_hi": 0.7183547135911199,
   "folds": 5,
   "seed": 0,
   "model": "standardised logistic regression, out-of-fold scores",

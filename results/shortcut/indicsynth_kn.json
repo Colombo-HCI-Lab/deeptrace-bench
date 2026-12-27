@@ -1,0 +1,53 @@
+{
+  "evalset": "indicsynth_kn",
+  "pairing": "same_corpus",
+  "checked_utc": "2026-12-27T17:16:10+00:00",
+  "n": 13587,
+  "n_real": 3587,
+  "n_fake": 10000,
+  "n_failed": 0,
+  "failed_by_status": {},
+  "probe_auc": 1.0,
+  "probe_auc_lo": 0.9999999999999999,
+  "probe_auc_hi": 1.0,
+  "audible_auc": 0.8381158628380262,
+  "audible_auc_lo": 0.8308088165597993,
+  "audible_auc_hi": 0.8453615869807639,
+  "folds": 5,
+  "seed": 0,
+  "model": "standardised logistic regression, out-of-fold scores",
+  "features": [
+    "duration_s",
+    "rms_db",
+    "silence_ratio",
+    "spectral_rolloff_hz",
+    "spectral_bandwidth_hz",
+    "original_sample_rate"
+  ],
+  "feature_auc": {
+    "duration_s": 0.5273025369389462,
+    "rms_db": 0.7814244772790633,
+    "silence_ratio": 0.5606075411207136,
+    "spectral_rolloff_hz": 0.7292539169222192,
+    "spectral_bandwidth_hz": 0.6893899637580151,
+    "original_sample_rate": 1.0
+  },
+  "class_means": {
+    "fake": {
+      "duration_s": 8.4047,
+      "rms_db": -20.4096,
+      "silence_ratio": 0.0992,
+      "spectral_rolloff_hz": 673.0865,
+      "spectral_bandwidth_hz": 371.3828,
+      "original_sample_rate": 24000.0
+    },
+    "real": {
+      "duration_s": 8.1201,
+      "rms_db": -26.7141,
+      "silence_ratio": 0.121,
+      "spectral_rolloff_hz": 885.4558,
+      "spectral_bandwidth_hz": 461.2103,
+      "original_sample_rate": 44100.0
+    }
+  }
+}

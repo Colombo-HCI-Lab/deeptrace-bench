@@ -91,7 +91,7 @@ MAVOS-DD's labels follow the track they judge. The video set counts the kNN-VC c
 3. **Doing well on its home set says nothing about South Asian speech.** AASIST scores 0.999 on ASVspoof, 0.578 on In-the-Wild and 0.048 on Bangla voices, where it is confidently backwards. It most likely learned studio-clean audio as a sign of real speech, which flips on crowd-sourced recordings.
 4. **Language matters most for the detectors trained on ASVspoof.** Across the 16 IndicTTS languages, XLS-R + AASIST runs from 0.49 (Gujarati) to 0.86 (English, its training language), Nes2Net-X from 0.72 (Manipuri) to 0.96 (English) and AASIST from 0.23 to 0.52, while MMS-300M stays at 0.996 or above ([table](#language-matters-most-for-the-models-trained-on-asvspoof)). Under [decision 4's proposed rule](evaluation.md#metrics), language counts for the classic pair only.
 5. **Voice conversion is the classic detectors' blind spot.** On IndicSynth Hindi, at the overall EER threshold, XLS-R + AASIST misses 46% of FreeVC24 voice conversions but 3% of XTTS-v2 clips, Nes2Net-X 39% against 1%, and AASIST 92% against 27%. The post-trained detectors miss at most 5% of either.
-6. **The open South Asian audio sets no longer separate the top detectors, and some may flatter them.** MMS-300M and both DF Arena models score 0.978 or more on 17 of the nineteen same-corpus sets, w2v2 small 0.895 or more. SEA-Spoof's two are the exception: there the same four score 0.883 to 0.973. Familiarity with the generators isn't the whole reason ([generator check](#generator-level-contamination-check)), and trivial features separate every cross-corpus set ([shortcut probe](#the-shortcut-probe)); the dataset track is moving to harder material.
+6. **The open South Asian audio sets no longer separate the top detectors, and some may flatter them.** MMS-300M and both DF Arena models score 0.978 or more on 17 of the nineteen same-corpus sets, w2v2 small 0.895 or more. SEA-Spoof's two are the exception: there the same four score 0.883 to 0.973. Familiarity with the generators isn't the whole reason ([generator check](#generator-level-contamination-check)), and simple features such as loudness separate every cross-corpus set and eight of the 22 same-corpus ones well ([shortcut probe](#the-shortcut-probe)); the dataset track is moving to harder material.
 7. **Ranking isn't calibration.** DF Arena 1B reaches AUC 0.993 on Bangla voices and 0.995 on Urdu CSALT, yet its EER there is 4.3% and 4.0%, against 0.7% on In-the-Wild. A fixed threshold needs per-group error rates, not just AUC.
 
 ## Reproductions
@@ -236,7 +236,7 @@ Scored on 2026-12-25, these complete IndicSynth's twelve languages. AUC:
 - **The order barely changes with the language.** The four post-trained models score 0.990 or more in all eight, and the AASIST pair is backwards in all eight.
 - **Voice conversion is still the gap.** At their equal-error thresholds the four XLS-R models trained on ASVspoof miss 17 to 65% of the FreeVC24 clips and at most 13% of the XTTS-v2 ones. AASIST3 does the reverse: at most 7% and 51 to 65%.
 - **Marathi isn't comparable with the rest.** All its fakes are FreeVC24, so most of the models that miss voice conversion score lowest there and AASIST3 scores highest.
-- **Near-perfect scores don't mean solved.** Two generators make all of these fakes, and SEA-Spoof's commercial voices [get past the same models](#sea-spoof-commercial-voices-get-past-the-top-detectors).
+- **Near-perfect scores don't mean solved.** Two generators make all of these fakes, the fakes are louder than the real clips in every language ([shortcut probe](#the-shortcut-probe)), and SEA-Spoof's commercial voices [get past the same models](#sea-spoof-commercial-voices-get-past-the-top-detectors).
 
 ### Nes2Net-X lands with the other XLS-R models
 
@@ -381,26 +381,56 @@ Scored and recorded, but not results. The guard refuses MLAAD for the five model
 
 ## The shortcut probe
 
-The [probe](evaluation.md#shortcut-probe) ran on every cross-corpus audio set and three same-corpus ones. The last column is the best detector's AUC on the same set.
+The [probe](evaluation.md#shortcut-probe) has run on every South Asian audio set. It asks how well six trivial features, such as loudness and clip length, tell an evalset's real clips from its fakes. The last column of each table is the best speech detector's AUC on the same set.
 
-| Evalset | Pairing | Probe AUC | Mean sample rate, fake / real | Strongest other feature | Best detector |
-| --- | --- | --: | --- | --- | --: |
-| MLAAD Bengali | cross-corpus | 1.000 | 22.05 / 44.1 kHz | duration 0.829 | 0.791 |
-| MLAAD Sinhala | cross-corpus | 1.000 | 22.05 / 16 kHz | bandwidth 0.963 | 0.997 |
-| MLAAD Hindi | cross-corpus | 1.000 | 22.05 / 44.1 kHz | duration 0.752 | 0.877 |
-| BD-GRF6 | cross-corpus | 1.000 | 8 / 37.5 kHz | bandwidth 0.770 | 0.952 |
-| SpeechFake Bengali | cross-corpus | 1.000 | 16 / 44.1 kHz | silence 0.878 | 1.000 |
-| SpeechFake Malayalam | cross-corpus | 1.000 | 16 / 44.1 kHz | duration 0.988 | 1.000 |
-| SpeechFake Marathi | cross-corpus | 1.000 | 16 / 44.1 kHz | duration 1.000 | 1.000 |
-| SpeechFake Tamil | cross-corpus | 1.000 | 16 / 44.1 kHz | silence 0.930 | 1.000 |
-| SpeechFake Hindi | cross-corpus | 0.875 | 16 / 16 kHz | rolloff 0.814 | 0.999 |
-| BanglaFake | same-corpus | 0.953 | 22.05 / 24.2 kHz | silence 0.855 | 0.999 |
-| Urdu CSALT | same-corpus | 0.945 | 18 / 16.1 kHz | loudness 0.935 | 0.998 |
-| MAVOS-DD Hindi, audio-visual set's audio | same-corpus | 0.745 | 40.7 / 44.1 kHz | silence 0.656 | 0.824 |
+The cross-corpus sets, whose real and fake clips come from different recordings:
 
+| Evalset | Probe AUC | Mean sample rate, fake / real | Strongest other feature | Best detector |
+| --- | --: | --- | --- | --: |
+| MLAAD Bengali | 1.000 | 22.05 / 44.1 kHz | duration 0.829 | 0.791 |
+| MLAAD Sinhala | 1.000 | 22.05 / 16 kHz | bandwidth 0.963 | 0.997 |
+| MLAAD Hindi | 1.000 | 22.05 / 44.1 kHz | duration 0.752 | 0.877 |
+| BD-GRF6 | 1.000 | 8 / 37.5 kHz | bandwidth 0.770 | 0.952 |
+| SpeechFake Bengali | 1.000 | 16 / 44.1 kHz | silence 0.878 | 1.000 |
+| SpeechFake Malayalam | 1.000 | 16 / 44.1 kHz | duration 0.988 | 1.000 |
+| SpeechFake Marathi | 1.000 | 16 / 44.1 kHz | duration 1.000 | 1.000 |
+| SpeechFake Tamil | 1.000 | 16 / 44.1 kHz | silence 0.930 | 1.000 |
+| SpeechFake Hindi | 0.875 | 16 / 16 kHz | rolloff 0.814 | 0.999 |
+
+The same-corpus sets, sorted by what's left once the file's sample rate is taken out, which no detector sees. They are the nineteen speech sets plus the sound of FakeAVCeleb, InDeepFake and MAVOS-DD Hindi's audio-visual set:
+
+| Evalset | Without sample rate | Probe AUC | Mean sample rate, fake / real | Strongest audible feature | Best speech detector |
+| --- | --: | --: | --- | --- | --: |
+| IndicSynth Marathi | 0.974 | 1.000 | 24 / 44.1 kHz | loudness 0.950 | 1.000 |
+| Bangla voices | 0.974 | 1.000 | 24 / 16 kHz | bandwidth 0.907 | 1.000 |
+| FakeAVCeleb audio (quick share) | 0.951 | 0.953 | 36.4 / 20.1 kHz | silence 0.942 | 1.000 |
+| InDeepFake audio | 0.949 | 1.000 | 21.5 / 44.7 kHz | loudness 0.891 | 0.999 |
+| Urdu CSALT | 0.932 | 0.945 | 18 / 16.1 kHz | loudness 0.935 | 0.998 |
+| IndicSynth Sanskrit | 0.925 | 1.000 | 24 / 44.1 kHz | loudness 0.918 | 1.000 |
+| IndicSynth Hindi | 0.909 | 1.000 | 24 / 44.1 kHz | loudness 0.900 | 1.000 |
+| BanglaFake | 0.874 | 0.953 | 22.1 / 24.2 kHz | silence 0.855 | 0.999 |
+| IndicSynth Kannada | 0.838 | 1.000 | 24 / 44.1 kHz | loudness 0.781 | 1.000 |
+| MAVOS-DD Hindi audio | 0.833 | 0.833 | 44.1 / 44.1 kHz | silence 0.841 | 1.000 |
+| IndicSynth Telugu | 0.799 | 1.000 | 24 / 44.1 kHz | loudness 0.790 | 1.000 |
+| IndicSynth Urdu | 0.795 | 1.000 | 24 / 44.1 kHz | loudness 0.745 | 1.000 |
+| IndicSynth Tamil | 0.787 | 1.000 | 24 / 44.1 kHz | rolloff 0.714 | 1.000 |
+| IndicSynth Malayalam | 0.766 | 1.000 | 24 / 44.1 kHz | loudness 0.728 | 1.000 |
+| IndicSynth Odia | 0.746 | 1.000 | 24 / 44.1 kHz | loudness 0.745 | 1.000 |
+| IndicSynth Gujarati | 0.739 | 1.000 | 24 / 44.1 kHz | rolloff 0.681 | 1.000 |
+| IndicSynth Punjabi | 0.733 | 1.000 | 24 / 44.1 kHz | loudness 0.701 | 1.000 |
+| IndicSynth Bengali | 0.712 | 1.000 | 23.4 / 44.1 kHz | loudness 0.688 | 1.000 |
+| SEA-Spoof Tamil | 0.710 | 0.710 | 16 / 16 kHz | duration 0.670 | 0.973 |
+| MAVOS-DD Hindi, audio-visual set's audio | 0.707 | 0.745 | 40.7 / 44.1 kHz | silence 0.656 | 0.824 |
+| IndicTTS challenge | 0.699 | 0.699 | 44.1 / 44.1 kHz | loudness 0.682 | 0.997 |
+| SEA-Spoof Hindi | 0.696 | 0.696 | 16 / 16 kHz | duration 0.592 | 0.972 |
+
+- **Eight of the 22 same-corpus sets have a strong shortcut a detector can hear.** Without the sample rate the probe still scores 0.87 to 0.97 on IndicSynth Marathi, Sanskrit and Hindi, Bangla voices, FakeAVCeleb, InDeepFake, Urdu CSALT and BanglaFake. A detector's near-perfect score there may owe something to loudness or silence. The probe shows the shortcut is there, not that a detector takes it.
+- **Where the shortcut is weak, the post-trained models still do well.** On the eight IndicSynth languages where the audible probe stays below 0.80 they score 0.990 or more, and on IndicTTS (0.699) 0.895 to 0.997, so they hear more than these five features there.
+- **IndicSynth's fakes are louder than its real speech** in all twelve languages, by 3 to 9 dB on average, and its fakes were saved at 24 kHz or less against 44.1 kHz for the real clips. The two share a source corpus but not the same processing.
+- **SEA-Spoof and IndicTTS are the cleanest.** Their real and fake files share one sample rate and the probe stays at 0.70 to 0.71. SEA-Spoof is also the set the strongest detectors find [hardest](#sea-spoof-commercial-voices-get-past-the-top-detectors).
 - **On every cross-corpus set but SpeechFake Hindi, the file's sample rate alone separates real from fake.** Detectors hear everything resampled to 16 kHz, so a higher rate leaves little direct trace; an 8 kHz original does: BD-GRF6's fakes carry nothing above 4 kHz, which bandwidth partly picks up (0.770).
-- **What the detectors can hear separates them almost as well.** Without the sample rate, one feature alone reaches 0.75 to 1.00 on every cross-corpus set: clip length on SpeechFake Marathi and Malayalam, bandwidth on MLAAD Sinhala, silence on SpeechFake Tamil. A near-perfect detector score there may measure the corpora, not the fakes. A probe on audible features alone hasn't been run; the strongest single feature is its lower bound.
-- **The same-corpus baselines are high too** (0.953 and 0.945), so a high probe score doesn't by itself make a set unusable, and no cut-off follows from the probe alone. Urdu CSALT's loudness gap fits the classic detectors' outlying 0.86 there ([the audio tiers](#training-data-sorts-the-audio-detectors-into-tiers)).
+- **What the detectors can hear separates them almost as well.** Without the sample rate, one feature alone reaches 0.75 to 1.00 on every cross-corpus set: clip length on SpeechFake Marathi and Malayalam, bandwidth on MLAAD Sinhala, silence on SpeechFake Tamil. A near-perfect detector score there may measure the corpora, not the fakes. The probe without the sample rate hasn't been run on these sets; the strongest single feature gives a rough floor for it.
+- **No cut-off follows from the probe alone.** Many same-corpus sets score as high as the cross-corpus ones, so a high score calls for a caution beside the number and doesn't by itself make a set unusable. Urdu CSALT's loudness gap fits the classic detectors' outlying 0.86 there ([the audio tiers](#training-data-sorts-the-audio-detectors-into-tiers)).
 - **On MAVOS-DD Hindi's audio-visual set, clip length gives the talking heads away and nothing trivial marks the face swaps.** Duration alone separates EchoMimic, MEMO and Sonic from the real clips (0.99), and silence kNN-VC (0.84). InSwapper's 1,051 face swaps, the largest face-only group, sit at chance (0.52), while HifiFace, Roop and LivePortrait are partly separated by their files' original sample rate (0.67 to 0.69), pointing at re-encoded audio.
 - **Which E5 numbers count is the team's call** ([Timeline](progress.md#next)): drop sets a trivial feature separates as well as the detectors do, report each detector beside the probe, or match length, loudness and bandwidth before scoring.
 
@@ -439,7 +469,7 @@ InDeepFake (Das et al., Pattern Recognition Letters 2025, on request) has 10 to 
 - **Three groups of face detectors break that pattern.** SBI, UnivFD and LAA-Net catch nearly every FaceSwap and DeepFaceLab clip but miss 10 to 19% of the lip-sync ones. The temporal models miss DeepFaceLab most: LipForensics 29%, FTCN 28% and RealForensics 21%, against 8 to 12% of FSGAN's; LipForensics, which reads only the mouth, misses at most 0.3% of the lip-sync clips. The two weak ones fail differently: NPR catches 86 to 89% of the lip-sync clips but misses 51 to 86% of the face swaps, and TALL-Swin misses 42 to 64% of every method.
 - **The generated-video detectors struggle on both samples.** DeMamba stays below chance and D3 stays close to chance. D3 could not score 14 clips on the full set. On the quick subset, DeMamba misses about 73% of each lip-sync method's clips and 41 to 50% of the face swaps at its equal-error threshold, much as on Celeb-DF v2, where both are at chance, and HiDF, where DeMamba is.
 - **The better audio-visual models catch the lip-sync, not the face swaps.** On the audio-visual share HAVIC scores 0.958 and misses almost none of the lip-sync or FaceSwap clips, but 48% of DeepFaceLab's and 16% of FSGAN's, flagging 11% of the real clips. AVH-Align is below chance (0.325, 95% CI 0.289 to 0.358) and misses 53 to 72% of every method at its equal-error threshold, as it sat at chance on MAVOS-DD Hindi: its English AV-Deepfake1M training doesn't carry over. LipFD (0.873, 95% CI 0.857 to 0.890) misses at most 1.3% of the lip-sync clips and 1% of FaceSwap's but 62% of DeepFaceLab's and 56% of FSGAN's, flagging 20% of the real clips. AVAD (0.640, 0.605 to 0.675), which learned only from real talking faces, misses 58 to 64% of each face swap, 23 to 25% of the E2 TTS and F5-TTS lip-sync and 6% of SV2TTS's, flagging 40% of the real clips. AVFF (0.608, 0.579 to 0.640) misses 57 to 80% of each face swap, 15 to 16% of the E2 TTS and F5-TTS lip-sync and 1% of SV2TTS's, flagging 41% of the real clips, but it [reads low-rate sound as fake](#detectors-trained-on-mavos-dds-other-languages), so its misses may follow the files' sound rather than the lips. MRDF is near chance (0.552, 0.517 to 0.588) and misses about half of every method but SV2TTS (12%). Catching lip-sync but not face swaps is also [FakeAVCeleb's pattern](#face-swaps-lip-sync-and-cloned-voices-fakeavceleb).
-- **Lip-sync is easy here, unlike on FakeAVCeleb,** where the median video model misses 31% of [Wav2Lip's clips](#face-swaps-lip-sync-and-cloned-voices-fakeavceleb). Why isn't checked: the reals are YouTube excerpts and the fakes went through the authors' pipeline, so the models may be picking up processing as well as the fakes; a shortcut probe on this set hasn't been run.
+- **Lip-sync is easy here, unlike on FakeAVCeleb,** where the median video model misses 31% of [Wav2Lip's clips](#face-swaps-lip-sync-and-cloned-voices-fakeavceleb). Why isn't checked: the reals are YouTube excerpts and the fakes went through the authors' pipeline, so the models may be picking up processing as well as the fakes. The [shortcut probe](#the-shortcut-probe) shows that the sound was processed differently: the fakes' soundtracks average 21.5 kHz against 44.7 kHz for the real ones. The picture hasn't been probed.
 - **The audio splits the models the way the South Asian speech sets do.** Both DF Arena models and both AntiDeepfake models score 0.989 to 0.999, XLS-R + SLS 0.869 and Nes2Net-X 0.770; AASIST3, AASIST-L, AASIST, XLS-R + AASIST and XLSR-Mamba sit at 0.52 to 0.70, flagging 36 to 50% of the real clips. SV2TTS is the voice the AASIST pair misses most (60 and 67%), while XLS-R + AASIST, XLSR-Mamba and Nes2Net-X miss E2 TTS and F5-TTS more (36 to 52%) than SV2TTS (11 to 24%).
 - **Gender barely moves most video models' ranking.** For 23 of the 24 face detectors, female minus male AUC on the quick subset runs from -0.03 (UnivFD, 0.940 for women against 0.973 for men) to +0.03 (RealForensics); NPR, a weak detector here, is at +0.10. False alarms don't lean clearly either way: at each model's overall threshold 14 of the 24 flag more real women's videos as fake (median 7% against 5%), and with 150 real videos a gender that is near noise. AASIST is the audio model gender moves most (0.750 for women against 0.608 for men).
 

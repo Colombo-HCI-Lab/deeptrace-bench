@@ -1,7 +1,7 @@
 {
   "evalset": "banglafake",
   "pairing": "same_corpus",
-  "checked_utc": "2026-11-13T14:41:05+00:00",
+  "checked_utc": "2026-12-27T13:44:18+00:00",
   "n": 25592,
   "n_real": 12796,
   "n_fake": 12796,
@@ -10,6 +10,9 @@
   "probe_auc": 0.9526154576478016,
   "probe_auc_lo": 0.9503155443218374,
   "probe_auc_hi": 0.9550711861164511,
+  "audible_auc": 0.8740506335453181,
+  "audible_auc_lo": 0.869481115903141,
+  "audible_auc_hi": 0.8784177684008785,
   "folds": 5,
   "seed": 0,
   "model": "standardised logistic regression, out-of-fold scores",

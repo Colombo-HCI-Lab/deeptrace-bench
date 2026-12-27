@@ -108,7 +108,7 @@ Some evalsets hold the same clips and differ only in which track decides the lab
 
 ## Shortcut probe
 
-For every cross-corpus evalset: a cross-validated logistic regression on trivial features only, its AUC reported next to the detectors'. If the probe alone scores high, the evalset measures the corpus, not fakeness. Code: `src/deeptrace_bench/eval/shortcut.py`, `scripts/shortcut.py`; it runs on SPARK as deeptrace-experiments' `shortcut` stage.
+For every cross-corpus evalset, and every same-corpus South Asian one with sound: a cross-validated logistic regression on trivial features only, its AUC reported next to the detectors'. If the probe alone scores high, the evalset measures the corpus, not fakeness. Code: `src/deeptrace_bench/eval/shortcut.py`, `scripts/shortcut.py`; it runs on SPARK as deeptrace-experiments' `shortcut` stage.
 
 | Feature | What it is |
 | --- | --- |
@@ -119,7 +119,7 @@ For every cross-corpus evalset: a cross-validated logistic regression on trivial
 | `spectral_bandwidth_hz` | mean spread around the spectral centroid, same frames |
 | `original_sample_rate` | the file's rate before resampling to 16 kHz |
 
-Five stratified folds (seed 0), standardised features, out-of-fold scores, a 95% bootstrap interval, and each feature's own AUC (as max(AUC, 1 − AUC)) so the giveaway can be named. Unreadable clips are counted by status. Per-item features stay in the store (`DTB_ROOT/shortcut/<evalset>/`); `--publish` writes the aggregates to `results/shortcut/<evalset>.json`. Same-corpus sets can be probed too, as a baseline for what a low probe score looks like.
+Five stratified folds (seed 0), standardised features, out-of-fold scores, a 95% bootstrap interval, and each feature's own AUC (as max(AUC, 1 − AUC)) so the giveaway can be named. The probe runs twice, with every feature and without `original_sample_rate`, since detectors hear every clip at 16 kHz (`audible_auc`; not yet run on the cross-corpus sets). Unreadable clips are counted by status. Per-item features stay in the store (`DTB_ROOT/shortcut/<evalset>/`); `--publish` writes the aggregates to `results/shortcut/<evalset>.json`.
 
 ## Fine-tuning splits
 
