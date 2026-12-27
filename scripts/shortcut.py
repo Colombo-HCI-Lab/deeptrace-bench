@@ -6,9 +6,10 @@ Reads every item of the evalset (an audio evalset, or an audio-visual one's audi
 also gets each fake method against the real clips), computes the probe's features
 (``deeptrace_bench.eval.shortcut``), caches them per item under ``DTB_ROOT/shortcut/<evalset>/``
 (item-level, never in git), and fits a cross-validated logistic regression on them. Prints the
-probe's AUC, its 95% bootstrap interval and each feature's own AUC. ``--publish`` writes those
-aggregates to ``results/shortcut/<evalset>.json``; pipeline tests and the smoke namespace are
-refused. Items whose audio can't be read get a status and are counted, never dropped silently.
+probe's AUC with and without the file's sample rate, 95% bootstrap intervals and each feature's
+own AUC. ``--publish`` writes those aggregates to ``results/shortcut/<evalset>.json``; pipeline
+tests and the smoke namespace are refused. Items whose audio can't be read get a status and are
+counted, never dropped silently.
 """
 
 from __future__ import annotations
@@ -106,6 +107,8 @@ def summarize(table: pd.DataFrame, evalset) -> dict:
     y = (ok["label"] == "fake").to_numpy(dtype=int)
     scores = shortcut.probe_scores(x, y, FOLDS, SEED)
     lo, hi = bootstrap_ci(y, scores, auc)
+    audible = shortcut.probe_scores(ok[shortcut.AUDIBLE].to_numpy(dtype=float), y, FOLDS, SEED)
+    audible_lo, audible_hi = bootstrap_ci(y, audible, auc)
     failed = table[table["status"] != "ok"]
     means = ok.groupby("label")[shortcut.FEATURES].mean()
     summary = {
@@ -120,6 +123,9 @@ def summarize(table: pd.DataFrame, evalset) -> dict:
         "probe_auc": auc(y, scores),
         "probe_auc_lo": lo,
         "probe_auc_hi": hi,
+        "audible_auc": auc(y, audible),
+        "audible_auc_lo": audible_lo,
+        "audible_auc_hi": audible_hi,
         "folds": FOLDS,
         "seed": SEED,
         "model": "standardised logistic regression, out-of-fold scores",
@@ -154,7 +160,8 @@ def main() -> int:
     print(
         f"{evalset.id}: probe AUC {summary['probe_auc']:.3f} "
         f"({summary['probe_auc_lo']:.3f} to {summary['probe_auc_hi']:.3f}), "
-        f"{summary['n_real']} real, {summary['n_fake']} fake, {summary['n_failed']} failed"
+        f"{summary['n_real']} real, {summary['n_fake']} fake, {summary['n_failed']} failed; "
+        f"without the sample rate {summary['audible_auc']:.3f}"
     )
     for name, value in sorted(summary["feature_auc"].items(), key=lambda kv: -kv[1]):
         print(f"  {name:<24} {value:.3f}")

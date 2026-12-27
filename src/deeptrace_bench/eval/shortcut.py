@@ -12,6 +12,9 @@ measures the corpus, not fakeness, and its detector numbers need that caveat. Ev
 audio-visual evalset is probed on its audio track, with each fake method against the real
 clips (``by_group``), to see whether a method's audio differs from the real clips' in a trivial way.
 
+The probe also runs without the file's sample rate, which detectors never see, so a high score
+there is one a detector could reach the same way.
+
 Features come from the clip as every audio model hears it (16 kHz mono, ``load_audio``), plus
 the file's own sample rate, which resampling hides:
 
@@ -40,6 +43,8 @@ FEATURES = [
     "spectral_bandwidth_hz",
     "original_sample_rate",
 ]
+# what a detector can hear too: every model gets the clip resampled to 16 kHz
+AUDIBLE = [f for f in FEATURES if f != "original_sample_rate"]
 FRAME = 400  # 25 ms at 16 kHz
 HOP = 160  # 10 ms
 SILENCE_DB = 40.0

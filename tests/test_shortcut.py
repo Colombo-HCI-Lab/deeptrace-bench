@@ -33,6 +33,8 @@ def test_probe_finds_a_planted_shortcut_and_not_noise():
     planted[:, -1] = np.where(y == 1, 16_000, 44_100)  # fakes at another sample rate
     assert shortcut.probe_auc(planted, y) > 0.99
     assert shortcut.feature_aucs(planted, y)["original_sample_rate"] == 1.0
+    audible = [shortcut.FEATURES.index(f) for f in shortcut.AUDIBLE]
+    assert abs(shortcut.probe_auc(planted[:, audible], y) - 0.5) < 0.1  # nothing left to hear
 
 
 def test_by_group_finds_the_one_method_with_a_shortcut():
