@@ -21,6 +21,7 @@ As of 2026-12-27:
 - The six detectors that read voice and face together are now scored on [HiDF](results.md#video-hidf), whose fakes keep the original voice. It doesn't help them: LipFD leads at 0.685, while the best face detectors pass 0.9.
 - MAVOS-DD German has an audio-visual column, scored by all 43 detectors. [AVFF leads at 0.901](results.md#the-language-control-mavos-dd-german), and five of the six voice-and-face detectors score within 0.04 of their Hindi results. The face detectors were scored again for it and match their earlier German scores within 0.003.
 - [AVH-Align is scored on AV-Deepfake1M](results.md#edits-of-a-fraction-of-a-second-av-deepfake1m), its training dataset, without the clips it learned from: 0.764.
+- With every detector counted, the false-alarm gap for real South Asian faces on [FakeAVCeleb](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb) holds for 21 of 24 face detectors. On [InDeepFake](results.md#indian-face-swaps-and-cloned-voices-indeepfake), false alarms no longer lean clearly towards women.
 - Detectors shared GPUs in this round, so its times and energy figures run high.
 
 ### 2026-12-26 · Every pair scored, and 13 datasets dropped

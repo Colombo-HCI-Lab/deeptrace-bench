@@ -86,7 +86,7 @@ All 43 detectors (11 audio, 24 face video, DeMamba and D3 for generated video, 6
 
 A score direction is settled once the model scores above chance on a reproduction evalset, so a high score really means fake. NPR is at chance on Celeb-DF v2 (0.501), so its runs keep the "score direction unchecked" caveat. The reproduction sets:
 
-- **Video models:** Celeb-DF v2's official test list, where the 21 video models scored there reach AUC 0.68 to 0.98 ([Results](results.md#reproductions)).
+- **Video models:** Celeb-DF v2's official test list, where 21 of the 25 video models scored there reach AUC 0.68 to 0.98 ([Results](results.md#reproductions)).
 - **DeMamba and D3**, which read whole frames of generated video: GenVideo-Val (0.969 and 0.937).
 - **GenConViT** trained on Celeb-DF v2, FF++ and DFDC, so the contamination guard refuses it on all of them. On the 9,968 GenVideo-Val clips with usable faces, its AUC is 0.523 (95% interval 0.509 to 0.536). This clears the score direction check but says little about detection accuracy.
 - **TALL-Swin** is at chance on Celeb-DF v2 (0.506) but scores 0.719 on the same part of GenVideo-Val.
