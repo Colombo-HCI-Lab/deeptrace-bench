@@ -389,6 +389,33 @@ def test_indicsynth_manifest_writes_audio_and_reads_speakers(tmp_path):
     assert set(df.split) == {"sample"}  # under the cap, every row is drawn
 
 
+def test_indicsynth_writes_only_the_sampled_rows_audio(tmp_path, monkeypatch):
+    from deeptrace_bench.datasets import indicsynth
+
+    capped = indicsynth.mark_sample
+    monkeypatch.setattr(indicsynth, "mark_sample", lambda df: capped(df, per_generator=2))
+    for shard in range(2):
+        _parquet(
+            tmp_path / "Hindi" / f"train-0000{shard}-of-00002.parquet",
+            {
+                "audio": [_wav(10 * shard + i) for i in range(4)],
+                "Generative Model": ["vits"] * 4,
+                "Target Speaker ID": [11] * 4,
+                "Source Speaker_ID": [None] * 4,
+                "Gender": ["Female"] * 4,
+            },
+        )
+    df = indicsynth.build_manifest(tmp_path)
+    validate_manifest(df, "indicsynth")
+    assert (df.split == "sample").sum() == 2
+    for row in df.itertuples():
+        path = tmp_path / row.rel_path
+        assert path.exists() == (row.split == "sample")
+        if path.exists():
+            shard, number = row.item_id.split("/")[-2:]
+            assert path.read_bytes() == _wav(10 * int(shard[6:11]) + int(number))["bytes"]
+
+
 def test_indicsynth_sample_is_capped_per_generator_and_seeded():
     from deeptrace_bench.datasets import indicsynth
 

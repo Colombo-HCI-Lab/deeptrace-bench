@@ -66,11 +66,14 @@ def audio_suffix(audio: dict[str, Any]) -> str:
     return ".bin"
 
 
-def write_audio(root: Path, rel_stem: str, audio: dict[str, Any]) -> str:
-    """Write a row's audio under ``root`` once and return its path relative to ``root``."""
+def write_audio(root: Path, rel_stem: str, audio: dict[str, Any], write: bool = True) -> str:
+    """Write a row's audio under ``root`` once and return its path relative to ``root``.
+
+    ``write=False`` only names the path, for rows no evalset will read.
+    """
     rel = rel_stem + audio_suffix(audio)
     path = root / rel
-    if not path.exists():
+    if write and not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         part = path.with_name(path.name + ".part")
         part.write_bytes(audio["bytes"])

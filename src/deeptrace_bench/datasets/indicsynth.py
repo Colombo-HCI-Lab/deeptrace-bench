@@ -11,8 +11,9 @@ are sorted by generator, so a small sample covers whichever generators its shard
 Every row is fake, generated from IndicSUPERB (Kathbath) speakers: the reference file names
 follow Kathbath's ``<utterance>-<speaker>-<m|f>`` scheme, so ``subject_id`` is the target
 speaker id and ``source_subject_id`` the source speaker of a voice conversion, both as
-Kathbath numbers. ``g_gender`` from ``Gender`` (source ``dataset``). Audio is written out once
-to ``<Language>/wav/<shard>-<row>.wav``; ``item_id`` is ``indicsynth/<Language>/<shard>/<row>``.
+Kathbath numbers. ``g_gender`` from ``Gender`` (source ``dataset``). A sampled row's audio is
+written out once to ``<Language>/wav/<shard>-<row>.wav``, the rest only named there, since the
+whole set would double its size on disk; ``item_id`` is ``indicsynth/<Language>/<shard>/<row>``.
 
 The fakes outnumber their real side about 40 to 1 (Hindi: 205,938 rows against IndicSUPERB's
 5,059 test clips), so scoring every row costs a day per large model and adds nothing to AUC or
@@ -47,7 +48,7 @@ _LANGUAGES = {
     "Sanskrit": "sa",
 }
 _FAMILIES = {"xtts_v2": "tts", "vits": "tts", "freevc24": "vc"}
-_COLUMNS = ["audio", "Generative Model", "Target Speaker ID", "Source Speaker_ID", "Gender"]
+_COLUMNS = ["Generative Model", "Target Speaker ID", "Source Speaker_ID", "Gender"]
 SAMPLE_PER_GENERATOR = 5000
 SAMPLE_SEED = 0
 
@@ -69,19 +70,16 @@ def _speaker(value: Any) -> str | None:
 
 
 def build_manifest(root: Path) -> pd.DataFrame:
-    """One row per parquet row under ``root``, its audio written out as a WAV file."""
+    """One row per parquet row under ``root``, the sampled ones' audio written out as WAV files."""
     rows = []
     for shard, number, row in iter_rows(root, "*/*.parquet", _COLUMNS):
         folder = PurePosixPath(shard).parts[0]
-        stem = PurePosixPath(shard).stem
-        rel = write_audio(root, f"{folder}/wav/{stem}-{number:06d}", row["audio"])
         method = row["Generative Model"]
         gender = (row.get("Gender") or "").lower() or None
         rows.append(
             {
-                "item_id": f"{DATASET}/{folder}/{stem}/{number}",
+                "item_id": f"{DATASET}/{folder}/{PurePosixPath(shard).stem}/{number}",
                 "dataset": DATASET,
-                "rel_path": rel,
                 "modality": "audio",
                 "label": "fake",
                 "method": method,
@@ -94,7 +92,16 @@ def build_manifest(root: Path) -> pd.DataFrame:
                 "split": "train",
             }
         )
-    return mark_sample(pd.DataFrame(rows))
+    df = mark_sample(pd.DataFrame(rows))
+    if df.empty:
+        return df
+    paths = []
+    audio = iter_rows(root, "*/*.parquet", ["audio"])
+    for (shard, number, row), split in zip(audio, df["split"], strict=True):
+        stem = f"{PurePosixPath(shard).parts[0]}/wav/{PurePosixPath(shard).stem}-{number:06d}"
+        paths.append(write_audio(root, stem, row["audio"], write=split == "sample"))
+    df["rel_path"] = paths
+    return df
 
 
 def mark_sample(df: pd.DataFrame, per_generator: int = SAMPLE_PER_GENERATOR) -> pd.DataFrame:
