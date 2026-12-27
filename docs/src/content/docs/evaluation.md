@@ -3,7 +3,7 @@ title: "Evaluation"
 description: "How a score becomes a number: evalsets, preprocessing, the settings still open, metrics, contamination verdicts and the shortcut probe"
 ---
 
-Every setting lives in [`configs/eval/default.yaml`](/configs/eval/default.yaml), still `proposed` until the team settles [decision 5](progress.md#open-decisions-that-shape-the-results). A changed setting changes every run id ([naming rules](store_layout.md#naming-rules)), so results from different settings never mix. Terms such as evalset, parity and score direction are defined in [How it works](method.md#key-terms).
+Every setting lives in [`configs/eval/default.yaml`](/configs/eval/default.yaml), still `proposed` until the team settles [decision 5](progress.md#next). A changed setting changes every run id ([naming rules](store_layout.md#naming-rules)), so results from different settings never mix. Terms such as evalset, parity and score direction are defined in [How it works](method.md#key-terms).
 
 ## Evalsets, not datasets
 
@@ -98,7 +98,9 @@ TALL-Swin, AVFF and MRDF get `source_overlap` on both MAVOS-DD subsets: they tra
 
 AVH-Align is the one `overlap_excluded` case. Its authors list the 50,000 real AV-Deepfake1M clips used in its training, `scripts/seen_clips.py` turns that into a list under `DTB_ROOT/splits/`, and scoring leaves out every item made from a listed clip (382 of the quick share's 2,000). HAVIC could be handled the same way if its authors published their split.
 
-Its blind spot: it compares datasets, not generators, so a model that trained (through some other dataset) on the TTS system behind an evalset's fakes still gets `clean`. Our own fine-tuned checkpoints list their training items (`items_file`), so the guard covers them exactly.
+Our own fine-tuned checkpoints list their training items (`items_file`), so the guard covers them exactly.
+
+Its blind spot: it compares datasets, not generators, so a model that trained (through some other dataset) on the TTS system behind an evalset's fakes still gets `clean`. The [generator check](results.md#generator-level-contamination-check) looks at how much that matters.
 
 ## Reused scores
 

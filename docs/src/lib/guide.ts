@@ -177,10 +177,9 @@ function items(text: string): string[] {
 // is ...".
 function lead(s: string) {
   const m = s.match(/^\*\*(.+?)\*\*\s*([\s\S]*)$/);
-  if (!m) return { label: "", rest: s, code: false };
+  if (!m) return { label: "", rest: s };
   let label = plain(m[1]).replace(/[.:]$/, "");
   let rest = m[2];
-  const code = /^`[^`]+`$/.test(m[1].trim());
   const par = rest.match(/^(\([^)]*\))\s*[,.:;]?\s*/);
   if (par) {
     label += " " + plain(par[1]);
@@ -196,7 +195,7 @@ function lead(s: string) {
   rest = rest.replace(/^[,.:;]\s*/, "");
   if (comma) rest = rest.replace(/^([^,.;()]+),\s+(?=(?:is|are|was|were|has|have|still|can|will)\b)/, "$1 ");
   if (/^[a-z]/.test(rest)) rest = cap(rest);
-  return { label, rest, code };
+  return { label, rest };
 }
 
 function tables(text: string) {
@@ -268,9 +267,6 @@ export function buildProgress(body: string) {
     next: items(section(secs, /^Next/).text)
       .map(lead)
       .map((b, i) => ({ n: i + 1, label: b.label, body: md(b.rest), now: i === 0 })),
-    decisions: items(section(secs, /^Open decisions/).text)
-      .map(lead)
-      .map((b) => ({ label: b.label, code: b.code, body: md(b.rest) })),
   };
 }
 export type Progress = ReturnType<typeof buildProgress>;
@@ -547,13 +543,18 @@ const resultsSections = (body: string) => split(body.replaceAll("](#", "](result
 // A write-up's title where the page it sits on would make its own misleading: Evaluation rules has a
 // Shortcut probe section of its own.
 const RETITLE: Record<string, string> = { "the-shortcut-probe": "What the shortcut probe found" };
+// The write-ups that close a section of the doc they show on (its heading), rather than follow the doc.
+const WITHIN: Record<string, string> = {
+  "generator-level-contamination-check": "contamination-verdicts",
+  "the-shortcut-probe": "shortcut-probe",
+};
 
 // The write-ups shown on one page, by its path.
 export const writeups = (body: string, page: string) =>
   resultsSections(body)
     .map((s) => ({ id: anchor(s.title), s }))
     .filter(({ id }) => WRITEUPS[id as keyof typeof WRITEUPS] === page)
-    .map(({ id, s }) => ({ id, title: RETITLE[id] ?? plain(s.title), body: md(s.text) }));
+    .map(({ id, s }) => ({ id, title: RETITLE[id] ?? plain(s.title), within: WITHIN[id] ?? "", body: md(s.text) }));
 
 // The parts of results.md with a layout of their own on another page: the test sets on Datasets, the
 // reproductions on Models and the experiments on the Timeline.

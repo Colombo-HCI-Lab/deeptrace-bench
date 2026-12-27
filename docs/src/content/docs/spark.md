@@ -374,7 +374,3 @@ sbatch --dependency=afterok:"${score%%;*}" slurm/evaluate.sbatch aasist urdu_csa
 ```
 
 If a shard hits the time limit, submit the whole array again with the same range (`--array=0-7`). Each task takes its shard count from the array's size, so `--array=3` alone fails and `--array=0` alone scores the entire evalset. Shards that had finished find nothing left to score. The number after `%` limits tasks within that array only.
-
-## Measured on real runs
-
-What each scored run took from start to finish, reading and preprocessing included. The table is built from `docs/src/reference/status.json` and shows on the site only; model-only time is under [Compute cost](https://colombo-hci-lab.github.io/deeptrace-bench/model-catalog/#compute-cost).

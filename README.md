@@ -16,7 +16,6 @@ Everything lives on the site, <https://colombo-hci-lab.github.io/deeptrace-bench
 | see how a number is made | [Evaluation](https://colombo-hci-lab.github.io/deeptrace-bench/evaluation/) |
 | run on a GPU | [Where to run](https://colombo-hci-lab.github.io/deeptrace-bench/spark/) |
 | add a model or a dataset | [Adding a model](https://colombo-hci-lab.github.io/deeptrace-bench/adding_a_model/), [Adding a dataset](https://colombo-hci-lab.github.io/deeptrace-bench/adding_a_dataset/) |
-| browse every doc | [Docs](https://colombo-hci-lab.github.io/deeptrace-bench/docs/) |
 
 ## Data stays out of git
 

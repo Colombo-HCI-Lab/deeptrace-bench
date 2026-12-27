@@ -32,7 +32,6 @@ export const FIGS: Record<string, [string, number, string][]> = {
   spark: [
     ["curnagl", 7, "storage"],
     ["the-job-templates", 3, "jobs"],
-    ["measured-on-real-runs", 1, "measured"],
   ],
 };
 

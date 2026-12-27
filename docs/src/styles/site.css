@@ -321,13 +321,11 @@ a.kind:hover { border-color: var(--ink); color: var(--ink); }
 .tl .when > :first-child { font: 500 13px/1.5 var(--mono); }
 .tl > div:last-child { display: grid; gap: 8px; min-width: 0; }
 .tl h3 { font-size: 1.15rem; line-height: 1.3; }
-.tl h3 + code, .tl > div > code { justify-self: start; font: 500 14px/1.4 var(--mono); }
 .tl .commits { font-size: 0.85rem; color: var(--muted); }
 .tl .snip { font-size: 0.95rem; line-height: 1.5; }
 .tl.ahead { border-bottom: 1px dashed var(--rule-dash); color: var(--muted-2); }
 .tl.ahead::before { border-left-style: dashed; border-left-color: var(--rule-3); }
 .tl.ahead .mark { background: var(--paper); border: 1.5px solid var(--stone); }
-.tl.decision .mark { left: 1px; top: 25px; width: 9px; height: 9px; border-radius: 0; transform: rotate(45deg); }
 .tl.now .mark { background: var(--accent); border-color: var(--accent); }
 .tl .chip { font: 500 11px/1 var(--mono); padding: 3px 5px; border: 1px solid var(--muted-2); }
 .tl.today { padding: 14px 0 14px 30px; border-bottom: 1px solid var(--ink); font: 500 12px/1.4 var(--mono); }

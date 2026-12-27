@@ -63,8 +63,8 @@ const [, why, , ...rest] = await railSections("model-catalog");
       <h2 id="compute-cost">Compute cost</h2>
       <p>
         Forward pass only, model loaded{gpu ? `, one ${gpu.gpu}, ${gpu.precision}` : ""}. Audio per 4 s window; video per face
-        crop, 32 frames per video for most models. What whole runs took, with reading and preprocessing, is in{" "}
-        <a href={`${base}spark/#measured-on-real-runs`}>Where to run</a>.
+        crop, 32 frames per video for most models. What each whole run took, with reading and preprocessing, is in{" "}
+        <a href="https://github.com/Colombo-HCI-Lab/deeptrace-bench/blob/main/results/ledger.csv"><code>results/ledger.csv</code></a>.
       </p>
       <div class="scroll"><ComputeTable /></div>
       <h3>Estimated time for a full evalset</h3>

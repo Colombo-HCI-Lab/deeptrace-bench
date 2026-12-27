@@ -1,0 +1,22 @@
+---
+// One round of work on the Timeline.
+import type { Progress } from "../lib/guide";
+
+interface Props {
+  t: Progress["timeline"][number];
+}
+const { t } = Astro.props;
+---
+
+<article class="tl">
+  <span class="mark" aria-hidden="true" />
+  <div class="when">
+    <time datetime={t.date}>{t.date}</time>
+    {t.latest && <span class="tag">Latest</span>}
+  </div>
+  <div>
+    <h3>{t.title}</h3>
+    {t.commits && <div class="snip commits" set:html={t.commits} />}
+    <div class="snip" set:html={t.body} />
+  </div>
+</article>

@@ -7,9 +7,9 @@ description: "What each experiment asked, what the zero-shot runs so far show, a
 
 - **The grid is the record.** Every run's AUC and EER is in [the grid](https://colombo-hci-lab.github.io/deeptrace-bench/results/#all-runs); the findings explain what the runs show, and the write-ups add breakdowns the grid can't. The [Timeline](progress.md#timeline) dates each round.
 - **Zero-shot, with three exceptions.** No model was trained or fine-tuned on these [evalsets](method.md#key-terms), but 19 video detectors are at home on [FF++](#face-swaps-and-reenactment-faceforensics), AVH-Align is at home on [AV-Deepfake1M](#edits-of-a-fraction-of-a-second-av-deepfake1m), and three know most of [MAVOS-DD's generators](#detectors-trained-on-mavos-dds-other-languages).
-- **Some numbers are provisional.** The evaluation setup isn't settled ([decision 5](progress.md#open-decisions-that-shape-the-results)), so even published numbers can move.
+- **Some numbers are provisional.** The evaluation setup isn't settled ([decision 5](progress.md#next)), so even published numbers can move.
 - **A clean contamination check isn't proof the data is new to a model.** It compares datasets, not the generators behind them ([verdicts](evaluation.md#contamination-verdicts)).
-- **25 of the 26 video models pass the [score direction](method.md#key-terms) check.** Twenty-one score above chance on Celeb-DF v2. DeMamba and D3 pass on GenVideo-Val, and GenConViT and TALL-Swin pass on its clips with usable faces. HAVIC, LipFD and AVAD pass on AV-Deepfake1M, but only just (AUC 0.53 to 0.55, intervals above 0.5). MRDF passes there too, probably through the [file format](#edits-of-a-fraction-of-a-second-av-deepfake1m). So does AVH-Align (0.764), on the clips it didn't train on. AVFF is at chance on it, so its direction isn't settled. NPR is at chance on Celeb-DF v2 (0.501), for a [known reason](#npr-compression-removes-the-trace-it-reads).
+- **Not every score direction is settled.** NPR's and AVFF's aren't, so a high score from them may not mean fake, and some detectors passed the [check](method.md#key-terms) only narrowly. [Models](models.md#status) has each one's status.
 
 ## Experiments
 
@@ -17,7 +17,7 @@ Each experiment is a set of model and evalset pairs that answers one question. W
 
 | Experiment | Question | Models | Evalsets | Status |
 | --- | --- | --- | --- | --- |
-| E1: reproductions | Do our adapters reproduce published figures? | the eleven audio models and 26 video models | ASVspoof 2019 LA eval or In-the-Wild for audio, Celeb-DF v2, GenVideo-Val and the FF++ test split for video | done; GenConViT, TALL-Swin, HAVIC, LipFD, AVAD, MRDF and AVH-Align pass the direction check only, and NPR and AVFF don't pass it |
+| E1: reproductions | Do our adapters reproduce published figures? | the eleven audio models and 26 video models | ASVspoof 2019 LA eval or In-the-Wild for audio, Celeb-DF v2, GenVideo-Val and the FF++ test split for video | done; some pass the direction check only, and NPR and AVFF don't pass it ([Models](models.md#status)) |
 | E2: zero-shot audio | Do detectors trained on English spoofing data hold up on South Asian speech? Does multilingual pretraining help? | the eleven audio models | the nineteen same-corpus South Asian audio [test sets](#the-datasets) | done |
 | E3: zero-shot video on HiDF | Do accuracy or false alarms on real faces differ by race? | the video models and the six audio-visual ones; the race breakdown so far for Xception, SBI and GenD | HiDF | done |
 | E4: talking heads on MAVOS-DD Hindi | Do face detectors hold up on Hindi video, including talking heads? Do audio-visual detectors catch what they miss? | the 26 video models, the six audio-visual ones, and the eleven audio models on the audio-visual set | MAVOS-DD Hindi video and audio-visual sets, [results](#faces-and-talking-heads-mavos-dd-hindi) | done |
@@ -348,7 +348,7 @@ MAVOS-DD's German subset has the same eight generators as its Hindi one, so it t
 
 ## Generator-level contamination check
 
-Why DF Arena (500M, 1B) and AntiDeepfake (MMS-300M, wav2vec 2.0 small) score 0.978 or more on almost every open South Asian audio set: the [contamination guard](evaluation.md#contamination-verdicts) compares datasets, so a set made with a TTS system these models trained on still counts as clean. A desk check compared each evalset's generators, from its paper or card, with those in every corpus the four models list ([Models](models.md#per-model)).
+DF Arena (500M, 1B) and AntiDeepfake (MMS-300M, wav2vec 2.0 small) score 0.978 or more on almost every open South Asian audio set. Is that because they trained on the same generators, which the [contamination guard](evaluation.md#contamination-verdicts) can't see? A desk check compared each evalset's generators, from its paper or card, with those in every corpus the four models list ([Models](models.md#per-model)).
 
 | Evalset | Generators | Seen in training |
 | --- | --- | --- |
@@ -372,11 +372,11 @@ Scored and recorded, but not results. The guard refuses MLAAD for the five model
 - **The ASVspoof-only AASIST pair is backwards on MLAAD Bengali and Hindi** (0.19 to 0.41), as on IndicSynth Bengali, but not on Sinhala. MLAAD Sinhala has 11,550 real clips to 1,000 fakes, and AASIST-L's 0.812 there catches only 3% of fakes at 5% FPR.
 - **SpeechFake splits the models, and the split is the warning.** All four post-trained models score 0.978 or more on all five languages, 1.000 on most, while the other six run from 0.148 to 0.986 on the same clips. The real and fake clips come from different corpora, so a score of 1.000 here may be the corpus and not the fake.
 - **The same set runs backwards for the classic models.** AASIST, AASIST-L, XLS-R + AASIST and XLSR-Mamba all fall below 0.33 on Hindi and Malayalam, the pattern in [insight 3](#insights).
-- **BD-GRF6 defeats every model but AASIST3**, which scores 0.952 and catches 71% of its fakes at 5% FPR. The next best is AASIST-L at 0.709; the post-trained AntiDeepfake and DF Arena models sit at chance (0.51 to 0.59). AASIST3 may be telling the recordings apart rather than the fakes: BD-GRF6's fakes were recorded at 8 kHz ([below](#the-shortcut-probe)).
+- **BD-GRF6 defeats every model but AASIST3**, which scores 0.952 and catches 71% of its fakes at 5% FPR. The next best is AASIST-L at 0.709; the post-trained AntiDeepfake and DF Arena models sit at chance (0.51 to 0.59). AASIST3 may be telling the recordings apart rather than the fakes: BD-GRF6's fakes were recorded at 8 kHz ([the probe](#the-shortcut-probe)).
 
 ## The shortcut probe
 
-A logistic regression on six trivial features ([Evaluation](evaluation.md#shortcut-probe)), run on every cross-corpus audio set and two same-corpus baselines. The last column is the best detector's AUC on the same set.
+The [probe](evaluation.md#shortcut-probe) ran on every cross-corpus audio set and three same-corpus ones. The last column is the best detector's AUC on the same set.
 
 | Evalset | Pairing | Probe AUC | Mean sample rate, fake / real | Strongest other feature | Best detector |
 | --- | --- | --: | --- | --- | --: |

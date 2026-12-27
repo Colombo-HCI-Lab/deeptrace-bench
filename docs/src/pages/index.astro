@@ -1,9 +1,10 @@
 ---
 // The home page and the Timeline: a short introduction, then progress.md laid out, its only page.
-// One line through time: open decisions and the plan ahead of today in grey, the rounds of work
-// below it, newest first. Where things stand, the doc's first section, is above the
+// One line through time: the plan, open decisions included, ahead of today in grey, the rounds of
+// work below it, newest first, the older ones folded. Where things stand, the doc's first section, is above the
 // timeline, then the experiments from results.md, folded.
 import { getEntry } from "astro:content";
+import Round from "../components/Round.astro";
 import Base from "../layouts/Base.astro";
 import { buildExperiments, buildProgress } from "../lib/guide";
 import { href } from "../lib/nav";
@@ -12,6 +13,8 @@ const P = buildProgress((await getEntry("docs", "progress"))!.body ?? "");
 const E = buildExperiments((await getEntry("docs", "results"))!.body ?? "");
 // The plan reads upward to today: the next step sits just above the line.
 const ahead = P.next.slice().reverse();
+// How many of the newest rounds show unfolded.
+const OPEN = 6;
 ---
 
 <Base
@@ -54,22 +57,10 @@ const ahead = P.next.slice().reverse();
     <section id="timeline">
       <header>
         <h2>Timeline</h2>
-        <p>Open decisions and the plan, then what each round found, newest first.</p>
+        <p>The plan and its open decisions, then what each round found, newest first.</p>
       </header>
-      <div id="open-decisions-that-shape-the-results">
-        {
-          P.decisions.map((d) => (
-            <article class="tl ahead decision">
-              <span class="mark" aria-hidden="true" />
-              <div class="when"><span>Open decision</span></div>
-              <div>
-                {d.code ? <code>{d.label}</code> : <h3>{d.label}</h3>}
-                <div class="snip" set:html={d.body} />
-              </div>
-            </article>
-          ))
-        }
-      </div>
+      {/* The open decisions are steps of the plan; their old address opens it. */}
+      <span id="open-decisions-that-shape-the-results" />
       <div id="next">
         {
           ahead.map((n) => (
@@ -89,22 +80,11 @@ const ahead = P.next.slice().reverse();
         <span>Today</span>
         <span>As of {P.asOf}</span>
       </div>
-      {
-        P.timeline.map((t) => (
-          <article class="tl">
-            <span class="mark" aria-hidden="true" />
-            <div class="when">
-              <time datetime={t.date}>{t.date}</time>
-              {t.latest && <span class="tag">Latest</span>}
-            </div>
-            <div>
-              <h3>{t.title}</h3>
-              {t.commits && <div class="snip commits" set:html={t.commits} />}
-              <div class="snip" set:html={t.body} />
-            </div>
-          </article>
-        ))
-      }
+      {P.timeline.slice(0, OPEN).map((t) => <Round t={t} />)}
+      <details class="guide">
+        <summary>Earlier rounds: {P.timeline.length - OPEN}, back to {P.timeline.at(-1)!.date}</summary>
+        {P.timeline.slice(OPEN).map((t) => <Round t={t} />)}
+      </details>
     </section>
   </div>
 </Base>

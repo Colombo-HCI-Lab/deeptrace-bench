@@ -73,7 +73,7 @@ The store's full tree is in [The store](store_layout.md).
 | Provisional | a run whose model lacks a parity check or a settled score direction |
 | Publish guard | keeps pipeline tests, the smoke namespace and per-item tables out of the repo; the third check |
 | Wave | a list of pairs scored together as one SPARK job (a `waves/<name>.yaml` file; [Many pairs at once](spark.md#many-pairs-at-once-waves)). A model's `wave:` config number is the order models were brought in |
-| Decision 4, decision 5 | choices the team hasn't settled yet ([Timeline](progress.md#open-decisions-that-shape-the-results)) |
+| Decision 4, decision 5 | choices the team hasn't settled yet ([Timeline](progress.md#next)) |
 
 ## The repo
 
