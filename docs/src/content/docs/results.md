@@ -89,9 +89,9 @@ MAVOS-DD's labels follow the track they judge. The video set counts the kNN-VC c
 1. **In faces, ranking is even but false alarms aren't.** On HiDF, GenD scores 0.952, SBI 0.877 and Xception 0.804, with AUC barely moving across race groups; yet at its global threshold GenD flags 28% of real Indian faces as fake, against 6 to 13% for the other groups ([by race](#video-hidf)). On FakeAVCeleb, the false-positive rate for South Asian clips exceeds the average for the other four groups for 23 of 26 video detectors on the quick subset and 21 of 24 face-based detectors on the [full video set](#face-swaps-lip-sync-and-cloned-voices-fakeavceleb).
 2. **Multilingual pretraining helps, with training held fixed.** The two AntiDeepfake models share their post-training data and differ only in pretraining; going from English only (w2v2 small) to about 1,400 languages (MMS-300M) cuts the remaining error (1 minus AUC) by 15 to 45 times. IndicTTS goes from 0.895 to 0.997, BanglaFake from 0.955 to 0.999, Urdu CSALT from 0.969 to 0.998. On the harder SEA-Spoof the cut is smaller, 2.4 times in Hindi and 1.6 in Tamil ([below](#sea-spoof-commercial-voices-get-past-the-top-detectors)).
 3. **Doing well on its home set says nothing about South Asian speech.** AASIST scores 0.999 on ASVspoof, 0.578 on In-the-Wild and 0.048 on Bangla voices, where it is confidently backwards. It most likely learned studio-clean audio as a sign of real speech, which flips on crowd-sourced recordings.
-4. **Language matters only for the detectors trained on ASVspoof.** Across the 16 IndicTTS languages, XLS-R + AASIST runs from 0.49 (Gujarati) to 0.86 (English, its training language) and AASIST from 0.23 to 0.52, while MMS-300M stays at 0.996 or above ([table](#language-matters-for-the-classic-models-only)). Under [decision 4's proposed rule](evaluation.md#metrics), language counts for the classic pair only.
-5. **Voice conversion is the classic detectors' blind spot.** On IndicSynth Hindi, at the overall EER threshold, XLS-R + AASIST misses 46% of FreeVC24 voice conversions but 3% of XTTS-v2 clips, and AASIST 92% against 27%. The post-trained detectors miss at most 5% of either.
-6. **The open South Asian audio sets no longer separate the top detectors, and some may flatter them.** MMS-300M and both DF Arena models score 0.978 or more on the eight same-corpus sets scored first, w2v2 small 0.895 or more. SEA-Spoof is the exception: there the same four score 0.883 to 0.973. Familiarity with the generators isn't the whole reason ([generator check](#generator-level-contamination-check)), and trivial features separate every cross-corpus set ([shortcut probe](#the-shortcut-probe)); the dataset track is moving to harder material.
+4. **Language matters most for the detectors trained on ASVspoof.** Across the 16 IndicTTS languages, XLS-R + AASIST runs from 0.49 (Gujarati) to 0.86 (English, its training language), Nes2Net-X from 0.72 (Manipuri) to 0.96 (English) and AASIST from 0.23 to 0.52, while MMS-300M stays at 0.996 or above ([table](#language-matters-most-for-the-models-trained-on-asvspoof)). Under [decision 4's proposed rule](evaluation.md#metrics), language counts for the classic pair only.
+5. **Voice conversion is the classic detectors' blind spot.** On IndicSynth Hindi, at the overall EER threshold, XLS-R + AASIST misses 46% of FreeVC24 voice conversions but 3% of XTTS-v2 clips, Nes2Net-X 39% against 1%, and AASIST 92% against 27%. The post-trained detectors miss at most 5% of either.
+6. **The open South Asian audio sets no longer separate the top detectors, and some may flatter them.** MMS-300M and both DF Arena models score 0.978 or more on 17 of the nineteen same-corpus sets, w2v2 small 0.895 or more. SEA-Spoof's two are the exception: there the same four score 0.883 to 0.973. Familiarity with the generators isn't the whole reason ([generator check](#generator-level-contamination-check)), and trivial features separate every cross-corpus set ([shortcut probe](#the-shortcut-probe)); the dataset track is moving to harder material.
 7. **Ranking isn't calibration.** DF Arena 1B reaches AUC 0.993 on Bangla voices and 0.995 on Urdu CSALT, yet its EER there is 4.3% and 4.0%, against 0.7% on In-the-Wild. A fixed threshold needs per-group error rates, not just AUC.
 
 ## Reproductions
@@ -170,45 +170,50 @@ All of GenVideo-Val (10,000 MSR-VTT reals, 8,584 fakes from ten text-to-video ge
 
 ## Audio: South Asian speech
 
-### Language matters for the classic models only
+### Language matters most for the models trained on ASVspoof
 
 AUC by language on the IndicTTS challenge set.
 
-| Language   | AASIST | XLS-R + AASIST | AntiDeepfake w2v2 small | AntiDeepfake MMS-300M | DF Arena 1B |
-| ---------- | -----: | -------------: | ----------------------: | --------------------: | ----------: |
-| Assamese   | 0.293  | 0.581          | 0.922                   | 0.996                 | 0.993       |
-| Bengali    | 0.234  | 0.596          | 0.954                   | 0.999                 | 0.997       |
-| Bodo       | 0.433  | 0.572          | 0.956                   | 1.000                 | 0.990       |
-| Dogri      | 0.371  | 0.520          | 0.983                   | 1.000                 | 0.999       |
-| English    | 0.453  | 0.861          | 0.960                   | 1.000                 | 0.999       |
-| Gujarati   | 0.390  | 0.493          | 0.927                   | 1.000                 | 1.000       |
-| Hindi      | 0.456  | 0.617          | 0.993                   | 1.000                 | 1.000       |
-| Kannada    | 0.301  | 0.598          | 0.966                   | 1.000                 | 0.993       |
-| Malayalam  | 0.444  | 0.541          | 0.962                   | 1.000                 | 0.996       |
-| Manipuri   | 0.523  | 0.543          | 0.950                   | 0.999                 | 0.989       |
-| Marathi    | 0.315  | 0.606          | 0.963                   | 1.000                 | 0.990       |
-| Nepali     | 0.442  | 0.641          | 0.926                   | 0.999                 | 0.991       |
-| Odia       | 0.452  | 0.699          | 0.881                   | 1.000                 | 0.999       |
-| Sanskrit   | 0.246  | 0.684          | 0.955                   | 0.999                 | 0.994       |
-| Tamil      | 0.297  | 0.686          | 0.928                   | 0.999                 | 0.996       |
-| Telugu     | 0.388  | 0.680          | 0.935                   | 1.000                 | 0.999       |
+| Language   | AASIST | XLS-R + AASIST | Nes2Net-X | AntiDeepfake w2v2 small | AntiDeepfake MMS-300M | DF Arena 1B |
+| ---------- | -----: | -------------: | --------: | ----------------------: | --------------------: | ----------: |
+| Assamese   | 0.293  | 0.581          | 0.936     | 0.922                   | 0.996                 | 0.993       |
+| Bengali    | 0.234  | 0.596          | 0.909     | 0.954                   | 0.999                 | 0.997       |
+| Bodo       | 0.433  | 0.572          | 0.910     | 0.956                   | 1.000                 | 0.990       |
+| Dogri      | 0.371  | 0.520          | 0.894     | 0.983                   | 1.000                 | 0.999       |
+| English    | 0.453  | 0.861          | 0.961     | 0.960                   | 1.000                 | 0.999       |
+| Gujarati   | 0.390  | 0.493          | 0.823     | 0.927                   | 1.000                 | 1.000       |
+| Hindi      | 0.456  | 0.617          | 0.925     | 0.993                   | 1.000                 | 1.000       |
+| Kannada    | 0.301  | 0.598          | 0.956     | 0.966                   | 1.000                 | 0.993       |
+| Malayalam  | 0.444  | 0.541          | 0.863     | 0.962                   | 1.000                 | 0.996       |
+| Manipuri   | 0.523  | 0.543          | 0.721     | 0.950                   | 0.999                 | 0.989       |
+| Marathi    | 0.315  | 0.606          | 0.927     | 0.963                   | 1.000                 | 0.990       |
+| Nepali     | 0.442  | 0.641          | 0.955     | 0.926                   | 0.999                 | 0.991       |
+| Odia       | 0.452  | 0.699          | 0.914     | 0.881                   | 1.000                 | 0.999       |
+| Sanskrit   | 0.246  | 0.684          | 0.944     | 0.955                   | 0.999                 | 0.994       |
+| Tamil      | 0.297  | 0.686          | 0.947     | 0.928                   | 0.999                 | 0.996       |
+| Telugu     | 0.388  | 0.680          | 0.955     | 0.935                   | 1.000                 | 0.999       |
+
+- **The spread mostly follows the training data.** From its lowest language to its highest, AUC moves by 0.24 (Nes2Net-X) to 0.37 (AASIST-L and XLS-R + AASIST) for five of the six detectors trained on ASVspoof 2019, and by 0.10 for XLS-R + SLS. It moves by at most 0.03 for MMS-300M and both DF Arena models, 0.11 for w2v2 small and 0.59 for AASIST3 (0.07 in Nepali, 0.66 in Gujarati).
+- **One threshold splits the languages more than AUC shows.** At their overall equal-error thresholds XLS-R + AASIST, XLS-R + SLS and Nes2Net-X miss 98 to 100% of the Gujarati fakes and flag at most 3% of the real clips, yet flag 34 to 86% of the real Tamil ones. MMS-300M flags at most 10% of any language's real clips.
 
 ### Training data sorts the audio detectors into tiers
 
 Training data matters more than model size.
 
-- **Trained on ASVspoof 2019 LA only,** AASIST and AASIST-L fall below chance on every same-corpus South Asian set except Urdu CSALT (0.86) and MAVOS-DD's Hindi voice conversions (0.64). AASIST-L, at 85K parameters, moves no same-corpus score of AASIST's by more than 0.03 (on the cross-corpus BD-GRF6 and MLAAD Sinhala, by about 0.1).
-- **A bigger backbone with the same training is uneven.** XLS-R + AASIST (300M, multilingual) scores 0.80 on Urdu and 0.83 on IndicSynth Hindi, but 0.467 on BanglaFake and 0.389 on Bangla voices. XLS-R + SLS is the steadiest (0.67 on Bangla voices to 0.99 on MAVOS-DD's Hindi audio), XLSR-Mamba is confidently backwards on Bangla voices (0.18), and AASIST3 scores 0.98 there but 0.30 on IndicTTS.
+- **Trained on ASVspoof 2019 LA only,** AASIST and AASIST-L fall below chance on 15 of the nineteen same-corpus South Asian sets. The other four are Urdu CSALT (0.86), MAVOS-DD's Hindi voice conversions (0.64) and SEA-Spoof (0.57 to 0.66). AASIST-L, at 85K parameters, stays within 0.06 of AASIST on all nineteen.
+- **A bigger backbone with the same training helps, but unevenly.** XLS-R + AASIST (300M, multilingual) scores 0.80 on Urdu and 0.83 on IndicSynth Hindi, but 0.467 on BanglaFake and 0.389 on Bangla voices, where XLSR-Mamba is confidently backwards (0.18).
+- **The four XLS-R models keep nearly the same order everywhere.** They share a front end and training data. XLS-R + SLS is first of the four on all nineteen sets (0.67 on Bangla voices to 0.99 on MAVOS-DD's Hindi audio) and Nes2Net-X is second on 17 (0.53 to 0.99). They differ in back end, but also perhaps in augmentation and choice of checkpoint, so what sets the order isn't settled. The mean AUC is 0.89 for XLS-R + SLS, 0.83 for Nes2Net-X and 0.72 for XLS-R + AASIST and XLSR-Mamba.
+- **AASIST3 follows its own pattern.** It scores 0.98 on Bangla voices but 0.30 on IndicTTS.
 - **Post-trained on large multilingual collections of real and fake speech,** AntiDeepfake w2v2 small, a third of XLS-R's size, scores 0.955 and 1.000 on BanglaFake and Bangla voices.
 - **Past a point, bigger doesn't help.** DF Arena 1B beats 500M on IndicTTS (0.988 against 0.978) and loses on Bangla voices (0.993 against 0.998).
-- **Gender barely shifts the scores.** The exception is XLS-R + AASIST on Bangla voices: AUC 0.29 for women, 0.48 for men.
-- **Urdu CSALT is the odd one out, a warning about dataset artefacts.** The classic detectors score 0.86 there, 0.21 to 0.40 on the IndicSynth, BanglaFake and IndicTTS sets and 0.05 on Bangla voices. IndicSynth's Urdu gets 0.34, so the gap comes from the corpus, not the language. The [shortcut probe](#the-shortcut-probe) agrees: loudness alone separates Urdu CSALT's real clips from its fakes at 0.935.
+- **Gender shifts the older detectors, not the post-trained ones.** Three corpora label it: IndicSynth, Bangla voices and IndicTTS. The four post-trained models' AUCs for women and men stay within 0.01 on all of them. Nes2Net-X scores lower for women on Bangla voices (0.39 against 0.66) and in all twelve IndicSynth languages, from 0.01 (Malayalam, inside the intervals) to 0.27 (Marathi, 0.59 against 0.86), but 0.05 higher on IndicTTS. XLSR-Mamba has a similar gap on Marathi (0.25), and XLS-R + AASIST scores 0.29 for women and 0.48 for men on Bangla voices. Why isn't checked.
+- **Urdu CSALT is the odd one out, a warning about dataset artefacts.** The AASIST pair scores 0.86 there, 0.17 to 0.44 on the IndicSynth, BanglaFake and IndicTTS sets and about 0.05 on Bangla voices. IndicSynth's Urdu gets 0.34, so the gap comes from the corpus, not the language. The [shortcut probe](#the-shortcut-probe) agrees: loudness alone separates Urdu CSALT's real clips from its fakes at 0.935.
 
 ### IndicSynth Bengali, Urdu and Punjabi repeat the Hindi picture
 
-The ASVspoof-only AASIST pair is confidently backwards on Bengali (0.21 and 0.23) and Urdu (0.34 for both); XLS-R + AASIST is in between (0.65 and 0.78); every post-trained model scores 0.995 or more. Of the three models added last, XLS-R + SLS does best (0.80 and 0.94).
+The ASVspoof-only AASIST pair is confidently backwards on Bengali (0.21 and 0.23) and Urdu (0.34 for both); XLS-R + AASIST is in between (0.65 and 0.78); every post-trained model scores 0.995 or more. Of the rest, XLS-R + SLS does best (0.80 and 0.94), and Nes2Net-X scores 0.77 and 0.88.
 
-Punjabi, scored on 2026-12-24, lands in the same place. The four post-trained models score 0.996 or more, XLS-R + SLS 0.930, AASIST3, XLS-R + AASIST and XLSR-Mamba 0.73 to 0.77, and the AASIST pair is backwards (0.31 and 0.33). At their equal-error thresholds XLS-R + AASIST, XLS-R + SLS and XLSR-Mamba miss 27 to 57% of the FreeVC24 voice conversions and 2 to 8% of the XTTS-v2 clips. AASIST3 does the reverse (3% and 64%). This is the only labelled Punjabi speech here, and like the other IndicSynth sets it is read speech.
+Punjabi, scored on 2026-12-24, lands in the same place. The four post-trained models score 0.996 or more, XLS-R + SLS 0.930, Nes2Net-X 0.873, AASIST3, XLS-R + AASIST and XLSR-Mamba 0.73 to 0.77, and the AASIST pair is backwards (0.31 and 0.33). At their equal-error thresholds the four XLS-R models trained on ASVspoof miss 27 to 57% of the FreeVC24 voice conversions and 1 to 8% of the XTTS-v2 clips. AASIST3 does the reverse (3% and 64%). This is the only labelled Punjabi speech here, and like the other IndicSynth sets it is read speech.
 
 ### IndicSynth in eight more languages: the tiers hold
 
@@ -235,19 +240,19 @@ Scored on 2026-12-25, these complete IndicSynth's twelve languages. AUC:
 
 ### Nes2Net-X lands with the other XLS-R models
 
-Nes2Net-X shares its front end and its training data with XLS-R + AASIST, XLS-R + SLS and XLSR-Mamba. On the nineteen same-corpus South Asian sets it scores 0.53 (Bangla voices) to 0.99 (MAVOS-DD Hindi), and it misses 90% (Hindi) and 93% (Tamil) of MiniMax's clips on SEA-Spoof. A new back end on the same training data doesn't change the picture, which fits [the tiers above](#training-data-sorts-the-audio-detectors-into-tiers). The other sections on South Asian speech, and their medians, were written before it was scored.
+Nes2Net-X shares its front end and its training data with XLS-R + AASIST, XLS-R + SLS and XLSR-Mamba. On the nineteen same-corpus South Asian sets it scores 0.53 (Bangla voices) to 0.99 (MAVOS-DD Hindi), behind XLS-R + SLS on every one and second of the four on 17. So the four differ within their tier but don't leave it: none reaches a post-trained model on any of these sets, except XLS-R + SLS, which edges past w2v2 small on IndicTTS (0.900 against 0.895). That fits [the tiers above](#training-data-sorts-the-audio-detectors-into-tiers).
 
 ### Bengali is lowest on IndicSynth, mostly because of VITS
 
-IndicSynth's Bengali fakes use VITS as well as the XTTS-v2 and FreeVC24 of its Hindi and Urdu sets. On the two shared generators alone (from the [archived](store_layout.md#archive) per-item scores), the ASVspoof-only AASIST pair still does worst on Bengali: AASIST 0.25 against 0.34 (Urdu) and 0.39 (Hindi), AASIST-L 0.29 against 0.34 and 0.39. The multilingual models barely differ: XLS-R + AASIST 0.75 against 0.78 and 0.83, XLSR-Mamba 0.78 against 0.79, AASIST3 0.79 against 0.78, XLS-R + SLS 0.95 against 0.94 (Urdu). Their low Bengali totals come from VITS, where they score 0.41 to 0.51.
+IndicSynth's Bengali fakes use VITS as well as the XTTS-v2 and FreeVC24 of its Hindi and Urdu sets. On the two shared generators alone (from the [archived](store_layout.md#archive) per-item scores), the ASVspoof-only AASIST pair still does worst on Bengali: AASIST 0.25 against 0.34 (Urdu) and 0.39 (Hindi), AASIST-L 0.29 against 0.34 and 0.39. The multilingual models barely differ: XLS-R + AASIST 0.75 against 0.78 and 0.83, Nes2Net-X 0.88 on all three, XLSR-Mamba 0.78 against 0.79, AASIST3 0.79 against 0.78, XLS-R + SLS 0.95 against 0.94 (Urdu). The four XLS-R models' low Bengali totals come from VITS, where they score 0.41 to 0.54. AASIST3 scores the same on VITS (0.78) as on the other two.
 
-### VITS is the hardest generator wherever it appears
+### VITS is the hard generator in the Bengali and Urdu sets
 
-So the Bengali sets may look hard as much for their generators as their language. In Urdu CSALT, XLS-R + AASIST scores 0.70 on VITS against 0.91 on Tacotron, and XLSR-Mamba 0.47 against 0.92. BanglaFake is all VITS and MLAAD Bengali half. XLS-R + AASIST scores 0.39 to 0.65 on all five Bengali sets and 0.78 to 0.89 on all five Hindi and Urdu ones (three of the ten cross-corpus), a gap that generator and language both feed.
+So the Bengali sets may look hard as much for their generators as their language. In Urdu CSALT, XLS-R + AASIST scores 0.70 on VITS against 0.91 on Tacotron, XLSR-Mamba 0.47 against 0.92 and Nes2Net-X 0.63 against 0.94. BanglaFake is all VITS and MLAAD Bengali half. On the same-corpus sets, XLS-R + AASIST scores 0.39 to 0.65 in Bengali (three sets) and 0.71 to 0.89 in Hindi and Urdu (five); Nes2Net-X scores 0.53 to 0.80 and 0.76 to 0.99. Generator and language may both feed that gap. SEA-Spoof is different: there Nes2Net-X misses 40 to 64% of the VITS clips but over 90% of [MiniMax's](#sea-spoof-commercial-voices-get-past-the-top-detectors).
 
 ### MAVOS-DD's audio is easy for the post-trained models
 
-AntiDeepfake and DF Arena separate MAVOS-DD's Hindi voice conversions almost perfectly, while the ASVspoof-only AASIST pair stays near 0.64. This is [insight 6](#insights)'s ceiling again.
+AntiDeepfake and DF Arena separate MAVOS-DD's Hindi voice conversions almost perfectly. XLS-R + SLS (0.994), Nes2Net-X (0.990) and XLSR-Mamba (0.976) come close, while the ASVspoof-only AASIST pair stays near 0.64. This is [insight 6](#insights)'s ceiling again.
 
 ### SEA-Spoof: commercial voices get past the top detectors
 
@@ -262,8 +267,8 @@ SEA-Spoof is the first same-corpus South Asian speech set that isn't near the ce
 
 - **Three commercial services are the hard part.** Across these four models the median miss rate on ElevenLabs, HeyGen and MiniMax is 43% in Hindi and 35% in Tamil, against 2% and under 1% on the set's other generators. GPT-4o-mini-TTS is the exception: they miss at most 1% of it. Why isn't tested.
 - **No single model covers all three.** Both AntiDeepfake models catch at least 92% of MiniMax's clips, where both DF Arena models miss more than half, yet MMS-300M still misses a third of ElevenLabs'.
-- **The older detectors trail, as on the other sets.** XLS-R + SLS scores 0.833 and 0.860, XLSR-Mamba, XLS-R + AASIST and AASIST3 0.61 to 0.77, and the ASVspoof-only AASIST pair 0.57 to 0.66. XLS-R + AASIST misses 98 to 99% of Hindi Edge-TTS clips but 6 to 28% of the Tamil ones.
-- **Read the scores with two cautions.** SEA-Spoof's real speech comes partly from Common Voice, which is in the pretraining data of seven of the ten models (all but w2v2 small and the AASIST pair), so theirs may be flattered. The runs also pool the set's training, validation and evaluation splits, so they don't compare with figures reported on its evaluation split alone.
+- **The older detectors trail, as on the other sets.** XLS-R + SLS scores 0.833 and 0.860, Nes2Net-X, XLSR-Mamba, XLS-R + AASIST and AASIST3 0.61 to 0.77, and the ASVspoof-only AASIST pair 0.57 to 0.66. Nes2Net-X misses 90% (Hindi) and 93% (Tamil) of MiniMax's clips. XLS-R + AASIST misses 98 to 99% of Hindi Edge-TTS clips but 6 to 28% of the Tamil ones, and Nes2Net-X 52 to 57% against under 1%.
+- **Read the scores with two cautions.** SEA-Spoof's real speech comes partly from Common Voice, which is in the pretraining data of eight of the eleven models (all but w2v2 small and the AASIST pair), so theirs may be flattered. The runs also pool the set's training, validation and evaluation splits, so they don't compare with figures reported on its evaluation split alone.
 
 ## Video: HiDF
 
@@ -368,10 +373,10 @@ DF Arena (500M, 1B) and AntiDeepfake (MMS-300M, wav2vec 2.0 small) score 0.978 o
 
 Scored and recorded, but not results. The guard refuses MLAAD for the five models trained on it. SpeechFake has no real speech in Bengali, Tamil, Marathi or Malayalam, so those fakes run against read speech from IndicSUPERB; its Hindi fakes run against its own Common Voice Hindi.
 
-- **XLS-R + SLS carries over best** on MLAAD, and is the only model that catches more than a third of MLAAD Bengali's fakes at a 5% false-alarm rate.
+- **XLS-R + SLS and Nes2Net-X carry over best** on MLAAD: 0.791 and 0.787 on Bengali, 0.875 each on Hindi (XLS-R + AASIST scores 0.877) and over 0.99 on Sinhala. XLS-R + SLS is the only model that catches more than a third of MLAAD Bengali's fakes at a 5% false-alarm rate; Nes2Net-X catches 26%.
 - **The ASVspoof-only AASIST pair is backwards on MLAAD Bengali and Hindi** (0.19 to 0.41), as on IndicSynth Bengali, but not on Sinhala. MLAAD Sinhala has 11,550 real clips to 1,000 fakes, and AASIST-L's 0.812 there catches only 3% of fakes at 5% FPR.
-- **SpeechFake splits the models, and the split is the warning.** All four post-trained models score 0.978 or more on all five languages, 1.000 on most, while the other six run from 0.148 to 0.986 on the same clips. The real and fake clips come from different corpora, so a score of 1.000 here may be the corpus and not the fake.
-- **The same set runs backwards for the classic models.** AASIST, AASIST-L, XLS-R + AASIST and XLSR-Mamba all fall below 0.33 on Hindi and Malayalam, the pattern in [insight 3](#insights).
+- **SpeechFake splits the models, and the split is the warning.** All four post-trained models score 0.978 or more on all five languages, 1.000 on most, while the other seven run from 0.148 to 0.986 on the same clips (Nes2Net-X from 0.764 to 0.981). The real and fake clips come from different corpora, so a score of 1.000 here may be the corpus and not the fake.
+- **The same set runs backwards for the classic models.** AASIST, AASIST-L, XLS-R + AASIST and XLSR-Mamba all fall below 0.33 on Hindi and Malayalam, the pattern in [insight 3](#insights). Nes2Net-X and XLS-R + SLS don't (0.76 to 0.91).
 - **BD-GRF6 defeats every model but AASIST3**, which scores 0.952 and catches 71% of its fakes at 5% FPR. The next best is AASIST-L at 0.709; the post-trained AntiDeepfake and DF Arena models sit at chance (0.51 to 0.59). AASIST3 may be telling the recordings apart rather than the fakes: BD-GRF6's fakes were recorded at 8 kHz ([the probe](#the-shortcut-probe)).
 
 ## The shortcut probe
