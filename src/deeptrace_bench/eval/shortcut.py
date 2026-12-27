@@ -27,6 +27,12 @@ the file's own sample rate, which resampling hides:
 - ``spectral_bandwidth_hz``: the mean, over non-silent frames, of the energy-weighted spread
   around the frame's spectral centroid.
 - ``original_sample_rate``: the file's sample rate before resampling.
+
+A video evalset is probed on its picture instead (``video_features``): traits of the file (frame
+size, frame rate, length, bits per pixel) and simple traits of the decoded frames (sharpness,
+noise, blockiness, brightness, contrast, saturation), measured on the whole frame and again on
+its outer edge. A face swap or a lip-sync has no reason to touch the edge, so a difference there
+comes from how the clips were processed.
 """
 
 from __future__ import annotations
@@ -45,6 +51,12 @@ FEATURES = [
 ]
 # what a detector can hear too: every model gets the clip resampled to 16 kHz
 AUDIBLE = [f for f in FEATURES if f != "original_sample_rate"]
+FILE = ["width", "height", "fps", "length_s", "bits_per_pixel"]
+PICTURE = ["sharpness", "noise", "blockiness", "brightness", "contrast", "saturation"]
+EDGE = [f"edge_{name}" for name in PICTURE]
+VIDEO_FEATURES = [*FILE, *PICTURE, *EDGE]
+VIDEO_FRAMES = 8  # evenly spread over the clip
+EDGE_SHARE = 8  # the edge is the outer eighth of the frame on each side
 FRAME = 400  # 25 ms at 16 kHz
 HOP = 160  # 10 ms
 SILENCE_DB = 40.0
@@ -105,6 +117,57 @@ def trivial_features(wave: np.ndarray, sample_rate: int, original_sample_rate: i
     }
 
 
+def picture_traits(rgb: np.ndarray, keep: np.ndarray) -> list[float]:
+    """The ``PICTURE`` traits of one RGB uint8 frame over the pixels where ``keep`` is true."""
+    import cv2
+
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    level = gray.astype(np.float32)
+    residual = np.abs(level - cv2.medianBlur(gray, 3))
+    # steps between neighbouring pixels, those across an 8x8 block's border against the rest
+    border, inside = [], []
+    for step, kept in (
+        (np.abs(np.diff(level, axis=1)), keep[:, 1:]),
+        (np.abs(np.diff(level, axis=0)).T, keep[1:].T),
+    ):
+        on_grid = np.arange(1, step.shape[1] + 1) % 8 == 0
+        border.append(step[:, on_grid][kept[:, on_grid]])
+        inside.append(step[:, ~on_grid][kept[:, ~on_grid]])
+    blockiness = np.concatenate(border).mean() / (np.concatenate(inside).mean() + 1e-3)
+    return [
+        float(np.log1p(cv2.Laplacian(level, cv2.CV_32F)[keep].var())),
+        float(residual[keep].mean()),
+        float(blockiness),
+        float(level[keep].mean()),
+        float(level[keep].std()),
+        float(cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)[..., 1][keep].mean()),
+    ]
+
+
+def video_features(path: Path) -> dict:
+    """The picture probe's features for one video file, plus its codec's four-letter code."""
+    import cv2
+
+    from ..preprocess.faces import read_video_frames
+
+    cv2.setNumThreads(1)  # the script runs one process per core
+    frames, count = read_video_frames(path, VIDEO_FRAMES)
+    cap = cv2.VideoCapture(str(path))
+    fps, code = cap.get(cv2.CAP_PROP_FPS), int(cap.get(cv2.CAP_PROP_FOURCC))
+    cap.release()
+    height, width = frames[0][1].shape[:2]
+    everywhere = np.ones((height, width), dtype=bool)
+    edge = everywhere.copy()
+    top, left = height // EDGE_SHARE, width // EDGE_SHARE
+    edge[top : height - top, left : width - left] = False
+    whole = np.mean([picture_traits(rgb, everywhere) for _, rgb in frames], axis=0)
+    outer = np.mean([picture_traits(rgb, edge) for _, rgb in frames], axis=0)
+    values = [width, height, fps, count / fps if fps else 0.0]
+    values += [8 * Path(path).stat().st_size / (width * height * count), *whole, *outer]
+    features = dict(zip(VIDEO_FEATURES, map(float, values), strict=True))
+    return {**features, "codec": code.to_bytes(4, "little").decode("latin-1").strip("\0 ")}
+
+
 def probe_scores(
     features: np.ndarray, labels: np.ndarray, folds: int = 5, seed: int = 0
 ) -> np.ndarray:
@@ -126,12 +189,14 @@ def probe_auc(features: np.ndarray, labels: np.ndarray, folds: int = 5, seed: in
     return auc(labels, probe_scores(features, labels, folds, seed))
 
 
-def feature_aucs(features: np.ndarray, labels: np.ndarray) -> dict[str, float]:
+def feature_aucs(
+    features: np.ndarray, labels: np.ndarray, names: list[str] = FEATURES
+) -> dict[str, float]:
     """Each feature alone as a score, as max(AUC, 1 - AUC): how far it separates the classes."""
     from .metrics import auc
 
     out = {}
-    for j, name in enumerate(FEATURES):
+    for j, name in enumerate(names):
         column = features[:, j]
         a = auc(labels, column) if np.ptp(column) > 0 else 0.5
         out[name] = float(max(a, 1 - a))
@@ -139,7 +204,12 @@ def feature_aucs(features: np.ndarray, labels: np.ndarray) -> dict[str, float]:
 
 
 def by_group(
-    features: np.ndarray, labels: np.ndarray, groups: np.ndarray, folds: int = 5, seed: int = 0
+    features: np.ndarray,
+    labels: np.ndarray,
+    groups: np.ndarray,
+    folds: int = 5,
+    seed: int = 0,
+    names: list[str] = FEATURES,
 ) -> dict[str, dict]:
     """Each fake group against every real item: its own probe AUC and per-feature AUCs."""
     real = labels == 0
@@ -152,6 +222,6 @@ def by_group(
         out[str(group)] = {
             "n_fake": n_fake,
             "probe_auc": probe_auc(x, y, k, seed) if k >= 2 else None,
-            "feature_auc": feature_aucs(x, y),
+            "feature_auc": feature_aucs(x, y, names),
         }
     return out

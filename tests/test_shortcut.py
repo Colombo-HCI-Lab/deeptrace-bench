@@ -47,3 +47,42 @@ def test_by_group_finds_the_one_method_with_a_shortcut():
     out = shortcut.by_group(x, y, groups)
     assert set(out) == {"swap", "vc"} and out["vc"]["n_fake"] == 100
     assert out["vc"]["probe_auc"] > 0.99 and abs(out["swap"]["probe_auc"] - 0.5) < 0.15
+
+
+def _frames(n: int = 10) -> list[np.ndarray]:
+    rng = np.random.default_rng(0)
+    return [rng.integers(0, 256, size=(96, 160, 3), dtype=np.uint8) for _ in range(n)]
+
+
+def test_edge_traits_ignore_a_change_to_the_middle():
+    frame = _frames(1)[0]
+    swapped = frame.copy()
+    swapped[24:72, 40:120] = 128  # a face pasted in, the outer eighth and its neighbours untouched
+    everywhere = np.ones((96, 160), dtype=bool)
+    edge = everywhere.copy()
+    edge[12:84, 20:140] = False
+    assert shortcut.picture_traits(frame, edge) == shortcut.picture_traits(swapped, edge)
+    whole, after = (shortcut.picture_traits(f, everywhere) for f in (frame, swapped))
+    assert after[0] < whole[0] and after[1] < whole[1] and after[4] < whole[4]
+
+
+def test_blockiness_sees_an_8_pixel_grid():
+    everywhere = np.ones((96, 160), dtype=bool)
+    tiles = np.random.default_rng(0).integers(0, 256, size=(12, 20, 3), dtype=np.uint8)
+    blocky = tiles.repeat(8, axis=0).repeat(8, axis=1)
+    noisy = shortcut.picture_traits(_frames(1)[0], everywhere)[2]
+    assert shortcut.picture_traits(blocky, everywhere)[2] > 100 and 0.9 < noisy < 1.1
+
+
+def test_video_features_read_the_file_and_its_frames(tmp_path):
+    import cv2
+
+    path = tmp_path / "clip.avi"
+    writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"MJPG"), 25, (160, 96))
+    for frame in _frames():
+        writer.write(frame)
+    writer.release()
+    f = shortcut.video_features(path)
+    assert set(f) == {*shortcut.VIDEO_FEATURES, "codec"}
+    assert (f["width"], f["height"], f["fps"], f["length_s"]) == (160, 96, 25, 0.4)
+    assert f["codec"] == "MJPG" and f["bits_per_pixel"] > 0
