@@ -1,0 +1,24 @@
+{
+  "run_id": "havic__hidf_video_quick__57b4acc2",
+  "model_id": "havic",
+  "evalset_id": "hidf_video_quick",
+  "upstream_commit": "66f4908552e1781c27a31d7dd8dfeb3cccccc69c",
+  "weights_sha256": {
+    "best_ft_model.pth": "7a0e3ddc6effd6813c81d915eb2ea57e7dc7d4711cb39798680ff477de2ca19d",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "7a21acbc4e9025ad4722ce46cb8af5f992ace2401f839587efe38dba90bac318",
+    "model": "dd1bf5139c3c56271cc4d59655fd39015954730168cc06787310ef4ad0b96298"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-26T20:47:40+00:00",
+  "last_started_utc": "2026-12-26T20:47:40+00:00",
+  "repo_commits": [
+    "44799d607e7f0602866f54c6fb7bb749fc6b3f9a"
+  ],
+  "repo_dirty": false,
+  "devices": [],
+  "scores_from": "havic__hidf_video__2f29ff12"
+}

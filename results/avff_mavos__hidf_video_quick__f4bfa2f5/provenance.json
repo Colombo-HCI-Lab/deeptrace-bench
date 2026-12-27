@@ -1,0 +1,23 @@
+{
+  "run_id": "avff_mavos__hidf_video_quick__f4bfa2f5",
+  "model_id": "avff_mavos",
+  "evalset_id": "hidf_video_quick",
+  "upstream_commit": "1b74ca30ca5e6c9bfba0c778a7183fd27616aec6",
+  "weights_sha256": {
+    "avff_mavos.pth": "aa84bc8ebd184439369c6df2fc5240a50ee349824a7eb61684fc9bba3957c0be"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "7a21acbc4e9025ad4722ce46cb8af5f992ace2401f839587efe38dba90bac318",
+    "model": "86eff90cdbcedcecda201755df31eaefe7bf33fd01a58aeb3ee5fa405563f80f"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-26T20:47:40+00:00",
+  "last_started_utc": "2026-12-26T20:47:40+00:00",
+  "repo_commits": [
+    "44799d607e7f0602866f54c6fb7bb749fc6b3f9a"
+  ],
+  "repo_dirty": false,
+  "devices": [],
+  "scores_from": "avff_mavos__hidf_video__97a848e9"
+}

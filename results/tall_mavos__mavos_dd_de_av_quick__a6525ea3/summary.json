@@ -1,0 +1,72 @@
+{
+  "run_id": "tall_mavos__mavos_dd_de_av_quick__a6525ea3",
+  "model": "tall_mavos",
+  "evalset": "mavos_dd_de_av_quick",
+  "role": "control",
+  "namespace": null,
+  "pairing": "same_corpus",
+  "verdict": "source_overlap",
+  "verdict_reasons": [
+    "tall_mavos finetune data mavos_dd shares ['mavos_dd'] with mavos_dd_de"
+  ],
+  "score_direction_ok": true,
+  "eval_config_status": "proposed",
+  "parity_passed": true,
+  "overall": {
+    "n": 2701,
+    "n_real": 300,
+    "n_fake": 2401,
+    "n_failed": 7,
+    "auc": 0.6737106655527708,
+    "eer": 0.37761069340016706,
+    "threshold": 0.5045587290078402,
+    "auc_lo": 0.6487316555277082,
+    "auc_hi": 0.6995166040100251,
+    "eer_lo": 0.35332414369256476,
+    "eer_hi": 0.39684628237259817,
+    "fpr": 0.38,
+    "fnr": 0.37761069340016706,
+    "acc": 0.6221232368225686,
+    "bal_acc": 0.6211946532999164,
+    "ap": 0.94642152154334,
+    "tpr_at_fpr01": 0.15079365079365079,
+    "tpr_at_fpr05": 0.28362573099415206
+  },
+  "unscored_items": 0,
+  "failures": {
+    "no_face": 7
+  },
+  "compute": {
+    "measured": false,
+    "sessions": 0,
+    "sessions_completed": 0,
+    "wall_s": null,
+    "phases_s": {},
+    "items_timed": 2701,
+    "items_per_s": null,
+    "load_ms": {
+      "mean": 446.2,
+      "p50": 368.47,
+      "p95": 1059.33
+    },
+    "infer_ms": {
+      "mean": 90.17,
+      "p50": 90.31,
+      "p95": 91.04
+    },
+    "windows": 21486,
+    "window_unit": "face frame",
+    "windows_per_s": 88.45,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": null,
+    "cuda_max_reserved_gb": null,
+    "gpu_mem_used_max_gb": null,
+    "peak_rss_gb": null,
+    "gpu_util_mean": null,
+    "power_mean_w": null,
+    "temp_max_c": null,
+    "energy_wh": null,
+    "energy_wh_per_1k_items": null,
+    "env": null
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "run_id": "avh_align__av_deepfake1m_av_quick__235d76fa",
+  "model": "avh_align",
+  "evalset": "av_deepfake1m_av_quick",
+  "role": "reproduction",
+  "namespace": null,
+  "pairing": "same_corpus",
+  "verdict": "overlap_excluded",
+  "verdict_reasons": [
+    "avh_align pretrain data voxceleb2 shares ['voxceleb2'] with av_deepfake1m",
+    "avh_align train data includes av_deepfake1m; excluding splits/avh_align_av_deepfake1m.txt",
+    "382 of 2000 items left out, seen in training"
+  ],
+  "score_direction_ok": true,
+  "eval_config_status": "proposed",
+  "parity_passed": true,
+  "overall": {
+    "n": 1618,
+    "n_real": 500,
+    "n_fake": 1118,
+    "n_failed": 0,
+    "auc": 0.7643130590339893,
+    "eer": 0.3094812164579607,
+    "threshold": 0.012774086229215898,
+    "auc_lo": 0.7382175760286226,
+    "auc_hi": 0.7873892218246868,
+    "eer_lo": 0.28598327370304116,
+    "eer_hi": 0.332737030411449,
+    "fpr": 0.312,
+    "fnr": 0.3094812164579606,
+    "acc": 0.6897404202719407,
+    "bal_acc": 0.6892593917710197,
+    "ap": 0.8664272423856427,
+    "tpr_at_fpr01": 0.0259391771019678,
+    "tpr_at_fpr05": 0.29874776386404295
+  },
+  "unscored_items": 0,
+  "failures": {},
+  "compute": {
+    "measured": true,
+    "sessions": 4,
+    "sessions_completed": 4,
+    "wall_s": 7276.6,
+    "phases_s": {
+      "build_loader": 0.144,
+      "load_model": 27.469,
+      "score": 7248.998
+    },
+    "items_timed": 1618,
+    "items_per_s": 0.223,
+    "load_ms": {
+      "mean": 4284.91,
+      "p50": 4320.41,
+      "p95": 4667.49
+    },
+    "infer_ms": {
+      "mean": 194.94,
+      "p50": 199.22,
+      "p95": 254.69
+    },
+    "windows": 1618,
+    "window_unit": "face frame",
+    "windows_per_s": 5.13,
+    "realtime_factor": null,
+    "cuda_max_allocated_gb": 5.815,
+    "cuda_max_reserved_gb": 5.824,
+    "gpu_mem_used_max_gb": 16.626,
+    "peak_rss_gb": 3.362,
+    "gpu_util_mean": 98.3,
+    "power_mean_w": 171.9,
+    "temp_max_c": 66.0,
+    "energy_wh": 347.906,
+    "energy_wh_per_1k_items": 215.022,
+    "env": {
+      "device": "cuda",
+      "python": "3.12.12",
+      "torch": "2.8.0+cu128",
+      "cuda_runtime": "12.8",
+      "cudnn": 91002,
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7402 24-Core Processor",
+      "cpu_count": 48,
+      "ram_gb": 540.5,
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "gpu_memory_gb": 42.4,
+      "driver": "580.196.11",
+      "compute_capability": "8.0"
+    }
+  }
+}

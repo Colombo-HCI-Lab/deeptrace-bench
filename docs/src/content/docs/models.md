@@ -79,7 +79,7 @@ All 43 detectors (11 audio, 24 face video, DeMamba and D3 for generated video, 6
 | HAVIC, LipFD, AVAD | audio-video | workable | settled, narrowly (AV-Deepfake1M) |
 | MRDF | audio-video | workable | settled on AV-Deepfake1M, probably through its file format |
 | AVFF | audio-video | workable | not settled: at chance on AV-Deepfake1M, above it on MAVOS-DD |
-| AVH-Align | audio-video | workable | not yet |
+| AVH-Align | audio-video | workable | settled on the part of AV-Deepfake1M it didn't train on |
 | AASIST, AASIST-L | audio | ready, wave 1 | settled |
 | XLS-R + AASIST | audio | workable, wave 1 | settled |
 | XLS-R + SLS, XLSR-Mamba, Nes2Net-X, AASIST3, AntiDeepfake MMS-300M and w2v2 small, DF Arena 500M and 1B | audio | workable | settled |
@@ -93,7 +93,7 @@ A score direction is settled once the model scores above chance on a reproductio
 - **HAVIC, LipFD and AVAD** score 0.549, 0.533 and 0.534 on the audio-visual quick share of AV-Deepfake1M, with 95% intervals just above 0.5. This clears the score direction check but says little about detection accuracy.
 - **MRDF** scores 0.988 there, probably from [how the files were saved](results.md#edits-of-a-fraction-of-a-second-av-deepfake1m), so this says little about its accuracy.
 - **AVFF** gives almost every AV-Deepfake1M clip the same score, because it [reads a 16 kHz soundtrack as fake](results.md#detectors-trained-on-mavos-dds-other-languages). Its Hindi and InDeepFake scores are above chance.
-- **AVH-Align** trained on AV-Deepfake1M and has no other audio-visual reproduction set.
+- **AVH-Align** trained on AV-Deepfake1M, and scores 0.764 on the clips there it [didn't see](evaluation.md#contamination-verdicts).
 
 ## Left out
 
@@ -291,7 +291,7 @@ What a reader of each adapter's scores should know: where the weights come from,
 | Input | `preprocess/av.py`: up to 50 frames at 5 per second, raw face boxes resized to 224, in 16-frame windows at stride 2, with the audio under each window as 128-bin Kaldi filterbanks |
 | P(fake) | each window's sigmoid |
 | Differs from upstream | a frame without a face drops out (upstream skips the video) |
-| Limits | it needs at least 3.2 s with a face in 16 sampled frames, so HiDF's 3 s clips are too short; MAVOS-DD Hindi is its South Asian set |
+| Limits | it needs a face in 16 frames sampled at 5 per second, about 3 s; 19% of HiDF's clips fall short |
 
 ### AVH-Align
 
@@ -302,7 +302,7 @@ What a reader of each adapter's scores should know: where the weights come from,
 | Stand-ins | fairseq doesn't install here, so `models/avh_align.py` rebuilds AV-HuBERT's encoder from its architecture (3D stem and ResNet-18 trunk with PReLU, the audio projection, concat fusion, and the 24-layer pre-norm transformer as transformers' `Wav2Vec2EncoderStableLayerNorm`, fairseq names mapped by `_fairseq.hf_name`) |
 | Input | LipForensics' mouth crops (the same mpc001 recipe AV-HuBERT's `align_mouth.py` uses, here on FAN landmarks, not dlib's) over the first 100 frames, and the audio as 26 log filterbanks stacked four at a time. Neither side resamples to 25 fps, as upstream doesn't; MAVOS-DD is 24 fps |
 | P(fake) | the fusion network scores the agreement of AV-HuBERT's video-only and audio-only features, frame by frame; a video's score is `logsumexp(-agreement)` over frames, reported through a sigmoid (monotone, so AUC and EER are upstream's) |
-| Limits | audio-visual evalsets only (HiDF has no audio) |
+| Limits | needs a face and a soundtrack, so it skips the sets whose clips are silent |
 
 ### LipFD
 

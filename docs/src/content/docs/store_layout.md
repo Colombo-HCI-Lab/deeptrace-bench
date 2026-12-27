@@ -30,7 +30,7 @@ $DTB_ROOT/
 │   ├── telemetry/<part prefix>-<UTC>-<pid>.json   one per session: phases, GPU load, memory, energy
 │   └── crops/<item_id>/frame_0007.png       only with score.py --save-crops
 ├── results/<model>__<evalset>__<8hex>/      summary.json (with compute), by_<group>.csv, items.parquet
-├── splits/                                  identity-safe fine-tuning splits
+├── splits/                                  identity-safe fine-tuning splits, and lists of items a detector trained on
 ├── parity/<model>/<UTC time>/               a parity run: inputs.npz, parity.json, adapter.npy,
 │                                            reference.npy, reference.json
 ├── shortcut/<evalset>/                      the shortcut probe: features.parquet (per item), summary.json

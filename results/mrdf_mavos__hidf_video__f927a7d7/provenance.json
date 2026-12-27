@@ -1,0 +1,24 @@
+{
+  "run_id": "mrdf_mavos__hidf_video__f927a7d7",
+  "model_id": "mrdf_mavos",
+  "evalset_id": "hidf_video",
+  "upstream_commit": "1b74ca30ca5e6c9bfba0c778a7183fd27616aec6",
+  "weights_sha256": {
+    "MRDF_CE.ckpt": "fa1130801dae16104f8289662d8e282d37bd45ea63c24059ee0ee3e6bc977040"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "d3606c8cec641ac77810ca367e338f528429ae3d53bc26c574ffbfe558ea7d63",
+    "model": "2a4cb64346bf775434dd71a16189058d8d53f474b6a8ca3dee1e20566d07a8b6"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-26T12:18:18+00:00",
+  "last_started_utc": "2026-12-26T12:18:18+00:00",
+  "repo_commits": [
+    "44799d607e7f0602866f54c6fb7bb749fc6b3f9a"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

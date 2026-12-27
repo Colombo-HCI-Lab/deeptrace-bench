@@ -54,6 +54,7 @@ export const EV: Record<string, [string, string]> = {
   mavos_dd_hi_video: ["MAVOS-DD video", "Hindi"],
   mavos_dd_hi_av: ["MAVOS-DD audio-visual", "Hindi"],
   mavos_dd_de_video: ["MAVOS-DD German video", "German"],
+  mavos_dd_de_av: ["MAVOS-DD German audio-visual", "German"],
 };
 
 type Kind = "bad" | "mid" | "good";
@@ -364,6 +365,17 @@ const WITH_VOICE: Record<string, string> = {
   indeepfake_video_quick: "indeepfake_av_quick",
   mavos_dd_hi_video: "mavos_dd_hi_av",
   mavos_dd_hi_video_quick: "mavos_dd_hi_av_quick",
+  mavos_dd_de_video_quick: "mavos_dd_de_av_quick",
+};
+// What is known about a detector that trained on a dataset the guard refuses it on. "Trained on
+// it" isn't the whole story: which of its clips were seen decides whether the rest could be scored.
+const SEEN: Record<string, string> = {
+  havic:
+    "HAVIC trained on a random 70% of FakeAVCeleb. Its authors didn't publish which clips, so we can't leave them out, and a score here could look better than it should.",
+  mrdf_mavos:
+    "MRDF probably trained on FakeAVCeleb: its authors started from an already trained MRDF without naming its data, and the original MRDF's examples all use this set. We can't tell which clips it saw, so it isn't scored here.",
+  tall_mavos:
+    "TALL-Swin probably trained on FF++: its authors started from an already trained TALL without naming its data. We can't tell which clips it saw, so it isn't scored here.",
 };
 const NO_SOUND = "These clips have no sound, and this detector compares the voice with the face.";
 const FACE_ONLY: Record<string, string> = {
@@ -374,16 +386,15 @@ const FACE_ONLY: Record<string, string> = {
   genvideo_val: "Almost none of these clips have sound, and this detector compares the voice with the face.",
   counterfactual_t2v_quick:
     "The real clips have sound but two of the four generators make silent video, so missing sound alone would mark a fake.",
-  hidf_video:
-    "These clips have sound, but this set is only run as a face test, so detectors that also use the voice aren't scored on it.",
-  mavos_dd_de_video_quick:
-    "These clips have sound, but this set only checks whether the face detectors' drop on Hindi is about the language, so detectors that also use the voice aren't scored on it.",
 };
 
 function skipReason(id: string, ev: string): string {
   const av = WITH_VOICE[ev];
   if (av) {
-    if (D.cells[`${id}|${av}`] === "guard") return "It may have trained on this dataset, so it isn't scored here.";
+    if (D.cells[`${id}|${av}`] === "guard") {
+      if (!SEEN[id]) throw new Error(`guide.ts: say what is known about ${id} training on ${av}`);
+      return SEEN[id];
+    }
     const smaller = av.endsWith("_quick") && !ev.endsWith("_quick") ? " on a smaller sample" : "";
     if (runs.has(`${id}|${av}`))
       return `Scored${smaller} in the ${colName(av).join(" ").trim()} column instead. This column only counts changes to the face, not the voice.`;
@@ -433,7 +444,7 @@ function buildGrid() {
     }
     // The guard's verdict, not the dataset name: a train split doesn't rule out its test split.
     if (D.cells[`${id}|${ev}`] === "guard")
-      return { kind: "trained", text: "trained", title: "Trained on this dataset, so it isn't scored here" };
+      return { kind: "trained", text: "trained", title: SEEN[id] ?? "Trained on this dataset, so it isn't scored here" };
     const audio = (x?: string) => x === "audio";
     if (D.cells[`${id}|${ev}`] === "na" || (m && e && audio(m.modality) !== audio(e.modality)))
       return { kind: "na", text: "–", title: skipReason(id, ev) };

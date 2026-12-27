@@ -14,6 +14,8 @@ An evalset (`configs/evalsets/<id>.yaml`) combines one or more datasets, a filte
 | `same_corpus` | the same recordings or speakers | Urdu CSALT, BanglaFake, FakeAVCeleb, IndicSynth with its source IndicSUPERB | yes |
 | `cross_corpus` | different corpora, so microphone, noise, loudness or sample rate can give the label away | MLAAD fakes with real speech from elsewhere | never; each gets a [shortcut probe](#shortcut-probe) |
 
+Models that read voice and face together score audio-visual evalsets, where a clip is fake if either track is. A video evalset marked `voice_untouched` is open to them too: its clips have sound and its fakes keep the original voice, so both labels agree. HiDF is the only one so far.
+
 ### Quick subsets
 
 An evalset may score a fixed share of its items through a `subset` block: `per_stratum` items from each group of the `strata` columns, so small groups stay whole and large ones are capped. Which items are kept depends only on the seed and the item ids, so every machine scores the same ones, and a larger `per_stratum` keeps every item of a smaller one. The block is part of the evalset's config, so a subset run never shares a run id with a full one.
@@ -93,6 +95,8 @@ What it refuses today:
 | DF Arena 500M and 1B, both AntiDeepfake models | ASVspoof 2019 LA eval | DF Arena doesn't name its training partitions; AntiDeepfake trained on all of it |
 
 TALL-Swin, AVFF and MRDF get `source_overlap` on both MAVOS-DD subsets: they trained on its other languages, so they know most of its generators but none of its Hindi or German videos.
+
+AVH-Align is the one `overlap_excluded` case. Its authors list the 50,000 real AV-Deepfake1M clips used in its training, `scripts/seen_clips.py` turns that into a list under `DTB_ROOT/splits/`, and scoring leaves out every item made from a listed clip (382 of the quick share's 2,000). HAVIC could be handled the same way if its authors published their split.
 
 Its blind spot: it compares datasets, not generators, so a model that trained (through some other dataset) on the TTS system behind an evalset's fakes still gets `clean`. Our own fine-tuned checkpoints list their training items (`items_file`), so the guard covers them exactly.
 

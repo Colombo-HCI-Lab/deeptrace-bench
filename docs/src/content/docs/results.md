@@ -6,10 +6,10 @@ description: "What each experiment asked, what the zero-shot runs so far show, a
 ## Read this first
 
 - **The grid is the record.** Every run's AUC and EER is in [the grid](https://colombo-hci-lab.github.io/deeptrace-bench/results/#all-runs); the findings explain what the runs show, and the write-ups add breakdowns the grid can't. The [Timeline](progress.md#timeline) dates each round.
-- **Zero-shot, with two exceptions.** No model was trained or fine-tuned on these [evalsets](method.md#key-terms), but 19 video detectors are at home on [FF++](#face-swaps-and-reenactment-faceforensics), and three know most of [MAVOS-DD's generators](#detectors-trained-on-mavos-dds-other-languages).
+- **Zero-shot, with three exceptions.** No model was trained or fine-tuned on these [evalsets](method.md#key-terms), but 19 video detectors are at home on [FF++](#face-swaps-and-reenactment-faceforensics), AVH-Align is at home on [AV-Deepfake1M](#edits-of-a-fraction-of-a-second-av-deepfake1m), and three know most of [MAVOS-DD's generators](#detectors-trained-on-mavos-dds-other-languages).
 - **Some numbers are provisional.** The evaluation setup isn't settled ([decision 5](progress.md#open-decisions-that-shape-the-results)), so even published numbers can move.
 - **A clean contamination check isn't proof the data is new to a model.** It compares datasets, not the generators behind them ([verdicts](evaluation.md#contamination-verdicts)).
-- **25 of the 26 video models pass the [score direction](method.md#key-terms) check.** Twenty-one score above chance on Celeb-DF v2. DeMamba and D3 pass on GenVideo-Val, and GenConViT and TALL-Swin pass on its clips with usable faces. HAVIC, LipFD and AVAD pass on AV-Deepfake1M, but only just (AUC 0.53 to 0.55, intervals above 0.5). MRDF passes there too, probably through the [file format](#edits-of-a-fraction-of-a-second-av-deepfake1m). AVFF is at chance on it, and AVH-Align trained on it, so neither has a settled direction. NPR is at chance on Celeb-DF v2 (0.501), for a [known reason](#npr-compression-removes-the-trace-it-reads).
+- **25 of the 26 video models pass the [score direction](method.md#key-terms) check.** Twenty-one score above chance on Celeb-DF v2. DeMamba and D3 pass on GenVideo-Val, and GenConViT and TALL-Swin pass on its clips with usable faces. HAVIC, LipFD and AVAD pass on AV-Deepfake1M, but only just (AUC 0.53 to 0.55, intervals above 0.5). MRDF passes there too, probably through the [file format](#edits-of-a-fraction-of-a-second-av-deepfake1m). So does AVH-Align (0.764), on the clips it didn't train on. AVFF is at chance on it, so its direction isn't settled. NPR is at chance on Celeb-DF v2 (0.501), for a [known reason](#npr-compression-removes-the-trace-it-reads).
 
 ## Experiments
 
@@ -17,11 +17,11 @@ Each experiment is a set of model and evalset pairs that answers one question. W
 
 | Experiment | Question | Models | Evalsets | Status |
 | --- | --- | --- | --- | --- |
-| E1: reproductions | Do our adapters reproduce published figures? | the eleven audio models and 26 video models | ASVspoof 2019 LA eval or In-the-Wild for audio, Celeb-DF v2, GenVideo-Val and the FF++ test split for video | done; GenConViT, TALL-Swin, HAVIC, LipFD, AVAD and MRDF pass the direction check only, and NPR, AVFF and AVH-Align don't pass it |
+| E1: reproductions | Do our adapters reproduce published figures? | the eleven audio models and 26 video models | ASVspoof 2019 LA eval or In-the-Wild for audio, Celeb-DF v2, GenVideo-Val and the FF++ test split for video | done; GenConViT, TALL-Swin, HAVIC, LipFD, AVAD, MRDF and AVH-Align pass the direction check only, and NPR and AVFF don't pass it |
 | E2: zero-shot audio | Do detectors trained on English spoofing data hold up on South Asian speech? Does multilingual pretraining help? | the eleven audio models | the nineteen same-corpus South Asian audio [test sets](#the-datasets) | done |
-| E3: zero-shot video on HiDF | Do accuracy or false alarms on real faces differ by race? | the 21 video models with weights; the race breakdown so far for Xception, SBI and GenD | HiDF | done |
+| E3: zero-shot video on HiDF | Do accuracy or false alarms on real faces differ by race? | the video models and the six audio-visual ones; the race breakdown so far for Xception, SBI and GenD | HiDF | done |
 | E4: talking heads on MAVOS-DD Hindi | Do face detectors hold up on Hindi video, including talking heads? Do audio-visual detectors catch what they miss? | the 21 video models, the four audio-visual ones (HAVIC, AVH-Align, LipFD, AVAD), and the ten audio models on the audio-visual set | MAVOS-DD Hindi video and audio-visual sets, [results](#faces-and-talking-heads-mavos-dd-hindi) | done |
-| E4b: the language control | Is the drop on MAVOS-DD Hindi about Hindi, or about the set's fakes? | the 21 video models with weights | MAVOS-DD German video against MAVOS-DD Hindi video (quick shares), [results](#the-language-control-mavos-dd-german) | done |
+| E4b: the language control | Is the drop on MAVOS-DD Hindi about Hindi, or about the set's fakes? | the 21 video models with weights, and the six audio-visual ones | MAVOS-DD German video and audio-visual sets against the Hindi ones (quick shares), [results](#the-language-control-mavos-dd-german) | done |
 | E5: cross-corpus audio | Do audio detectors hold up when real and fake clips come from different recordings, and could a trivial classifier tell them apart? | the audio models the guard allows | MLAAD Bengali, Hindi and Sinhala, BD-GRF6, SpeechFake, [results](#cross-corpus-audio) | partly done: scored, but which numbers count is undecided |
 | E6: fine-tuned baselines | How much does training on South Asian data help, on [identity-safe splits](evaluation.md#fine-tuning-splits)? | to be chosen | to be chosen | planned |
 | E7: data from deeptrace | How do the detectors do on what deeptrace collects? | to be chosen | deeptrace's data | planned |
@@ -30,7 +30,7 @@ Each experiment is a set of model and evalset pairs that answers one question. W
 | E10: Indian lip-sync with cloned voices | Do detectors catch face swaps and Wav2Lip lip-sync driven by Indian-language TTS, on Indian YouTube video? | every audio model, the video models and the audio-visual models | InDeepFake audio, video and audio-visual quick shares and full video set, [results](#indian-face-swaps-and-cloned-voices-indeepfake) | 23 detectors on the full video set |
 | E11: Indian faces swapped onto Indian video | Do face detectors hold up when both the source face and the video are Indian? | the 23 video models | INDIFACE, [results](#indian-faces-swapped-onto-indian-video-indiface) | done |
 | E12: newer generators, same real videos | How do face detectors do on newer face swaps, reenactment and talking faces made from Celeb-DF v2's videos? | 24 video models, DeMamba and D3 included | Celeb-DF++, [results](#newer-fakes-on-familiar-videos-celeb-df) | done, but the file format gives most fakes away |
-| E13: edits of a fraction of a second | Can detectors that score a whole clip find a changed word? | eleven audio, 26 video and five audio-visual models | AV-Deepfake1M (quick shares), [results](#edits-of-a-fraction-of-a-second-av-deepfake1m) | done, but the file format gives the fakes away |
+| E13: edits of a fraction of a second | Can detectors that score a whole clip find a changed word? | eleven audio, 26 video and six audio-visual models | AV-Deepfake1M (quick shares), [results](#edits-of-a-fraction-of-a-second-av-deepfake1m) | done, but the file format gives the fakes away |
 | E14: familiar generators, new language | What does training on the same generators in other languages buy on Hindi? | TALL-Swin, AVFF and MRDF | MAVOS-DD Hindi and German, then every other set, [results](#detectors-trained-on-mavos-dds-other-languages) | done |
 
 ## The datasets
@@ -73,6 +73,7 @@ The evalsets detectors were scored on. FF++ is also the training set of most vid
 | SpeechFake Marathi | Audio · TTS, real speech from IndicSUPERB | South Asian, cross-corpus | Marathi | 4,349 / 20,000 | Edge-TTS | generator |
 | SpeechFake Tamil | Audio · TTS, real speech from IndicSUPERB | South Asian, cross-corpus | Tamil | 4,401 / 20,000 | Edge-TTS | generator |
 | MAVOS-DD German, video (quick share) | Video · face swap, talking heads, reenactment | Language control, not South Asian | German | 800 / 1,901 | the same generators as the Hindi subset | generator |
+| MAVOS-DD German, audio-visual (quick share) | Video and audio · either track changed | Language control, not South Asian | German | 300 / 2,401 | the seven above, kNN-VC and FreeVC | generator |
 | FakeAVCeleb (quick share) | Video and audio · face swap, lip-sync, cloned voices | Race-labelled, South Asian one of five groups | English | 1,000 / 1,000 on each track | FaceSwap, FSGAN, Wav2Lip, RTVC | ethnicity, gender, method |
 | INDIFACE | Video · face swap | South Asian | n/a | 116 / 1,836 | SimSwap, Ghost | method |
 | FF++ (test split, c23) | Video · face swap and reenactment | Reproduction | n/a | 140 / 700 | Deepfakes, Face2Face, FaceShifter, FaceSwap, NeuralTextures | method |
@@ -281,6 +282,7 @@ By race, for GenD, SBI and Xception: AUC, and the false-positive rate (FPR) on r
 - **Ranking barely moves.** "Indian" has the lowest AUC for all three models, but its intervals are wide (GenD 0.901 to 0.972) and overlap the rest. Across groups GenD spreads 2.6 points and SBI 3.2, so race doesn't meet decision 4's AUC rule.
 - **False alarms do.** GenD flagged 25 real Indian faces, where the white group's rate would predict about 10. AUC can't show this. SBI is the most even, about 21% for every group.
 - **The generated-video detectors don't help on face swaps.** On all of HiDF DeMamba scores 0.486, at chance, and D3 0.646.
+- **Hearing the voice doesn't help either.** HiDF's fakes keep the original voice, so only the face can give them away. LipFD leads the audio-visual detectors at 0.685, then HAVIC (0.611) and AVFF (0.562); AVH-Align (0.506) and MRDF (0.490) are at chance and AVAD (0.465) is below it. Twenty face detectors score higher than all six. HAVIC skipped 1,153 fakes and 492 real clips with too few usable face frames, so its number covers 81% of the set.
 - **Provisional.** The group is small and HiDF isn't South Asian. It is a reason to measure false-positive rates on real South Asian faces, not a result in itself.
 
 ## Face swaps and reenactment: FaceForensics++
@@ -329,8 +331,9 @@ MAVOS-DD's authors released three detectors fine-tuned on six of its languages: 
 - **AVFF is the best detector here on MAVOS-DD Hindi's audio-visual set.** It scores 0.860, against 0.824 for the next best, DF Arena 500M. It catches every EchoMimic, MEMO and kNN-VC clip and nearly all of Sonic's, but misses 59% of InSwapper's face swaps and half of Roop's.
 - **TALL-Swin gains less.** It scores 0.734 on the Hindi video set and 0.745 on the German one, behind five detectors that never saw the generators. It misses 80% of LivePortrait's clips.
 - **MRDF is AVFF's mirror image.** It scores 0.753 on the same set. It misses only 2% of InSwapper's face swaps and 8% of HifiFace's, but 37 to 47% of the audio-driven talking heads, 45% of the cloned voices and 62% of LivePortrait's clips.
-- **None of it carries over to other datasets.** TALL-Swin scores 0.44 to 0.58 on every other full face-swap set, Celeb-DF v2 included (0.506), and about 0.72 on the two generated-video sets. AVFF scores 0.608 on InDeepFake, 0.500 on AV-Deepfake1M and 0.353 on FakeAVCeleb.
-- **AVFF mistakes a low sample rate for a fake.** It reads sound at the file's own rate. On these three sets and MAVOS-DD Hindi, clips below 44.1 kHz get a median score of 1.0, real or fake. All of AV-Deepfake1M and nearly all of FakeAVCeleb's real clips are at 16 kHz, so AVFF can't be judged there. Its Hindi result isn't explained by this: every real clip there is at 44.1 kHz, and on the quick share AVFF still scores 0.846 on the 44.1 kHz clips alone.
+- **On German, AVFF leads by more.** On the [German audio-visual share](#the-language-control-mavos-dd-german) it scores 0.901, against 0.742 for the next best, DF Arena 500M, and MRDF scores 0.712.
+- **None of it carries over to other datasets.** TALL-Swin scores 0.44 to 0.58 on every other full face-swap set, Celeb-DF v2 included (0.506), and about 0.72 on the two generated-video sets. AVFF scores 0.608 on InDeepFake, 0.562 on HiDF, 0.500 on AV-Deepfake1M and 0.353 on FakeAVCeleb.
+- **AVFF mistakes a low sample rate for a fake.** It reads sound at the file's own rate. On these three sets and MAVOS-DD Hindi, clips below 44.1 kHz get a median score of 1.0, real or fake. All of AV-Deepfake1M and nearly all of FakeAVCeleb's real clips are at 16 kHz, so AVFF can't be judged there. Its MAVOS-DD results aren't explained by this: every real clip there is at 44.1 kHz, and on the 44.1 kHz clips alone AVFF still scores 0.846 on Hindi's quick share and 0.875 on German's.
 
 ## The language control: MAVOS-DD German
 
@@ -341,6 +344,7 @@ MAVOS-DD's German subset has the same eight generators as its Hindi one, so it t
 - **The generator pattern holds in both languages.** The frame detectors miss 72 to 93% of German talking heads (54 to 83% in Hindi) while catching most face swaps; FTCN and RealForensics still catch nearly every LivePortrait reenactment (3 to 4% missed). GenD PE-L, FTCN and SBI lead in both.
 - **Effort drops from 0.919 on HiDF to 0.54 to 0.59 here,** like the other FF++-trained models; GenD PE-L keeps more of its lead.
 - **The generated-video detectors follow the same pattern.** DeMamba scores 0.696 on German against 0.734 on Hindi's quick share; D3 is below chance in both (0.417 and 0.441).
+- **Voice-and-face detectors barely change with the language.** On the audio-visual quick shares, where a changed voice also counts as fake, AVFF (0.901 on German, 0.876 on Hindi), MRDF (0.712, 0.720), HAVIC (0.697, 0.711), AVH-Align (0.542, 0.549) and AVAD (0.383, 0.422) stay within 0.04. Only LipFD drops, from 0.552 to 0.423, by missing more of the talking heads. The same generators trip each of them in both languages: HAVIC misses about 6% of the audio-driven talking heads and about half of the face swaps.
 
 ## Generator-level contamination check
 
@@ -484,7 +488,8 @@ Celeb-DF++ (Li et al., 2025) keeps Celeb-DF v2's 178 real test videos and adds f
 
 AV-Deepfake1M (Cai et al., ACM MM 2024) changes a word or two in a real English clip and regenerates only that moment, in the voice, the lips or both. A typical fake differs from its original for about 0.35 seconds out of 7.5. The quick shares take 2,000 validation clips, 500 for each combination of real and edited tracks.
 
-- **Face detectors are close to chance.** The 26 video models score 0.46 (FTCN, NPR) to 0.59 (GenD PE-L). The three audio-visual models do no better (HAVIC 0.549, AVAD 0.534, LipFD 0.533). AVH-Align trained on this dataset, so the guard refuses it.
+- **Face detectors are close to chance.** The 26 video models score 0.46 (FTCN, NPR) to 0.59 (GenD PE-L). Three audio-visual models do no better (HAVIC 0.549, AVAD 0.534, LipFD 0.533).
+- **AVH-Align does better, on its home dataset.** It trained on 45,000 real clips from here, plus 5,000 to decide when to stop, and its authors publish which. 382 of our 1,500 fakes were edited from those same clips, so they are left out, and it scores 0.764 on the other 1,618 (95% CI 0.738 to 0.787). It finds edited voices (0.85) more easily than edited lips (0.68). It does no better on source videos it trained on (0.759) than on ones it never saw (0.782), so familiarity doesn't explain the score. The file format, below, might explain part of it; we haven't tested that.
 - **Audio detectors do a little better.** DF Arena 500M leads at 0.740, then AntiDeepfake MMS-300M at 0.698; the AASIST pair is at chance. The leaders improve as more of the clip is edited: DF Arena 500M goes from 0.69 on the third of fakes with the smallest edited share to 0.80 on the third with the largest.
 - **The authors find the same.** Their zero-shot detectors score 0.50 to 0.62 on the test split (SBI 0.551, against 0.552 here, though the splits and labels differ).
 - **This is about the scoring, not only the detectors.** Everything here averages one score over the whole clip, which buries a short edit. Finding such edits needs a detector that scores each moment, and none here does.

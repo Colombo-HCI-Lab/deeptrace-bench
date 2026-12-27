@@ -1,0 +1,24 @@
+{
+  "run_id": "lipfd__hidf_video_quick__656139c2",
+  "model_id": "lipfd",
+  "evalset_id": "hidf_video_quick",
+  "upstream_commit": "3ed140aec0345dcffa07f7a7468ea8fe800afe41",
+  "weights_sha256": {
+    "ckpt.pth": "156fc8995a2ff7b50b56a1dbafb490b6936d5aa6c18dee5a6c67018853f2d9af",
+    "scrfd_10g/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "7a21acbc4e9025ad4722ce46cb8af5f992ace2401f839587efe38dba90bac318",
+    "model": "e592bcfff3e296b8744a74c1fd23e8732cd1cb25d7b51e40e4f4ea59de3dffd4"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-27T03:38:10+00:00",
+  "last_started_utc": "2026-12-27T03:38:10+00:00",
+  "repo_commits": [
+    "44799d607e7f0602866f54c6fb7bb749fc6b3f9a"
+  ],
+  "repo_dirty": false,
+  "devices": [],
+  "scores_from": "lipfd__hidf_video__d0307dee"
+}
