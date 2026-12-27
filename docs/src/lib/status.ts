@@ -102,6 +102,8 @@ export interface Evalset {
   pairing: "same_corpus" | "cross_corpus";
   status: string;
   size: { items: number; windows?: number } | null;
+  // The shortcut probe's AUC on all its features, and without the file's sample rate.
+  probe: { all: number; audible: number | null } | null;
 }
 
 export interface Run {

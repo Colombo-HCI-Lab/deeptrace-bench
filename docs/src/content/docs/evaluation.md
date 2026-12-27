@@ -11,7 +11,7 @@ An evalset (`configs/evalsets/<id>.yaml`) combines one or more datasets, a filte
 
 | Pairing | Real and fake come from | Examples | In headline numbers |
 | --- | --- | --- | --- |
-| `same_corpus` | the same recordings or speakers | Urdu CSALT, BanglaFake, FakeAVCeleb, IndicSynth with its source IndicSUPERB | yes |
+| `same_corpus` | the same recordings or speakers | Urdu CSALT, BanglaFake, FakeAVCeleb, IndicSynth with its source IndicSUPERB | yes; speech sets with their [shortcut probe](#shortcut-probe) score beside them |
 | `cross_corpus` | different corpora, so microphone, noise, loudness or sample rate can give the label away | MLAAD fakes with real speech from elsewhere | never; each gets a [shortcut probe](#shortcut-probe) |
 
 Models that read voice and face together score audio-visual evalsets, where a clip is fake if either track is. A video evalset marked `voice_untouched` is open to them too: its clips have sound and its fakes keep the original voice, so both labels agree. HiDF is the only one so far.

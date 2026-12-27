@@ -27,6 +27,7 @@ const { grids } = Astro.props;
     <div class="score-data"></div>
   </dialog>
   {grids.map((grid) => <RunGrid grid={grid} prefix="grid" />)}
+  <p class="note">The first row under Speech is no detector: it shows how well loudness, silence, clip length and frequency spread alone tell real from fake, as AUC. Where it is high, a high detector score may partly come from the recordings. <a href={rewrite("results.md#the-shortcut-probe", import.meta.env.BASE_URL)}>What the probe found</a>.</p>
   <p class="note">Failed clips count toward the results. Columns marked “quick” use a smaller, fixed sample. Cross-corpus tests can reveal the recording source and are excluded from headline findings. <a href={rewrite("results.md#the-shortcut-probe", import.meta.env.BASE_URL)}>See why</a>.</p>
   <ul class="gridkey">
     <li><span class="sw g-trained"></span>trained on it, so not scored</li>

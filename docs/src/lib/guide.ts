@@ -335,7 +335,7 @@ const GRIDS = [
 ];
 
 export interface GridCell {
-  kind: "run" | "trained" | "na" | "todo";
+  kind: "run" | "trained" | "na" | "todo" | "probe";
   text: string;
   eer?: string;
   style?: string;
@@ -460,6 +460,20 @@ function buildGrid() {
     const e = evalset(id);
     return e?.role === "reproduction" ? "repro" : e?.role === "control" ? "control" : e?.pairing === "cross_corpus" ? "cross" : "zero";
   };
+  // What simple features alone score on a set, shown above the detectors' scores.
+  const probeCell = (id: string): GridCell => {
+    const p = evalset(id)?.probe;
+    if (p?.audible != null)
+      return {
+        kind: "probe",
+        text: fmt3(p.audible),
+        title: `Loudness, silence, clip length and frequency spread alone tell real from fake at AUC ${fmt3(p.audible)}.\nWith the file's sample rate, which detectors never see: ${fmt3(p.all)}`,
+      };
+    const why = p
+      ? `Only probed with the file's sample rate included, which detectors never see: AUC ${fmt3(p.all)}`
+      : "The shortcut probe hasn't been run on this set";
+    return { kind: "na", text: "–", title: why };
+  };
   // Column groups in reading order.
   const COL_GROUPS: Record<string, [number, string]> = {
     repro: [0, "Reproduction"],
@@ -499,6 +513,7 @@ function buildGrid() {
         const [name, sub] = colName(id);
         return { id, name, sub };
       }),
+      probe: grid.audio ? cols.map(probeCell) : null,
       groups: groups
         .map((g) => ({
           label: g.label,

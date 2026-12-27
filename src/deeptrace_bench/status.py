@@ -1,6 +1,7 @@
 """The status page's data: which models were scored on which evalsets, and how far each got.
 
-Reads aggregates only: the configs, parity summaries in ``results/parity/``, compute profiles
+Reads aggregates only: the configs, parity summaries in ``results/parity/``, shortcut probes in
+``results/shortcut/``, compute profiles
 in ``results/profile/``, citation counts in ``results/citations.json``, the plain-language
 catalog in ``docs/src/reference/catalog.yaml``, and the run summaries, score files (for
 timing) and manifests (for evalset sizes). Runs come from the store and from the repo's
@@ -278,6 +279,12 @@ def evalset_size(evalset: EvalsetConfig, runs: list[dict[str, Any]]) -> dict[str
     return size
 
 
+def shortcut_probe(evalset_id: str) -> dict[str, float | None] | None:
+    """The published probe's AUCs: ``all`` its features, and the ``audible`` ones if it ran."""
+    probe = _json(PUBLISHED_RESULTS_DIR / "shortcut" / f"{evalset_id}.json")
+    return probe and {"all": probe["probe_auc"], "audible": probe.get("audible_auc")}
+
+
 def load_catalog(registry: Registry) -> dict[str, dict[str, Any]]:
     """The hand-written catalog: plain summaries, short venues and paper ids, checked by id."""
     catalog = yaml.safe_load(CATALOG.read_text()) if CATALOG.exists() else {}
@@ -494,6 +501,7 @@ def collect(registry: Registry) -> dict[str, Any]:
                 "pairing": e.pairing,
                 "status": e.status,
                 "size": evalset_size(e, runs),
+                "probe": shortcut_probe(e.id),
             }
             for e in evalset_list
         ],

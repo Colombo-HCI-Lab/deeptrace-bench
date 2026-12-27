@@ -12,7 +12,7 @@ As of 2026-12-28:
 - **Runs.** The [Results](results.md) grid lists completed runs. Every detector is scored on every set planned for it, except where it trained, or probably trained, on clips we can't identify. The detectors that read voice and face together skip sets without sound, and each dash in the grid says why. The only runs left wait on DF-Platter.
 - **Scores point the right way.** Every detector except NPR and AVFF has a settled [score direction](method.md#key-terms), a few of them only narrowly ([Models](models.md#status)).
 - **Cross-corpus audio is in doubt.** A trivial classifier tells real from fake on every cross-corpus audio set, so which of those numbers count is the team's call ([Results](results.md#the-shortcut-probe)).
-- **Some same-corpus audio needs a caution too.** On eight of the 22 same-corpus sets, simple features a detector can hear, such as loudness and silence, separate real from fake at 0.87 or more.
+- **Some same-corpus audio needs a caution too.** On eight of the 22 same-corpus sets, simple features a detector can hear, such as loudness and silence, separate real from fake at 0.87 or more. All 22 stay in the headline, each with that score beside it in the [Results](results.md) grid.
 - **Rules.** The evaluation setup is still proposed (decision 5, below), so every number can still move. Runs use the DESI lab's SPARK cluster and UNIL's Curnagl cluster ([Where to run](spark.md)).
 
 ## Timeline
@@ -21,6 +21,7 @@ As of 2026-12-28:
 
 - The [shortcut probe](results.md#the-shortcut-probe) now covers all 22 same-corpus South Asian audio sets, with a second score that leaves out the file's sample rate, which detectors never see. Eight sets stay at 0.87 or more, led by IndicSynth Marathi and Bangla voices (both 0.974); InDeepFake's audio is at 0.949.
 - SEA-Spoof (0.696 and 0.710) and IndicTTS (0.699) are the cleanest. On IndicTTS the best detector scores 0.997, so it hears more than loudness and silence.
+- **Decided:** every same-corpus set stays in the headline, with its probe score beside it as the first row of the speech grid.
 - IndicSynth's fakes are 3 to 9 dB louder than its real speech in all twelve languages.
 
 ### 2026-12-27 · Voice-and-face detectors on HiDF and German

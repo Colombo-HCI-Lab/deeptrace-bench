@@ -5460,7 +5460,8 @@
    "size": {
     "items": 71237,
     "windows": 86129
-   }
+   },
+   "probe": null
   },
   {
    "id": "av_deepfake1m_audio_quick",
@@ -5468,7 +5469,8 @@
    "role": "reproduction",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": null
   },
   {
    "id": "av_deepfake1m_av_quick",
@@ -5476,7 +5478,8 @@
    "role": "reproduction",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": null
   },
   {
    "id": "av_deepfake1m_video_quick",
@@ -5484,7 +5487,8 @@
    "role": "reproduction",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": null
   },
   {
    "id": "bangla_voices",
@@ -5495,6 +5499,10 @@
    "size": {
     "items": 4500,
     "windows": 5052
+   },
+   "probe": {
+    "all": 1.0,
+    "audible": 0.9735006419753086
    }
   },
   {
@@ -5506,6 +5514,10 @@
    "size": {
     "items": 25592,
     "windows": 50954
+   },
+   "probe": {
+    "all": 0.9526154576478016,
+    "audible": 0.8740506335453181
    }
   },
   {
@@ -5517,6 +5529,10 @@
    "size": {
     "items": 13566,
     "windows": 24368
+   },
+   "probe": {
+    "all": 1.0,
+    "audible": null
    }
   },
   {
@@ -5525,7 +5541,8 @@
    "role": "reproduction",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": null
   },
   {
    "id": "celeb_df_v2_test",
@@ -5536,7 +5553,8 @@
    "size": {
     "items": 518,
     "windows": 16572
-   }
+   },
+   "probe": null
   },
   {
    "id": "counterfactual_t2v_quick",
@@ -5544,7 +5562,8 @@
    "role": "south_asian",
    "pairing": "cross_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": null
   },
   {
    "id": "dfplatter_sample",
@@ -5552,7 +5571,8 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "pending_access",
-   "size": null
+   "size": null,
+   "probe": null
   },
   {
    "id": "fakeavceleb",
@@ -5563,7 +5583,8 @@
    "size": {
     "items": 21544,
     "windows": 689199
-   }
+   },
+   "probe": null
   },
   {
    "id": "fakeavceleb_audio_quick",
@@ -5574,6 +5595,10 @@
    "size": {
     "items": 2000,
     "windows": 4119
+   },
+   "probe": {
+    "all": 0.9529810000000001,
+    "audible": 0.950654
    }
   },
   {
@@ -5585,7 +5610,8 @@
    "size": {
     "items": 2000,
     "windows": 4119
-   }
+   },
+   "probe": null
   },
   {
    "id": "fakeavceleb_video_quick",
@@ -5596,7 +5622,8 @@
    "size": {
     "items": 2000,
     "windows": 63904
-   }
+   },
+   "probe": null
   },
   {
    "id": "ffpp_test",
@@ -5604,7 +5631,8 @@
    "role": "reproduction",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": null
   },
   {
    "id": "genvideo_val",
@@ -5612,7 +5640,8 @@
    "role": "reproduction",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": null
   },
   {
    "id": "hidf_video",
@@ -5623,7 +5652,8 @@
    "size": {
     "items": 8722,
     "windows": 8721
-   }
+   },
+   "probe": null
   },
   {
    "id": "hidf_video_quick",
@@ -5634,7 +5664,8 @@
    "size": {
     "items": 2011,
     "windows": 2011
-   }
+   },
+   "probe": null
   },
   {
    "id": "in_the_wild",
@@ -5645,7 +5676,8 @@
    "size": {
     "items": 31779,
     "windows": 48385
-   }
+   },
+   "probe": null
   },
   {
    "id": "indeepfake",
@@ -5653,7 +5685,8 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": null
   },
   {
    "id": "indeepfake_audio",
@@ -5661,7 +5694,11 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 0.9999130076850284,
+    "audible": 0.9488527623242647
+   }
   },
   {
    "id": "indeepfake_av_quick",
@@ -5669,7 +5706,8 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": null
   },
   {
    "id": "indeepfake_video_quick",
@@ -5677,7 +5715,8 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": null
   },
   {
    "id": "indicsynth_bn",
@@ -5685,7 +5724,11 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 1.0,
+    "audible": 0.7122821384470109
+   }
   },
   {
    "id": "indicsynth_gu",
@@ -5693,7 +5736,11 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 1.0,
+    "audible": 0.7390225609756098
+   }
   },
   {
    "id": "indicsynth_hi",
@@ -5704,6 +5751,10 @@
    "size": {
     "items": 15059,
     "windows": 29806
+   },
+   "probe": {
+    "all": 1.0,
+    "audible": 0.9094005139355604
    }
   },
   {
@@ -5712,7 +5763,11 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 1.0,
+    "audible": 0.8381158628380262
+   }
   },
   {
    "id": "indicsynth_ml",
@@ -5720,7 +5775,11 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 1.0,
+    "audible": 0.7656807576265505
+   }
   },
   {
    "id": "indicsynth_mr",
@@ -5728,7 +5787,11 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 1.0,
+    "audible": 0.973621936077259
+   }
   },
   {
    "id": "indicsynth_or",
@@ -5736,7 +5799,11 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 1.0,
+    "audible": 0.7459959094684385
+   }
   },
   {
    "id": "indicsynth_pa",
@@ -5744,7 +5811,11 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 1.0,
+    "audible": 0.7333194493263034
+   }
   },
   {
    "id": "indicsynth_sa",
@@ -5752,7 +5823,11 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 1.0,
+    "audible": 0.924949669117647
+   }
   },
   {
    "id": "indicsynth_ta",
@@ -5760,7 +5835,11 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 1.0,
+    "audible": 0.7869465121563282
+   }
   },
   {
    "id": "indicsynth_te",
@@ -5768,7 +5847,11 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 1.0,
+    "audible": 0.7988635571501794
+   }
   },
   {
    "id": "indicsynth_ur",
@@ -5776,7 +5859,11 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 1.0,
+    "audible": 0.7945161434977579
+   }
   },
   {
    "id": "indictts_challenge",
@@ -5787,6 +5874,10 @@
    "size": {
     "items": 31102,
     "windows": 66541
+   },
+   "probe": {
+    "all": 0.6991278406232069,
+    "audible": 0.6991278406232069
    }
   },
   {
@@ -5795,7 +5886,8 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": null
   },
   {
    "id": "mavos_dd_de_av_quick",
@@ -5803,7 +5895,8 @@
    "role": "control",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": null
   },
   {
    "id": "mavos_dd_de_video_quick",
@@ -5811,7 +5904,8 @@
    "role": "control",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": null
   },
   {
    "id": "mavos_dd_hi_audio",
@@ -5822,6 +5916,10 @@
    "size": {
     "items": 4463,
     "windows": 14987
+   },
+   "probe": {
+    "all": 0.8325755949257038,
+    "audible": 0.8325755949257038
    }
   },
   {
@@ -5833,6 +5931,10 @@
    "size": {
     "items": 7513,
     "windows": 37708
+   },
+   "probe": {
+    "all": 0.7454926973950808,
+    "audible": 0.7070686060066721
    }
   },
   {
@@ -5844,7 +5946,8 @@
    "size": {
     "items": 2494,
     "windows": 17641
-   }
+   },
+   "probe": null
   },
   {
    "id": "mavos_dd_hi_video",
@@ -5855,7 +5958,8 @@
    "size": {
     "items": 7513,
     "windows": 235469
-   }
+   },
+   "probe": null
   },
   {
    "id": "mavos_dd_hi_video_quick",
@@ -5866,7 +5970,8 @@
    "size": {
     "items": 2494,
     "windows": 78752
-   }
+   },
+   "probe": null
   },
   {
    "id": "mlaad_bn",
@@ -5877,6 +5982,10 @@
    "size": {
     "items": 8589,
     "windows": 24386
+   },
+   "probe": {
+    "all": 1.0,
+    "audible": null
    }
   },
   {
@@ -5888,6 +5997,10 @@
    "size": {
     "items": 14059,
     "windows": 34508
+   },
+   "probe": {
+    "all": 1.0,
+    "audible": null
    }
   },
   {
@@ -5899,6 +6012,10 @@
    "size": {
     "items": 12550,
     "windows": 19970
+   },
+   "probe": {
+    "all": 1.0,
+    "audible": null
    }
   },
   {
@@ -5907,7 +6024,11 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 0.6962840828339498,
+    "audible": 0.6962840828339498
+   }
   },
   {
    "id": "sea_spoof_ta",
@@ -5915,7 +6036,11 @@
    "role": "south_asian",
    "pairing": "same_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 0.7097321337529229,
+    "audible": 0.7097321337529229
+   }
   },
   {
    "id": "speechfake_bn",
@@ -5923,7 +6048,11 @@
    "role": "south_asian",
    "pairing": "cross_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 1.0,
+    "audible": null
+   }
   },
   {
    "id": "speechfake_hi",
@@ -5931,7 +6060,11 @@
    "role": "south_asian",
    "pairing": "cross_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 0.8746523138718618,
+    "audible": null
+   }
   },
   {
    "id": "speechfake_ml",
@@ -5939,7 +6072,11 @@
    "role": "south_asian",
    "pairing": "cross_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 1.0,
+    "audible": null
+   }
   },
   {
    "id": "speechfake_mr",
@@ -5947,7 +6084,11 @@
    "role": "south_asian",
    "pairing": "cross_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 1.0,
+    "audible": null
+   }
   },
   {
    "id": "speechfake_ta",
@@ -5955,7 +6096,11 @@
    "role": "south_asian",
    "pairing": "cross_corpus",
    "status": "ready",
-   "size": null
+   "size": null,
+   "probe": {
+    "all": 1.0,
+    "audible": null
+   }
   },
   {
    "id": "urdu_csalt",
@@ -5966,6 +6111,10 @@
    "size": {
     "items": 6794,
     "windows": 17745
+   },
+   "probe": {
+    "all": 0.9452942422307585,
+    "audible": 0.9321272438370521
    }
   }
  ],

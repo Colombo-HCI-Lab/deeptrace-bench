@@ -23,6 +23,14 @@ const { grid, prefix } = Astro.props;
         {grid.cols.map((c) => <th data-id={c.id}><span>{c.name}</span><span>{c.sub}</span></th>)}
       </tr>
     </thead>
+    {grid.probe && (
+      <tbody>
+        <tr>
+          <th scope="row"><span class="dname">Simple features only</span></th>
+          {grid.probe.map((c) => <td class={`g-${c.kind}`} title={c.title}>{c.text}</td>)}
+        </tr>
+      </tbody>
+    )}
     {grid.groups.map((g) => (
         <tbody>
           <tr class="tierrow">

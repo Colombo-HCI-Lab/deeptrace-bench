@@ -181,6 +181,14 @@ def test_page_shows_no_pipeline_tests_and_marks_the_guard(registry, tmp_path, mo
     assert data["cells"]["aasist|hidf_video"] == "na"
 
 
+def test_evalsets_carry_their_shortcut_probe(registry, tmp_path, monkeypatch):
+    monkeypatch.setenv("DTB_ROOT", str(tmp_path))
+    probes = {e["id"]: e["probe"] for e in collect(registry)["evalsets"]}
+    assert probes["urdu_csalt"]["audible"] < probes["urdu_csalt"]["all"]
+    assert probes["mlaad_hi"]["audible"] is None  # probed before the audible score existed
+    assert probes["hidf_video"] is None
+
+
 def test_write_data_round_trips(tmp_path):
     path = tmp_path / "status.json"
     write_data(path, {"a": "</script>", "b": [1, None]})
