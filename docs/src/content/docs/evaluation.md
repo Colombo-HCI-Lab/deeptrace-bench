@@ -94,6 +94,15 @@ The bands apply separately to each dataset and attribute. They assume independen
 
 **Fixed-threshold check.** All reported gaps have a count-based interval. For each of the *k* eligible groups we compute [Clopper–Pearson bounds](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2119.pdf) with tail probability 0.05/(2*k*), a [Bonferroni correction](https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm). Subtract the pooled upper bounds of the other groups from the selected group’s lower bound, and reverse the bounds for the upper limit. Pool by scored real counts. These bounds can be conservative under the binomial assumptions. They are a sensitivity check when clips share speakers or the threshold was fitted on the same data.
 
+### Checking what drives a gap
+
+The [sensitivity analysis](/results/gap_drivers.csv) follows the Indian group on [HiDF](results.md#video-hidf) and the South Asian group on [FakeAVCeleb](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb) across every detector with full archived scores. We keep the same group even if another group has a higher false-positive rate after adjustment.
+
+- **HiDF.** Within each base ID prefix, subtract the other groups’ pooled false-positive rate from the Indian group’s. Average the two differences using the Indian group’s share of scored real clips in each prefix. This asks what the gap would be if both sides had the Indian group’s mix of clips.
+- **FakeAVCeleb.** Compare only original interviews, leaving out copies with real video and cloned speech. This tests whether counting both versions drives the gap. It cannot isolate an effect of speech on a video detector.
+- **Intervals.** Keep the full run’s threshold for both comparisons and refit it in every paired draw. Compute [joint intervals](#uncertainty-in-false-alarm-gaps) separately for the observed gap, adjusted gap and change between the two, taking the largest error across all groups and detectors in each dataset. These are exploratory checks. The intervals do not account for choosing adjustments after seeing the data.
+- **Additional checks.** Repeat the weighting over combinations of available age and gender labels, or over [detection characteristics](/results/hidf_face_checks.csv) on HiDF. Use only strata represented on both sides and report the retained group size. For a stricter threshold allow at most 5% of scored real clips across the full run to be flagged, keeping ties together. These checks have point estimates only.
+
 ## Contamination verdicts
 
 Before scoring, the contamination guard (`eval.contamination.check`) compares the model's `training_data` with the evalset's datasets and everything they derive from. Every result carries the verdict:

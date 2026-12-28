@@ -2,6 +2,7 @@
 
 uv run scripts/bootstrap_gaps.py --archive <archive> --workers 4
 
+Add --drivers to check HiDF base families and the inclusion of voice clones.
 Read only archived scores and manifests. Write aggregate intervals for the published
 highest-FPR groups. A run with no local scores is skipped and reported.
 """
@@ -16,6 +17,7 @@ from pathlib import Path
 import pandas as pd
 
 from deeptrace_bench.eval.fairness import bootstrap_gaps, simultaneous_bands
+from deeptrace_bench.eval.gap_drivers import driver_bands, driver_check
 from deeptrace_bench.paths import PUBLISHED_RESULTS_DIR, manifest_path, results_dir
 
 DATASETS = {"hidf_video": ("hidf", "base_video"), "fakeavceleb": ("fakeavceleb", "source_person")}
@@ -23,7 +25,7 @@ DRAWS = 2000
 SEED = 0
 
 
-def run_one(report: pd.DataFrame, archive: Path) -> list[dict]:
+def run_one(report: pd.DataFrame, archive: Path, drivers: bool = False) -> list[dict]:
     """Match this exact run to its source metadata without exporting any identifiers."""
     run = report.iloc[0]
     path = archive / "runs" / run.run_id / "items.parquet"
@@ -33,12 +35,16 @@ def run_one(report: pd.DataFrame, archive: Path) -> list[dict]:
         print(f"No local scores for {run.run_id}", flush=True)
         return []
     dataset, _ = DATASETS[run.evalset]
+    extra = ["label_audio"] if drivers and dataset == "fakeavceleb" else []
     manifest = pd.read_parquet(
-        manifest_path(dataset), columns=["item_id", "subject_id", *report.attribute.unique()]
+        manifest_path(dataset),
+        columns=["item_id", "subject_id", *report.attribute.unique(), *extra],
     )
     items = pd.read_parquet(path).merge(manifest, how="left", on="item_id", validate="one_to_one")
     if len(items) != len(manifest) or items.subject_id.isna().any():
         raise ValueError(f"{run.run_id}: the full manifest is required for aligned draws")
+    if drivers:
+        return [driver_check(items, report, DRAWS, SEED)]
     result = bootstrap_gaps(items, report, DRAWS, SEED)
     for row in result:
         row["unit"] = DATASETS[run.evalset][1]
@@ -51,16 +57,19 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--drivers", action="store_true", help="check source and track composition")
     args = parser.parse_args()
     gaps = pd.read_csv(PUBLISHED_RESULTS_DIR / "group_gaps.csv", float_precision="round_trip")
     groups = gaps[gaps.evalset.isin(DATASETS)].groupby("run_id")
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        results = pool.map(partial(run_one, archive=args.archive), (g for _, g in groups))
+        results = pool.map(
+            partial(run_one, archive=args.archive, drivers=args.drivers), (g for _, g in groups)
+        )
         rows = [row for result in results for row in result]
     if not rows:
         raise SystemExit("no matching full runs")
-    table = simultaneous_bands(rows)
-    out = PUBLISHED_RESULTS_DIR / "group_gap_bootstrap.csv"
+    table = driver_bands(rows) if args.drivers else simultaneous_bands(rows)
+    out = PUBLISHED_RESULTS_DIR / ("gap_drivers.csv" if args.drivers else "group_gap_bootstrap.csv")
     if table.empty or (out.exists() and set(pd.read_csv(out).run_id) - set(table.run_id)):
         raise SystemExit("missing scores, refusing to drop existing runs")
     table.to_csv(out, index=False)

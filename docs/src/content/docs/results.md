@@ -290,11 +290,25 @@ By race, for GenD, SBI and Xception: AUC, and the false-positive rate (FPR) on r
 - **Hearing the voice doesn't help either.** HiDF's fakes keep the original voice, so only the face can give them away. LipFD leads the audio-visual detectors at 0.685, then HAVIC (0.611) and AVFF (0.562); AVH-Align (0.506) and MRDF (0.490) are at chance and AVAD (0.465) is below it. Twenty face detectors score higher than all six. HAVIC skipped 1,153 fakes and 492 real clips with too few usable face frames, so its number covers 81% of the set.
 - **How much of the Indian group’s gap survives resampling?** Of the 11 face detectors with the highest rate in this group, ten have archived scores for this check. The [joint 95% intervals](evaluation.md#uncertainty-in-false-alarm-gaps) stay above zero for three. They account for looking across all five groups and 27 detectors with scores, including six audio-visual models. The Indian group has only 90 real base videos. GenD’s lower limit is close to zero.
 
-| Detector | Indian group minus the rest (percentage points) | Joint 95% interval |
-| --- | ---: | ---: |
-| Forensics Adapter | +22.5 | +6.8 to +38.1 |
-| FTCN | +22.0 | +6.4 to +37.6 |
-| GenD | +16.6 | +1.0 to +32.2 |
+**The mix of videos accounts for most of FTCN’s gap.** The first letter of the base video ID separates two sets of files. The 392 videos marked *f* have a median of 141 frames and a median detected face width of 119 pixels. The 3,969 marked *c* have 72 frames and a width of 233 pixels. We use the letters as a proxy for how the clips were collected or processed. They do not tell us which property the model responds to.
+
+| HiDF base videos | Indian group | Other groups | FTCN false alarms, Indian | FTCN false alarms, others |
+| --- | ---: | ---: | ---: | ---: |
+| c | 56 | 3,913 | 17.9% | 15.6% |
+| f | 34 | 358 | 85.3% | 84.1% |
+
+Videos marked *f* make up 38% of the Indian group against 8% of the rest. Giving the rest the [same mix](evaluation.md#checking-what-drives-a-gap) reduces FTCN’s gap by **20.1 percentage points** (joint 95% interval +13.0 to +27.3). Among the 85 Indian clips with an exact frame-count match, the gap is also 1.9 points.
+
+| Detector | Observed gap (points) | Joint 95% interval | Same mix (points) | Joint 95% interval after adjustment |
+| --- | ---: | ---: | ---: | ---: |
+| Forensics Adapter | +22.5 | +6.8 to +38.1 | +20.6 | +5.5 to +35.6 |
+| FTCN | +22.0 | +6.4 to +37.6 | +1.9 | −13.2 to +16.9 |
+| GenD | +16.6 | +1.0 to +32.2 | +16.9 | +1.8 to +31.9 |
+
+- **Forensics Adapter and GenD still flag more Indian clips within both sets of files.** Matching on the letter, face width, detection confidence and padding retry leaves gaps of 20.2 and 16.3 points. Matching on the letter, age and gender gives 19.8 and 15.3 points. All three detectors scored all the real clips. These checks leave the cause open.
+- **Changing the threshold has a cost.** At a pooled false-alarm rate of 5%, the gaps after balancing the mix are 19.1 points for Forensics Adapter, 5.2 for FTCN and 10.6 for GenD. FTCN catches only 40% of fakes there, down from 78% at the overall EER threshold.
+
+The table follows the original three findings. In the [wider comparison](/results/gap_drivers.csv), the separate GenD PE-L model also has a positive interval after balancing the mix (+16.9 points, +1.8 to +32.0). Its original interval included zero.
 
 ## Face swaps and reenactment: FaceForensics++
 
@@ -487,6 +501,8 @@ FakeAVCeleb v1.2 has English VoxCeleb2 interviews, 100 real videos per ethnic gr
 - **The false-alarm gap persists on the full set.** At each detector’s overall equal-error threshold, the median difference between the South Asian false-positive rate and the mean for the other four groups is 4.2 percentage points. It is above zero for 21 of the 24; LAA-Net, the DFDC winner and LipForensics go the other way. Effort flags 31.5% of genuine South Asian clips as fake, compared with 11.8% on average for the other groups; Forensics Adapter flags 26.0% against 13.7%. The full set includes the quick subset, so these comparisons share source clips.
 - **Which group has the highest rate?** On the full set the South Asian group ranks highest for 13 face detectors and ties for highest on FTCN. Exceeding the average of the other groups is more common than exceeding every other group. Effort flags 63 of 200 real South Asian video tracks against 94 of 798 in the other groups combined, a [gap](evaluation.md#metrics) of 19.7 percentage points.
 - **Two of those 14 gaps have [joint 95% intervals](evaluation.md#uncertainty-in-false-alarm-gaps) above zero.** Across the five ethnic groups and 24 face detectors, Effort’s interval runs from +3.6 to +35.9 percentage points and NPR’s from +6.1 to +38.4. NPR’s [score direction is unsettled](#npr-compression-removes-the-trace-it-reads). Forensics Adapter’s gap of +12.3 points has an interval from −3.8 to +28.5, so the direction here is uncertain despite its positive result on HiDF.
+- **Counting cloned-audio copies does little to explain the gaps.** Keeping only [original interviews](evaluation.md#checking-what-drives-a-gap) leaves Effort at 30 false alarms in 100 South Asian videos against 42 in 399 others, a gap of 19.5 points (joint 95% interval +2.8 to +36.2). NPR’s gap is 21.9 points (+5.2 to +38.6). Each detector missed two real tracks during preprocessing, both outside the South Asian group. Balancing gender changes each full gap by less than 0.1 point.
+- **The score difference extends beyond one threshold.** On original interviews, a random South Asian clip scores higher than a random other clip 64% of the time for Effort and 67% for NPR, counting ties as half. At a pooled false-alarm rate just under 5%, Effort’s gap on originals drops to 6.0 points while detection of fakes drops from 84% to 74%. We cannot separate recording conditions from other differences between people in these interviews.
 
 ## Indian face swaps and cloned voices: InDeepFake
 

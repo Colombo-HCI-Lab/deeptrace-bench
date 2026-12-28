@@ -9,3 +9,17 @@ Nothing here names an item. Per-item scores, manifests and per-subject tables st
 New evaluations store the scored real count and false positives in each group table and the comparisons in `summary.json` under `group_gaps`. For older tables, the builder checks which integer counts match the recorded failures, FPR, FNR and accuracy. It checks totals against the run and stops if the counts are ambiguous.
 
 The [uncertainty guide](../docs/src/content/docs/evaluation.md#uncertainty-in-false-alarm-gaps) explains the 95% intervals in both files. `group_gaps.csv` includes the fixed-threshold check. To regenerate `group_gap_bootstrap.csv`, run `uv run scripts/bootstrap_gaps.py --archive <archive> --workers 4` after building the site data. This requires the full HiDF and FakeAVCeleb manifests in the store and per-item results under the archive’s `runs/` or the store’s `results/`. The script uses 2,000 paired draws with seed 0, lists unavailable runs and refuses to remove runs when the local archive is incomplete. Match rows by `run_id`, `attribute` and `group`. Use the joint limits when comparing detectors.
+
+## What drives false alarms
+
+Run `uv run scripts/bootstrap_gaps.py --archive <archive> --workers 4 --drivers` to regenerate [gap_drivers.csv](gap_drivers.csv) from the same inputs. The [analysis](../docs/src/content/docs/evaluation.md#checking-what-drives-a-gap) keeps the comparison group fixed across models. Each row is one full run. Rates and differences are fractions.
+
+| Columns | Meaning |
+| --- | --- |
+| `first_*`, `second_*` | HiDF base prefixes c and f, respectively. On FakeAVCeleb these are original interviews and genuine video paired with cloned speech. Counts give scored real clips and false positives for the named group and the pooled rest. |
+| `gap`, `adjusted`, `removed` | Observed gap, gap after matching the base mix or keeping only originals, and observed minus adjusted. The suffixes `_lo` and `_hi` give joint 95% limits separately for each quantity. A negative change means the adjustment increases the signed gap. |
+| `rank_probability` | Probability that a randomly chosen real clip in the group scores higher than one in the rest, with half credit for ties. Also reported within each file family or track combination. |
+| `demographic_gap`, `combined_gap` | Standardize by age and gender on HiDF or gender on FakeAVCeleb. The combined check also stratifies by base prefix or audio label, retaining both audio versions. The corresponding `_n` is the number of focal clips with support on both sides. |
+| `gap05`, `adjusted05`, `fpr05`, `tpr05`, `tpr_eer` | Gaps at a stricter threshold, actual pooled false-alarm and detection rates there, and detection rate at the original EER threshold. The stricter cut excludes all ties at the first score that would exceed 5% false alarms. |
+
+Run `uv run scripts/hidf_face_checks.py --archive <archive>` with the matching HiDF face caches to regenerate [hidf_face_checks.csv](hidf_face_checks.csv). Width is the median detected box width in pixels per clip, summarized by its median across clips. A retry means padding was needed for at least one successful detection. The two checks match exact frame counts or jointly match prefix, quintiles of width and mean detection confidence, and whether a retry occurred. Each uses the Indian group’s weights within shared strata. These are exploratory point estimates.
