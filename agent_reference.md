@@ -25,7 +25,7 @@ uv run scripts/evaluate.py --model <id> --evalset <id> [--publish] [--smoke]
 uv run scripts/reuse_scores.py --model <id> --evalset <id> --from <evalset>   # same clips, other labels: no GPU
 uv run scripts/smoke.py [--model gend] [--sample 2] [--device auto|cpu|mps|cuda] [--keep]
 uv run scripts/parity.py export --model <id> --evalset <id> --smoke   # then the reference and compare it prints
-uv run scripts/shortcut.py --evalset <id> [--publish]   # trivial-feature probe -> results/shortcut/
+uv run scripts/shortcut.py --evalset <id> [--publish]   # trivial-feature probe (sound, or a video set's picture) -> results/shortcut/
 uv run scripts/profile_models.py --device cuda   # params, FLOPs, GPU time per model -> results/profile/
 uv run scripts/build_site.py [--citations] # rewrite the site's data (status.json, catalog.md) from the store
 uv run scripts/archive.py --to <archive> [--from <store>]   # copy per-item results and run records off the store
