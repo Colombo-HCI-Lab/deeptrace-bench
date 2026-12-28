@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from deeptrace_bench.eval import temporal
 from deeptrace_bench.eval.face_conditions import BLOCKS
 from deeptrace_bench.eval.face_conditions import measure as measure_face
 from deeptrace_bench.eval.quality import adjusted_gaps, measurements
@@ -45,15 +46,21 @@ def originals(dataset: str, measure: bool) -> pd.DataFrame:
     return clips
 
 
-def with_faces(clips: pd.DataFrame, dataset: str, measure: bool) -> pd.DataFrame:
-    """Attach private summaries from uniform SCRFD tracks for original clips."""
-    path = store_root() / "quality" / f"face_{dataset}.parquet"
+def with_faces(
+    clips: pd.DataFrame, dataset: str, measure: bool, *, consecutive: bool = False
+) -> pd.DataFrame:
+    """Attach private measurements from uniform or consecutive detections."""
+    kind = "temporal" if consecutive else "face"
+    extract = temporal.measure if consecutive else measure_face
+    path = store_root() / "quality" / f"{kind}_{dataset}.parquet"
     if measure:
         from deeptrace_bench.preprocess.faces import FaceLoader
         from deeptrace_bench.registry import Registry
 
         registry = Registry.load()
-        loader = FaceLoader.from_registry(registry, registry.model("gend"))
+        loader = FaceLoader.from_registry(
+            registry, registry.model("ftcn" if consecutive else "gend")
+        )
         rows = []
         try:
             for _, row in clips.iterrows():
@@ -62,7 +69,7 @@ def with_faces(clips: pd.DataFrame, dataset: str, measure: bool) -> pd.DataFrame
                 if track.frame_index.duplicated().any():
                     raise ValueError("duplicate detections in face cache")
                 data = (dataset_dir(dataset) / row.rel_path).read_bytes()
-                rows.append(dict(item_id=row.item_id, **measure_face(data, track)))
+                rows.append(dict(item_id=row.item_id, **extract(data, track)))
         finally:
             loader.close()
         pd.DataFrame(rows).to_parquet(path, index=False)
@@ -70,13 +77,10 @@ def with_faces(clips: pd.DataFrame, dataset: str, measure: bool) -> pd.DataFrame
         columns={"sharpness": "face_sharpness", "contrast": "face_contrast"}
     )
     result = clips.merge(features, on="item_id", how="left", validate="one_to_one")
-    if result.sampled.isna().any():
+    counts = ["frames_used", "pairs"] if consecutive else ["sampled", "detected", "usable"]
+    if result[counts].isna().any().any():
         raise ValueError("missing face measurements")
-    print(
-        dataset,
-        "sampled, detected, usable",
-        result[["sampled", "detected", "usable"]].sum().tolist(),
-    )
+    print(dataset, result[counts].sum().to_dict())
     return result
 
 
@@ -94,7 +98,7 @@ def attach_flags(clips, runs, archive):
         clips[r.model] = values.ge(r.threshold).where(values.notna()).astype(float)
 
 
-def compare(clips, runs, family, size, face=False):
+def compare(clips, runs, family, size, face=False, consecutive=False):
     """Within one recording format, use the same scored clips for each model."""
     models = runs.model.tolist()
     same = clips[clips.width.eq(size) & clips.height.eq(size) & clips.codec.eq("h264")]
@@ -102,6 +106,8 @@ def compare(clips, runs, family, size, face=False):
     if not same[models].count().eq(len(complete)).all():
         raise ValueError("detectors differ in coverage")
     columns = [name for block in BLOCKS.values() for name in block] if face else FEATURES
+    if consecutive:
+        columns = temporal.TRACK + temporal.PIXELS
     if complete[columns].isna().any().any():
         raise ValueError("incomplete measurements on scored originals")
     means = complete.groupby("focus")[columns].mean().T
@@ -123,9 +129,13 @@ def compare(clips, runs, family, size, face=False):
     blocks = {"recording": FEATURES}
     if face:
         blocks = {**BLOCKS, "all_faces": columns, "faces_and_recording": columns + FEATURES}
+    if consecutive:
+        blocks = {"landmarks": temporal.TRACK, "pixels": temporal.PIXELS, "combined": columns}
     results = []
     for block, names in blocks.items():
-        estimates = adjusted_gaps(complete[names].to_numpy(float), focus, y, report_failures=face)
+        estimates = adjusted_gaps(
+            complete[names].to_numpy(float), focus, y, report_failures=face or consecutive
+        )
         results.append(pd.DataFrame(dict(**counts, block=block, **estimates)))
     summary = pd.DataFrame(
         dict(
@@ -138,7 +148,37 @@ def compare(clips, runs, family, size, face=False):
             rest_mean=means[False].values,
         )
     )
+    if consecutive:
+        from sklearn.metrics import roc_auc_score
+
+        for model in models:
+            # Probability of a higher value for a false alarm than a correct rejection.
+            summary[model + "_rank"] = [
+                roc_auc_score(complete[model], complete[col]) for col in columns
+            ]
     return pd.concat(results), summary
+
+
+def jitter_strata(clips: pd.DataFrame) -> pd.DataFrame:
+    """Check FTCN across sources within pooled quintiles of fast landmark translation."""
+    side = clips.family
+    sample = clips.loc[
+        clips.codec.eq("h264")
+        & clips.width.eq(clips.height)
+        & ((side.eq("c") & clips.width.eq(512)) | (side.eq("f") & clips.width.eq(224)))
+    ].copy()
+    if sample.ftcn.isna().any():
+        raise ValueError("FTCN coverage changed")
+    sample["quintile"] = 1 + pd.qcut(sample.translation_jitter, 5, labels=False)
+    strata = sample.groupby(["quintile", "family"]).agg(
+        clips=("ftcn", "size"),
+        false_positives=("ftcn", "sum"),
+        fpr=("ftcn", "mean"),
+        median_translation=("translation_jitter", "median"),
+    )
+    if len(strata) != 10:
+        raise ValueError("missing common support for jitter comparison")
+    return strata.reset_index()
 
 
 def main():
@@ -146,7 +186,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--measure", action="store_true", help="read originals on a data worker")
-    parser.add_argument("--face", action="store_true", help="analyse face conditions")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--temporal", action="store_true", help="measure consecutive HiDF frames")
+    mode.add_argument("--face", action="store_true", help="analyse face conditions")
     args = parser.parse_args()
     h = originals("hidf", args.measure)
     f = originals("fakeavceleb", args.measure)
@@ -186,16 +228,28 @@ def main():
     if args.face:
         h = with_faces(h, "hidf", args.measure)
         f = with_faces(f, "fakeavceleb", args.measure)
+    if args.temporal:
+        h = with_faces(h, "hidf", args.measure, consecutive=True)
+        # Only transfer measurements to an exact file match, retaining its own
+        # labels, scores and threshold for each FakeAVCeleb comparison.
+        mapping = match.set_index("item_id_f").item_id_h
+        f = f[f.shared].copy()
+        by_item = h.set_index("item_id")
+        for col in temporal.TRACK + temporal.PIXELS:
+            f[col] = f.item_id.map(mapping).map(by_item[col])
     reports, summaries = zip(
-        compare(h[h.family.eq("c")], hr, "c", 512, args.face),
-        compare(h[h.family.eq("f")], hr, "f", 224, args.face),
-        compare(f, fr, "original", 224, args.face),
+        compare(h[h.family.eq("c")], hr, "c", 512, args.face, args.temporal),
+        compare(h[h.family.eq("f")], hr, "f", 224, args.face, args.temporal),
+        compare(f, fr, "shared" if args.temporal else "original", 224, args.face, args.temporal),
         strict=True,
     )
     table = pd.concat(reports)
-    if args.face:
-        table.to_csv(PUBLISHED_RESULTS_DIR / "face_conditions.csv", index=False)
-        pd.concat(summaries).to_csv(PUBLISHED_RESULTS_DIR / "face_measures.csv", index=False)
+    if args.temporal:
+        jitter_strata(h).to_csv(PUBLISHED_RESULTS_DIR / "ftcn_jitter.csv", index=False)
+    if args.face or args.temporal:
+        kind = "temporal" if args.temporal else "face"
+        table.to_csv(PUBLISHED_RESULTS_DIR / f"{kind}_conditions.csv", index=False)
+        pd.concat(summaries).to_csv(PUBLISHED_RESULTS_DIR / f"{kind}_measures.csv", index=False)
     else:
         table.drop(columns="block").to_csv(
             PUBLISHED_RESULTS_DIR / "picture_conditions.csv", index=False

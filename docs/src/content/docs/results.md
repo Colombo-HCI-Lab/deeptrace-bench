@@ -350,6 +350,23 @@ The *f* family is less stable. Only 34 Indian clips share the common resolution.
 
 Covering the eyes or mouth lowered the mean score on both families. The differences from covering an equal area higher in the crop were uncertain. All four paired intervals include zero. No group difference in response survived the joint check. With 16 clips per group in each family, even sizable differences remain possible.
 
+**FTCN reacts strongly to frame timing.** On the same 64 genuine windows, a fixed horizontal shift of one pixel barely changed the mean score. Alternating one pixel left and right pushed the mean close to 1 in both families. Even a single still frame with this alternating shift scored 0.992 on *c* and 0.994 on *f*. Alternating JPEG qualities on a still frame also scored above 0.97 in both families. Those tests isolate sensitivity to an imposed change. They cannot establish how often similar changes arise naturally.
+
+| Mean FTCN score on the [controlled windows](evaluation.md#frame-timing-and-alignment-stability) | c (32) | f (32) |
+| --- | ---: | ---: |
+| Original | 0.076 | 0.634 |
+| Fixed one-pixel shift | 0.074 | 0.641 |
+| Alternating one-pixel shift | 0.999 | 0.977 |
+| Counteract fast landmark movement | 0.362 | 0.874 |
+| Apply the opposite correction | 0.289 | 0.810 |
+| Hold every other frame twice | 0.395 | 0.018 |
+
+The correction reduced rapid landmark movement in 63 of 64 windows, yet scores rose by 0.285 on *c* and 0.241 on *f*. Both [joint 95% intervals](/results/ftcn_temporal.csv) exclude zero. Moving the image in the opposite direction had a similar effect, with no clear difference between directions. A correction that jumps between integer offsets can itself change the temporal signal. Holding alternate frames had opposite effects across families. We found no exact grayscale repeats in the sampled adjacent pairs.
+
+**A group difference after shuffling did not replicate clearly.** On *f*, the change in score was 0.550 higher for the Indian group than for the comparison group (joint 95% interval +0.164 to +0.937). The difference remained +0.578 after dropping the window with the largest landmark jump. In a [follow-up on 36 different interviews](/results/ftcn_shuffle.csv), the difference was +0.130 (pointwise 95% interval −0.283 to +0.530).
+
+**Do natural fluctuations explain the false-alarm gaps?** In the [highest fifth of landmark jitter](/results/ftcn_jitter.csv), the two families had similar median displacements, yet FTCN flagged 170 of 698 *c* videos (24%) and 136 of 150 *f* videos (91%). On the 512 × 512 *c* clips, balancing both landmark and pixel changes moved the GenD gap from +17.2 to +17.7 percentage points, Forensics Adapter from +15.3 to +16.3 and FTCN from +2.0 to +3.1. In both families, every pointwise interval for the change in the gap includes zero. Camera movement, tracking errors and compression remain intertwined.
+
 ## Face swaps and reenactment: FaceForensics++
 
 FF++ is home ground for 19 of the video detectors here: they trained on its training split and are scored on its test split, which holds other videos. That gives the score each one drops from elsewhere. Five detectors that never trained on it are scored too. The set is the official c23 test split: 140 real videos and 700 fakes, 140 from each of five methods. GenConViT and TALL-Swin are refused, since we can't tell which FF++ videos they saw.
@@ -546,6 +563,7 @@ FakeAVCeleb v1.2 has English VoxCeleb2 interviews, 100 real videos per ethnic gr
 - **Picture measurements explain little of Effort’s gap.** Among 494 original H.264 interviews at 224 × 224 and 25 fps, the 100 South Asian clips were brighter on average (99 versus 94) with higher contrast (57 versus 52). [Balancing recording measures](evaluation.md#image-quality-and-recording-conditions) changes Effort’s gap from +19.6 to +19.2 points and NPR’s from +21.3 to +18.1. Both intervals for the change include zero.
 - **The face itself was brighter and higher in contrast** in the South Asian group on average (126 versus 117 grayscale levels, contrast 38 versus 34). [Balancing all 14 face measures](evaluation.md#face-characteristics-and-false-alarms) changes Effort’s gap from +19.6 to +17.0 points. The estimated reduction is 2.6 points (pointwise 95% interval −1.5 to +7.5). Adding the recording measures leaves +17.6 points.
 - **NPR is particularly sensitive to which measures we balance.** Balancing face appearance alone reduces the gap by 6.0 points (+2.0 to +11.5). With all face measures, it falls by 3.3 points (−3.8 to +11.0), leaving +18.0. These exploratory comparisons share data and NPR’s score direction remains unsettled.
+- **Temporal changes leave sizable gaps on the shared interviews.** Among 388 originals at 224 × 224 with matching HiDF measurements, 85 are in the South Asian group. [Balancing consecutive-frame changes](evaluation.md#frame-timing-and-alignment-stability) reduces Effort’s gap from +18.0 to +15.1 points and NPR’s from +19.0 to +15.3. Both intervals for the reduction include zero. These estimates apply only to the shared subset.
 - **Most interviews also appear in [HiDF](#video-hidf).** Among the 108 originals without a matching HiDF file, Effort flagged 6 of 15 South Asian clips and 10 of 92 scored others. NPR flagged 9 and 30 respectively. Each missed one other clip in preprocessing. The small remaining group limits what this check can tell us.
 
 ## Indian face swaps and cloned voices: InDeepFake

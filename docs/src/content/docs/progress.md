@@ -34,6 +34,11 @@ As of 2026-12-28:
 - Balancing [face measurements](evaluation.md#face-characteristics-and-false-alarms) widens the GenD and Forensics Adapter gaps on [HiDF’s 512 px clips](results.md#video-hidf). The reduction for Effort on [FakeAVCeleb](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb) is uncertain.
 - Repeating a single frame sharply lowers FTCN’s scores on shared interviews. Masking eyes or mouths has a similar average effect to masking an equally sized band above the eyes. The differences remain uncertain.
 
+### 2026-12-28 · Frame timing and alignment stability
+
+- On [HiDF](results.md#video-hidf), an alternating one-pixel shift pushed FTCN’s scores close to 1. Correcting rapid movement in integer steps also raised scores. A group difference under shuffling was uncertain on 36 new windows.
+- Balancing [landmark and pixel changes](evaluation.md#frame-timing-and-alignment-stability) left the GenD and Forensics Adapter gaps largely intact. The reduction for Effort on the [shared interviews](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb) was uncertain.
+
 ### 2026-12-28 · The shortcut probe on every South Asian speech set, and on two face sets
 
 - The [shortcut probe](results.md#the-shortcut-probe) now covers all 22 same-corpus South Asian audio sets, with a second score that leaves out the file's sample rate, which detectors never see. Eight sets stay at 0.87 or more, led by IndicSynth Marathi and Bangla voices (both 0.974); InDeepFake's audio is at 0.949.
@@ -218,7 +223,7 @@ The scoring is finished, so what's left is agreeing on how to report it:
 1. **Settle the evaluation setup** (decision 5), in [`configs/eval/default.yaml`](/configs/eval/default.yaml): due 2026-10-09, still open ([the settings in question](evaluation.md#settings-still-open)). Proposal: adopt the current settings as final, since any change means scoring all 1,024 runs again.
 2. **Settle which cross-corpus audio numbers count** (E5). Proposal: none in the headline, all reported beside [the shortcut probe](results.md#the-shortcut-probe) as diagnostics.
 3. **Settle the rule for keeping a data dictionary attribute** (decision 4). The [proposed rule](evaluation.md#metrics) uses AUC only. Decide whether a repeated false-alarm gap should also qualify an attribute, and how large it should be.
-4. **Test the remaining gaps** on independent footage with repeated recordings under different lighting and compression. Compare the same people across conditions. For FTCN, separate facial motion from camera motion and changing compression artifacts.
+4. **Test the remaining gaps** on independent footage with repeated recordings under different lighting and compression. Compare the same people across conditions. For FTCN, compare continuous subpixel stabilization with an equally resampled control and test both real and fake videos.
 5. **DF-Platter and ILLUSION**, only if the data arrives by 2027-01-10.
 
 Two later phases build on this one: **fine-tuned baselines** (E6) on [identity-safe splits](evaluation.md#fine-tuning-splits), which wait on choosing the models and training data, and **deeptrace's own data** (E7), once collection starts.
