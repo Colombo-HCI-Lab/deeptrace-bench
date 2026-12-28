@@ -19,10 +19,15 @@ As of 2026-12-28:
 
 ### 2026-12-28 · False alarms by group
 
-- The [group gap](evaluation.md#metrics) compares the highest false-alarm rate with the rate on the other groups pooled. Existing scores give 788 comparisons across 439 runs.
+- The [group gap](evaluation.md#metrics) compares the highest false-alarm rate with the rate on the other groups pooled. Existing scores give 776 comparisons across 435 runs.
 - Among 24 face detectors, the Indian group has the highest rate for 11 on [HiDF](results.md#video-hidf). The South Asian group has the highest rate for 14 on [full FakeAVCeleb](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb), including one tie.
 - After accounting for the choice of group and detector, the [joint 95% intervals](evaluation.md#uncertainty-in-false-alarm-gaps) for those groups stay above zero for three face detectors on HiDF and two on FakeAVCeleb. The check uses archived scores for 21 of the 24 face detectors on HiDF and all 24 on FakeAVCeleb.
 - Matching the mix of [HiDF base videos](results.md#video-hidf) reduces FTCN’s gap from 22.0 to 1.9 points. Forensics Adapter and GenD still show gaps within both types of clip. Removing cloned-audio copies on [FakeAVCeleb](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb) barely changes Effort’s or NPR’s gap.
+
+### 2026-12-28 · Image quality and shared interviews
+
+- [HiDF shares 392 original videos](results.md#video-hidf) with FakeAVCeleb. The grid now excludes HAVIC and MRDF on HiDF and warns about AVH-Align. The same three face detectors retain positive joint intervals for the Indian group.
+- Balancing [recording measures](evaluation.md#image-quality-and-recording-conditions) leaves the gaps for Forensics Adapter, GenD and [Effort](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb) largely unchanged. On 64 genuine videos, blurring the face or reducing its resolution raises FTCN’s score.
 
 ### 2026-12-28 · The shortcut probe on every South Asian speech set, and on two face sets
 
@@ -208,6 +213,7 @@ The scoring is finished, so what's left is agreeing on how to report it:
 1. **Settle the evaluation setup** (decision 5), in [`configs/eval/default.yaml`](/configs/eval/default.yaml): due 2026-10-09, still open ([the settings in question](evaluation.md#settings-still-open)). Proposal: adopt the current settings as final, since any change means scoring all 1,024 runs again.
 2. **Settle which cross-corpus audio numbers count** (E5). Proposal: none in the headline, all reported beside [the shortcut probe](results.md#the-shortcut-probe) as diagnostics.
 3. **Settle the rule for keeping a data dictionary attribute** (decision 4). The [proposed rule](evaluation.md#metrics) uses AUC only. Decide whether a repeated false-alarm gap should also qualify an attribute, and how large it should be.
-4. **DF-Platter and ILLUSION**, only if the data arrives by 2027-01-10.
+4. **Test the remaining gaps** on independent footage with repeated recordings under different lighting and compression. Compare the same people across conditions.
+5. **DF-Platter and ILLUSION**, only if the data arrives by 2027-01-10.
 
 Two later phases build on this one: **fine-tuned baselines** (E6) on [identity-safe splits](evaluation.md#fine-tuning-splits), which wait on choosing the models and training data, and **deeptrace's own data** (E7), once collection starts.

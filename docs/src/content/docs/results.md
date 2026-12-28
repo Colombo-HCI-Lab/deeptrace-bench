@@ -19,7 +19,7 @@ Each experiment is a set of model and evalset pairs that answers one question. W
 | --- | --- | --- | --- | --- |
 | E1: reproductions | Do our adapters reproduce published figures? | the eleven audio models and 26 video models | ASVspoof 2019 LA eval or In-the-Wild for audio, Celeb-DF v2, GenVideo-Val and the FF++ test split for video | done; some pass the direction check only, and NPR and AVFF don't pass it ([Models](models.md#status)) |
 | E2: zero-shot audio | Do detectors trained on English spoofing data hold up on South Asian speech? Does multilingual pretraining help? | the eleven audio models | the nineteen same-corpus South Asian audio [test sets](#the-datasets) | done |
-| E3: zero-shot video on HiDF | Do accuracy or false alarms on real faces differ by race? | the video models and the six audio-visual ones; the race breakdown so far for Xception, SBI and GenD | HiDF | done |
+| E3: zero-shot video on HiDF | Do accuracy or false alarms on real faces differ by race? | 26 video and four eligible audio-visual models | HiDF | done |
 | E4: talking heads on MAVOS-DD Hindi | Do face detectors hold up on Hindi video, including talking heads? Do audio-visual detectors catch what they miss? | the 26 video models, the six audio-visual ones, and the eleven audio models on the audio-visual set | MAVOS-DD Hindi video and audio-visual sets, [results](#faces-and-talking-heads-mavos-dd-hindi) | done |
 | E4b: the language control | Is the drop on MAVOS-DD Hindi about Hindi, or about the set's fakes? | the 26 video models, and all 43 detectors on the audio-visual sets | MAVOS-DD German video and audio-visual sets against the Hindi ones (quick shares), [results](#the-language-control-mavos-dd-german) | done |
 | E5: cross-corpus audio | Do audio detectors hold up when real and fake clips come from different recordings, and could a trivial classifier tell them apart? | the audio models the guard allows | MLAAD Bengali, Hindi and Sinhala, BD-GRF6, SpeechFake, [results](#cross-corpus-audio) | partly done: scored, but which numbers count is undecided |
@@ -272,7 +272,9 @@ SEA-Spoof is the first same-corpus South Asian speech set that isn't near the ce
 
 ## Video: HiDF
 
-Nearly every detector here trained on FF++ and none on HiDF, so its commercial face swaps are a cross-dataset test.
+**HiDF shares real footage with [FakeAVCeleb](#face-swaps-lip-sync-and-cloned-voices-fakeavceleb).** All 392 HiDF originals with base IDs starting in *f* match original interviews there, one to one, by archive CRC-32, uncompressed size and picture measurements. None of the 3,969 *c* originals match. The two benchmarks cannot serve as independent replications. Of the 85 shared interviews in FakeAVCeleb’s South Asian group, 34 fall in HiDF’s Indian group. The datasets use different categories.
+
+The [training overlap check](evaluation.md#contamination-verdicts) excludes HAVIC and MRDF from both HiDF sets and flags AVH-Align for a shared source. The quick set includes 178 of the shared originals.
 
 By race, for GenD, SBI and Xception: AUC, and the false-positive rate (FPR) on real faces at each model's global threshold.
 
@@ -287,10 +289,10 @@ By race, for GenD, SBI and Xception: AUC, and the false-positive rate (FPR) on r
 - **Ranking barely moves.** "Indian" has the lowest AUC for all three models, but its intervals are wide (GenD 0.901 to 0.972) and overlap the rest. Across groups GenD spreads 2.6 points and SBI 3.2, so race doesn't meet decision 4's AUC rule.
 - **False alarms do.** Across all 24 face detectors, 11 have their highest false-positive rate in the Indian group. For GenD the [gap against the rest](evaluation.md#metrics) is 16.6 percentage points. SBI’s highest rate is in the Black group, 2.7 points above the rest.
 - **The generated-video detectors don't help on face swaps.** On all of HiDF DeMamba scores 0.486, at chance, and D3 0.646.
-- **Hearing the voice doesn't help either.** HiDF's fakes keep the original voice, so only the face can give them away. LipFD leads the audio-visual detectors at 0.685, then HAVIC (0.611) and AVFF (0.562); AVH-Align (0.506) and MRDF (0.490) are at chance and AVAD (0.465) is below it. Twenty face detectors score higher than all six. HAVIC skipped 1,153 fakes and 492 real clips with too few usable face frames, so its number covers 81% of the set.
-- **How much of the Indian group’s gap survives resampling?** Of the 11 face detectors with the highest rate in this group, ten have archived scores for this check. The [joint 95% intervals](evaluation.md#uncertainty-in-false-alarm-gaps) stay above zero for three. They account for looking across all five groups and 27 detectors with scores, including six audio-visual models. The Indian group has only 90 real base videos. GenD’s lower limit is close to zero.
+- **The voice gives little help.** HiDF’s fakes retain the original voice. LipFD leads the four eligible audio-visual detectors at 0.685, behind 20 face detectors. AVFF scores 0.562, AVH-Align 0.506 and AVAD 0.465.
+- **How much of the Indian group’s gap survives resampling?** Of the 11 face detectors with the highest rate in this group, ten have archived scores for this check. The [joint 95% intervals](evaluation.md#uncertainty-in-false-alarm-gaps) stay above zero for three. They account for looking across all five groups and 25 eligible detectors with archived scores, including four audio-visual models. The Indian group has only 90 real base videos. GenD’s lower limit is close to zero.
 
-**The mix of videos accounts for most of FTCN’s gap.** The first letter of the base video ID separates two sets of files. The 392 videos marked *f* have a median of 141 frames and a median detected face width of 119 pixels. The 3,969 marked *c* have 72 frames and a width of 233 pixels. We use the letters as a proxy for how the clips were collected or processed. They do not tell us which property the model responds to.
+**The mix of videos accounts for most of FTCN’s gap.** The first letter of the base video ID separates two sets of files. The 392 videos marked *f* have a median of 141 frames and a median detected face width of 119 pixels. The 3,969 marked *c* have 72 frames and a width of 233 pixels. Source and resolution vary together, so a comparison across these families cannot isolate either effect.
 
 | HiDF base videos | Indian group | Other groups | FTCN false alarms, Indian | FTCN false alarms, others |
 | --- | ---: | ---: | ---: | ---: |
@@ -301,14 +303,34 @@ Videos marked *f* make up 38% of the Indian group against 8% of the rest. Giving
 
 | Detector | Observed gap (points) | Joint 95% interval | Same mix (points) | Joint 95% interval after adjustment |
 | --- | ---: | ---: | ---: | ---: |
-| Forensics Adapter | +22.5 | +6.8 to +38.1 | +20.6 | +5.5 to +35.6 |
-| FTCN | +22.0 | +6.4 to +37.6 | +1.9 | −13.2 to +16.9 |
-| GenD | +16.6 | +1.0 to +32.2 | +16.9 | +1.8 to +31.9 |
+| Forensics Adapter | +22.5 | +6.9 to +38.0 | +20.6 | +5.6 to +35.5 |
+| FTCN | +22.0 | +6.5 to +37.5 | +1.9 | −13.1 to +16.8 |
+| GenD | +16.6 | +1.1 to +32.1 | +16.9 | +1.9 to +31.8 |
 
 - **Forensics Adapter and GenD still flag more Indian clips within both sets of files.** Matching on the letter, face width, detection confidence and padding retry leaves gaps of 20.2 and 16.3 points. Matching on the letter, age and gender gives 19.8 and 15.3 points. All three detectors scored all the real clips. These checks leave the cause open.
 - **Changing the threshold has a cost.** At a pooled false-alarm rate of 5%, the gaps after balancing the mix are 19.1 points for Forensics Adapter, 5.2 for FTCN and 10.6 for GenD. FTCN catches only 40% of fakes there, down from 78% at the overall EER threshold.
 
-The table follows the original three findings. In the [wider comparison](/results/gap_drivers.csv), the separate GenD PE-L model also has a positive interval after balancing the mix (+16.9 points, +1.8 to +32.0). Its original interval included zero.
+The table follows the original three findings. In the [wider comparison](/results/gap_drivers.csv), the separate GenD PE-L model also has a positive interval after balancing the mix (+16.9 points, +2.0 to +31.8). Its original interval included zero.
+
+**Can measured recording differences explain the gaps?** Within each family we kept the common resolution and [balanced nine picture and file measurements](evaluation.md#image-quality-and-recording-conditions). In the 512 × 512 clips, the Indian group had brighter pictures on average (78 versus 70 on a 0–255 scale) and higher contrast (50 versus 45). The gaps changed little. All intervals for the change include zero.
+
+| False-alarm gap in percentage points | c, 512 × 512 (56 vs 3,793) | f, 224 × 224 (34 vs 354) |
+| --- | ---: | ---: |
+| Forensics Adapter, before → balanced | +15.3 → +15.0 | +28.8 → +26.9 |
+| GenD, before → balanced | +17.2 → +17.1 | +16.3 → +16.6 |
+| FTCN, before → balanced | +2.0 → +2.9 | +0.3 → −3.0 |
+
+**What happens if we change the same footage?** On 64 genuine clips, FTCN gave higher fake scores when we reduced detail or darkened the aligned face. For example, on *c* clips, blur raised the mean score from 0.076 to 0.565. The paired increase was 0.488 (95% interval 0.328 to 0.646). JPEG re-encoding had little effect there.
+
+| Mean change in FTCN score (0–1) | c, 32 windows | f, 32 windows |
+| --- | ---: | ---: |
+| Halve width and height, then restore | +0.393 | +0.319 |
+| Gaussian blur | +0.488 | +0.334 |
+| Darken by 25% | +0.163 | +0.169 |
+| Brighten by 25% | −0.031 | +0.025 |
+| JPEG quality 70 | +0.001 | −0.086 |
+
+This [pilot](/results/ftcn_quality.csv) measures one 32-frame window per clip. It shows sensitivity to the edits. It cannot establish how much they explain the original full-video disparity. Each family has just 16 windows per group and every interval for a difference in response between groups includes zero.
 
 ## Face swaps and reenactment: FaceForensics++
 
@@ -502,7 +524,9 @@ FakeAVCeleb v1.2 has English VoxCeleb2 interviews, 100 real videos per ethnic gr
 - **Which group has the highest rate?** On the full set the South Asian group ranks highest for 13 face detectors and ties for highest on FTCN. Exceeding the average of the other groups is more common than exceeding every other group. Effort flags 63 of 200 real South Asian video tracks against 94 of 798 in the other groups combined, a [gap](evaluation.md#metrics) of 19.7 percentage points.
 - **Two of those 14 gaps have [joint 95% intervals](evaluation.md#uncertainty-in-false-alarm-gaps) above zero.** Across the five ethnic groups and 24 face detectors, Effort’s interval runs from +3.6 to +35.9 percentage points and NPR’s from +6.1 to +38.4. NPR’s [score direction is unsettled](#npr-compression-removes-the-trace-it-reads). Forensics Adapter’s gap of +12.3 points has an interval from −3.8 to +28.5, so the direction here is uncertain despite its positive result on HiDF.
 - **Counting cloned-audio copies does little to explain the gaps.** Keeping only [original interviews](evaluation.md#checking-what-drives-a-gap) leaves Effort at 30 false alarms in 100 South Asian videos against 42 in 399 others, a gap of 19.5 points (joint 95% interval +2.8 to +36.2). NPR’s gap is 21.9 points (+5.2 to +38.6). Each detector missed two real tracks during preprocessing, both outside the South Asian group. Balancing gender changes each full gap by less than 0.1 point.
-- **The score difference extends beyond one threshold.** On original interviews, a random South Asian clip scores higher than a random other clip 64% of the time for Effort and 67% for NPR, counting ties as half. At a pooled false-alarm rate just under 5%, Effort’s gap on originals drops to 6.0 points while detection of fakes drops from 84% to 74%. We cannot separate recording conditions from other differences between people in these interviews.
+- **The score difference extends beyond one threshold.** On original interviews, a random South Asian clip scores higher than a random other clip 64% of the time for Effort and 67% for NPR, counting ties as half. At a pooled false-alarm rate just under 5%, Effort’s gap on originals drops to 6.0 points while detection of fakes drops from 84% to 74%. The recordings vary across people.
+- **Picture measurements explain little of Effort’s gap.** Among 494 original H.264 interviews at 224 × 224 and 25 fps, the 100 South Asian clips were brighter on average (99 versus 94) with higher contrast (57 versus 52). [Balancing recording measures](evaluation.md#image-quality-and-recording-conditions) changes Effort’s gap from +19.6 to +19.2 points and NPR’s from +21.3 to +18.1. Both intervals for the change include zero.
+- **Most interviews also appear in [HiDF](#video-hidf).** Among the 108 originals without a matching HiDF file, Effort flagged 6 of 15 South Asian clips and 10 of 92 scored others. NPR flagged 9 and 30 respectively. Each missed one other clip in preprocessing. The small remaining group limits what this check can tell us.
 
 ## Indian face swaps and cloned voices: InDeepFake
 

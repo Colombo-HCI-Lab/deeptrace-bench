@@ -23,3 +23,16 @@ Run `uv run scripts/bootstrap_gaps.py --archive <archive> --workers 4 --drivers`
 | `gap05`, `adjusted05`, `fpr05`, `tpr05`, `tpr_eer` | Gaps at a stricter threshold, actual pooled false-alarm and detection rates there, and detection rate at the original EER threshold. The stricter cut excludes all ties at the first score that would exceed 5% false alarms. |
 
 Run `uv run scripts/hidf_face_checks.py --archive <archive>` with the matching HiDF face caches to regenerate [hidf_face_checks.csv](hidf_face_checks.csv). Width is the median detected box width in pixels per clip, summarized by its median across clips. A retry means padding was needed for at least one successful detection. The two checks match exact frame counts or jointly match prefix, quintiles of width and mean detection confidence, and whether a retry occurred. Each uses the Indian group’s weights within shared strata. These are exploratory point estimates.
+
+## Image quality and recording conditions
+
+Run on a worker with authorized originals, matching manifests, face caches and FTCN weights. Omit `--measure` and `--score` to reuse private tables under `DTB_ROOT/quality/`. Only the aggregate CSVs belong here.
+
+```sh
+uv run scripts/picture_conditions.py --archive <archive> --measure
+uv run scripts/ftcn_quality.py --score
+```
+
+[Picture conditions](picture_conditions.csv) reports signed false-positive rate differences as fractions. Each row restricts originals to the indicated square resolution and H.264 before estimating both gaps. The script also prints the one-to-one match of original files across datasets using the twelve measurements, group means and scored counts by overlap. With `--measure`, the script also verifies the pairs against the file sizes and CRC-32 checksums. An independent check on the source ZIP directories matched the same files by CRC-32 and uncompressed byte count.
+
+[FTCN quality](ftcn_quality.csv) reports paired changes in window scores. Positive values mean higher fake scores after editing. `indian_minus_rest` compares those changes between groups. Both tables use [pointwise intervals](../docs/src/content/docs/evaluation.md#image-quality-and-recording-conditions).

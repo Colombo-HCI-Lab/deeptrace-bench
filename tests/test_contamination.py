@@ -163,3 +163,19 @@ def test_mavos_baselines_may_run_on_the_languages_held_out_of_their_training(reg
 def test_mrdf_is_refused_on_fakeavceleb(registry):
     result = check(registry.model("mrdf_mavos"), registry.evalset("fakeavceleb"), registry)
     assert result.verdict == Verdict.CONTAMINATED
+
+
+@pytest.mark.parametrize("evalset", ["hidf_video", "hidf_video_quick"])
+def test_hidf_includes_fakeavceleb_interviews(registry, evalset):
+    for model in ["havic", "mrdf_mavos"]:
+        assert (
+            check(registry.model(model), registry.evalset(evalset), registry).verdict
+            == Verdict.CONTAMINATED
+        )
+    assert (
+        check(registry.model("avh_align"), registry.evalset(evalset), registry).verdict
+        == Verdict.SOURCE_OVERLAP
+    )
+    assert (
+        check(registry.model("ftcn"), registry.evalset(evalset), registry).verdict == Verdict.CLEAN
+    )

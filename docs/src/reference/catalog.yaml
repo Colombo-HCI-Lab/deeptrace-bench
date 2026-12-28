@@ -1316,8 +1316,8 @@ datasets:
     fakes: [face_swap]
     why: >-
       Not South Asian, but race-labelled with an Indian group: a stopgap check of false alarms on
-      real faces by race until South Asian video arrives. Its Indian group is small, so it should
-      step back once FakeAVCeleb or DF-Platter is in.
+      real faces by race. Its Indian group is small, and 392 real clips also appear in FakeAVCeleb.
+      The two sets use different group labels.
     s2_id: DOI:10.1145/3711896.3737399
     venue: KDD 2025
     summary: >-

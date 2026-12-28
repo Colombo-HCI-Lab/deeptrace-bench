@@ -128,7 +128,7 @@ def _model_hashes(model: ModelConfig) -> set[str]:
 
     def measured(config: dict[str, Any]) -> dict[str, Any]:
         kept = {k: v for k, v in config.items() if k not in _DESCRIPTIVE_MODEL_FIELDS}
-        # where a weight is fetched from doesn't change it: weights.lock.yaml pins each file's sha256
+        # weights.lock.yaml pins each file's sha256 regardless of where it was fetched
         kept["weights"] = [w["name"] for w in config.get("weights") or []]
         # training data changes the guard's verdict, not the scores; scored_runs drops refused pairs
         kept.pop("training_data", None)
@@ -195,8 +195,16 @@ def scored_runs(registry: Registry) -> list[dict[str, Any]]:
             continue
         if not is_current(inputs, model, evalset):
             continue
-        if check(model, evalset, registry).verdict == Verdict.CONTAMINATED:
+        current = check(model, evalset, registry)
+        if current.verdict == Verdict.CONTAMINATED:
             continue  # the guard refuses the pair now, say after a training set came to light
+        if current.verdict == Verdict.SOURCE_OVERLAP and summary["verdict"] == "clean":
+            # New lineage can also turn an archived clean run into a warning.
+            summary = {
+                **summary,
+                "verdict": current.verdict.label,
+                "verdict_reasons": current.reasons,
+            }
         key = (model.id, evalset.id)
         if key not in best or inputs["started"] > best[key][0]:
             best[key] = (inputs["started"], summary, in_store)

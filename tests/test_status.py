@@ -109,7 +109,10 @@ def test_runs_from_before_a_weight_moved_host_still_count(registry, tmp_path, mo
     monkeypatch.delenv("DTB_NAMESPACE", raising=False)
     monkeypatch.setattr(status, "PUBLISHED_RESULTS_DIR", tmp_path / "published")
     now = registry.model("aasist").model_dump(mode="json")
-    moved = {**now, "weights": [{**w, "url": f"https://example.org/{w['name']}"} for w in now["weights"]]}
+    moved = {
+        **now,
+        "weights": [{**w, "url": f"https://example.org/{w['name']}"} for w in now["weights"]],
+    }
     monkeypatch.setattr(status, "_committed_model_configs", lambda _: [moved])
     _store_run(tmp_path, registry, "aasist__urdu_csalt__moved", "2026-10-01", auc=0.7)
     record = tmp_path / "scores" / "aasist__urdu_csalt__moved" / "run.json"
@@ -134,6 +137,12 @@ def test_training_data_edits_keep_runs_unless_the_guard_refuses(registry, tmp_pa
     record.write_text(json.dumps(data))
     [row] = scored_runs(registry)
     assert row["run_id"] == "aasist__urdu_csalt__old"
+    warning = Check(verdict=Verdict.SOURCE_OVERLAP, reasons=["shared corpus"])
+    monkeypatch.setattr(status, "check", lambda *_: warning)
+    [row] = scored_runs(registry)
+    assert row["verdict"] == "source_overlap"
+    assert row["reasons"] == warning.reasons
+    assert "source overlap" in row["flags"]
     refused = Check(verdict=Verdict.CONTAMINATED)
     monkeypatch.setattr(status, "check", lambda *_: refused)
     assert scored_runs(registry) == []

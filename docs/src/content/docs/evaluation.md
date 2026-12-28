@@ -103,6 +103,18 @@ The [sensitivity analysis](/results/gap_drivers.csv) follows the Indian group on
 - **Intervals.** Keep the full run’s threshold for both comparisons and refit it in every paired draw. Compute [joint intervals](#uncertainty-in-false-alarm-gaps) separately for the observed gap, adjusted gap and change between the two, taking the largest error across all groups and detectors in each dataset. These are exploratory checks. The intervals do not account for choosing adjustments after seeing the data.
 - **Additional checks.** Repeat the weighting over combinations of available age and gender labels, or over [detection characteristics](/results/hidf_face_checks.csv) on HiDF. Use only strata represented on both sides and report the retained group size. For a stricter threshold allow at most 5% of scored real clips across the full run to be flagged, keeping ties together. These checks have point estimates only.
 
+### Image quality and recording conditions
+
+The [recording analysis](/results/picture_conditions.csv) follows the five detector and dataset combinations identified by the joint intervals. We use original genuine videos only. We separate HiDF by file family and keep the most common resolution in each set, retaining all focal clips. All are H.264. Within each set we keep the full-run EER thresholds and weight the pooled comparison clips to match the focal means using entropy balancing. This changes their weights as little as possible in relative entropy while matching nine means.
+
+- **Pictures.** Average over eight evenly spaced native frames. Measure grayscale brightness and contrast, saturation, sharpness (log of one plus Laplacian variance), residual after a median filter and intensity steps across eight-pixel boundaries relative to other steps.
+- **Files.** Include frame rate, frame count and total file bits per pixel per frame. This last measure includes sound and container overhead. Scene content affects every picture measure. We cannot recover camera settings, physical lighting or the original compression history.
+- **Support and uncertainty.** Effective comparison sizes after weighting are 2,431 for HiDF *c*, 175 for *f* and 273 for FakeAVCeleb. Resample originals within each side 1,000 times, refitting weights in every draw. The change is the raw gap minus the balanced gap on the same videos.
+
+For the [controlled FTCN pilot](/results/ftcn_quality.csv) we sampled 16 Indian and 16 other originals per family before looking at scores. We fixed the face alignment and changed the first 32 usable frames together. Each edit starts from the original 224 × 224 inputs. We resize to 112 × 112 and back, apply Gaussian blur (σ = 1.2 pixels), round-trip each frame through JPEG at quality 70, or multiply RGB values by 0.75 or 1.25 with clipping. Resample 2,000 times within the four sampling cells, keeping each original and all its edits together. Report the mean score change and the difference in that change between groups.
+
+Both checks use exploratory, pointwise 95% percentile intervals. They omit selection and threshold uncertainty. The [joint intervals](#uncertainty-in-false-alarm-gaps) remain the primary evidence for which groups have higher false-alarm rates.
+
 ## Contamination verdicts
 
 Before scoring, the contamination guard (`eval.contamination.check`) compares the model's `training_data` with the evalset's datasets and everything they derive from. Every result carries the verdict:
@@ -120,6 +132,7 @@ What it refuses today:
 | --- | --- | --- |
 | HAVIC | FakeAVCeleb | fine-tuned on an unpublished 70% of it |
 | MRDF | FakeAVCeleb | fine-tuned from a public checkpoint whose data isn't named, most likely this set |
+| HAVIC and MRDF | HiDF, full and quick | [Shared originals](results.md#video-hidf) with FakeAVCeleb and no list of training items. MRDF’s exposure remains an assumption. |
 | GenConViT | Celeb-DF v2 (`celeb_df_v2_test`) | trained on a random split of it, so the official test videos may be among them |
 | GenConViT | Celeb-DF++ (`celeb_df_pp_test`) | its real videos, and 340 of its fakes, are Celeb-DF v2's |
 | GenConViT | FaceForensics++ (`ffpp_test`) | trained on it, with no training split recorded |

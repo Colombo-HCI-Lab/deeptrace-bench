@@ -872,11 +872,11 @@ HAVIC (CVPR 2026 Findings) pretrains its audio and video encoders on real videos
 | Paper | [Leave No Stone Unturned: Uncovering Holistic Audio-Visual Intrinsic Coherence for Deepfake Detection](https://arxiv.org/abs/2603.23960), CVPR 2026 Findings · 6 citations |
 | Training | pretrained on LRS2; fine-tuned on FakeAVCeleb |
 | Reported by the authors | FakeAVCeleb: AUC 0.999 (paper); KoDF: AUC 0.989 (paper); HiFi-AVDF, 6-generator mean: AUC 0.758 (paper) |
-| Our runs | `av_deepfake1m_av_quick`: AUC 0.549, EER 45.9%; `hidf_video`: AUC 0.611, EER 41.9%; `hidf_video_quick`: AUC 0.642, EER 40.0%; `indeepfake_av_quick`: AUC 0.958, EER 10.9%; `mavos_dd_de_av_quick`: AUC 0.697, EER 37.7%; `mavos_dd_hi_av`: AUC 0.692, EER 37.5%; `mavos_dd_hi_av_quick`: AUC 0.711, EER 36.9% |
+| Our runs | `av_deepfake1m_av_quick`: AUC 0.549, EER 45.9%; `indeepfake_av_quick`: AUC 0.958, EER 10.9%; `mavos_dd_de_av_quick`: AUC 0.697, EER 37.7%; `mavos_dd_hi_av`: AUC 0.692, EER 37.5%; `mavos_dd_hi_av_quick`: AUC 0.711, EER 36.9% |
 | Size | 215 M parameters |
 | Cost | 536.4 GFLOPs and 46.4 ms per frame on a 24 GB GPU (fp32) |
 | Licence | MIT |
-| Status here | adapter written, parity checked, scored on 7 evalsets |
+| Status here | adapter written, parity checked, scored on 5 evalsets |
 
 <a id="model-lipfd"></a>
 
@@ -913,9 +913,9 @@ MRDF (Zou et al., ICASSP 2024) trains audio and video features to agree within a
 | Paper | [Cross-Modality and Within-Modality Regularization for Audio-Visual Deepfake Detection](https://arxiv.org/abs/2401.05746), ICASSP 2024 · 62 citations |
 | Training | fine-tuned on FakeAVCeleb; fine-tuned on MAVOS-DD |
 | Reported by the authors | MAVOS-DD, languages in training: AUC 0.92 (paper); MAVOS-DD, plus Hindi and German: AUC 0.89 (paper); MAVOS-DD, plus unseen generators, Hindi and German: AUC 0.83 (paper) |
-| Our runs | `av_deepfake1m_av_quick`: AUC 0.988, EER 4.0%; `hidf_video`: AUC 0.490, EER 50.6%; `hidf_video_quick`: AUC 0.508, EER 49.7%; `indeepfake_av_quick`: AUC 0.552, EER 45.7%; `mavos_dd_de_av_quick`: AUC 0.712, EER 34.9%; `mavos_dd_hi_av`: AUC 0.753, EER 32.4%; `mavos_dd_hi_av_quick`: AUC 0.720, EER 36.5% |
+| Our runs | `av_deepfake1m_av_quick`: AUC 0.988, EER 4.0%; `indeepfake_av_quick`: AUC 0.552, EER 45.7%; `mavos_dd_de_av_quick`: AUC 0.712, EER 34.9%; `mavos_dd_hi_av`: AUC 0.753, EER 32.4%; `mavos_dd_hi_av_quick`: AUC 0.720, EER 36.5% |
 | Licence | none declared for the weights; MRDF's code is Apache-2.0 |
-| Status here | adapter written, parity checked, scored on 7 evalsets |
+| Status here | adapter written, parity checked, scored on 5 evalsets |
 
 ## Datasets
 
@@ -1133,7 +1133,7 @@ Commercial-tool face swaps selected because people cannot tell them from real, w
 
 | | |
 | --- | --- |
-| Why it's here | Not South Asian, but race-labelled with an Indian group: a stopgap check of false alarms on real faces by race until South Asian video arrives. Its Indian group is small, so it should step back once FakeAVCeleb or DF-Platter is in. |
+| Why it's here | Not South Asian, but race-labelled with an Indian group: a stopgap check of false alarms on real faces by race. Its Indian group is small, and 392 real clips also appear in FakeAVCeleb. The two sets use different group labels. |
 | Media | Video, real and fake |
 | Languages | not stated |
 | Size | 4,361 real and 4,361 fake videos |
