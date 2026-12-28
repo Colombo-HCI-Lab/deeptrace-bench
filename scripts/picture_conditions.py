@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from deeptrace_bench.eval.face_conditions import BLOCKS
+from deeptrace_bench.eval.face_conditions import measure as measure_face
 from deeptrace_bench.eval.quality import adjusted_gaps, measurements
 from deeptrace_bench.eval.shortcut import PICTURE
 from deeptrace_bench.paths import (
@@ -43,6 +45,41 @@ def originals(dataset: str, measure: bool) -> pd.DataFrame:
     return clips
 
 
+def with_faces(clips: pd.DataFrame, dataset: str, measure: bool) -> pd.DataFrame:
+    """Attach private summaries from uniform SCRFD tracks for original clips."""
+    path = store_root() / "quality" / f"face_{dataset}.parquet"
+    if measure:
+        from deeptrace_bench.preprocess.faces import FaceLoader
+        from deeptrace_bench.registry import Registry
+
+        registry = Registry.load()
+        loader = FaceLoader.from_registry(registry, registry.model("gend"))
+        rows = []
+        try:
+            for _, row in clips.iterrows():
+                _, records = loader.detections(row)
+                track = pd.DataFrame(records)
+                if track.frame_index.duplicated().any():
+                    raise ValueError("duplicate detections in face cache")
+                data = (dataset_dir(dataset) / row.rel_path).read_bytes()
+                rows.append(dict(item_id=row.item_id, **measure_face(data, track)))
+        finally:
+            loader.close()
+        pd.DataFrame(rows).to_parquet(path, index=False)
+    features = pd.read_parquet(path).rename(
+        columns={"sharpness": "face_sharpness", "contrast": "face_contrast"}
+    )
+    result = clips.merge(features, on="item_id", how="left", validate="one_to_one")
+    if result.sampled.isna().any():
+        raise ValueError("missing face measurements")
+    print(
+        dataset,
+        "sampled, detected, usable",
+        result[["sampled", "detected", "usable"]].sum().tolist(),
+    )
+    return result
+
+
 def attach_flags(clips, runs, archive):
     """Check scored originals and join each detector at its published full-run threshold."""
     for r in runs.itertuples():
@@ -57,32 +94,51 @@ def attach_flags(clips, runs, archive):
         clips[r.model] = values.ge(r.threshold).where(values.notna()).astype(float)
 
 
-def compare(clips, runs, family, size):
+def compare(clips, runs, family, size, face=False):
     """Within one recording format, use the same scored clips for each model."""
     models = runs.model.tolist()
     same = clips[clips.width.eq(size) & clips.height.eq(size) & clips.codec.eq("h264")]
     complete = same.dropna(subset=models)
     if not same[models].count().eq(len(complete)).all():
         raise ValueError("detectors differ in coverage")
-    print(family, complete.groupby("focus")[FEATURES].mean().round(3).to_string())
+    columns = [name for block in BLOCKS.values() for name in block] if face else FEATURES
+    if complete[columns].isna().any().any():
+        raise ValueError("incomplete measurements on scored originals")
+    means = complete.groupby("focus")[columns].mean().T
+    print(family, means.T.round(4).to_string())
     focus = complete.focus.to_numpy(bool)
     y = complete[models].to_numpy(float)
-    estimates = adjusted_gaps(complete[FEATURES].to_numpy(float), focus, y)
-    return pd.DataFrame(
+    counts = dict(
+        run_id=runs.run_id.to_numpy(),
+        model=models,
+        family=family,
+        pixels=size,
+        excluded_format=len(clips) - len(same),
+        failed=len(same) - len(complete),
+        group_n=focus.sum(),
+        rest_n=(~focus).sum(),
+        group_fp=y[focus].sum(0).astype(int),
+        rest_fp=y[~focus].sum(0).astype(int),
+    )
+    blocks = {"recording": FEATURES}
+    if face:
+        blocks = {**BLOCKS, "all_faces": columns, "faces_and_recording": columns + FEATURES}
+    results = []
+    for block, names in blocks.items():
+        estimates = adjusted_gaps(complete[names].to_numpy(float), focus, y, report_failures=face)
+        results.append(pd.DataFrame(dict(**counts, block=block, **estimates)))
+    summary = pd.DataFrame(
         dict(
-            run_id=runs.run_id.to_numpy(),
-            model=models,
             family=family,
             pixels=size,
-            excluded_format=len(clips) - len(same),
-            failed=len(same) - len(complete),
+            measure=columns,
             group_n=focus.sum(),
             rest_n=(~focus).sum(),
-            group_fp=y[focus].sum(0).astype(int),
-            rest_fp=y[~focus].sum(0).astype(int),
-            **estimates,
+            group_mean=means[True].values,
+            rest_mean=means[False].values,
         )
     )
+    return pd.concat(results), summary
 
 
 def main():
@@ -90,6 +146,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--measure", action="store_true", help="read originals on a data worker")
+    parser.add_argument("--face", action="store_true", help="analyse face conditions")
     args = parser.parse_args()
     h = originals("hidf", args.measure)
     f = originals("fakeavceleb", args.measure)
@@ -126,14 +183,23 @@ def main():
     attach_flags(h, hr, args.archive)
     attach_flags(f, fr, args.archive)
     print(f.groupby(["shared", "focus"])[fr.model.tolist()].agg(["sum", "count"]))
-    table = pd.concat(
-        [
-            compare(h[h.family.eq("c")], hr, "c", 512),
-            compare(h[h.family.eq("f")], hr, "f", 224),
-            compare(f, fr, "original", 224),
-        ]
+    if args.face:
+        h = with_faces(h, "hidf", args.measure)
+        f = with_faces(f, "fakeavceleb", args.measure)
+    reports, summaries = zip(
+        compare(h[h.family.eq("c")], hr, "c", 512, args.face),
+        compare(h[h.family.eq("f")], hr, "f", 224, args.face),
+        compare(f, fr, "original", 224, args.face),
+        strict=True,
     )
-    table.to_csv(PUBLISHED_RESULTS_DIR / "picture_conditions.csv", index=False)
+    table = pd.concat(reports)
+    if args.face:
+        table.to_csv(PUBLISHED_RESULTS_DIR / "face_conditions.csv", index=False)
+        pd.concat(summaries).to_csv(PUBLISHED_RESULTS_DIR / "face_measures.csv", index=False)
+    else:
+        table.drop(columns="block").to_csv(
+            PUBLISHED_RESULTS_DIR / "picture_conditions.csv", index=False
+        )
 
 
 if __name__ == "__main__":

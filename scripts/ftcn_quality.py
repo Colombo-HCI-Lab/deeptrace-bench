@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from collections.abc import Callable
 from io import BytesIO
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -61,7 +62,24 @@ def variants(clip: np.ndarray) -> dict[str, np.ndarray]:
     }
 
 
-def run(items: pd.DataFrame, model: FTCNDetector, read: Callable[[str], bytes]) -> None:
+def face_variants(clip: np.ndarray) -> dict[str, np.ndarray]:
+    """Probe local visibility and temporal cues after alignment to FTCN's template."""
+    edits = {
+        "baseline": clip,
+        "reverse": clip[::-1],
+        "freeze": np.repeat(clip[16:17], len(clip), axis=0),
+    }
+    # Equal-sized bands at the eye and mouth centres and an upper-crop control.
+    for name, y in [("upper", 23), ("eyes", 74), ("mouth", 152)]:
+        masked = clip.copy()
+        masked[:, y - 16 : y + 16, 48:176] = 128
+        edits[name] = masked
+    return edits
+
+
+def run(
+    items: pd.DataFrame, model: FTCNDetector, read: Callable[[str], bytes], *, face: bool = False
+) -> None:
     """Use cached landmarks to hold the face and its alignment fixed."""
     import av
     import cv2
@@ -72,7 +90,7 @@ def run(items: pd.DataFrame, model: FTCNDetector, read: Callable[[str], bytes]) 
     loader._setup()
     parts = sorted(faces_dir("hidf", faces.key).glob("part-*.parquet"))
     cache = pd.read_parquet(parts, filters=[("item_id", "in", items.item_id.tolist())])
-    out = store_root() / "quality" / "ftcn_windows.parquet"
+    out = window_path(face)
     out.parent.mkdir(exist_ok=True)
     rows = []
     for row in items.itertuples():
@@ -93,7 +111,7 @@ def run(items: pd.DataFrame, model: FTCNDetector, read: Callable[[str], bytes]) 
         if len(crops) != 32:
             raise ValueError("incomplete decode")
         _, aligned = loader._align([c[1] for c in crops], [c[0] for c in crops])
-        versions = variants(np.asarray(aligned, dtype=np.uint8))
+        versions = (face_variants if face else variants)(np.asarray(aligned, dtype=np.uint8))
         scores = model.score(np.stack(list(versions.values())))
         rows.append({"item_id": row.item_id, **dict(zip(versions, scores, strict=True))})
     pd.DataFrame(rows).to_parquet(out, index=False)
@@ -113,44 +131,71 @@ def summarize(items: pd.DataFrame, windows: pd.DataFrame) -> pd.DataFrame:
     if not np.isfinite(scores).all() or scores.min() < 0 or scores.max() > 1:
         raise ValueError("invalid FTCN score")
     scores = scores.reshape(2, 2, 16, -1)
-    changes = scores[..., 1:] - scores[..., :1]
+    # Compare eye and mouth masks both to the original and to the upper band.
+    comparisons = [(name, 0, j) for j, name in enumerate(edits, start=1)]
+    masked = "upper" in edits
+    if masked:
+        upper = 1 + edits.get_loc("upper")
+        for name in ("eyes", "mouth"):
+            comparisons.append((f"{name}_vs_upper", upper, 1 + edits.get_loc(name)))
+    names, references, treatments = zip(*comparisons, strict=True)
+    changes = scores[..., treatments] - scores[..., references]
     rng = np.random.default_rng(0)
     indices = rng.integers(16, size=(2000, 2, 2, 16, 1))
     boot = np.take_along_axis(changes[None], indices, axis=3).mean(axis=3)
+    if masked:
+        # One joint margin across families and contrasts for differential responses.
+        interactions = boot[:, :, 1] - boot[:, :, 0]
+        observed = changes[:, 1].mean(axis=1) - changes[:, 0].mean(axis=1)
+        margin = np.quantile(np.abs(interactions - observed).max(axis=(1, 2)), 0.95)
     summaries = []
     for i, family in enumerate(["c", "f"]):
         delta = boot[:, i].mean(axis=1)
         contrast = boot[:, i, 1] - boot[:, i, 0]
         lo, hi = np.quantile(delta, [0.025, 0.975], axis=0)
         diff_lo, diff_hi = np.quantile(contrast, [0.025, 0.975], axis=0)
+        means = scores[i].mean(axis=(0, 1))
+        extra = {}
+        if masked:
+            extra = dict(
+                joint_contrast_lo=observed[i] - margin, joint_contrast_hi=observed[i] + margin
+            )
         summaries.append(
             pd.DataFrame(
                 dict(
                     family=family,
-                    edit=edits,
+                    edit=names,
                     n=32,
-                    baseline=scores[i, :, :, 0].mean(),
-                    edited=scores[i, :, :, 1:].mean(axis=(0, 1)),
+                    baseline=means[list(references)],
+                    edited=means[list(treatments)],
                     change=changes[i].mean(axis=(0, 1)),
                     change_lo=lo,
                     change_hi=hi,
                     indian_minus_rest=changes[i, 1].mean(0) - changes[i, 0].mean(0),
                     contrast_lo=diff_lo,
                     contrast_hi=diff_hi,
+                    **extra,
                 )
             )
         )
     return pd.concat(summaries)
 
 
+def window_path(face: bool) -> Path:
+    """Keep the two experiments separate even though they reuse the same windows."""
+    return store_root() / "quality" / ("ftcn_face.parquet" if face else "ftcn_windows.parquet")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--score", action="store_true", help="compute scores on a data worker")
+    parser.add_argument("--face", action="store_true", help="test masking and temporal edits")
     args = parser.parse_args()
     items = sample()
     if args.score:
         detector = FTCNDetector(Registry.load().model("ftcn"))
         detector.load("cpu")
-        run(items, detector, lambda p: (dataset_dir("hidf") / p).read_bytes())
-    windows = pd.read_parquet(store_root() / "quality" / "ftcn_windows.parquet")
-    summarize(items, windows).to_csv(PUBLISHED_RESULTS_DIR / "ftcn_quality.csv", index=False)
+        run(items, detector, lambda p: (dataset_dir("hidf") / p).read_bytes(), face=args.face)
+    windows = pd.read_parquet(window_path(args.face))
+    filename = "ftcn_face.csv" if args.face else "ftcn_quality.csv"
+    summarize(items, windows).to_csv(PUBLISHED_RESULTS_DIR / filename, index=False)

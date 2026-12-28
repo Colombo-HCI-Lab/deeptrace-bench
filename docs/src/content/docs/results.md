@@ -332,6 +332,24 @@ The table follows the original three findings. In the [wider comparison](/result
 
 This [pilot](/results/ftcn_quality.csv) measures one 32-frame window per clip. It shows sensitivity to the edits. It cannot establish how much they explain the original full-video disparity. Each family has just 16 windows per group and every interval for a difference in response between groups includes zero.
 
+**The remaining gaps survive a closer look at faces.** In the 512 × 512 videos, the Indian group had less eye-line tilt on average (5.8° versus 7.2°), higher face contrast (33.5 versus 30.3) and faster movement of the eye midpoint (0.61 versus 0.53 eye separations per second). These are [summaries of detected landmarks and pixels](/results/face_measures.csv). Both the camera and the person can move.
+
+Balancing [14 face measures](evaluation.md#face-characteristics-and-false-alarms) lowered the comparison group’s false-alarm rate for Forensics Adapter and GenD, widening both gaps. For example, GenD still flagged 16 of the 56 Indian clips. Its rate on the other 3,793 clips dropped from 11.3% to 8.5% after weighting. Balancing movement alone changed the gaps for GenD and Forensics Adapter by less than 0.4 percentage points each.
+
+| Detector, 512 × 512 originals | Observed gap | Balanced for face measures (pointwise 95% interval) | Balanced for face and recording measures |
+| --- | ---: | ---: | ---: |
+| Forensics Adapter | +15.3 | +18.6 (+7.6 to +30.8) | +17.9 |
+| GenD | +17.2 | +20.1 (+9.1 to +31.0) | +19.1 |
+| FTCN | +2.0 | +4.3 (−4.4 to +14.5) | +4.5 |
+
+Gaps are in percentage points. For both Forensics Adapter and GenD, the interval for the widening includes zero when we balance the recording measures too. These are exploratory checks on the same clips.
+
+The *f* family is less stable. Only 34 Indian clips share the common resolution. Balancing all face measures reduces the effective comparison sample from 354 to 76. The estimated gaps are +32.6 points for Forensics Adapter, +13.8 for GenD and +3.0 for FTCN. The weights failed to balance in 11 of 1,000 draws, rising to 461 when we included the recording measures. We omit intervals for those adjustments.
+
+**Which changes to a face affect FTCN?** The [same 64 windows](/results/ftcn_face.csv) reproduced all earlier baseline scores. On the *f* interviews, repeating a single frame reduced the mean score from 0.634 to 0.026. Reversing the sequence brought it to 0.592. Freezing removes every change over time, including camera shake and compression fluctuations, so this result cannot single out facial motion.
+
+Covering the eyes or mouth lowered the mean score on both families. The differences from covering an equal area higher in the crop were uncertain. All four paired intervals include zero. No group difference in response survived the joint check. With 16 clips per group in each family, even sizable differences remain possible.
+
 ## Face swaps and reenactment: FaceForensics++
 
 FF++ is home ground for 19 of the video detectors here: they trained on its training split and are scored on its test split, which holds other videos. That gives the score each one drops from elsewhere. Five detectors that never trained on it are scored too. The set is the official c23 test split: 140 real videos and 700 fakes, 140 from each of five methods. GenConViT and TALL-Swin are refused, since we can't tell which FF++ videos they saw.
@@ -526,6 +544,8 @@ FakeAVCeleb v1.2 has English VoxCeleb2 interviews, 100 real videos per ethnic gr
 - **Counting cloned-audio copies does little to explain the gaps.** Keeping only [original interviews](evaluation.md#checking-what-drives-a-gap) leaves Effort at 30 false alarms in 100 South Asian videos against 42 in 399 others, a gap of 19.5 points (joint 95% interval +2.8 to +36.2). NPR’s gap is 21.9 points (+5.2 to +38.6). Each detector missed two real tracks during preprocessing, both outside the South Asian group. Balancing gender changes each full gap by less than 0.1 point.
 - **The score difference extends beyond one threshold.** On original interviews, a random South Asian clip scores higher than a random other clip 64% of the time for Effort and 67% for NPR, counting ties as half. At a pooled false-alarm rate just under 5%, Effort’s gap on originals drops to 6.0 points while detection of fakes drops from 84% to 74%. The recordings vary across people.
 - **Picture measurements explain little of Effort’s gap.** Among 494 original H.264 interviews at 224 × 224 and 25 fps, the 100 South Asian clips were brighter on average (99 versus 94) with higher contrast (57 versus 52). [Balancing recording measures](evaluation.md#image-quality-and-recording-conditions) changes Effort’s gap from +19.6 to +19.2 points and NPR’s from +21.3 to +18.1. Both intervals for the change include zero.
+- **The face itself was brighter and higher in contrast** in the South Asian group on average (126 versus 117 grayscale levels, contrast 38 versus 34). [Balancing all 14 face measures](evaluation.md#face-characteristics-and-false-alarms) changes Effort’s gap from +19.6 to +17.0 points. The estimated reduction is 2.6 points (pointwise 95% interval −1.5 to +7.5). Adding the recording measures leaves +17.6 points.
+- **NPR is particularly sensitive to which measures we balance.** Balancing face appearance alone reduces the gap by 6.0 points (+2.0 to +11.5). With all face measures, it falls by 3.3 points (−3.8 to +11.0), leaving +18.0. These exploratory comparisons share data and NPR’s score direction remains unsettled.
 - **Most interviews also appear in [HiDF](#video-hidf).** Among the 108 originals without a matching HiDF file, Effort flagged 6 of 15 South Asian clips and 10 of 92 scored others. NPR flagged 9 and 30 respectively. Each missed one other clip in preprocessing. The small remaining group limits what this check can tell us.
 
 ## Indian face swaps and cloned voices: InDeepFake

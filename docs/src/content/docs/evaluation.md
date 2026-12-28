@@ -115,6 +115,23 @@ For the [controlled FTCN pilot](/results/ftcn_quality.csv) we sampled 16 Indian 
 
 Both checks use exploratory, pointwise 95% percentile intervals. They omit selection and threshold uncertainty. The [joint intervals](#uncertainty-in-false-alarm-gaps) remain the primary evidence for which groups have higher false-alarm rates.
 
+### Face characteristics and false alarms
+
+The [face analysis](/results/face_conditions.csv) uses the same genuine videos, format restrictions, thresholds and weighting procedure as the [recording analysis](#image-quality-and-recording-conditions). For each video we sample up to 32 uniformly spaced frames, independent of which frames a particular detector scores. We use the largest SCRFD detection in each frame. We require both eye centres inside the frame, in left-to-right order and at least eight pixels apart. An unstable axis can distort all the distances that depend on it.
+
+On HiDF we used 139,470 of 139,552 sampled frames, retaining every original. On FakeAVCeleb we used 15,862 of 16,000 frames. One interview had no detected face and already lacked a detector score. All 494 interviews in the common format were retained. Matched interviews contribute to both datasets, with each dataset’s own labels. The [group means](/results/face_measures.csv) cover the scored clips at each common resolution.
+
+| Set of measures | What we measure |
+| --- | --- |
+| Geometry | Median absolute tilt of the eye line and median nose position relative to the eye midpoint, horizontally (absolute) and vertically, in units of eye separation |
+| Movement | Median speed of the eye midpoint, change in signed horizontal nose position and change in mouth width. Distances use eye separation as the unit. Each step uses the actual elapsed time between usable frames. |
+| Framing and detection | Mean detection confidence, mean fraction of the face box outside the image and median box width relative to frame width |
+| Face appearance | Inside an oval aligned to the eyes, average grayscale level, contrast, absolute left–right difference and log sharpness. Also the variation of mean level over time. |
+
+We balance each set of means separately, then all 14 face measures together and finally include the nine whole-video measures. The separate changes can overlap and should not be added together. We refit the weights in 1,000 stratified resamples and report pointwise 95% intervals with the full-run thresholds fixed. When any draw fails to balance the means, we retain the estimate on the observed sample and omit intervals that require the failed adjustment. An observed association can reflect facial proportions, pose, camera movement, landmark errors or image processing. The available labels do not identify natural occlusions or physical lighting.
+
+**Controlled FTCN check.** We use the same 64 aligned windows as in the [image pilot](#image-quality-and-recording-conditions). We reverse time or repeat frame 17 throughout. For the [masking test](/results/ftcn_face.csv), each frame receives the same 128 × 32 mid-gray band centred on the template eyes, mouth or upper crop. Comparing against the upper band controls for covering an equal area and adding edges. A fixed mask can miss the intended feature as the face moves. All changes are paired within window. In addition to the pointwise intervals, we use the 95th percentile of the maximum absolute bootstrap deviation over both families and seven contrasts to compare responses between groups.
+
 ## Contamination verdicts
 
 Before scoring, the contamination guard (`eval.contamination.check`) compares the model's `training_data` with the evalset's datasets and everything they derive from. Every result carries the verdict:
