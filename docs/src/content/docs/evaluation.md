@@ -76,6 +76,24 @@ Decision 5 settles these:
 
 Decision 4 (proposed, `reporting.attribute_rule`): an attribute becomes a required field of the data dictionary if both models in a modality shift by 5 or more AUC points across its values. It is recorded before results arrive so it can't be fitted to them.
 
+### Uncertainty in false-alarm gaps
+
+For a comparison across detectors, use the **joint 95% interval** where available. It accounts for looking across both groups and detectors on the same clips. An interval that includes zero leaves the direction uncertain. A positive lower limit supports a higher rate for that group than for the rest pooled. It does not establish that this group ranks above every other group in the population.
+
+| Columns | What varies | What the interval covers |
+| --- | --- | --- |
+| [`joint_lo`, `joint_hi`](/results/group_gap_bootstrap.csv) | Source sample and threshold | All eligible groups and all detectors with archived scores for one attribute on one full dataset |
+| [`bootstrap_lo`, `bootstrap_hi`](/results/group_gap_bootstrap.csv) | Source sample and threshold | All eligible groups for one detector and attribute on one full dataset |
+| [`fixed_lo`, `fixed_hi`](/results/group_gaps.csv) | Real clips, assuming independent trials and a fixed threshold | All eligible groups for one detector and attribute on one evalset |
+
+**Paired bootstrap.** We draw 4,361 base videos on HiDF or 500 source people on FakeAVCeleb with replacement, keeping each source’s clips and edits together. Each of 2,000 draws uses the same sources across detectors. We refit each detector’s overall EER threshold on the scored clips, then compute each eligible group’s signed difference from the pooled rest. The groups stay fixed, including those that did not have the highest observed rate.
+
+For each draw we take the largest absolute change from the original differences across groups, and for the joint interval also across detectors. The 95th percentile of those changes gives the margin on either side of the observed gap. These are approximate simultaneous intervals. See [Cherian and Candès on simultaneous fairness inference](https://arxiv.org/abs/2305.03712) for the statistical background.
+
+The bands apply separately to each dataset and attribute. They assume independent sources. HiDF identifies a base video, so repeated appearances of a person in different videos can still matter. FakeAVCeleb groups by the source person, leaving possible dependence through reused donors. Neither analysis corrects for clips the detector failed to score or for who appears in the dataset.
+
+**Fixed-threshold check.** All reported gaps have a count-based interval. For each of the *k* eligible groups we compute [Clopper–Pearson bounds](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2119.pdf) with tail probability 0.05/(2*k*), a [Bonferroni correction](https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm). Subtract the pooled upper bounds of the other groups from the selected group’s lower bound, and reverse the bounds for the upper limit. Pool by scored real counts. These bounds can be conservative under the binomial assumptions. They are a sensitivity check when clips share speakers or the threshold was fitted on the same data.
+
 ## Contamination verdicts
 
 Before scoring, the contamination guard (`eval.contamination.check`) compares the model's `training_data` with the evalset's datasets and everything they derive from. Every result carries the verdict:

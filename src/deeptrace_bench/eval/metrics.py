@@ -19,6 +19,7 @@ from collections.abc import Callable, Sequence
 
 import numpy as np
 import pandas as pd
+from scipy.stats import beta
 from sklearn.metrics import average_precision_score, roc_auc_score, roc_curve
 
 Metric = Callable[[np.ndarray, np.ndarray], float]
@@ -238,7 +239,8 @@ def group_gap(table: pd.DataFrame, min_n: int = 30) -> list[dict]:
 
     Input is one per_group table at a shared threshold. Return one contrast per
     tied leader (each against its own complement), or none without a comparison.
-    Rates and differences are fractions. Keep counts for auditing the comparison.
+    Rates and differences are fractions. The fixed-threshold limits assume independent
+    clips within each group. Simultaneous coverage protects the choice of highest rate.
     """
     if table.empty:
         return []
@@ -258,23 +260,36 @@ def group_gap(table: pd.DataFrame, min_n: int = 30) -> list[dict]:
     rates = eligible["false_positives"] / eligible["n_real_scored"]
     total_real = int(eligible["n_real_scored"].sum())
     total_fp = int(eligible["false_positives"].sum())
+    # Bonferroni over all eligible rates before selecting the worst one. Project the
+    # simultaneous Clopper-Pearson limits through the weighted rest-of-groups average.
+    n = eligible["n_real_scored"].to_numpy()
+    fp = eligible["false_positives"].to_numpy()
+    tail = 0.05 / (2 * len(eligible))
+    lower = np.where(fp == 0, 0.0, beta.ppf(tail, fp, n - fp + 1))
+    upper = np.where(fp == n, 1.0, beta.isf(tail, fp + 1, n - fp))
     gaps = []
-    for row in eligible[rates == rates.max()].itertuples():
-        rest_real = total_real - row.n_real_scored
-        rest_fp = total_fp - row.false_positives
-        fpr = row.false_positives / row.n_real_scored
+    for i in np.flatnonzero(rates == rates.max()):
+        row = eligible.iloc[i]
+        rest_real = total_real - int(n[i])
+        rest_fp = total_fp - int(fp[i])
+        others = np.arange(len(n)) != i
+        rest_lo = np.average(lower[others], weights=n[others])
+        rest_hi = np.average(upper[others], weights=n[others])
+        fpr = int(fp[i]) / int(n[i])
         rest_fpr = rest_fp / rest_real
         gaps.append(
             {
                 "group": row.group,
                 "eligible_groups": len(eligible),
-                "false_positives": row.false_positives,
-                "n_real_scored": row.n_real_scored,
+                "false_positives": int(fp[i]),
+                "n_real_scored": int(n[i]),
                 "rest_false_positives": rest_fp,
                 "rest_real_scored": rest_real,
                 "fpr": fpr,
                 "rest_fpr": rest_fpr,
                 "gap": fpr - rest_fpr,
+                "fixed_lo": float(lower[i] - rest_hi),
+                "fixed_hi": float(upper[i] - rest_lo),
             }
         )
     return gaps

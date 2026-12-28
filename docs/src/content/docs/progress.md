@@ -21,6 +21,7 @@ As of 2026-12-28:
 
 - The [group gap](evaluation.md#metrics) compares the highest false-alarm rate with the rate on the other groups pooled. Existing scores give 788 comparisons across 439 runs.
 - Among 24 face detectors, the Indian group has the highest rate for 11 on [HiDF](results.md#video-hidf). The South Asian group has the highest rate for 14 on [full FakeAVCeleb](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb), including one tie.
+- After accounting for the choice of group and detector, the [joint 95% intervals](evaluation.md#uncertainty-in-false-alarm-gaps) for those groups stay above zero for three face detectors on HiDF and two on FakeAVCeleb. The check uses archived scores for 21 of the 24 face detectors on HiDF and all 24 on FakeAVCeleb.
 
 ### 2026-12-28 · The shortcut probe on every South Asian speech set, and on two face sets
 

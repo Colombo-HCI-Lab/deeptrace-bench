@@ -5,9 +5,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
-from .metrics import FAIRNESS_ATTRIBUTES, group_gap
+from .metrics import FAIRNESS_ATTRIBUTES, eer, group_gap
 
 
 def _possible_real_counts(row: dict) -> list[int]:
@@ -83,3 +84,90 @@ def published_gaps(runs: list[dict], root: Path, min_n: int) -> pd.DataFrame:
                     }
                 )
     return pd.DataFrame(rows)
+
+
+def _contrasts(group: np.ndarray, weights: np.ndarray, flagged: np.ndarray) -> np.ndarray:
+    """Signed FPR difference for every named group against the other groups pooled."""
+    n = np.bincount(group, weights)
+    fp = np.bincount(group, weights * flagged)
+    if len(n) < 2 or (n == 0).any():
+        raise ValueError("empty group in source resample")
+    return fp / n - (fp.sum() - fp) / (n.sum() - n)
+
+
+def bootstrap_gaps(items: pd.DataFrame, report: pd.DataFrame, draws: int, seed: int) -> list[dict]:
+    """Resample each base with its edits and refit the overall EER threshold on every draw."""
+    if items["subject_id"].isna().any():
+        raise ValueError("missing source identifiers")
+    source, sources = pd.factorize(items["subject_id"], sort=True)
+    ok = items["status"].eq("ok").to_numpy()
+    source = source[ok]
+    scores = items.loc[ok, "score"].to_numpy(float)
+    fake = items.loc[ok, "label"].eq("fake").to_numpy(int)
+    real = fake == 0
+    threshold = eer(fake, scores)[1]
+    if not report.threshold.eq(threshold).all():
+        raise ValueError("saved scores do not reproduce the published threshold")
+    attributes = {}
+    for attr, leaders in report.groupby("attribute"):
+        group, names = pd.factorize(items.loc[ok, attr].to_numpy()[real], sort=True)
+        # On these full sets every real clip belongs to an eligible group.
+        if (group < 0).any() or not leaders.eligible_groups.eq(len(names)).all():
+            raise ValueError(f"{attr}: incomplete group coverage")
+        observed = _contrasts(group, np.ones(real.sum()), scores[real] >= threshold)
+        for row in leaders.itertuples():
+            if abs(observed[list(names).index(row.group)] - row.gap) > 1e-12:
+                raise ValueError(f"{attr}: scores do not reproduce the published gap")
+        attributes[attr] = (group, observed, np.empty((draws, len(names))))
+
+    rng = np.random.default_rng(seed)
+    for b in range(draws):
+        picked = rng.integers(len(sources), size=len(sources))
+        weights = np.bincount(picked, minlength=len(sources))[source]
+        # Use the same ROC tie handling and threshold as the original evaluation.
+        cut = eer(np.repeat(fake, weights), np.repeat(scores, weights))[1]
+        flagged = scores[real] >= cut
+        for group, _, samples in attributes.values():
+            samples[b] = _contrasts(group, weights[real], flagged)
+
+    rows = []
+    for row in report.itertuples():
+        _, observed, samples = attributes[row.attribute]
+        # Simultaneous over the possible winners, including groups that lost here.
+        errors = np.abs(samples - observed).max(axis=1)
+        radius = np.quantile(errors, 0.95, method="higher")
+        if not np.isfinite(radius) or radius == 0:
+            raise ValueError("degenerate bootstrap")
+        rows.append(
+            {
+                "run_id": row.run_id,
+                "model": row.model,
+                "evalset": row.evalset,
+                "attribute": row.attribute,
+                "group": row.group,
+                "gap": row.gap,
+                "errors": errors,
+                "sources": len(sources),
+                "draws": draws,
+                "bootstrap_lo": max(-1.0, row.gap - radius),
+                "bootstrap_hi": min(1.0, row.gap + radius),
+            }
+        )
+    return rows
+
+
+def simultaneous_bands(rows: list[dict]) -> pd.DataFrame:
+    """Extend the max-error band across detectors sharing each set and attribute.
+
+    Each draw must use identical ordered source IDs and the same seed for all
+    the detectors on one set. Only aggregate limits leave this function.
+    """
+    table = pd.DataFrame(rows)
+    for _, part in table.groupby(["evalset", "attribute"]):
+        errors = np.maximum.reduce(part.errors.tolist())
+        radius = np.quantile(errors, 0.95, method="higher")
+        table.loc[part.index, "detectors"] = part.run_id.nunique()
+        table.loc[part.index, "joint_lo"] = (part.gap - radius).clip(lower=-1)
+        table.loc[part.index, "joint_hi"] = (part.gap + radius).clip(upper=1)
+    table["detectors"] = table.detectors.astype(int)
+    return table.drop(columns="errors")
