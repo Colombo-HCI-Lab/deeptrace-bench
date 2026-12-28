@@ -66,7 +66,13 @@ Decision 5 settles these:
 | Compute | every summary's `compute` block: time per phase, load and inference ms per item (mean, p50, p95), items and inputs per second, how much faster than real time for audio, peak GPU and process memory, mean GPU utilisation and power, and energy from the GPU's counter, with the GPU, driver, CUDA and torch versions. Recorded per scoring session in the run's `telemetry/` folder (`deeptrace_bench.telemetry`) |
 | Failures | `no_face`, `too_short` and `unreadable` counted per group. Face detectors fail more often on darker skin, so dropping failures would bias the gaps |
 | Small groups | under 30 real or fake items: reported and flagged, their gaps not interpreted |
-| Group gap | the headline fairness number. Its definition (`eval.metrics.group_gap`) is still open: max minus min, worst group against the rest, or the largest pair with non-overlapping intervals |
+| Group gap | highest group FPR minus the pooled FPR for all other eligible groups, at the same overall EER threshold |
+
+**How to read the [false-alarm gaps](/results/group_gaps.csv).** Each detector gets one threshold per evalset. For each available attribute (race, ethnicity, age, gender or language), compare the group with the highest false-positive rate against all other eligible groups combined. Divide the other groups’ total false positives by their total number of scored real clips. This gives each clip equal weight. Multiply the CSV’s `gap` by 100 for percentage points.
+
+- Both sides exclude missing labels and groups with fewer than 30 successfully scored real or 30 successfully scored fake clips. With fewer than two eligible groups there is no comparison. Each group tied for the highest rate gets its own row against the remaining groups.
+- [GenD on HiDF](results.md#video-hidf) flags 25 of 90 real clips in the Indian group and 478 of 4,271 in the rest. The gap is 27.8% minus 11.2%, or **16.6 percentage points**.
+- The gap describes these clips at this threshold. Selecting the highest rate can exaggerate differences, especially in small groups. Repeated clips of the same person can also make a group look more precisely measured than it is. Check group sizes, failures and the detector’s overall performance before interpreting a gap. A detector that flags every clip has a gap of zero.
 
 Decision 4 (proposed, `reporting.attribute_rule`): an attribute becomes a required field of the data dictionary if both models in a modality shift by 5 or more AUC points across its values. It is recorded before results arrive so it can't be fitted to them.
 

@@ -5,8 +5,9 @@ Examples:
     uv run scripts/build_site.py --citations   # also refresh citation counts first
 
 Writes docs/src/reference/status.json, which the Astro site in docs/ renders into the status
-page at build time, and regenerates docs/src/content/docs/catalog.md from the same data. Needs
-DTB_ROOT for the run summaries and manifests.
+page at build time, and regenerates docs/src/content/docs/catalog.md from the same data. Also
+rebuilds results/group_gaps.csv from published group tables. Needs DTB_ROOT for summaries
+and manifests.
 ``--citations`` looks up every paper in docs/src/reference/catalog.yaml on Semantic Scholar and
 rewrites results/citations.json; without it the last saved counts are used.
 """
@@ -17,7 +18,8 @@ import argparse
 import sys
 
 from deeptrace_bench import reference
-from deeptrace_bench.paths import REPO_ROOT
+from deeptrace_bench.eval.fairness import published_gaps
+from deeptrace_bench.paths import PUBLISHED_RESULTS_DIR, REPO_ROOT
 from deeptrace_bench.registry import Registry
 from deeptrace_bench.status import collect, fetch_citations, load_catalog, write_data
 
@@ -36,6 +38,8 @@ def main() -> int:
         found = fetch_citations(load_catalog(registry))
         print(f"{len(found['papers'])} papers found on {found['source']}")
     data = collect(registry)
+    gaps = published_gaps(data["runs"], PUBLISHED_RESULTS_DIR, registry.eval.metrics["min_group_n"])
+    gaps.to_csv(PUBLISHED_RESULTS_DIR / "group_gaps.csv", index=False)
     write_data(DATA, data)
     REFERENCE.write_text(reference.render(data))
     print(f"{'model':<16} {'evalset':<22} {'n':>7} {'auc':>6}  flags")

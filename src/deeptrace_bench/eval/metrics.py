@@ -15,7 +15,7 @@ reported at that same threshold, and the fake detection rate at fixed false posi
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Sequence
 
 import numpy as np
 import pandas as pd
@@ -211,6 +211,10 @@ def per_group(
     for value, part in df.groupby(keys, sort=True):
         row = {"group": value, **summarize_scores(part, threshold, n_boot, seed, fpr_targets)}
         row["small"] = row["n_real"] < min_n or row["n_fake"] < min_n
+        # n_real and n_fake include preprocessing failures. Keep the actual FPR denominator.
+        real = part.loc[(part["status"] == "ok") & (part["label"] == "real"), "score"]
+        row["n_real_scored"] = len(real)
+        row["false_positives"] = int((real >= threshold).sum())
         rows.append(row)
     return pd.DataFrame(rows)
 
@@ -225,20 +229,52 @@ def score_direction_ok(labels: Sequence, scores: Sequence) -> bool:
     return bool(value > 0.5)
 
 
-def group_gap(per_group_values: Mapping[str, float]) -> float:
-    """The headline fairness number: how far apart groups are on one metric.
+# Only public group labels, never speaker or subject identifiers.
+FAIRNESS_ATTRIBUTES = ("g_race", "g_ethnicity", "g_gender", "g_age", "language")
 
-    Args:
-        per_group_values: metric value (e.g. AUC) per group, already restricted to groups
-            that aren't flagged ``small``.
 
-    Returns:
-        A single non-negative gap. NaN if fewer than two groups are given.
+def group_gap(table: pd.DataFrame, min_n: int = 30) -> list[dict]:
+    """Compare the highest FPR with the pooled FPR of the other eligible groups.
+
+    Input is one per_group table at a shared threshold. Return one contrast per
+    tied leader (each against its own complement), or none without a comparison.
+    Rates and differences are fractions. Keep counts for auditing the comparison.
     """
-    # TODO(Oshan): choose the definition. Options:
-    #   - max minus min: simple, matches decision 4's "shift of 5 AUC points across
-    #     values", but one noisy group decides it.
-    #   - worst group vs the rest (or vs overall): stable, and names who is underserved.
-    #   - largest pair whose bootstrap intervals don't overlap: conservative, but needs the
-    #     intervals passed in as well.
-    raise NotImplementedError("group_gap definition pending; see the TODO above")
+    if table.empty:
+        return []
+    scored_fake = table["n"] - table["n_failed"] - table["n_real_scored"]
+    eligible = table[
+        table["group"].notna()
+        & (table["group"] != "<null>")
+        & ~table["small"]
+        & (table["n_real_scored"] >= min_n)
+        & (scored_fake >= min_n)
+    ]
+    if len(eligible) < 2:
+        return []
+    thresholds = eligible["threshold"].unique()
+    if len(thresholds) != 1 or not np.isfinite(thresholds[0]):
+        raise ValueError("group gap requires a single finite threshold")
+    rates = eligible["false_positives"] / eligible["n_real_scored"]
+    total_real = int(eligible["n_real_scored"].sum())
+    total_fp = int(eligible["false_positives"].sum())
+    gaps = []
+    for row in eligible[rates == rates.max()].itertuples():
+        rest_real = total_real - row.n_real_scored
+        rest_fp = total_fp - row.false_positives
+        fpr = row.false_positives / row.n_real_scored
+        rest_fpr = rest_fp / rest_real
+        gaps.append(
+            {
+                "group": row.group,
+                "eligible_groups": len(eligible),
+                "false_positives": row.false_positives,
+                "n_real_scored": row.n_real_scored,
+                "rest_false_positives": rest_fp,
+                "rest_real_scored": rest_real,
+                "fpr": fpr,
+                "rest_fpr": rest_fpr,
+                "gap": fpr - rest_fpr,
+            }
+        )
+    return gaps

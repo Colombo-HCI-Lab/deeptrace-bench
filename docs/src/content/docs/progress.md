@@ -17,6 +17,11 @@ As of 2026-12-28:
 
 ## Timeline
 
+### 2026-12-28 · False alarms by group
+
+- The [group gap](evaluation.md#metrics) compares the highest false-alarm rate with the rate on the other groups pooled. Existing scores give 788 comparisons across 439 runs.
+- Among 24 face detectors, the Indian group has the highest rate for 11 on [HiDF](results.md#video-hidf). The South Asian group has the highest rate for 14 on [full FakeAVCeleb](results.md#face-swaps-lip-sync-and-cloned-voices-fakeavceleb), including one tie.
+
 ### 2026-12-28 · The shortcut probe on every South Asian speech set, and on two face sets
 
 - The [shortcut probe](results.md#the-shortcut-probe) now covers all 22 same-corpus South Asian audio sets, with a second score that leaves out the file's sample rate, which detectors never see. Eight sets stay at 0.87 or more, led by IndicSynth Marathi and Bangla voices (both 0.974); InDeepFake's audio is at 0.949.
@@ -200,7 +205,7 @@ The scoring is finished, so what's left is agreeing on how to report it:
 
 1. **Settle the evaluation setup** (decision 5), in [`configs/eval/default.yaml`](/configs/eval/default.yaml): due 2026-10-09, still open ([the settings in question](evaluation.md#settings-still-open)). Proposal: adopt the current settings as final, since any change means scoring all 1,024 runs again.
 2. **Settle which cross-corpus audio numbers count** (E5). Proposal: none in the headline, all reported beside [the shortcut probe](results.md#the-shortcut-probe) as diagnostics.
-3. **Define the fairness number, `group_gap`, and the rule for keeping an attribute** (decision 4). The [proposed rule](evaluation.md#metrics) uses AUC only, but on HiDF one group's AUC barely moves while its false-positive rate doubles ([Results](results.md#video-hidf)). Proposal: the false-alarm rate of the worst group against the rest, at one threshold, worked out from the scores we have.
+3. **Settle the rule for keeping a data dictionary attribute** (decision 4). The [proposed rule](evaluation.md#metrics) uses AUC only. Decide whether a repeated false-alarm gap should also qualify an attribute, and how large it should be.
 4. **DF-Platter and ILLUSION**, only if the data arrives by 2027-01-10.
 
 Two later phases build on this one: **fine-tuned baselines** (E6) on [identity-safe splits](evaluation.md#fine-tuning-splits), which wait on choosing the models and training data, and **deeptrace's own data** (E7), once collection starts.

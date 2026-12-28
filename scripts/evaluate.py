@@ -29,7 +29,9 @@ from pathlib import Path
 from deeptrace_bench import evalset as evalsets
 from deeptrace_bench.eval.contamination import check
 from deeptrace_bench.eval.metrics import (
+    FAIRNESS_ATTRIBUTES,
     FPR_TARGETS,
+    group_gap,
     per_group,
     score_direction_ok,
     summarize_scores,
@@ -159,8 +161,7 @@ def main() -> int:
 
     out = results_dir(run_id)
     out.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(summary, indent=2, default=float) + "\n"
-    replace_file(out / "summary.json", lambda p: p.write_text(text))
+    gaps = {}
     for col in evalset.group_by:
         if col not in df.columns:
             log.warning("group column %s not in the items; skipping", col)
@@ -175,6 +176,11 @@ def main() -> int:
             fpr_targets=fpr_targets,
         )
         replace_file(out / f"by_{col}.csv", lambda p, t=table: t.to_csv(p, index=False))
+        if col in FAIRNESS_ATTRIBUTES and (gap := group_gap(table, metric_cfg["min_group_n"])):
+            gaps[col] = gap
+    summary["group_gaps"] = gaps
+    text = json.dumps(summary, indent=2, default=float) + "\n"
+    replace_file(out / "summary.json", lambda p: p.write_text(text))
     items = df[["item_id", "label", "score", "status"]]
     replace_file(out / "items.parquet", lambda p: items.to_parquet(p, index=False))
     log.info("results in %s (verdict %s)", out, verdict.verdict.label)
