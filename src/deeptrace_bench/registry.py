@@ -228,6 +228,7 @@ class DatasetConfig(_Strict):
     access: Access
     licence: str
     licence_terms: list[str] = []
+    evaluation_only: bool = False
     contains: list[Literal["real", "fake"]]
     languages: list[str] = []
     size_gb: float | None = None
@@ -279,7 +280,7 @@ class EvalsetConfig(_Strict):
 
     id: str
     modality: Modality
-    role: Literal["reproduction", "south_asian", "control", "pipeline_test"]
+    role: Literal["reproduction", "south_asian", "control", "in_the_wild", "pipeline_test"]
     pairing: Literal["same_corpus", "cross_corpus"]
     components: list[Component] = Field(min_length=1)
     match_on: list[str] = []

@@ -86,3 +86,11 @@ def test_video_features_read_the_file_and_its_frames(tmp_path):
     assert set(f) == {*shortcut.VIDEO_FEATURES, "codec"}
     assert (f["width"], f["height"], f["fps"], f["length_s"]) == (160, 96, 25, 0.4)
     assert f["codec"] == "MJPG" and f["bits_per_pixel"] > 0
+
+
+def test_shortcut_refuses_to_fit_on_evaluation_only_audio(monkeypatch, capsys):
+    from scripts import shortcut as cli
+
+    monkeypatch.setattr("sys.argv", ["shortcut.py", "--evalset", "deepfake_eval_2024_audio"])
+    assert cli.main() == 2
+    assert "evaluation-only" in capsys.readouterr().out

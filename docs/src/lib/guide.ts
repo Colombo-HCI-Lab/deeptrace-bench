@@ -50,6 +50,7 @@ export const EV: Record<string, [string, string]> = {
   bd_grf6: ["BD-GRF6", "Bengali"],
   asvspoof2019_la_eval: ["ASVspoof 2019 LA", "English"],
   in_the_wild: ["In-the-Wild", "English"],
+  deepfake_eval_2024_audio: ["Deepfake-Eval-2024", "Multilingual"],
   hidf_video: ["HiDF", "Faces"],
   mavos_dd_hi_video: ["MAVOS-DD video", "Hindi"],
   mavos_dd_hi_av: ["MAVOS-DD audio-visual", "Hindi"],
@@ -280,6 +281,7 @@ export type Progress = ReturnType<typeof buildProgress>;
 const COL_ORDER = [
   "asvspoof2019_la_eval",
   "in_the_wild",
+  "deepfake_eval_2024_audio",
   "urdu_csalt",
   "banglafake",
   "bangla_voices",
@@ -458,6 +460,7 @@ function buildGrid() {
   const evalset = (id: string) => D.evalsets.find((x) => x.id === id);
   const kindOf = (id: string) => {
     const e = evalset(id);
+    if (e?.role === "in_the_wild") return "wild";
     return e?.role === "reproduction" ? "repro" : e?.role === "control" ? "control" : e?.pairing === "cross_corpus" ? "cross" : "zero";
   };
   // What simple features alone score on a set, shown above the detectors' scores.
@@ -480,6 +483,7 @@ function buildGrid() {
     zero: [1, "Zero-shot"],
     cross: [2, "Cross-corpus"],
     control: [3, "Control · not South Asian"],
+    wild: [4, "In the wild · international"],
   };
   const at = (id: string) => {
     const full = id.replace(/_quick$/, "");

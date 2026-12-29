@@ -28,6 +28,7 @@ Pipeline tests are item-level too: sampled datasets, face crops and smoke report
 | InDeepFake          | no copying, publishing or distributing any part of the dataset or derived data; access revocable        |
 | FakeAVCeleb         | non-commercial research and education; the site and the GitHub README describe the terms differently    |
 | BanglaFake          | no licence declared: ask the authors before publishing results                                          |
+| Deepfake-Eval-2024 | CC BY-SA 4.0 and gated evaluation-only terms. Cite Chandra et al. No training, including fine-tuning or fitting a shortcut classifier. |
 | SEA-Spoof           | non-commercial academic use only                                                                        |
 | UniDataPro preview  | CC BY-NC-ND 4.0: non-commercial, and no derivatives may be shared (crops and scores stay in DTB_ROOT)   |
 | Mendeley Roop/Akool | CC BY 4.0 with attribution; the page warns third-party content in the source videos may need permission |

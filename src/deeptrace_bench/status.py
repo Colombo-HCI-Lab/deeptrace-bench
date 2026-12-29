@@ -363,7 +363,7 @@ def _paper(entry: dict[str, Any], citations: dict[str, Any]) -> dict[str, Any] |
         return None
     found = citations.get("papers", {}).get(s2_id, {})
     return {
-        "title": found.get("title"),
+        "title": found.get("title") or entry.get("paper_title"),
         "year": found.get("year"),
         "citations": found.get("citations"),
         "venue": entry.get("venue"),

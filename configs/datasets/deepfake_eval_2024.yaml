@@ -1,0 +1,28 @@
+id: deepfake_eval_2024
+name: Deepfake-Eval-2024 (audio)
+modality: audio
+role: in_the_wild
+status: request
+access:
+  kind: hf_gated
+  page: https://huggingface.co/datasets/nuriachandra/Deepfake-Eval-2024
+  repo: nuriachandra/Deepfake-Eval-2024
+  revision: 964763ccdbb659ca1cf40dcc8ba31476c3bb14a2
+  allow_patterns: [audio-metadata-publish.csv, "audio-data/*"]
+  request: Complete the gated form with the intended evaluation and evidence of detection research.
+  applicant: researchers approved by the repository authors
+  request_state: granted
+  request_date: 2026-12-29
+  catch: Evaluation only, including files marked Train in the metadata.
+licence: CC BY-SA 4.0
+licence_terms:
+  - Cite Chandra et al. and respect attribution and share-alike terms.
+  - The access agreement permits evaluation only. No training, fine-tuning or harmful use.
+evaluation_only: true
+contains: [real, fake]
+size_gb: 4.07
+builder: deeptrace_bench.datasets.deepfake_eval_2024:build_manifest
+notes: >-
+  Checked 2026-12-29. The audio CSV without links matches all 1,980 audio files.
+  The version with links has an extra row without a file. The paper reports 1,820 clips.
+  There are no per-clip language or country fields.

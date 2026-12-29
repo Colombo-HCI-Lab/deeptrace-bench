@@ -156,7 +156,7 @@ models:
     published:
       - {test: "In-the-Wild", metric: EER, value: "2.90%", source: model card, cite: "results table; paper Table II", evalset: in_the_wild}
       - {test: "ADD 2023", metric: EER, value: "7.93%", source: model card, cite: "results table; paper Table II"}
-      - {test: "Deepfake-Eval-2024", metric: EER, value: "32.84%", source: model card, cite: "results table; paper Table II"}
+      - {test: "Deepfake-Eval-2024", evalset: deepfake_eval_2024_audio, metric: EER, value: "32.84%", source: model card, cite: "results table; paper Table II"}
     summary: >-
       MMS-300M wav2vec 2.0 front end, mean pooling and a linear head, post-trained on 74k hours of
       real and fake speech in over 100 languages.
@@ -181,7 +181,7 @@ models:
     published:
       - {test: "In-the-Wild", metric: EER, value: "4.24%", source: model card, cite: "results table; paper Table II gives 4.23%", evalset: in_the_wild}
       - {test: "ADD 2023", metric: EER, value: "13.02%", source: model card, cite: "results table; paper Table II"}
-      - {test: "Deepfake-Eval-2024", metric: EER, value: "33.33%", source: model card, cite: "results table; paper Table II"}
+      - {test: "Deepfake-Eval-2024", evalset: deepfake_eval_2024_audio, metric: EER, value: "33.33%", source: model card, cite: "results table; paper Table II"}
     summary: >-
       English-pretrained wav2vec 2.0 base (95M parameters) with the same AntiDeepfake post-training;
       the cheap counterpart to MMS-300M.
@@ -1355,6 +1355,25 @@ datasets:
     format: video, audio and images, about 800 GB
     notes: >-
       From the same lab as DeePhy and DF-Platter.
+  deepfake_eval_2024:
+    fakes: [unstated]
+    why: >-
+      Test whether detectors that score well on curated speech can also recognise fakes that
+      circulated online in 2024. An international reference with no country or language labels per clip.
+    s2_id: ARXIV:2503.02857
+    paper_title: "Deepfake-Eval-2024: A Multi-Modal In-the-Wild Benchmark of Deepfakes Circulated in 2024"
+    venue: arXiv 2025
+    summary: >-
+      Chandra et al. collected material submitted to TrueMedia.org or flagged on X.
+      This evaluation covers audio files only, including soundtracks extracted from videos.
+    scale: 1,980 audio files (1,167 real, 813 fake)
+    annotations:
+    - audio authenticity
+    format: MP3, M4A, WAV and MP4, including four M4A files with a .dat extension
+    notes: >-
+      The paper reports 1,820 audio files and evaluates short segments. We use the entire
+      pinned audio release and score each clip once. Some ambiguous fake labels relied partly
+      on commercial detectors, which may bias evaluation.
   in_the_wild:
     fakes: [unstated]
     why: >-
@@ -1725,8 +1744,7 @@ not_added:
   - why: No South Asian class
     datasets: >-
       AI-Face, DeepSpeak (v2 is US residents only); PolyGlotFake (no Indic language); KoDF (Korean,
-      restrictive terms); DFDC (kept as training data only); TalkingHeadBench (ships no real videos);
-      Deepfake-Eval-2024 (no country field)
+      restrictive terms); DFDC (kept as training data only); TalkingHeadBench (ships no real videos)
   - why: Adds little to the sets already here
     datasets: >-
       DeePhy (Indian face swaps, but only 100 real videos); HAV-DF (508 Hindi videos, on request);

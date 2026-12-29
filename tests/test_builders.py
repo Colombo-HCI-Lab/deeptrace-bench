@@ -9,6 +9,7 @@ from deeptrace_bench.datasets import (
     asvspoof2019_la,
     banglafake,
     celeb_df_v2,
+    deepfake_eval_2024,
     in_the_wild,
     mavos_dd_de,
     mavos_dd_hi,
@@ -834,3 +835,32 @@ def test_av_deepfake1m_labels_each_track(tmp_path):
         ("fake", "real", "fake"),
         ("fake", "fake", "fake"),
     ]
+
+
+def test_deepfake_eval_audio_uses_all_splits_and_only_present_files(tmp_path):
+    meta = (
+        "Filename,Ground Truth,Finetuning Set\n"
+        "one.mp3,Real,Train\ntwo.dat,Fake,Test\nthree.mp4,Fake,\n"
+    )
+    (tmp_path / deepfake_eval_2024.META).write_text(meta)
+    labels = deepfake_eval_2024.labels_from_metadata({deepfake_eval_2024.META: meta.encode()})
+    assert labels == {
+        "audio-data/one.mp3": "real",
+        "audio-data/two.dat": "fake",
+        "audio-data/three.mp4": "fake",
+    }
+    _tree(tmp_path, ["audio-data/one.mp3", "audio-data/three.mp4", "video-data/extra.mp4"])
+    df = deepfake_eval_2024.build_manifest(tmp_path)
+    validate_manifest(df, "deepfake_eval_2024")
+    assert df["modality"].tolist() == ["audio", "audio"]
+    assert dict(zip(df.rel_path, df.label, strict=True)) == {
+        "audio-data/one.mp3": "real",
+        "audio-data/three.mp4": "fake",
+    }
+
+
+@pytest.mark.parametrize("name", ["one.mp3", "../other.mp3"])
+def test_deepfake_eval_rejects_duplicate_or_invalid_names(name):
+    meta = f"Filename,Ground Truth\none.mp3,Real\n{name},Fake\n"
+    with pytest.raises(ValueError, match="filename"):
+        deepfake_eval_2024.labels_from_metadata({deepfake_eval_2024.META: meta.encode()})

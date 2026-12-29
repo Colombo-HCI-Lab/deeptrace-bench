@@ -163,6 +163,9 @@ def main() -> int:
         use_namespace("smoke")
     registry = Registry.load()
     evalset = registry.evalset(args.evalset)
+    if any(registry.dataset(c.dataset).evaluation_only for c in evalset.components):
+        print(f"{evalset.id} contains evaluation-only data. The probe trains a classifier.")
+        return 2
     if evalset.modality == Modality.IMAGE:
         print(f"{evalset.id} is {evalset.modality}; the probe reads sound and video only")
         return 2

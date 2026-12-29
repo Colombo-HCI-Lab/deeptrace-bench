@@ -22,8 +22,8 @@ from . import PreprocessError
 
 SAMPLE_RATE = 16_000
 SEGMENT_SAMPLES = 64_600
-# Decoded with PyAV rather than soundfile.
-CONTAINER_SUFFIXES = {".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4a"}
+# Deepfake-Eval-2024 includes four M4A containers named .dat. PyAV probes the header.
+CONTAINER_SUFFIXES = {".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4a", ".dat"}
 
 
 def load_audio(path: Path, sample_rate: int = SAMPLE_RATE) -> np.ndarray:

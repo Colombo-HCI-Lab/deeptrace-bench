@@ -1,0 +1,11 @@
+id: deepfake_eval_2024_audio
+modality: audio
+role: in_the_wild
+pairing: same_corpus
+components:
+  - dataset: deepfake_eval_2024
+group_by: []
+status: ready
+notes: >-
+  International reference for frozen audio detectors. Evaluate every labelled file once,
+  regardless of the authors' fine-tuning split. Average window scores per clip.

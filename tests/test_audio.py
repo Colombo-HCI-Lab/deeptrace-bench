@@ -48,9 +48,12 @@ def test_a_wav_is_read_mono_at_16k(tmp_path):
     assert abs(len(wave) - SAMPLE_RATE) <= 1
 
 
-def test_the_audio_track_of_a_video_is_read(tmp_path):
+@pytest.mark.parametrize("suffix", [".mp4", ".dat"])
+def test_the_audio_track_of_a_video_is_read(tmp_path, suffix):
     path = tmp_path / "clip.mp4"
     _write_video(path, _tone(1.0))
+    if suffix != path.suffix:
+        path = path.rename(path.with_suffix(suffix))
     wave = load_audio(path)
     assert wave.dtype == np.float32 and wave.ndim == 1
     # AAC adds encoder padding, so allow a frame either way.

@@ -32,6 +32,7 @@ Each experiment is a set of model and evalset pairs that answers one question. W
 | E12: newer generators, same real videos | How do face detectors do on newer face swaps, reenactment and talking faces made from Celeb-DF v2's videos? | 25 video models, DeMamba and D3 included | Celeb-DF++, [results](#newer-fakes-on-familiar-videos-celeb-df) | done, but the file format gives most fakes away |
 | E13: edits of a fraction of a second | Can detectors that score a whole clip find a changed word? | eleven audio, 26 video and six audio-visual models | AV-Deepfake1M (quick shares), [results](#edits-of-a-fraction-of-a-second-av-deepfake1m) | done, but the file format gives the fakes away |
 | E14: familiar generators, new language | What does training on the same generators in other languages buy on Hindi? | TALL-Swin, AVFF and MRDF | MAVOS-DD Hindi and German, then every other set, [results](#detectors-trained-on-mavos-dds-other-languages) | done |
+| E15: audio in the wild | How well do the same detectors handle clips that circulated online in 2024? | all eleven audio detectors | Deepfake-Eval-2024 audio, international reference | ready to score |
 
 ## The datasets
 
