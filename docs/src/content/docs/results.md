@@ -32,7 +32,7 @@ Each experiment is a set of model and evalset pairs that answers one question. W
 | E12: newer generators, same real videos | How do face detectors do on newer face swaps, reenactment and talking faces made from Celeb-DF v2's videos? | 25 video models, DeMamba and D3 included | Celeb-DF++, [results](#newer-fakes-on-familiar-videos-celeb-df) | done, but the file format gives most fakes away |
 | E13: edits of a fraction of a second | Can detectors that score a whole clip find a changed word? | eleven audio, 26 video and six audio-visual models | AV-Deepfake1M (quick shares), [results](#edits-of-a-fraction-of-a-second-av-deepfake1m) | done, but the file format gives the fakes away |
 | E14: familiar generators, new language | What does training on the same generators in other languages buy on Hindi? | TALL-Swin, AVFF and MRDF | MAVOS-DD Hindi and German, then every other set, [results](#detectors-trained-on-mavos-dds-other-languages) | done |
-| E15: audio in the wild | How well do the same detectors handle clips that circulated online in 2024? | all eleven audio detectors | Deepfake-Eval-2024 audio, international reference | ready to score |
+| E15: audio in the wild | How well do the same detectors handle clips that circulated online in 2024? | all eleven audio detectors | Deepfake-Eval-2024 audio, [results](#audio-in-the-wild-on-deepfake-eval-2024) | done |
 
 ## The datasets
 
@@ -42,6 +42,7 @@ The evalsets detectors were scored on. FF++ is also the training set of most vid
 | ------- | ---- | ---- | -------- | ----------: | ------------- | ------ |
 | ASVspoof 2019 LA (eval) | Audio · TTS and voice conversion | Reproduction | English | 7,355 / 63,882 | 13 attack systems (A07 to A19) | attack |
 | In-the-Wild | Audio · real-world deepfakes | Reproduction | English | 19,963 / 11,816 | collected from the web | none |
+| Deepfake-Eval-2024 | Audio · real-world deepfakes | International reference | Multilingual, language unknown per clip | 1,167 / 813 | collected online | none |
 | Urdu CSALT | Audio · TTS | South Asian | Urdu | 3,398 / 3,396 | VITS, Tacotron | generator |
 | BanglaFake | Audio · TTS | South Asian | Bengali | 12,796 / 12,796 | VITS | sub-corpus |
 | Bangla voices | Audio · TTS, each fake paired with its real twin | South Asian | Bengali | 2,250 / 2,250 | not named | gender |
@@ -94,6 +95,7 @@ MAVOS-DD's labels follow the track they judge. The video set counts the kNN-VC c
 5. **Voice conversion is the classic detectors' blind spot.** On IndicSynth Hindi, at the overall EER threshold, XLS-R + AASIST misses 46% of FreeVC24 voice conversions but 3% of XTTS-v2 clips, Nes2Net-X 39% against 1%, and AASIST 92% against 27%. The post-trained detectors miss at most 5% of either.
 6. **The open South Asian audio sets no longer separate the top detectors, and some may flatter them.** MMS-300M and both DF Arena models score 0.978 or more on 17 of the nineteen same-corpus sets, w2v2 small 0.895 or more. SEA-Spoof's two are the exception: there the same four score 0.883 to 0.973. Familiarity with the generators isn't the whole reason ([generator check](#generator-level-contamination-check)), and simple features such as loudness separate every cross-corpus set and eight of the 22 same-corpus ones well ([shortcut probe](#the-shortcut-probe)); the dataset track is moving to harder material.
 7. **Ranking isn't calibration.** DF Arena 1B reaches AUC 0.993 on Bangla voices and 0.995 on Urdu CSALT, yet its EER there is 4.3% and 4.0%, against 0.7% on In-the-Wild. A fixed threshold needs per-group error rates, not just AUC.
+8. **DF Arena 1B misses most fakes on Deepfake-Eval-2024 at a low false-alarm rate.** At a 5% false-positive limit, DF Arena 1B catches 99.7% of fakes on In-the-Wild and 39.5% on [Deepfake-Eval-2024](#audio-in-the-wild-on-deepfake-eval-2024). Each set gets its own threshold.
 
 ## Reproductions
 
@@ -270,6 +272,14 @@ SEA-Spoof is the first same-corpus South Asian speech set that isn't near the ce
 - **No single model covers all three.** Both AntiDeepfake models catch at least 92% of MiniMax's clips, where both DF Arena models miss more than half, yet MMS-300M still misses a third of ElevenLabs'.
 - **The older detectors trail, as on the other sets.** XLS-R + SLS scores 0.833 and 0.860, Nes2Net-X, XLSR-Mamba, XLS-R + AASIST and AASIST3 0.61 to 0.77, and the ASVspoof-only AASIST pair 0.57 to 0.66. Nes2Net-X misses 90% (Hindi) and 93% (Tamil) of MiniMax's clips. XLS-R + AASIST misses 98 to 99% of Hindi Edge-TTS clips but 6 to 28% of the Tamil ones, and Nes2Net-X 52 to 57% against under 1%.
 - **Read the scores with two cautions.** SEA-Spoof's real speech comes partly from Common Voice, which is in the pretraining data of eight of the eleven models (all but w2v2 small and the AASIST pair), so theirs may be flattered. The runs also pool the set's training, validation and evaluation splits, so they don't compare with figures reported on its evaluation split alone.
+
+## Audio in the wild on Deepfake-Eval-2024
+
+All eleven frozen audio detectors scored all 1,980 clips (1,167 real and 813 fake). We averaged the scores of each clip’s roughly four-second windows, so each clip counts once. The [original study](https://arxiv.org/abs/2503.02857) reports 1,820 audio files and evaluates short segments. The counts and unit of analysis differ.
+
+**DF Arena 1B ranked first** with AUC 0.822 (95% bootstrap interval 0.803 to 0.840) and a 27.0% equal-error rate. At the best threshold allowing up to 5% false positives, it detected 321 of 813 fakes and flagged 56 of 1,167 real clips. At 1%, it detected 168 fakes and flagged 11 real clips. These thresholds describe performance on this set. They would need separate validation before use elsewhere.
+
+**The gap between two online collections is large.** At the same 5% false-positive limit, DF Arena 1B caught 99.7% of fakes on the earlier English-language In-the-Wild collection. Differences in sources, languages, manipulations and recording conditions make it impossible to attribute the gap to any one factor. Deepfake-Eval-2024 includes material submitted for verification, and the release gives no country or language per clip. We use it as an international reference and exclude it from regional comparisons.
 
 ## Video: HiDF
 

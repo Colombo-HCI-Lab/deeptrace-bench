@@ -77,6 +77,7 @@ export const WRITEUPS = {
   experiments: "",
   "the-datasets": "dataset-catalog/",
   reproductions: "model-catalog/",
+  "audio-in-the-wild-on-deepfake-eval-2024": "dataset-catalog/deepfake_eval_2024/",
   "video-hidf": "dataset-catalog/hidf/",
   "face-swaps-and-reenactment-faceforensics": "dataset-catalog/ffpp/",
   "faces-and-talking-heads-mavos-dd-hindi": "dataset-catalog/mavos_dd_hi/",

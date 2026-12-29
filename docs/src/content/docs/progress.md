@@ -9,18 +9,18 @@ As of 2026-12-29:
 
 - **Models.** 43 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 11 audio, 24 video, 2 built for generated video and 6 audio-visual. All 43 now have published runs.
 - **Data.** The benchmark now includes the FaceForensics++ c23 test split and SEA-Spoof in Hindi and Tamil. [DF-Platter](catalog.md#dataset-dfplatter) and [ILLUSION](catalog.md#dataset-illusion) are the only sets still waiting on access. The newest sets are [Celeb-DF++](catalog.md#dataset-celeb_df_pp), [AV-Deepfake1M](catalog.md#dataset-av_deepfake1m) and IndicSynth in eight more languages, which completes its twelve.
-- **Runs.** The [Results](results.md) grid lists completed runs. The eleven audio detectors have a new international reference, [Deepfake-Eval-2024](catalog.md#dataset-deepfake_eval_2024). These runs are pending. DF-Platter still awaits access.
+- **Runs.** The [Results](results.md) grid lists completed runs. All eleven audio detectors have scored [Deepfake-Eval-2024](results.md#audio-in-the-wild-on-deepfake-eval-2024), our international reference for audio that circulated in 2024. DF-Platter still awaits access.
 - **Scores point the right way.** Every detector except NPR and AVFF has a settled [score direction](method.md#key-terms), a few of them only narrowly ([Models](models.md#status)).
 - **Cross-corpus audio is in doubt.** A trivial classifier tells real from fake on every cross-corpus audio set, so which of those numbers count is the team's call ([Results](results.md#the-shortcut-probe)).
-- **Some same-corpus audio needs a caution too.** On eight of the 22 same-corpus sets, simple features a detector can hear, such as loudness and silence, separate real from fake at 0.87 or more. All 22 stay in the headline, each with that score beside it in the [Results](results.md) grid.
+- **Some same-corpus audio needs a caution too.** On eight of the 22 same-corpus South Asian audio sets, simple features a detector can hear, such as loudness and silence, separate real from fake at 0.87 or more. All 22 stay in the headline, each with that score beside it in the [Results](results.md) grid.
 - **Rules.** The evaluation setup is still proposed (decision 5, below), so every number can still move. Runs use the DESI lab's SPARK cluster and UNIL's Curnagl cluster ([Where to run](spark.md)).
 
 ## Timeline
 
 ### 2026-12-29 · An international reference for audio
 
-- [Deepfake-Eval-2024](catalog.md#dataset-deepfake_eval_2024) adds 1,980 audio clips that circulated online. The release gives no country or language per clip, so these results will be separate from South Asian comparisons.
-- All eleven audio detectors qualify for frozen evaluation. The access terms prohibit training, including the shortcut probe.
+- All eleven audio detectors scored every clip on [Deepfake-Eval-2024](results.md#audio-in-the-wild-on-deepfake-eval-2024), for 21,780 predictions. We report the results separately from South Asian comparisons because the release has no country or language labels per clip.
+- DF Arena 1B led on AUC (0.822). At a 5% false-positive limit, it caught 321 of 813 fakes. The access terms permit evaluation only, so we skipped the shortcut probe, which trains a classifier.
 
 ### 2026-12-28 · False alarms by group
 
@@ -225,7 +225,7 @@ As of 2026-12-29:
 
 The scoring is finished, so what's left is agreeing on how to report it:
 
-1. **Settle the evaluation setup** (decision 5), in [`configs/eval/default.yaml`](/configs/eval/default.yaml): due 2026-10-09, still open ([the settings in question](evaluation.md#settings-still-open)). Proposal: adopt the current settings as final, since any change means scoring all 1,024 runs again.
+1. **Settle the evaluation setup** (decision 5), in [`configs/eval/default.yaml`](/configs/eval/default.yaml): due 2026-10-09, still open ([the settings in question](evaluation.md#settings-still-open)). Proposal: adopt the current settings as final, since changing these settings would require rescoring the affected runs.
 2. **Settle which cross-corpus audio numbers count** (E5). Proposal: none in the headline, all reported beside [the shortcut probe](results.md#the-shortcut-probe) as diagnostics.
 3. **Settle the rule for keeping a data dictionary attribute** (decision 4). The [proposed rule](evaluation.md#metrics) uses AUC only. Decide whether a repeated false-alarm gap should also qualify an attribute, and how large it should be.
 4. **Test the remaining gaps** on independent footage with repeated recordings under different lighting and compression. Compare the same people across conditions. For FTCN, compare continuous subpixel stabilization with an equally resampled control and test both real and fake videos.

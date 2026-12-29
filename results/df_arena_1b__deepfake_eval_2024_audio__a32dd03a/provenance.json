@@ -1,0 +1,25 @@
+{
+  "run_id": "df_arena_1b__deepfake_eval_2024_audio__a32dd03a",
+  "model_id": "df_arena_1b",
+  "evalset_id": "deepfake_eval_2024_audio",
+  "upstream_commit": "fb6ce85de12c2c5a509d89114adaf827dd75f49f",
+  "weights_sha256": {
+    "pytorch_model.bin": "780bc14fd4c15e65d58efdef728427cf03cd29cd60be528e97badf8c89087988",
+    "xls-r-1b-config/config.json": "36668778db09d5c64090b62d6afb66ba63057304fe456a45388066ff7dabb997"
+  },
+  "config_hashes": {
+    "eval": "4cc286d7421c309b2741190b05c52175e495f462677f31c6462a6b44afa66ee1",
+    "evalset": "9a219fe38081db6bf7279fcb449bc7c21295f2e949c2647382401236bdf062d9",
+    "model": "1d65ae205f6d634480742f387384bcefab8ffa49bbd696db73be01aafcc71f98"
+  },
+  "preprocessing": "shared",
+  "first_started_utc": "2026-12-29T04:00:58+00:00",
+  "last_started_utc": "2026-12-29T04:00:58+00:00",
+  "repo_commits": [
+    "ea8b2b288bd170a8dff61e7f16dbd63ed08d5700"
+  ],
+  "repo_dirty": false,
+  "devices": [
+    "cuda"
+  ]
+}

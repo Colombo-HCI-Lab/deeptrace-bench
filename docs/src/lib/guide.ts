@@ -465,6 +465,8 @@ function buildGrid() {
   };
   // What simple features alone score on a set, shown above the detectors' scores.
   const probeCell = (id: string): GridCell => {
+    if (id === "deepfake_eval_2024_audio")
+      return { kind: "na", text: "–", title: "Evaluation only. The shortcut probe trains a classifier." };
     const p = evalset(id)?.probe;
     if (p?.audible != null)
       return {
