@@ -48,7 +48,7 @@ def test_a_wav_is_read_mono_at_16k(tmp_path):
     assert abs(len(wave) - SAMPLE_RATE) <= 1
 
 
-@pytest.mark.parametrize("suffix", [".mp4", ".dat"])
+@pytest.mark.parametrize("suffix", [".mp4", ".dat", ".mp3", ".wav"])
 def test_the_audio_track_of_a_video_is_read(tmp_path, suffix):
     path = tmp_path / "clip.mp4"
     _write_video(path, _tone(1.0))
@@ -67,3 +67,11 @@ def test_a_video_without_audio_is_a_status_not_a_crash(tmp_path):
     with pytest.raises(PreprocessError) as info:
         load_audio(path)
     assert info.value.reason == "no_audio"
+
+
+def test_unreadable_audio_is_still_reported_after_decoder_fallback(tmp_path):
+    path = tmp_path / "broken.wav"
+    path.write_bytes(b"invalid")
+    with pytest.raises(PreprocessError) as info:
+        load_audio(path)
+    assert info.value.reason == "unreadable"

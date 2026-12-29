@@ -4,8 +4,8 @@ Every audio model gets the same input: 16 kHz mono, cut into 64,600-sample windo
 4 s, the length AASIST and XLS-R + AASIST were trained on). A clip's score is the mean of its
 window scores (see ``configs/eval/default.yaml``).
 
-Audio files are read with soundfile. Video containers (an audio model scoring an audio-video
-dataset hears its audio track) and m4a are decoded with PyAV, whose wheels bundle FFmpeg, so
+Audio files are read with soundfile. PyAV handles video containers, M4A and WAV files that
+soundfile cannot open, including MPEG audio in WAV. Its wheels bundle FFmpeg, so
 no system binary is needed. Both paths mix channels down by averaging and resample with soxr,
 so a clip reads the same whichever container it came in.
 """
@@ -47,10 +47,23 @@ def load_channels(path: Path) -> tuple[np.ndarray, int]:
         PreprocessError: as ``load_audio``.
     """
     try:
-        if Path(path).suffix.lower() in CONTAINER_SUFFIXES:
-            wave, sr = _decode_container(Path(path))
+        path = Path(path)
+        suffix = path.suffix.lower()
+        container = suffix in CONTAINER_SUFFIXES
+        if suffix == ".mp3":
+            # An MP4 misnamed .mp3 can give the MPEG decoder plausible but spurious samples.
+            with path.open("rb") as stream:
+                container = stream.read(8)[4:] == b"ftyp"
+        if container:
+            wave, sr = _decode_container(path)
         else:
-            wave, sr = sf.read(str(path), dtype="float32", always_2d=True)
+            try:
+                wave, sr = sf.read(str(path), dtype="float32", always_2d=True)
+            except sf.LibsndfileError:
+                if suffix != ".wav":
+                    raise
+                # libsndfile rejects the MP2 format chunk in some WAV files.
+                wave, sr = _decode_container(path)
     except PreprocessError:
         raise
     except Exception as exc:  # noqa: BLE001 - any decode failure is the same outcome
