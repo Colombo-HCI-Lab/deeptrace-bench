@@ -48,3 +48,11 @@ def test_scores_must_match_every_manifest_row():
     for wrong in [scores.iloc[:1], scores.iloc[[1, 1]], scores.assign(label="real")]:
         with pytest.raises(ValueError):
             align(items, wrong)
+
+
+def test_chunk_supports_shared_loader_indexing():
+    from scripts.wild_windows import process_chunk
+
+    frame = pd.DataFrame([dict(item_id="example", dataset="test", rel_path="fixture.wav")])
+    rows = process_chunk(frame, lambda row: dict(path=row["dataset"] + "/" + row["rel_path"]))
+    assert rows == [{"item_id": "example", "path": "test/fixture.wav"}]

@@ -12,7 +12,11 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from wild_audio import DATASETS, LEAD, NEW, manifest, published
+
+if __package__:
+    from .wild_audio import DATASETS, LEAD, NEW, manifest, published
+else:
+    from wild_audio import DATASETS, LEAD, NEW, manifest, published
 
 from deeptrace_bench.eval.contamination import Verdict, check
 from deeptrace_bench.fetch import locked_hashes
@@ -98,6 +102,11 @@ def scorer(model_id: str, ev: str, device: str):
     return windows
 
 
+def process_chunk(items: pd.DataFrame, process) -> list[dict]:
+    """Pass a Series to the shared audio loader, as in official scoring."""
+    return [{"item_id": row.item_id, **process(row)} for _, row in items.iterrows()]
+
+
 def main() -> None:
     """Write resumable parts under DTB_ROOT/quality/wild_audio."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -133,10 +142,7 @@ def main() -> None:
         part = output / f"part-{i:06d}.parquet"
         if part.exists():
             continue
-        rows = [
-            {"item_id": row.item_id, **process(row)}
-            for row in items.iloc[i : i + 256].itertuples(index=False)
-        ]
+        rows = process_chunk(items.iloc[i : i + 256], process)
         tmp = part.with_suffix(".tmp")
         pd.DataFrame(rows).to_parquet(tmp, index=False)
         tmp.replace(part)
