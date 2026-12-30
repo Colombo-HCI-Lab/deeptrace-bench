@@ -281,6 +281,83 @@ All eleven frozen audio detectors scored all 1,980 clips (1,167 real and 813 fak
 
 **The gap between two online collections is large.** At the same 5% false-positive limit, DF Arena 1B caught 99.7% of fakes on the earlier English-language In-the-Wild collection. Differences in sources, languages, manipulations and recording conditions make it impossible to attribute the gap to any one factor. Deepfake-Eval-2024 includes material submitted for verification, and the release gives no country or language per clip. We use it as an international reference and exclude it from regional comparisons.
 
+### Can a short fake disappear in the average?
+
+We tested DF Arena 1B with 566 sequences of eight window scores from 41 speakers in In-the-Wild. We drew genuine and fake clips from the same speaker, using only clips with one scored window each. Starting from eight genuine windows, we replaced one, two, four or all eight with fake windows. We combined existing scores, so there are no splice noises or transitions to give away a replacement.
+
+| Fake windows out of eight | Mean | Mean of top two | Maximum |
+| --- | ---: | ---: | ---: |
+| 1 | 22.3% | 38.3% | 98.8% |
+| 2 | 96.1% | 99.1% | 99.3% |
+| 4 | 99.5% | 99.5% | 99.5% |
+| 8 | 99.5% | 99.5% | 99.5% |
+
+Each column caught the fraction shown while flagging 28 of 566 entirely genuine sequences. Over 100 more random draws with one fake window, the mean caught 14.1% to 24.7% and the maximum caught 98.1% to 99.5%. These ranges describe sensitivity to grouping. The experiment shows how a brief, high-scoring fake can be lost in the mean. It cannot tell us which 2024 recordings contain partial edits.
+
+### What happens on the complete recordings?
+
+We reran DF Arena 1B and retained all 56,441 scores from the 2024 collection and 48,385 from In-the-Wild. All three rules caught 99.7% of the older fakes. On Deepfake-Eval-2024, the highest window score caught 78 more fakes than the mean at the same false-alarm budget. That recovers about one sixth of the 60.2 percentage point gap.
+
+| Rule | Caught out of 813 | Detection | Change from mean (95% interval) |
+| --- | ---: | ---: | ---: |
+| Mean | 321 | 39.5% | baseline |
+| Mean of top two | 388 | 47.7% | +8.2 points (+1.8 to +13.0) |
+| Maximum | 399 | 49.1% | +9.6 points (+3.7 to +15.1) |
+
+We set each cutoff from the genuine scores alone, allowing 58 false alarms among 1,167 genuine recordings. With the mean, a slightly stricter cutoff gives the same 321 detections with 56 false alarms, the operating point quoted above. We resampled genuine and fake clips separately 2,000 times, pairing the rules on the same clips and resetting the cutoffs. Shared sources may make these intervals too narrow.
+
+**Longer genuine recordings pay a price.** Among 227 genuine clips with more than 30 windows, false alarms rose from 9 with the mean to 31 with the maximum (4.0% to 13.7%). In an exploratory check, we limited false alarms separately for 1–6, 7–30 and 31 or more windows. The maximum still caught more fakes overall (415 versus 343), but the mean caught more in the longest group (68 versus 58). These are in-sample comparisons. The benchmark keeps its original mean rule.
+
+### Does the maximum help other detectors?
+
+On Deepfake-Eval-2024 the maximum helped five detectors and hurt six. The table counts fakes caught out of 813, each time allowing up to 58 false alarms out of 1,167 genuine clips. All 22 reruns across both collections reproduced their published detection counts with the mean.
+
+| Detector | Mean | Mean of top two | Maximum |
+| --- | ---: | ---: | ---: |
+| DF Arena 1B | 321 | 388 | 399 |
+| DF Arena 500M | 188 | 324 | 361 |
+| AntiDeepfake MMS-300M | 261 | 274 | 279 |
+| AntiDeepfake w2v2 small | 184 | 209 | 227 |
+| Nes2Net-X | 110 | 74 | 78 |
+| XLSR-Mamba | 84 | 74 | 73 |
+| XLS-R + AASIST | 81 | 50 | 66 |
+| AASIST-L | 52 | 60 | 60 |
+| AASIST | 60 | 40 | 41 |
+| XLS-R + SLS | 133 | 78 | 25 |
+| AASIST3 | 55 | 0 | 0 |
+
+DF Arena 500M gained the most (173 extra detections). AASIST3 illustrates the risk of ties. On 478 genuine clips, at least one window scored exactly 1. Any threshold that flags even one fake with the maximum would flag all 478, exceeding the budget.
+
+### Does clip length explain the gap?
+
+DF Arena 1B scored a median of one window per older clip and 13 per newer clip. We restricted both sets to clips with two through six windows and gave each window count equal weight within each class. This retained 12,208 older and 488 newer clips. At a 5% false-positive limit, detection was still 99.8% against 40.4%. Both checks on the older clips use the new window run. Its mean reproduces the published detection rate.
+
+### How does the audio differ?
+
+The older files were all uncompressed 16 kHz PCM. The 2024 fakes were 774 MP3 and 39 AAC recordings. Every detector received mono audio at 16 kHz. Resampling cannot undo earlier recording and compression differences.
+
+| Median per scored clip | Older real | Older fake | 2024 real | 2024 fake |
+| --- | ---: | ---: | ---: | ---: |
+| Duration (s) | 3.1 | 4.1 | 48.2 | 57.0 |
+| Frames with detected speech | 83.9% | 88.0% | 91.0% | 91.0% |
+| Quiet frames | 0.0% | 12.5% | 0.8% | 4.0% |
+| Non-quiet background level (dBFS) | −53.4 | −55.6 | −47.3 | −49.7 |
+| Frequency below which 95% of power falls (Hz) | 1,500 | 1,267 | 2,000 | 1,733 |
+
+The newer fakes contain less quiet time despite being much longer. Speech is an estimate from WebRTC voice activity detection. We measured background level only where the detector found non-speech above −60 dBFS. That can include music or missed speech. The two datasets have different sources, so this comparison cannot isolate the effect of compression.
+
+### Which fakes do the detectors miss together?
+
+All eleven detectors lose AUC on Deepfake-Eval-2024. At a 5% false-positive limit, nine catch fewer fakes. Each of the eight that caught over 80% on In-the-Wild loses at least 60 percentage points. Keeping each detector’s older equal-error threshold fixed reduces detection for all eleven.
+
+**All eleven missed the same 352 of 813 fakes** at their separate 5% limits. Flagging a clip when any detector fires catches 461 fakes (56.7%) but flags 311 genuine clips (26.6%). Requiring at least four votes brings false alarms down to 48 of 1,167 (4.1%) and catches only 190 fakes (23.4%). DF Arena 1B alone caught 321 under the same 5% limit. Switching that detector to the maximum recovered 74 of the shared misses, but it also lost 29 fakes the mean had caught.
+
+The 352 shared misses were longer (median 61.2 versus 47.6 seconds). We matched 268 missed fakes to detected ones of the same codec and window count, minimizing differences in duration. Their durations differed by 0.32 seconds on average. We found no clear difference in speech fraction, quiet time, spectral roll-off or bitrate. For the 234 pairs with measurable background levels, misses averaged 2.0 dB louder, but the interval included zero (−0.02 to +4.03 dB). The intervals account for five comparisons and condition on the matched pairs.
+
+**What the labels tell us.** The authors’ comments mention lip sync for 92 of the 352 shared misses (26.1%) and 122 of the other 461 fakes (26.5%). In a separate review of 50 random notes per group, with detector decisions hidden, only four of the 100 explicitly described altered audio. A missing explanation does not imply a wrong label. We kept the supplied labels. The [audio labelling guide](https://arxiv.org/html/2503.02857v1) describes additional checks, including model-assisted decisions.
+
+[Aggregate tables and reproduction instructions](https://github.com/Colombo-HCI-Lab/deeptrace-bench/blob/main/results/README.md#wild-audio)
+
 ## Video: HiDF
 
 **HiDF shares real footage with [FakeAVCeleb](#face-swaps-lip-sync-and-cloned-voices-fakeavceleb).** All 392 HiDF originals with base IDs starting in *f* match original interviews there, one to one, by archive CRC-32, uncompressed size and picture measurements. None of the 3,969 *c* originals match. The two benchmarks cannot serve as independent replications. Of the 85 shared interviews in FakeAVCeleb’s South Asian group, 34 fall in HiDF’s Indian group. The datasets use different categories.

@@ -1,7 +1,7 @@
 """Controlled partial-spoof tests and diagnostics for the two web audio collections.
 
 Use --archive for the private benchmark archive. Only aggregate tables go into results.
-The default inputs are the original clip scores. --windows also reads fresh window runs.
+The private window scores and acoustic measurements come from wild_windows.py.
 """
 
 from __future__ import annotations
@@ -14,7 +14,6 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-from deeptrace_bench.eval.metrics import tpr_at_fpr
 from deeptrace_bench.manifest import content_hash
 from deeptrace_bench.paths import PUBLISHED_RESULTS_DIR, manifest_path, store_root
 from deeptrace_bench.score import read_scores
@@ -22,7 +21,6 @@ from deeptrace_bench.score import read_scores
 OLD = "in_the_wild"
 NEW = "deepfake_eval_2024_audio"
 LEAD = "df_arena_1b"
-REPLICA = "df_arena_1b__in_the_wild__fc243ad2"
 DATASETS = {OLD: OLD, NEW: "deepfake_eval_2024"}
 
 
@@ -262,6 +260,20 @@ def by_length(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def paired_changes(scores: pd.DataFrame, real: np.ndarray) -> dict:
+    """Paired clip bootstrap, stratified by label. Refit each threshold in every draw."""
+    rng = np.random.default_rng(20261230)
+    genuine, fake = scores.to_numpy()[real], scores.to_numpy()[~real]
+    changes = []
+    for _ in range(2000):
+        r = genuine[rng.integers(len(genuine), size=len(genuine))]
+        f = fake[rng.integers(len(fake), size=len(fake))]
+        k = len(r) - len(r) // 20 - 1
+        rates = (f > np.partition(r, k, axis=0)[k]).mean(axis=0)
+        changes.append(rates - rates[scores.columns.get_loc("mean")])
+    return dict(zip(scores.columns, np.quantile(changes, [0.025, 0.975], axis=0).T, strict=True))
+
+
 def from_windows(ev: str, model: str) -> pd.DataFrame:
     """Rebuild per-clip metrics with different pooling on the very same windows."""
     parts = store_root() / "quality" / "wild_audio" / ev / model
@@ -279,6 +291,7 @@ def from_windows(ev: str, model: str) -> pd.DataFrame:
     scores = pd.DataFrame([pool(x) for x in ok.windows])
     real = ok.label.eq("real").to_numpy()
     rows = []
+    intervals = paired_changes(scores, real) if ev == NEW and model == LEAD else {}
     mean_hits = None
     for method in scores:
         x = scores[method].to_numpy()
@@ -299,6 +312,10 @@ def from_windows(ev: str, model: str) -> pd.DataFrame:
                 fake=(~real).sum(),
                 fp=decisions[real].sum(),
                 tp=decisions[~real].sum(),
+                real_at_one=(x[real] == 1).sum(),
+                fake_at_one=(x[~real] == 1).sum(),
+                change_lo=intervals.get(method, (None, None))[0],
+                change_hi=intervals.get(method, (None, None))[1],
                 gained=(~real & decisions & ~mean_hits).sum(),
                 lost=(~real & ~decisions & mean_hits).sum(),
                 auc=roc_auc_score(~real, x),
@@ -308,9 +325,91 @@ def from_windows(ev: str, model: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def duration_checks(items: pd.DataFrame) -> pd.DataFrame:
+    """Compare one overall threshold with thresholds specific to each length range."""
+    parts = store_root() / "quality" / "wild_audio" / NEW / LEAD
+    frame = align(items, read_scores(parts).drop(columns="status"))
+    if not frame.windows.map(len).equals(frame.n_windows.astype("int64")):
+        raise ValueError("window counts disagree")
+    scores = pd.DataFrame([pool(x) for x in frame.windows])
+    real = frame.label.eq("real").to_numpy()
+    shared_miss = (~real) & frame.votes.eq(0).to_numpy()
+    bands = pd.cut(frame.n_windows, [0, 6, 30, np.inf], labels=["1-6", "7-30", "31+"])
+    rows = []
+    for method in scores:
+        x = scores[method].to_numpy()
+        global_hits = positives(x[real], x)
+        if method == "mean" and not np.array_equal(global_hits, frame.lead):
+            raise ValueError("mean decisions changed")
+        for name in bands.cat.categories:
+            mask = bands.eq(name).to_numpy()
+            for kind, hits in [
+                ("overall", global_hits),
+                ("within_band", positives(x[real & mask], x)),
+            ]:
+                rows.append(
+                    dict(
+                        pooling=method,
+                        windows=name,
+                        cutoff=kind,
+                        real=(real & mask).sum(),
+                        fake=(~real & mask).sum(),
+                        fp=(real & mask & hits).sum(),
+                        tp=(~real & mask & hits).sum(),
+                        shared_misses=(mask & shared_miss).sum(),
+                        recovered=(mask & shared_miss & hits).sum(),
+                    )
+                )
+    return pd.DataFrame(rows)
+
+
+def matched_conditions(frame: pd.DataFrame) -> pd.DataFrame:
+    """Match shared misses to detected fakes by codec, window count and nearest duration."""
+    from scipy.optimize import linear_sum_assignment
+
+    fake = frame.loc[frame.label == "fake"].sort_index()
+    rng = np.random.default_rng(20261230)
+    rows = []
+    for measure in ["speech", "quiet", "background_db", "rolloff_hz", "stream_kbps"]:
+        pairs = []
+        for _, group in fake.dropna(subset=[measure]).groupby(["codec", "n_windows"]):
+            left, right = group[group.votes == 0], group[group.votes > 0]
+            if left.empty or right.empty:
+                continue
+            distance = np.abs(left.seconds.to_numpy()[:, None] - right.seconds.to_numpy())
+            i, j = linear_sum_assignment(distance)
+            pairs.extend(
+                zip(
+                    left[measure].to_numpy()[i],
+                    right[measure].to_numpy()[j],
+                    distance[i, j],
+                    strict=True,
+                )
+            )
+        a, b, gap = np.array(pairs).T
+        delta = a - b
+        # Five exploratory comparisons, Bonferroni-adjusted paired bootstrap.
+        boot = rng.choice(delta, (10000, len(delta))).mean(axis=1)
+        lo, hi = np.quantile(boot, [0.005, 0.995])
+        rows.append(
+            dict(
+                measure=measure,
+                pairs=len(delta),
+                mean_gap_seconds=gap.mean(),
+                missed=a.mean(),
+                caught=b.mean(),
+                difference=delta.mean(),
+                lower=lo,
+                upper=hi,
+            )
+        )
+    return pd.DataFrame(rows)
+
+
 def acoustic_summary(items: pd.DataFrame, old: pd.DataFrame) -> pd.DataFrame:
     """Compare per-clip measures separately for each label and shared miss group."""
     rows = []
+    codecs = []
     for ev, clips in [(OLD, old), (NEW, items)]:
         parts = store_root() / "quality" / "wild_audio" / ev / "conditions"
         measured = align(manifest(ev), read_scores(parts))
@@ -320,8 +419,13 @@ def acoustic_summary(items: pd.DataFrame, old: pd.DataFrame) -> pd.DataFrame:
             groups.update(
                 missed=groups["fake"] & frame.votes.eq(0), caught=groups["fake"] & frame.votes.gt(0)
             )
+            matched_conditions(frame).to_csv(
+                PUBLISHED_RESULTS_DIR / "audio_matched.csv", index=False
+            )
         for group, mask in groups.items():
             g = frame[mask]
+            for codec, count in g.codec.value_counts().items():
+                codecs.append(dict(evalset=ev, group=group, codec=codec, count=count))
             for field in [
                 "seconds",
                 "speech",
@@ -344,6 +448,7 @@ def acoustic_summary(items: pd.DataFrame, old: pd.DataFrame) -> pd.DataFrame:
                         q3=x.quantile(0.75),
                     )
                 )
+    pd.DataFrame(codecs).to_csv(PUBLISHED_RESULTS_DIR / "audio_codecs.csv", index=False)
     return pd.DataFrame(rows)
 
 
@@ -352,31 +457,34 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--metadata", action="store_true")
-    parser.add_argument("--windows", action="store_true", help="compare DF Arena on both sets")
-    parser.add_argument(
-        "--all-models", action="store_true", help="compare every detector on both sets"
-    )
+    parser.add_argument("--all-models", action="store_true", help="compare every detector")
     parser.add_argument("--acoustics", action="store_true")
-    parser.add_argument("--new-scores", type=Path, required=True, help="DF Arena 1B part directory")
     args = parser.parse_args()
-    root = store_root()
+    root = store_root() / "quality" / "wild_audio"
     out = PUBLISHED_RESULTS_DIR
-    old = align(manifest(OLD), read_scores(root / "scores" / REPLICA))
-    older, base = published(LEAD, OLD)
-    record = json.loads((root / "scores" / REPLICA / "run.json").read_text())
-    if (
-        record["weights_sha256"]
-        != json.loads((older / "provenance.json").read_text())["weights_sha256"]
-    ):
-        raise ValueError("incompatible reproduction")
-    if (old.status == "too_short").sum() != base["n_failed"]:
-        raise ValueError("unexpected exclusions")
-    ok = old[old.status == "ok"]
-    if (
-        len(ok) != base["n"] - base["n_failed"]
-        or abs(tpr_at_fpr(ok.label, ok.score, 0.05) - base["tpr_at_fpr05"]) > 1e-10
-    ):
-        raise ValueError("older detection rate changed")
+    items, transfer = shared(args.archive)
+    models = transfer.model if args.all_models else [LEAD]
+    expected = [root / ev / m for ev in DATASETS for m in models]
+    if args.acoustics:
+        expected.extend(root / ev / "conditions" for ev in DATASETS)
+    if len({(folder / "revision").read_text() for folder in expected}) != 1:
+        raise ValueError("worker revisions differ")
+    pooling = pd.concat([from_windows(ev, model) for ev in DATASETS for model in models])
+    old = align(manifest(OLD), read_scores(root / OLD / LEAD))
+    ok = old[old.status == "ok"].copy()
+    ok["n_windows"] = ok.windows.map(len)
+    ok["score"] = ok.windows.map(np.mean)
+    fresh = align(items, read_scores(root / NEW / LEAD))
+    items["n_windows"] = fresh.windows.map(len)
+    items["score"] = fresh.windows.map(np.mean)
+    path, _ = published(LEAD, NEW)
+    baseline = pd.read_parquet(args.archive / "runs" / path.name / "items.parquet")
+    target = baseline.set_index("item_id").score.sort_index()
+    if not np.allclose(items.score, target, atol=0.001, rtol=0):
+        raise ValueError("2024 clip means disagree with archive")
+    lengths = duration_checks(items)
+    pooling.to_csv(out / "audio_pooling.csv", index=False)
+    lengths.to_csv(out / "audio_pooling_length.csv", index=False)
     first = dilution(ok, 20261230)
     repeats = pd.concat([dilution(ok, seed) for seed in range(100)])
     sensitivity = repeats.groupby(["fake_windows", "pooling"]).tpr.agg(["min", "median", "max"])
@@ -384,26 +492,11 @@ def main() -> None:
         out / "audio_dilution.csv", index=False
     )
 
-    items, transfer = shared(args.archive)
-    items = align(items, read_scores(args.new_scores))
-    path, _ = published(LEAD, NEW)
-    stored = pd.read_parquet(args.archive / "runs" / path.name / "items.parquet")
-    if (
-        not items.score.equals(stored.set_index("item_id").score.sort_index())
-        or items.n_windows.sum() != 56441
-        or not items.status.eq("ok").all()
-    ):
-        raise ValueError("inconsistent 2024 scores")
     by_length(ok, items).to_csv(out / "audio_length.csv", index=False)
     if args.metadata:
         metadata(items, ok.copy()).to_csv(out / "audio_conditions.csv", index=False)
     if args.acoustics:
         acoustic_summary(items, ok).to_csv(out / "audio_acoustics.csv", index=False)
-    if args.windows or args.all_models:
-        models = transfer.model if args.all_models else [LEAD]
-        pd.concat([from_windows(ev, model) for ev in DATASETS for model in models]).to_csv(
-            out / "audio_pooling.csv", index=False
-        )
     transfer.to_csv(out / "audio_transfer.csv", index=False)
     items.groupby(["label", "votes"]).size().rename("clips").to_csv(out / "audio_votes.csv")
 

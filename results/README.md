@@ -48,3 +48,30 @@ Run `uv run scripts/ftcn_quality.py --face` to regenerate [ftcn_face.csv](ftcn_f
 Run `uv run scripts/picture_conditions.py --temporal --archive <archive>` for [temporal measures](temporal_measures.csv), [false-alarm gaps](temporal_conditions.csv) and [FTCN false alarms by jitter quintile](ftcn_jitter.csv). Add `--measure` on a worker to rebuild private recording and temporal measurements. The latter use HiDF’s consecutive SCRFD tracks and only transfer to matched FakeAVCeleb interviews. Each `*_rank` is the within-sample probability that a false alarm exceeds a correct rejection on that measure, counting ties as half. Blank ranks mark detectors outside the comparison.
 
 Run `uv run scripts/ftcn_quality.py --temporal` for the [paired temporal controls](ftcn_temporal.csv), then `uv run scripts/ftcn_quality.py --validation` for the [shuffle follow-up](ftcn_shuffle.csv). Add `--score` to each command to regenerate the private scores on a worker. Names containing `_vs_` specify the reference edit. The three `freeze_*` rows compare with the frozen frame, and all other rows compare with the original window. See [methods and interval definitions](../docs/src/content/docs/evaluation.md#frame-timing-and-alignment-stability).
+
+## Wild audio
+
+Use the private archive plus the fresh window scores and measurements under `DTB_ROOT`. Only the tables here are public. The 2024 release is evaluation-only. The metadata step uses authorized Hugging Face access to the pinned annotations and file listings and reads the older zip directory by range requests.
+
+```sh
+uv run scripts/wild_audio.py --archive "$ARCHIVE" --metadata --all-models --acoustics
+```
+
+- [Partial replacement](audio_dilution.csv) uses the fresh DF Arena 1B In-the-Wild windows. A scored clip with one window contributes one value. The harness tiles clips shorter than a window and excludes clips under one second. After sorting by item ID, independently permute each speaker’s real and fake clips without replacement. Use as many complete groups of eight per class as both classes permit. Replace the first k genuine scores with the corresponding fake scores. The unmodified genuine sequences set the cutoffs. Seed 20261230 gives the counts. Min, median and max summarize the rates over seeds 0 through 99, reusing the source pool. These are sensitivity checks, not independent replications.
+- [Matched length](audio_length.csv) weights classes separately, giving each count from two through six windows equal mass. [File and annotation characteristics](audio_conditions.csv) bound the file data rate using total bytes and the possible duration for n windows, from max(1, (n − 1) × 4.0375) to n × 4.0375 seconds. The four annotation columns count nonblank comments, mentions of lip sync, mentions of audio, voice, speech or dubbed, and membership of the authors’ test split. The latter is a metadata field. The manual evidence check sampled 50 fake clips per group in item ID order using pandas sample with random state 20261230, concatenated misses then catches and shuffled with random state 427. A single AI reviewer read the public comments with links masked and detector outcomes hidden. Only explicit statements of altered or fabricated sound counted. This checks written support, without re-authenticating the recordings.
+- [Transfer](audio_transfer.csv) compares each collection at its own 5% false-positive limit and then holds each older equal-error cutoff fixed. [Votes](audio_votes.csv) count simultaneous positives at the 5% limits. A score must exceed the (floor(0.05 × genuine count) + 1)th highest genuine score, so ties at the boundary stay negative. Taking 5% per detector does not give a combined 5% budget.
+
+For fresh per-window diagnostics, run the following on an authorized worker with verified weights and originals. Use the same clean code revision for all parts. Keep the resulting `quality/wild_audio/` tree private. The scripts leave primary benchmark scores untouched.
+
+```sh
+for ev in in_the_wild deepfake_eval_2024_audio; do
+  uv run scripts/wild_windows.py --evalset "$ev" --model df_arena_1b
+  uv run --with webrtcvad-wheels==2.0.14 scripts/wild_windows.py --evalset "$ev" --measure
+done
+```
+
+Repeat the scoring command for each of the eleven models before running the analysis above. Omit `--all-models` for DF Arena 1B alone. The acoustic check uses 30 ms frames of the shared 16 kHz mono waveform. WebRTC VAD mode 2 estimates speech activity. Quiet frames have RMS at or below −60 dBFS. Median non-quiet, non-speech level is only a background proxy. The 95% spectral roll-off measures where cumulative power reaches 95% after resampling. The source sampling rate and reported stream bitrate come from the original container.
+
+[Acoustic summaries](audio_acoustics.csv) report per-clip medians and quartiles with nonmissing counts. [Codecs](audio_codecs.csv) use decoder names. [Matched comparisons](audio_matched.csv) contrast newer fakes missed by all eleven with those caught by at least one. Within each codec and window count, minimize the sum of absolute duration differences without replacement using linear assignment. Match separately for each measure after excluding missing values. Differences are means of paired differences, shared miss minus detected fake. Percentile intervals use 10,000 pair resamples and 99% marginal coverage for five comparisons (Bonferroni). Matching is held fixed. Clips can share sources, which these intervals cannot account for.
+
+[Pooling](audio_pooling.csv) reports results at the empirical 5% boundary for each rule. The columns `real_at_one` and `fake_at_one` count scores tied at the ceiling. The top-two rule keeps the single score for one-window clips. Gained and lost count switches relative to the mean among fake clips. Only DF Arena 1B on Deepfake-Eval-2024 has paired percentile intervals for the change in detection (2,000 draws stratified by class, seed 20261230). [Length check](audio_pooling_length.csv) uses the same overall cutoffs, then refits within each length group. Recovered counts refer to the 352 fakes missed by all eleven using the original means.

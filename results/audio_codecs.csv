@@ -1,0 +1,15 @@
+evalset,group,codec,count
+in_the_wild,real,pcm_f32le,19289
+in_the_wild,fake,pcm_f32le,11625
+deepfake_eval_2024_audio,real,mp3float,1029
+deepfake_eval_2024_audio,real,aac,94
+deepfake_eval_2024_audio,real,mp2,35
+deepfake_eval_2024_audio,real,pcm_s16le,7
+deepfake_eval_2024_audio,real,pcm_mulaw,1
+deepfake_eval_2024_audio,real,pcm_s24le,1
+deepfake_eval_2024_audio,fake,mp3float,774
+deepfake_eval_2024_audio,fake,aac,39
+deepfake_eval_2024_audio,missed,mp3float,330
+deepfake_eval_2024_audio,missed,aac,22
+deepfake_eval_2024_audio,caught,mp3float,444
+deepfake_eval_2024_audio,caught,aac,17

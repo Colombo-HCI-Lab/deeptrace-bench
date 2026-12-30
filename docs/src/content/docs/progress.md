@@ -5,7 +5,7 @@ description: "Where the benchmark stands, what each round of work added, and wha
 
 ## Where things stand
 
-As of 2026-12-29:
+As of 2026-12-30:
 
 - **Models.** 43 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 11 audio, 24 video, 2 built for generated video and 6 audio-visual. All 43 now have published runs.
 - **Data.** The benchmark now includes the FaceForensics++ c23 test split and SEA-Spoof in Hindi and Tamil. [DF-Platter](catalog.md#dataset-dfplatter) and [ILLUSION](catalog.md#dataset-illusion) are the only sets still waiting on access. The newest sets are [Celeb-DF++](catalog.md#dataset-celeb_df_pp), [AV-Deepfake1M](catalog.md#dataset-av_deepfake1m) and IndicSynth in eight more languages, which completes its twelve.
@@ -16,6 +16,11 @@ As of 2026-12-29:
 - **Rules.** The evaluation setup is still proposed (decision 5, below), so every number can still move. Runs use the DESI lab's SPARK cluster and UNIL's Curnagl cluster ([Where to run](spark.md)).
 
 ## Timeline
+
+### 2026-12-30 · Brief fakes and shared misses
+
+- In a [controlled test](results.md#audio-in-the-wild-on-deepfake-eval-2024), averaging eight windows hid most single fake windows. On complete Deepfake-Eval-2024 recordings, taking the maximum instead helped five detectors and hurt six. DF Arena 1B caught 49.1% instead of 39.5% at a 5% false-positive limit.
+- All eleven detectors missed the same 352 fakes using their original means. Matching recordings by codec and length left no clear differences in five measured audio properties.
 
 ### 2026-12-29 · An international reference for audio
 
