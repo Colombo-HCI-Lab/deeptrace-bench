@@ -8,7 +8,7 @@ const { grids } = Astro.props;
 <section id="all-runs" class="block">
   <header>
     <h2>Compare detectors</h2>
-    <p>Each row is a detector and each column is a test set. Blue means the detector tells real from fake, brown means it does worse than chance. Scroll a table sideways for more test sets, and select a score for its confidence interval, sample size, run time and caveats.</p>
+    <p>Compare detectors down one column to keep the test set fixed. Scroll sideways to see more tests. Select a score for its 95% interval, detection rate, sample size and warnings.</p>
   </header>
   <slot />
   <div class="metric-row" hidden>
@@ -25,23 +25,24 @@ const { grids } = Astro.props;
     <form method="dialog"><button>Close</button></form>
     <h2 id="score-title"></h2>
     <div class="score-data"></div>
+    <a class="summary-link" hidden>View published run summary on GitHub →</a>
   </dialog>
   {grids.map((grid) => <RunGrid grid={grid} prefix="grid" />)}
-  <p class="note">The first row under Speech is no detector: it shows how well loudness, silence, clip length and frequency spread alone tell real from fake, as AUC. Where it is high, a high detector score may partly come from the recordings. <a href={rewrite("results.md#the-shortcut-probe", import.meta.env.BASE_URL)}>What the probe found</a>.</p>
-  <p class="note">Failed clips count toward the results. Columns marked “quick” use a smaller, fixed sample. Cross-corpus tests can reveal the recording source and are excluded from headline findings. <a href={rewrite("results.md#the-shortcut-probe", import.meta.env.BASE_URL)}>See why</a>.</p>
+  <p class="note">The first speech row always shows AUC, even when you select EER. It measures how well simple features such as loudness and silence separate the clips. A high value means recording differences alone could make the test easier. <a href={rewrite("results.md#the-shortcut-probe", import.meta.env.BASE_URL)}>What the probe found</a>.</p>
+  <p class="note">Sample totals include failed clips. Only scored clips enter the metrics. Compare “quick” samples separately from full sets.</p>
   <ul class="gridkey">
     <li><span class="sw g-trained"></span>trained on it, so not scored</li>
     <li><span class="sw home"></span>scored on the held-out part of its own training set</li>
-    <li><sup>so</sup> source overlap: the detector's pretraining shares a corpus with this set</li>
+    <li><sup>so</sup> source overlap (see the reason in the score details)</li>
     <li><span class="sw g-na">–</span>not scored on this set: select it for the reason</li>
     <li><span class="sw g-todo">·</span>not run yet</li>
   </ul>
   <dl class="terms-dl">
-    <div><dt>below chance</dt><dd>AUC under 0.5: a score-reading bug on a reproduction set, a real finding on a South Asian one.</dd></div>
+    <div><dt>below chance</dt><dd>AUC below 0.5 means the detector more often ranks genuine clips higher. Check the interval and score direction before interpreting a reversal.</dd></div>
     <div><dt>cross-corpus</dt><dd>Real and fake clips come from different corpora, so the recordings can give the label away. Kept out of headline numbers.</dd></div>
-    <div><dt>source overlap</dt><dd>Pretraining used a corpus the evalset draws on. Kept out of headline numbers.</dd></div>
+    <div><dt>source overlap</dt><dd>Training and evaluation share a source. The <a href={rewrite("evaluation.md#contamination-verdicts", import.meta.env.BASE_URL)}>current rules</a> allow these scores with a warning. Cross-corpus tests remain excluded.</dd></div>
     <div><dt>no parity check</dt><dd>Adapter not yet matched against the authors' code. Provisional.</dd></div>
-    <div><dt>score direction unchecked</dt><dd>No above-chance reproduction run yet, so the score's sign is unconfirmed.</dd></div>
+    <div><dt>score direction unchecked</dt><dd>No reproduction has a 95% AUC interval entirely above 0.5. We cannot confirm that higher scores mean fake.</dd></div>
   </dl>
 </section>
 
@@ -57,6 +58,7 @@ const { grids } = Astro.props;
   .metric-row .scale { width: 100%; max-width: 340px; }
   #all-runs :global(h3) { margin: 0; }
   dialog { color: var(--ink); background: var(--paper); border: 1px solid var(--ink); padding: 24px; width: min(520px,92vw); }
+  .summary-link:not([hidden]) { display: inline-block; margin-top: 16px; }
   dialog::backdrop { background: #17141255; }
   dialog form { float: right; margin-left: 12px; }
   dialog h2 { font-size: 22px; line-height: 1.3; }

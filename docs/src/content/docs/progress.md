@@ -7,13 +7,12 @@ description: "Where the benchmark stands, what each round of work added, and wha
 
 As of 2026-12-30:
 
-- **Models.** 43 detectors have adapters, and all pass [parity](method.md#key-terms) with their authors' code ([Models](models.md#parity)): 11 audio, 24 video, 2 built for generated video and 6 audio-visual. All 43 now have published runs.
-- **Data.** The benchmark now includes the FaceForensics++ c23 test split and SEA-Spoof in Hindi and Tamil. [DF-Platter](catalog.md#dataset-dfplatter) and [ILLUSION](catalog.md#dataset-illusion) are the only sets still waiting on access. The newest sets are [Celeb-DF++](catalog.md#dataset-celeb_df_pp), [AV-Deepfake1M](catalog.md#dataset-av_deepfake1m) and IndicSynth in eight more languages, which completes its twelve.
-- **Runs.** The [Results](results.md) grid lists completed runs. All eleven audio detectors have scored [Deepfake-Eval-2024](results.md#audio-in-the-wild-on-deepfake-eval-2024), our international reference for audio that circulated in 2024. DF-Platter still awaits access.
-- **Scores point the right way.** Every detector except NPR and AVFF has a settled [score direction](method.md#key-terms), a few of them only narrowly ([Models](models.md#status)).
-- **Cross-corpus audio is in doubt.** A trivial classifier tells real from fake on every cross-corpus audio set, so which of those numbers count is the team's call ([Results](results.md#the-shortcut-probe)).
-- **Some same-corpus audio needs a caution too.** On eight of the 22 same-corpus South Asian audio sets, simple features a detector can hear, such as loudness and silence, separate real from fake at 0.87 or more. All 22 stay in the headline, each with that score beside it in the [Results](results.md) grid.
-- **Rules.** The evaluation setup is still proposed (decision 5, below), so every number can still move. Runs use the DESI lab's SPARK cluster and UNIL's Curnagl cluster ([Where to run](spark.md)).
+- **Coverage.** All 43 detectors have published runs and pass the [check against the original code](models.md#parity). Compare [speech](results.md#grid-speech) or [faces and audio-visual clips](results.md#grid-faces).
+- **False alarms.** On [HiDF](results.md#video-hidf), GenD flagged 25 of 90 genuine clips in the Indian group. Some footage also appears in FakeAVCeleb, so the two tests share evidence.
+- **Speech.** Simple recording features separate real and fake clips well on eight of 22 same-corpus South Asian audio tests. Check the [shortcut probe](results.md#the-shortcut-probe) alongside each detector.
+- **International comparison.** All eleven audio detectors scored [Deepfake-Eval-2024](results.md#audio-in-the-wild-on-deepfake-eval-2024). It has no country or language labels per clip, so we keep it separate from regional comparisons.
+- **Limits.** Score direction remains uncertain for [NPR and AVFF](models.md#status). The [current rules](evaluation.md) exclude cross-corpus tests from headline findings while the team reviews the [reporting decisions](#next).
+- **Data access.** We are still waiting for [DF-Platter](catalog.md#dataset-dfplatter) and [ILLUSION](catalog.md#dataset-illusion).
 
 ## Timeline
 

@@ -49,7 +49,7 @@ const findings = [
   {
     metric: "AntiDeepfake · AUC", title: stories[2].title, charts: training,
     summary: "Both AntiDeepfake models used the same data after pretraining. The multilingual version scored higher on all three tests.",
-    note: "AUC measures how often a fake outranks a real clip. The models differ in pretraining.",
+    note: "The models also differ in size. This comparison cannot isolate the effect of multilingual pretraining.",
     detail: "#audio-south-asian-speech", link: "Explore results by language",
   },
 ];

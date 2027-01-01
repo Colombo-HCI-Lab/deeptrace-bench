@@ -18,6 +18,9 @@ function setupDetails(section: HTMLElement) {
         p.textContent = line;
         return p;
       }));
+      const source = dialog.querySelector<HTMLAnchorElement>(".summary-link")!;
+      source.hidden = !cell.dataset.summary;
+      if (cell.dataset.summary) source.href = cell.dataset.summary;
       dialog.showModal();
     });
   }

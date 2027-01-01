@@ -23,13 +23,15 @@ const R = buildResults((await getEntry("docs", "results"))!.body ?? "");
       <div class="kicker">The benchmark</div>
       <h1>Results</h1>
       <p class="lede">
-        Every detector on every test set, then what the scores show. The numbers are provisional: read the <a href="#read-this-first">caveats and limits</a> before quoting one.
+        Jump to <a href="#grid-speech">speech</a>, <a href="#grid-faces">faces and audio-visual clips</a> or the <a href="#findings">main findings</a>. The evaluation rules are provisional. Check the <a href="#read-this-first">limits</a> before quoting a score.
       </p>
     </header>
     <Compare grids={R.grids}>
       <details id="reading-the-numbers" class="guide">
         <summary>How to read the scores</summary>
-        <p>A detector gives every clip a fake score from 0 to 1. AUC is the chance that a random fake scores above a random real clip. EER is the error rate at the threshold where false alarms and missed fakes are equal.</p>
+        <p><strong>AUC measures ranking.</strong> How often does a random fake score higher than a random real clip? Ties count half. Higher is better, and 0.5 means chance.</p>
+        <p><strong>EER measures error.</strong> It estimates the point where the share of genuine clips flagged as fake equals the share of fakes missed. Lower is better.</p>
+        <p><strong>Detection at 5% FPR</strong> is the largest share of fakes caught while flagging at most 5% of genuine clips. Each detector gets a separate threshold on each test set. Select a score to see this rate.</p>
         <figure class="fig" style="margin: 0; max-width: none">
           <div class="frame">
             <div class="panels">

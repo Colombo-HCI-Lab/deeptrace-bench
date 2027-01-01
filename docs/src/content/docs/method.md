@@ -9,6 +9,8 @@ We test open deepfake detectors on South Asian audio and video using their publi
 
 **Can a detector rank real and fake clips?** AUC measures how often a randomly chosen fake gets a higher fake score than a real clip. A score of 0.5 means chance. Below 0.5, the detector more often ranks the real clip higher. [How to read the scores](results.md#reading-the-numbers)
 
+**How many fakes would we catch with few false alarms?** For each detector and test set, we find the threshold that catches the most fakes while flagging at most 5% of real clips. A detector can rank clips well overall and still miss many fakes at that threshold. [See the international audio comparison](results.md#audio-in-the-wild-on-deepfake-eval-2024)
+
 **Who gets flagged by mistake?** For HiDF we use one threshold per detector and compare the share of real examples it labels fake in each group. Small groups make these estimates less precise. [See the breakdown](results.md#video-hidf)
 
 We also report results by language, generator and gender where labels are available. Three checks in the pipeline below determine which results count. Datasets, weights and individual scores stay outside Git under the [data policy](data_policy.md).
@@ -20,7 +22,7 @@ We also report results by language, generator and gender where labels are availa
 | Configure | `configs/` | One YAML per model (upstream commit, weights, training data), dataset (access, licence, provenance) and evalset, plus the face detector and the one evaluation setup | nothing; configs live in git |
 | Set up | `setup_models.py`, `setup_datasets.py` | Fetches pinned upstream code and hash-checked weights. Fetches a dataset, links a copy obtained by request (`--from`) or samples a few items (`--sample N`), then writes its manifest | `weights/`, `upstream/`, `datasets/`, `manifests/` |
 | Score | `score.py` | Runs the contamination guard, then shared preprocessing (4 s audio windows; detected, aligned face crops, cached) and one P(fake) per item. Sharded; resumes after a kill | `faces/`, `scores/` |
-| Evaluate | `evaluate.py` | AUC and EER with 95% intervals, overall and per group; failures counted, never dropped | `results/` |
+| Evaluate | `evaluate.py` | AUC and EER with 95% intervals on scored items, overall and per group. Report failures separately | `results/` |
 | Publish | `evaluate.py --publish` | Copies the aggregate tables into the repo | the repo's `results/` |
 
 | Other script | Use |
@@ -56,8 +58,8 @@ The store's full tree is in [The store](store_layout.md).
 | Same corpus | real and fake items share recordings or speakers. Only these give headline numbers |
 | Cross corpus | real and fake come from different corpora, so recording differences can give the label away. Never in headline numbers |
 | Zero-shot | released weights scored on data outside their training, with no fine-tuning |
-| P(fake) | a detector's output read as the probability that an item is fake; an item scores the mean over its windows or frames |
-| False-positive rate | the share of real items flagged fake at the model's global threshold (its overall EER point), per group |
+| P(fake) | a score from 0 to 1, averaged over windows or frames. A score of 0.8 need not mean an 80% chance of a fake |
+| False-positive rate | the share of scored real items flagged as fake. Group comparisons use the same threshold across all groups for a detector on a test set |
 | Pipeline test | a dataset or evalset that only proves the code runs; never reported |
 | Smoke namespace | `DTB_ROOT/smoke/`, where samples and smoke runs live apart from real ones |
 

@@ -26,7 +26,7 @@ const { grid, prefix } = Astro.props;
     {grid.probe && (
       <tbody>
         <tr>
-          <th scope="row"><span class="dname">Simple features only</span></th>
+          <th scope="row"><span class="dname">Simple features (AUC)</span></th>
           {grid.probe.map((c) => <td class={`g-${c.kind}`} title={c.title}>{c.text}</td>)}
         </tr>
       </tbody>
@@ -44,7 +44,7 @@ const { grid, prefix } = Astro.props;
                 <span class="dname">{m.name}</span>
               </th>
               {m.cells.map((c) => (
-                <td class={`g-${c.kind}${c.home ? " home" : ""}`} title={c.title} style={c.style}>
+                <td class={`g-${c.kind}${c.home ? " home" : ""}`} title={c.title} data-summary={c.summary} style={c.style}>
                   {c.eer ? <Fragment><span class="auc">{c.text}</span><span class="eer">{c.eer}</span></Fragment> : c.text}
                   {c.overlap && <sup>so</sup>}
                 </td>

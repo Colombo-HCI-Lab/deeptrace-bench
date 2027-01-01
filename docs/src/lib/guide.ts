@@ -1,8 +1,9 @@
 // The guided pages (the Timeline, Results, How it works): findings sliced out of progress.md,
 // results.md and method.md by heading, joined with status.json, and the diverging AUC colour
 // scale. The Markdown stays the source; these pages only lay it out.
+import { existsSync, readFileSync } from "node:fs";
 import { markdownToHtml } from "satteri";
-import { WRITEUPS, links } from "./links.mjs";
+import { WRITEUPS, links, rewrite } from "./links.mjs";
 import { mdLabels } from "./nav";
 import { D, dur, estimate, int } from "./status";
 
@@ -342,6 +343,7 @@ export interface GridCell {
   eer?: string;
   style?: string;
   title: string;
+  summary?: string;
   overlap?: boolean;
   home?: boolean;
 }
@@ -417,8 +419,15 @@ function buildGrid() {
       const t = tone(r.auc);
       // EER on the same scale, lower is better: 0 colours like a perfect AUC.
       const e = tone(1 - r.eer);
+      const path = `/results/${r.run_id}/summary.json`;
+      const summary = existsSync(".." + path) ? rewrite(path, base) : undefined;
+      // A published summary can include a detection rate missing from the site data.
+      const detection = r.tpr_at_fpr05 ?? (summary
+        ? JSON.parse(readFileSync(".." + path, "utf8")).overall.tpr_at_fpr05
+        : null);
       return {
         kind: "run",
+        summary,
         text: fmt3(r.auc),
         eer: pct(r.eer),
         style: `--bg-auc: ${t.bg}; --fg-auc: ${t.fg}; --bg-eer: ${e.bg}; --fg-eer: ${e.fg}`,
@@ -428,8 +437,9 @@ function buildGrid() {
           `${name(id)} on ${colName(ev)[0]}${colName(ev)[1] ? ` (${colName(ev)[1]})` : ""}`,
           `AUC ${fmt3(r.auc)} (95% ${fmt3(r.auc_lo)}–${fmt3(r.auc_hi)})`,
           `EER ${pct(r.eer)} (95% ${pct(r.eer_lo)}–${pct(r.eer_hi)})`,
-          r.tpr_at_fpr05 == null ? "" : `TPR at 5% FPR ${r.tpr_at_fpr05.toFixed(2)}`,
-          `${int(r.n_real)} real / ${int(r.n_fake)} fake, ${int(r.n_failed)} failed`,
+          detection == null ? "" : `Fakes caught at up to 5% false alarms: ${(100 * detection).toFixed(1)}%`,
+          `Sample: ${int(r.n_real)} real and ${int(r.n_fake)} fake`,
+          `Scored: ${int(r.n - r.n_failed)} of ${int(r.n)} (${int(r.n_failed)} failed)`,
           r.wall_s ? `Wall time ${dur(r.wall_s)}` : "",
           trained ? "Trained on its train split, scored on the held-out eval split" : "",
           r.flags.length ? `Caveats: ${r.flags.join(", ")}` : "",

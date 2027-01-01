@@ -1,12 +1,18 @@
 # deeptrace-bench
 
-Benchmark harness for deepfake detection in South Asia. It runs open video and audio detectors on South Asian deepfake datasets under one evaluation setup and reports results per group (gender, skin tone, language, generator), so numbers from different datasets and models can be compared and the gaps between groups measured. It starts with existing datasets and models, and later evaluates the data collected through [deeptrace](https://github.com/Colombo-HCI-Lab/deeptrace).
+How well do deepfake detectors work on South Asian faces and voices? We test published models without retraining and compare their scores across datasets, languages, generators and demographic groups where labels are available. We start with existing datasets and plan to evaluate submissions collected through [deeptrace](https://github.com/Colombo-HCI-Lab/deeptrace).
 
-Where it stands and what the runs show so far: [Progress](https://colombo-hci-lab.github.io/deeptrace-bench/progress/) and [Results](https://colombo-hci-lab.github.io/deeptrace-bench/results/).
+[Read the findings](https://colombo-hci-lab.github.io/deeptrace-bench/results/#findings) · [Compare speech detectors](https://colombo-hci-lab.github.io/deeptrace-bench/results/#grid-speech) · [Compare face and audio-visual detectors](https://colombo-hci-lab.github.io/deeptrace-bench/results/#grid-faces) · [Follow the timeline](https://colombo-hci-lab.github.io/deeptrace-bench/)
+
+## Reading a result
+
+Start with one test set and compare detectors down its column. Select a score to see its uncertainty, sample size and warnings. AUC describes how well a detector ranks clips. To see how many fakes it catches under a false-alarm limit, look at the detection rate at 5% FPR. The [evaluation rules](https://colombo-hci-lab.github.io/deeptrace-bench/evaluation/#metrics) explain how we choose the threshold.
+
+Follow the link in the score details to the published summary. The [results guide](results/README.md) explains the group tables in the same folder. Check the [limits of the comparison](https://colombo-hci-lab.github.io/deeptrace-bench/results/#read-this-first) before citing a score.
 
 ## Docs
 
-Everything lives on the site, <https://colombo-hci-lab.github.io/deeptrace-bench/>, written in [`docs/src/content/docs/`](docs/src/content/docs).
+The [benchmark site](https://colombo-hci-lab.github.io/deeptrace-bench/) is built from [these Markdown files](docs/src/content/docs).
 
 | To | Read |
 | --- | --- |

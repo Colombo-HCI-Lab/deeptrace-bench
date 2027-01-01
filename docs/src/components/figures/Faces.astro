@@ -47,7 +47,7 @@ import { FG } from "../../lib/figures";
                   <span style="color: var(--muted)">Clip score: the mean of frame scores.</span>
                 </div>
               </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; padding-top: 14px; border-top: 1px dashed var(--rule-2); font-size: 0.88rem; line-height: 1.45"><code style="font: 500 12px/1 var(--mono); padding: 4px 6px; background: var(--bad); color: var(--paper)">no_face</code><span style="flex: 1 1 280px; min-width: 0">Fewer than 8 frames with a face (video) or none (image). Counted per group, never dropped: face detectors fail more often on darker skin.</span></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; padding-top: 14px; border-top: 1px dashed var(--rule-2); font-size: 0.88rem; line-height: 1.45"><code style="font: 500 12px/1 var(--mono); padding: 4px 6px; background: var(--bad); color: var(--paper)">no_face</code><span style="flex: 1 1 280px; min-width: 0">Fewer than 8 frames with a face (video) or none (image). Counted as a failure in the group. Only clips with scores enter the metrics.</span></div>
             </div>
             <figcaption><strong>The face pipeline.</strong> Tight face crops get one retry with a black border. Frame-run models (HAVIC, LipForensics) sample their own frames and get their own cache.</figcaption>
           </figure>

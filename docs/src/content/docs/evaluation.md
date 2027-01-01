@@ -64,8 +64,8 @@ Decision 5 settles these:
 | Accuracy and balanced accuracy | at the overall EER threshold; balanced accuracy averages the real and fake hit rates, so a mostly real set can't flatter a model that calls everything real |
 | Average precision | the area under the precision-recall curve, fake as positive |
 | Compute | every summary's `compute` block: time per phase, load and inference ms per item (mean, p50, p95), items and inputs per second, how much faster than real time for audio, peak GPU and process memory, mean GPU utilisation and power, and energy from the GPU's counter, with the GPU, driver, CUDA and torch versions. Recorded per scoring session in the run's `telemetry/` folder (`deeptrace_bench.telemetry`) |
-| Failures | `no_face`, `too_short` and `unreadable` counted per group. Face detectors fail more often on darker skin, so dropping failures would bias the gaps |
-| Small groups | under 30 real or fake items: reported and flagged, their gaps not interpreted |
+| Failures | Total and per-group counts include clips that could not be scored. AUC, EER and error rates use only scored clips. Compare failure rates across groups because unequal coverage can bias comparisons. |
+| Small groups | Groups with fewer than 30 real or 30 fake items are flagged. The gap calculation requires at least 30 scored items of each class. |
 | Group gap | highest group FPR minus the pooled FPR for all other eligible groups, at the same overall EER threshold |
 
 **How to read the [false-alarm gaps](/results/group_gaps.csv).** Each detector gets one threshold per evalset. For each available attribute (race, ethnicity, age, gender or language), compare the group with the highest false-positive rate against all other eligible groups combined. Divide the other groups’ total false positives by their total number of scored real clips. This gives each clip equal weight. Multiply the CSV’s `gap` by 100 for percentage points.
