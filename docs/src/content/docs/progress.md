@@ -9,12 +9,16 @@ As of 2027-01-01:
 
 - **Coverage.** All 43 detectors have published runs and pass the [check against the original code](models.md#parity). Compare [speech](results.md#grid-speech) or [faces and audio-visual clips](results.md#grid-faces).
 - **False alarms.** On [HiDF](results.md#video-hidf), GenD flagged 25 of 90 genuine clips in the Indian group. Some footage also appears in FakeAVCeleb, so the two tests share evidence.
-- **Speech.** [Cutoffs set on genuine speech](results.md#do-audio-cutoffs-travel) can exceed their false-alarm limit on a new collection. Read the [shortcut probe](results.md#the-shortcut-probe) alongside each comparison.
+- **Speech.** [Cutoffs set on genuine speech](results.md#do-audio-cutoffs-travel) can exceed their false-alarm limit on a new collection. On SEA-Spoof, [averaging three detectors](results.md#does-combining-detectors-help) caught more fakes within the 5% budget in both languages.
 - **International comparison.** All eleven audio detectors scored [Deepfake-Eval-2024](results.md#audio-in-the-wild-on-deepfake-eval-2024). It has no country or language labels per clip, so we keep it separate from regional comparisons.
 - **Limits.** Score direction remains uncertain for [NPR and AVFF](models.md#status). The [current rules](evaluation.md) exclude cross-corpus tests from headline findings while the team reviews the [reporting decisions](#next).
 - **Data access.** We are still waiting for [DF-Platter](catalog.md#dataset-dfplatter) and [ILLUSION](catalog.md#dataset-illusion).
 
 ## Timeline
+
+### 2027-01-01 · Combining speech detectors
+
+- We [compared voting and averaging](results.md#does-combining-detectors-help) with the strongest single detector on development speech. At the 5% budget, averaging caught 109 more Hindi and 277 more Tamil fakes on held-out clips. Voting exceeded both Tamil false-alarm limits.
 
 ### 2027-01-01 · Transferring speech thresholds
 

@@ -87,3 +87,13 @@ Run `uv run scripts/audio_transfer.py --archive <archive>` with the private arch
 | [audio_runs.csv](audio_runs.csv) | Join by detector and evalset for each side. `published` links to the original pooled summary by run ID. `archive` identifies the score record used. Six Hindi IndicSynth records predate descriptive model changes and pass the same compatibility and metric checks. |
 
 The separate `--private-bangla` run also needs the BanglaFake manifest. It writes only under `DTB_ROOT/quality/audio_transfer/`. Keep its outputs private under the [data policy](../docs/src/content/docs/data_policy.md#licence-clauses-that-bind-us).
+
+## Combining audio detectors
+
+Run `uv run scripts/audio_combinations.py --archive <archive>` with the same SEA-Spoof runs as the cutoff transfer study. The archived keys identify the release split. Supply the SEA-Spoof manifest or `DTB_ROOT/quality/audio_transfer/sea_spoof_evaluation.parquet`, a metadata projection of the pinned evaluation shards with the builder's item keys, label, language, split, subject ID and method (source_model). The [protocol](../docs/src/content/docs/evaluation.md#combining-audio-detectors) covers selection, calibration, failures and paired uncertainty. Rates and differences are fractions. Budgets are percentages.
+
+| Table | Contents |
+| --- | --- |
+| [Selection](audio_combination_selection.csv) | All eleven development candidates per language and budget, ranked by detections. Includes development cutoffs, counts, normalization, contamination verdict and mean inference milliseconds per scored clip from the published run. |
+| [Rules](audio_combination_rules.csv) | One row per frozen rule. Counts and exclusions by stage, validation cutoff and false alarms, evaluation rates, recovered and newly missed fakes, signed changes from the single detector and paired 95% limits. Extra inference time sums the two additional members' means. |
+| [Generators](audio_combination_generators.csv) | Evaluation fake counts, exclusions, detections, rates and both directions of disagreement by release source_model. Keep separate labels when the release distinguishes source corpora. |

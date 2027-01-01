@@ -34,6 +34,7 @@ Each experiment is a set of model and evalset pairs that answers one question. W
 | E14: familiar generators, new language | What does training on the same generators in other languages buy on Hindi? | TALL-Swin, AVFF and MRDF | MAVOS-DD Hindi and German, then every other set, [results](#detectors-trained-on-mavos-dds-other-languages) | done |
 | E15: audio in the wild | How well do the same detectors handle clips that circulated online in 2024? | all eleven audio detectors | Deepfake-Eval-2024 audio, [results](#audio-in-the-wild-on-deepfake-eval-2024) | done |
 | E16: audio cutoff transfer | Does a false-alarm limit hold on new speech? | all eleven audio detectors | [SEA-Spoof, IndicSynth and Urdu CSALT](#do-audio-cutoffs-travel) | done for compatible archived scores |
+| E17: combining audio detectors | Can a combination catch more fakes within the same false-alarm budget? | top three of eleven on development speech | [SEA-Spoof Hindi and Tamil](#does-combining-detectors-help) | done |
 
 ## The datasets
 
@@ -98,6 +99,7 @@ MAVOS-DD's labels follow the track they judge. The video set counts the kNN-VC c
 7. **A high AUC can still leave many missed fakes.** AUC summarizes rankings across thresholds. If false alarms must stay below a given limit, compare the [share of fakes caught at that limit](evaluation.md#metrics).
 8. **DF Arena 1B missed most fakes on Deepfake-Eval-2024.** With at most 5% false alarms, it caught 99.7% of fakes on In-the-Wild and 39.5% on [Deepfake-Eval-2024](#audio-in-the-wild-on-deepfake-eval-2024). We chose the threshold separately on each set. Neither figure tells us how one fixed threshold would perform on new recordings.
 9. **A 5% false-alarm limit can turn into 22%.** On genuine Hindi evaluation clips, DF Arena 1B flagged 3.52% with a cutoff set on Hindi validation speech and 22.36% with one [set on Tamil](#do-audio-cutoffs-travel).
+10. **Averaging helped more in Tamil.** At the 5% budget, the [mean of three standardized scores](#does-combining-detectors-help) caught 277 more Tamil fakes and 109 more Hindi fakes than the leading single detector. False alarms rose in Tamil and fell in Hindi.
 
 ## Reproductions
 
@@ -295,6 +297,33 @@ At 5%, AntiDeepfake MMS-300M stayed below the limit in all four comparisons, det
 The [full matrices](/results/audio_cutoff_transfer.csv) give counts, failures and pointwise 95% intervals for both rates. The [protocol](evaluation.md#transferring-audio-cutoffs) explains ties, speaker overlap and how the intervals account for estimating the cutoff. Compare with the [speech grid](#grid-speech), where each pooled set supplies its own threshold. AASIST3, XLSR-Mamba and XLS-R + SLS lack archived IndicSynth Hindi scores, so we omit comparisons using that set for those detectors.
 
 These exploratory results cannot isolate a language effect. SEA-Spoof mixes Common Voice and Indic-TTS recordings, and eight detectors have Common Voice pretraining overlap. IndicSynth uses read Kathbath speech. All twelve languages include FreeVC24, all except Marathi include XTTS-v2, and only Bengali includes VITS. Urdu CSALT uses VITS and Tacotron. Recording conditions affect the genuine scores that set the cutoff, while the generator mix changes which fakes it catches. The [shortcut probe](#the-shortcut-probe) shows how well simple recording features alone can separate some of these sets.
+
+### Does combining detectors help?
+
+**Averaging caught more fakes within both budgets on SEA-Spoof.** At the 5% budget the mean recovered 290 Tamil fakes that the best single detector missed and lost 13 that it caught. It also flagged nine more genuine recordings. In Hindi it recovered 133, lost 24 and flagged eight fewer genuine recordings. At 1% the small Hindi gain was uncertain. Voting exceeded both Tamil budgets, by one genuine clip at 5%.
+
+AntiDeepfake MMS-300M led the [development ranking](/results/audio_combination_selection.csv) in all four comparisons. We combined it with AntiDeepfake w2v2 small and DF Arena 1B. Each rule had its own [cutoff set on genuine validation recordings](evaluation.md#combining-audio-detectors). The same budget can yield different false-alarm rates on new recordings.
+
+| Language and budget | Rule | False alarms | Fakes caught | Recovered / newly missed | Detection change in points (95% interval) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Hindi 1% | Single | 16 (0.63%) | 4,670 (83.66%) | baseline | baseline |
+| Hindi 1% | Vote | 16 (0.63%) | 4,401 (78.84%) | 307 / 576 | −4.82 (−9.30 to −0.59) |
+| Hindi 1% | Mean | 14 (0.55%) | 4,685 (83.93%) | 40 / 25 | +0.27 (−0.04 to +0.63) |
+| Hindi 5% | Single | 112 (4.43%) | 4,988 (89.36%) | baseline | baseline |
+| Hindi 5% | Vote | 108 (4.27%) | 5,059 (90.63%) | 251 / 180 | +1.27 (−0.76 to +3.24) |
+| Hindi 5% | Mean | 104 (4.11%) | 5,097 (91.31%) | 133 / 24 | +1.95 (+1.44 to +2.56) |
+| Tamil 1% | Single | 12 (0.64%) | 3,368 (81.33%) | baseline | baseline |
+| Tamil 1% | Vote | 27 (1.44%) | 3,657 (88.31%) | 356 / 67 | +6.98 (+3.49 to +11.11) |
+| Tamil 1% | Mean | 13 (0.69%) | 3,539 (85.46%) | 178 / 7 | +4.13 (+2.91 to +5.52) |
+| Tamil 5% | Single | 66 (3.52%) | 3,628 (87.61%) | baseline | baseline |
+| Tamil 5% | Vote | 94 (5.01%) | 3,897 (94.11%) | 299 / 30 | +6.50 (+2.27 to +11.16) |
+| Tamil 5% | Mean | 75 (4.00%) | 3,905 (94.30%) | 290 / 13 | +6.69 (+2.94 to +11.00) |
+
+**The gains varied by generator.** At 5%, averaging caught a net 100 more HeyGen clips in Tamil but ten fewer in Hindi. VITS-MMS accounted for 66 of the 109 additional Hindi detections across its two [source groups](/results/audio_combination_generators.csv). The mix differs by language.
+
+**Both combinations took three detectors.** Summing the additional models’ mean inference times on an A100 gives an estimated 116.70 ms extra per Hindi clip and 131.77 ms per Tamil clip, above 29.27 and 31.94 ms for MMS-300M alone. These estimates use all splits and assume sequential inference. We did not time a combined implementation.
+
+We compared 2,531 genuine and 5,582 fake Hindi clips and 1,876 genuine and 4,141 fake Tamil clips. Four evaluation clips were too short. The [full results](/results/audio_combination_rules.csv) include paired intervals for false-alarm changes. Intervals hold the rules and cutoffs fixed. Missing speaker IDs limit precision and both MMS-300M and DF Arena 1B have possible Common Voice overlap. These exploratory comparisons do not establish that the gains or budgets will hold on another collection.
 
 ## Audio in the wild on Deepfake-Eval-2024
 

@@ -118,14 +118,18 @@ def load_run(archive: Path, reg: Registry, model: str, ev: str, reference: dict)
     )
 
 
-def verified_scores(archive: Path, include_bangla: bool):
+def verified_scores(archive: Path, include_bangla: bool, *, sea_only: bool = False):
     """Check each run once and require an identical item and label roster per set."""
     reg = Registry.load()
     models = sorted(p.name.split("__")[0] for p in RESULTS.glob("*__sea_spoof_hi__*"))
     indic = sorted(k for k in reg.evalsets if k.startswith("indicsynth_"))
-    if len(models) != 11 or len(set(models)) != 11 or len(indic) != 12:
+    if len(models) != 11 or len(set(models)) != 11 or (not sea_only and len(indic) != 12):
         raise ValueError("unexpected roster")
-    sets = SEA + indic + ["urdu_csalt"] + (["banglafake"] if include_bangla else [])
+    sets = (
+        SEA
+        if sea_only
+        else SEA + indic + ["urdu_csalt"] + (["banglafake"] if include_bangla else [])
+    )
     runs = {}
     labels = {}
     for model in models:
