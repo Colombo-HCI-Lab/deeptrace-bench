@@ -1,0 +1,16 @@
+evalset,excluded_calibration_speakers,excluded_calibration_clips,cal_total,cal_speakers,cal_missing_id,real_total,real_speakers,real_missing_id,fake_total,fake_speakers,fake_missing_id
+sea_spoof_hi,0,0,2534,0,2534,2532,0,2532,5583,36,4245
+sea_spoof_ta,0,0,1878,0,1878,1876,0,1876,4143,4,3147
+indicsynth_bn,0,0,1783,18,0,2806,20,0,15000,28,0
+indicsynth_gu,0,0,1766,20,0,2990,20,0,10000,59,0
+indicsynth_hi,2,157,1772,18,0,3130,20,0,10000,101,0
+indicsynth_kn,0,0,1388,20,0,2199,20,0,10000,59,0
+indicsynth_ml,0,0,1216,15,0,1767,17,0,10000,17,0
+indicsynth_mr,0,0,1631,20,0,2718,20,0,5000,123,0
+indicsynth_or,0,0,1862,16,0,2954,14,0,10000,26,0
+indicsynth_pa,2,224,1690,18,0,3207,20,0,10000,122,0
+indicsynth_sa,1,35,1055,19,0,1630,20,0,10000,185,0
+indicsynth_ta,0,0,1642,20,0,2759,20,0,10000,138,0
+indicsynth_te,0,0,1492,20,0,2410,20,0,10000,84,0
+indicsynth_ur,0,0,1959,20,0,3170,20,0,10000,47,0
+urdu_csalt,0,0,1599,8,0,1799,9,0,1799,9,0

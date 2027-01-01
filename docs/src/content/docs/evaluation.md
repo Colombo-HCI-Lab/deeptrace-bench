@@ -76,6 +76,22 @@ Decision 5 settles these:
 
 Decision 4 (proposed, `reporting.attribute_rule`): an attribute becomes a required field of the data dictionary if both models in a modality shift by 5 or more AUC points across its values. It is recorded before results arrive so it can't be fitted to them.
 
+### Transferring audio cutoffs
+
+The [transfer test](results.md#do-audio-cutoffs-travel) asks how a fixed threshold behaves on new recordings. For each frozen detector, sort the scored genuine calibration clips from highest to lowest score. For a budget of *p* percent and *n* scores, take the score at position ⌊*np* / 100⌋ + 1, counting from one. Flag only scores **strictly above** it. This keeps every tie at the boundary together and can leave some budget unused. Even with no ties, the limit applies only to the calibration sample. Freeze that cutoff for all targets, including the source's own held-out clips.
+
+| Collection | Genuine calibration speech | Evaluation speech |
+| --- | --- | --- |
+| SEA-Spoof | Official validation split | Official evaluation split. Omit training clips and validation fakes. |
+| IndicSynth | Kathbath `test` speakers | Kathbath `test_known` speakers and the benchmark’s sampled fakes. Remove calibration IDs found among any evaluation speakers, including source and target voices across all twelve languages. |
+| Urdu CSALT | Eight of 17 speakers | The remaining nine, including their imitations. Shuffle sorted speaker IDs once with NumPy’s default generator and seed 0. |
+
+The [partition audit](/results/audio_partitions.csv) counts clips before failures. We excluded 416 genuine calibration recordings because their speaker IDs also occurred in evaluation data across the twelve IndicSynth languages (157 Hindi, 224 Punjabi, 35 Sanskrit). An ID match across languages need not indicate the same person. No clip key occurs on both sides. IDs are local to each collection. Different keys cannot rule out duplicate recordings or a shared speaker across collections. SEA-Spoof lacks IDs on all genuine clips and most fakes, so we cannot establish speaker independence there. BanglaFake’s SUST recordings lack speaker IDs and its news subset lacks fakes. Only five Mozilla speakers support a split, two for calibration and three for evaluation. Four detectors had compatible archived scores for this check. Four others used different evaluation settings and three lacked archived scores. We withhold the results under the [data policy](data_policy.md#licence-clauses-that-bind-us).
+
+For each detector we checked the model configuration, weight hashes, upstream revision, preprocessing and evaluation settings. We recomputed pooled AUC, EER, detection at both budgets and class and failure counts from the [archived runs](/results/audio_runs.csv) before partitioning. The original grid stays pooled. Failed clips count separately at each step and never enter the rate denominators.
+
+Each interval covers one rate. In each of 2,000 bootstrap draws (seed 0), resample calibration speakers with replacement, keep all their scored clips and estimate both cutoffs again. Resample evaluation speakers independently within each class and apply every source’s cutoffs to the same target draw. For fakes, group by target voice. Treat each clip without an ID as a separate unit. Report the 2.5th and 97.5th percentiles. Repeated unlabelled speakers and shared conversion sources can make these intervals too narrow. With few speakers or no observed errors, even a narrow interval can be misleading. The intervals do not adjust for comparing many cells.
+
 ### Uncertainty in false-alarm gaps
 
 For a comparison across detectors, use the **joint 95% interval** where available. It accounts for looking across both groups and detectors on the same clips. An interval that includes zero leaves the direction uncertain. A positive lower limit supports a higher rate for that group than for the rest pooled. It does not establish that this group ranks above every other group in the population.

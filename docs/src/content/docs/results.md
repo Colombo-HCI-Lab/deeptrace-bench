@@ -33,6 +33,7 @@ Each experiment is a set of model and evalset pairs that answers one question. W
 | E13: edits of a fraction of a second | Can detectors that score a whole clip find a changed word? | eleven audio, 26 video and six audio-visual models | AV-Deepfake1M (quick shares), [results](#edits-of-a-fraction-of-a-second-av-deepfake1m) | done, but the file format gives the fakes away |
 | E14: familiar generators, new language | What does training on the same generators in other languages buy on Hindi? | TALL-Swin, AVFF and MRDF | MAVOS-DD Hindi and German, then every other set, [results](#detectors-trained-on-mavos-dds-other-languages) | done |
 | E15: audio in the wild | How well do the same detectors handle clips that circulated online in 2024? | all eleven audio detectors | Deepfake-Eval-2024 audio, [results](#audio-in-the-wild-on-deepfake-eval-2024) | done |
+| E16: audio cutoff transfer | Does a false-alarm limit hold on new speech? | all eleven audio detectors | [SEA-Spoof, IndicSynth and Urdu CSALT](#do-audio-cutoffs-travel) | done for compatible archived scores |
 
 ## The datasets
 
@@ -96,6 +97,7 @@ MAVOS-DD's labels follow the track they judge. The video set counts the kNN-VC c
 6. **Most speech tests leave little room to distinguish the leading models.** MMS-300M and both DF Arena models reached at least 0.978 AUC on 17 of the 19 same-corpus South Asian speech tests. [SEA-Spoof Hindi and Tamil](#sea-spoof-commercial-voices-get-past-the-top-detectors) were harder. The [shortcut probe](#the-shortcut-probe) covers those 19 tests plus the audio from three video collections.
 7. **A high AUC can still leave many missed fakes.** AUC summarizes rankings across thresholds. If false alarms must stay below a given limit, compare the [share of fakes caught at that limit](evaluation.md#metrics).
 8. **DF Arena 1B missed most fakes on Deepfake-Eval-2024.** With at most 5% false alarms, it caught 99.7% of fakes on In-the-Wild and 39.5% on [Deepfake-Eval-2024](#audio-in-the-wild-on-deepfake-eval-2024). We chose the threshold separately on each set. Neither figure tells us how one fixed threshold would perform on new recordings.
+9. **A 5% false-alarm limit can turn into 22%.** On genuine Hindi evaluation clips, DF Arena 1B flagged 3.52% with a cutoff set on Hindi validation speech and 22.36% with one [set on Tamil](#do-audio-cutoffs-travel).
 
 ## Reproductions
 
@@ -239,7 +241,7 @@ Scored on 2026-12-25, these complete IndicSynth's twelve languages. AUC:
 - **The order barely changes with the language.** The four post-trained models score 0.990 or more in all eight, and the AASIST pair is backwards in all eight.
 - **Voice conversion is still the gap.** At their equal-error thresholds the four XLS-R models trained on ASVspoof miss 17 to 65% of the FreeVC24 clips and at most 13% of the XTTS-v2 ones. AASIST3 does the reverse: at most 7% and 51 to 65%.
 - **Marathi isn't comparable with the rest.** All its fakes are FreeVC24, so most of the models that miss voice conversion score lowest there and AASIST3 scores highest.
-- **Near-perfect scores don't mean solved.** Two generators make all of these fakes, the fakes are louder than the real clips in every language ([shortcut probe](#the-shortcut-probe)), and SEA-Spoof's commercial voices [get past the same models](#sea-spoof-commercial-voices-get-past-the-top-detectors).
+- **Near-perfect scores don't mean solved.** The fakes are louder than the real clips in every language ([shortcut probe](#the-shortcut-probe)), and SEA-Spoof's commercial voices [get past the same models](#sea-spoof-commercial-voices-get-past-the-top-detectors).
 
 ### Nes2Net-X lands with the other XLS-R models
 
@@ -272,6 +274,27 @@ SEA-Spoof is the first same-corpus South Asian speech set that isn't near the ce
 - **No single model covers all three.** Both AntiDeepfake models catch at least 92% of MiniMax's clips, where both DF Arena models miss more than half, yet MMS-300M still misses a third of ElevenLabs'.
 - **The older detectors trail, as on the other sets.** XLS-R + SLS scores 0.833 and 0.860, Nes2Net-X, XLSR-Mamba, XLS-R + AASIST and AASIST3 0.61 to 0.77, and the ASVspoof-only AASIST pair 0.57 to 0.66. Nes2Net-X misses 90% (Hindi) and 93% (Tamil) of MiniMax's clips. XLS-R + AASIST misses 98 to 99% of Hindi Edge-TTS clips but 6 to 28% of the Tamil ones, and Nes2Net-X 52 to 57% against under 1%.
 - **Read the scores with two cautions.** SEA-Spoof's real speech comes partly from Common Voice, which is in the pretraining data of eight of the eleven models (all but w2v2 small and the AASIST pair), so theirs may be flattered. The runs also pool the set's training, validation and evaluation splits, so they don't compare with figures reported on its evaluation split alone.
+
+### Do audio cutoffs travel?
+
+**The direction matters.** At a 5% calibration limit, seven of eleven detectors exceeded that rate going from Tamil to Hindi on SEA-Spoof. Three exceeded it going from Hindi to Tamil. Even within a language the limit can slip. Five exceeded it on Hindi and six on Tamil. These counts describe observed rates, including small fluctuations around 5%.
+
+For DF Arena 1B, applying the Tamil cutoff to Hindi increased both false alarms and detection. Applying the Hindi cutoff to Tamil reduced both. Each row below uses the same evaluation clips as its same-language control.
+
+| Calibration → evaluation | False alarms at 1% budget | Fakes caught | False alarms at 5% budget | Fakes caught |
+| --- | ---: | ---: | ---: | ---: |
+| Hindi → Hindi | 0.67% | 59.19% | 3.52% | 70.06% |
+| Tamil → Hindi | 8.57% | 77.18% | 22.36% | 88.93% |
+| Tamil → Tamil | 1.39% | 76.36% | 3.68% | 86.52% |
+| Hindi → Tamil | 0.27% | 61.68% | 0.69% | 70.18% |
+
+At 5%, AntiDeepfake MMS-300M stayed below the limit in all four comparisons, detecting 87.6% to 89.4% of fakes. AntiDeepfake w2v2 small flagged 38.96% of genuine Hindi clips with its Tamil cutoff. The 1% and 5% columns refer to the limit on genuine validation speech. We used no training clips and never adjusted a cutoff on the evaluation clips.
+
+**Changing collections within Hindi was enough.** Set the 5% cutoff on Kathbath Hindi and all eight available detectors exceeded it on SEA-Spoof Hindi (12.1% to 64.1%). Reverse the collections and all eight stayed below 1.1%. DF Arena 1B flagged 1,623 of 2,531 genuine clips in the first direction (64.1%, pointwise 95% interval 59.0% to 69.4%) and 0 of 3,130 in reverse. It caught 97.5% and 89.7% of fakes respectively. Zero observed errors do not establish a zero risk.
+
+The [full matrices](/results/audio_cutoff_transfer.csv) give counts, failures and pointwise 95% intervals for both rates. The [protocol](evaluation.md#transferring-audio-cutoffs) explains ties, speaker overlap and how the intervals account for estimating the cutoff. Compare with the [speech grid](#grid-speech), where each pooled set supplies its own threshold. AASIST3, XLSR-Mamba and XLS-R + SLS lack archived IndicSynth Hindi scores, so we omit comparisons using that set for those detectors.
+
+These exploratory results cannot isolate a language effect. SEA-Spoof mixes Common Voice and Indic-TTS recordings, and eight detectors have Common Voice pretraining overlap. IndicSynth uses read Kathbath speech. All twelve languages include FreeVC24, all except Marathi include XTTS-v2, and only Bengali includes VITS. Urdu CSALT uses VITS and Tacotron. Recording conditions affect the genuine scores that set the cutoff, while the generator mix changes which fakes it catches. The [shortcut probe](#the-shortcut-probe) shows how well simple recording features alone can separate some of these sets.
 
 ## Audio in the wild on Deepfake-Eval-2024
 
