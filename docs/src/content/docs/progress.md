@@ -16,6 +16,11 @@ As of 2027-01-01:
 
 ## Timeline
 
+### 2027-01-01 · Simulated sharing
+
+- In a [paired pilot](results.md#simulated-sharing), noise at 10 dB followed by encoding changed 61 of 119 AASIST decisions on fake Urdu clips. Detection rose for VITS and fell for Tacotron.
+- Xception caught eight of 50 face swaps on the original videos, six after the control encode and none after heavy H.264 compression.
+
 ### 2027-01-01 · Combining speech detectors
 
 - We [compared voting and averaging](results.md#does-combining-detectors-help) with the strongest single detector on development speech. At the 5% budget, averaging caught 109 more Hindi and 277 more Tamil fakes on held-out clips. Voting exceeded both Tamil false-alarm limits.

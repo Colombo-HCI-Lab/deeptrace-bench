@@ -124,6 +124,7 @@ Post the run link and the `overall` numbers to the team. Only aggregates leave t
 
 Each one then runs with `scripts/exp.py go` and reads with `scripts/exp.py show`, as in steps 3 and 4. The helper sets `STAGES` and `ALLOWED_WORKERS` in `.cluster-ci` together. To do it by hand, take the workers from the stage's `meta` in `dvc.yaml`.
 
+- **Simulated sharing.** Set `STAGES=sharing` and `ALLOWED_WORKERS=isipol09` in `.cluster-ci` and pin `bench.commit` to the [pilot revision](/results/sharing.json). Start with `scripts/exp.py go`. The worker runs the two fixed panels and returns `reports/sharing.json`. See the [reproduction steps](/results/README.md#simulated-sharing).
 - **Check that a run works at all.** `gpu_check` is a few minutes when a worker is free. `reports/gpu_check.json` should name an NVIDIA GB10 at about 90 TFLOP/s in bf16.
 - **Run the tests and the smoke test at a commit.** `bench_smoke` proves a deeptrace-bench commit works on the cluster's GPU: `pytest`, then the [smoke test](getting_started.md#first-run-the-smoke-test) for each model in `bench.smoke_models` (one video and one audio model by default). `reports/bench_smoke.json` has `passed`, the GPU the environment saw, and each step's time.
 

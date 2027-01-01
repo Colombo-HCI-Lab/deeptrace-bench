@@ -97,3 +97,28 @@ Run `uv run scripts/audio_combinations.py --archive <archive>` with the same SEA
 | [Selection](audio_combination_selection.csv) | All eleven development candidates per language and budget, ranked by detections. Includes development cutoffs, counts, normalization, contamination verdict and mean inference milliseconds per scored clip from the published run. |
 | [Rules](audio_combination_rules.csv) | One row per frozen rule. Counts and exclusions by stage, validation cutoff and false alarms, evaluation rates, recovered and newly missed fakes, signed changes from the single detector and paired 95% limits. Extra inference time sums the two additional members' means. |
 | [Generators](audio_combination_generators.csv) | Evaluation fake counts, exclusions, detections, rates and both directions of disagreement by release source_model. Keep separate labels when the release distinguishes source corpora. |
+
+## Simulated sharing
+
+[Sharing aggregates](sharing.json) come from [the paired pilot](../docs/src/content/docs/results.md#simulated-sharing). Only run on an authorized research worker with room for both datasets. Use the benchmark commit in the report, the locked environment and a private `DTB_ROOT`.
+
+```sh
+uv sync --frozen
+uv run scripts/setup_datasets.py urdu_csalt hidf --manifest
+uv run scripts/setup_models.py aasist xception
+uv run scripts/sharing.py
+```
+
+The script checks parity, locked weights and the two clean evalsets. It writes calibration and variant scores under `DTB_ROOT/quality/sharing/` in a fresh directory per evaluation. Temporary media disappear after each recording. Only the contents of `aggregate.json` belong in the report's `results` array. The [SPARK stage](../docs/src/content/docs/spark.md) adds the code revision. These are controlled subsets, separate from full benchmark runs.
+
+| Field | Meaning |
+| --- | --- |
+| `group` | Genuine clips, all fakes or one of two Urdu generators. Generator rows overlap the fake total. HiDF gives neither language nor generator per clip. |
+| `reference`, `condition` | Ordered pair of versions. Compare against the original, the one-pass control or, for the second pass, the first compressed copy. |
+| `n`, `sources`, `paired` | All originals, distinct speakers or base videos, and clips scored in both versions. |
+| `before_positive`, `after_positive` | Flagged as fake among complete pairs. Divide by `paired` for false-alarm rates on real clips or detection rates on fakes. |
+| `to_real`, `to_fake`, `flip` | Opposite directions of change. Their sum divided by `paired` is the flip rate. |
+| `failed_before`, `failed_after`, `new_failures`, `recovered` | Failures among all `n` originals, including unchanged failures in both totals. |
+| `positive_change`, `failure_change` | After minus before, divided by `paired` and `n` respectively. Each rate or change is a triple of estimate and lower and upper 95% limits, in fractions. A missing denominator gives null. |
+
+Selection orders source IDs and then recording IDs within each stratum by SHA-256 of UTF-8 `sharing-v1:` followed by the ID. The first five Urdu speakers contribute 40 genuine clips each for calibration. Each remaining speaker contributes ten real, five VITS and five Tacotron recordings. The first 40 Indian-labelled HiDF bases supply genuine calibration videos. Each remaining base contributes a real video and its face swap. IDs and split assignments stay private.

@@ -35,6 +35,7 @@ Each experiment is a set of model and evalset pairs that answers one question. W
 | E15: audio in the wild | How well do the same detectors handle clips that circulated online in 2024? | all eleven audio detectors | Deepfake-Eval-2024 audio, [results](#audio-in-the-wild-on-deepfake-eval-2024) | done |
 | E16: audio cutoff transfer | Does a false-alarm limit hold on new speech? | all eleven audio detectors | [SEA-Spoof, IndicSynth and Urdu CSALT](#do-audio-cutoffs-travel) | done for compatible archived scores |
 | E17: combining audio detectors | Can a combination catch more fakes within the same false-alarm budget? | top three of eleven on development speech | [SEA-Spoof Hindi and Tamil](#does-combining-detectors-help) | done |
+| E18: simulated sharing | How often does processing change the decision on the same recording? | AASIST and Xception | [Urdu CSALT and HiDF](#simulated-sharing) | paired pilot complete |
 
 ## The datasets
 
@@ -100,6 +101,7 @@ MAVOS-DD's labels follow the track they judge. The video set counts the kNN-VC c
 8. **DF Arena 1B missed most fakes on Deepfake-Eval-2024.** With at most 5% false alarms, it caught 99.7% of fakes on In-the-Wild and 39.5% on [Deepfake-Eval-2024](#audio-in-the-wild-on-deepfake-eval-2024). We chose the threshold separately on each set. Neither figure tells us how one fixed threshold would perform on new recordings.
 9. **A 5% false-alarm limit can turn into 22%.** On genuine Hindi evaluation clips, DF Arena 1B flagged 3.52% with a cutoff set on Hindi validation speech and 22.36% with one [set on Tamil](#do-audio-cutoffs-travel).
 10. **Averaging helped more in Tamil.** At the 5% budget, the [mean of three standardized scores](#does-combining-detectors-help) caught 277 more Tamil fakes and 109 more Hindi fakes than the leading single detector. False alarms rose in Tamil and fell in Hindi.
+11. **A small net change can hide many reversed decisions.** In the [sharing pilot](#simulated-sharing), adding noise at 10 dB and encoding speech changed 61 of 119 decisions on synthetic Urdu clips. AASIST caught 26 previously missed fakes and missed 35 it had caught.
 
 ## Reproductions
 
@@ -324,6 +326,59 @@ AntiDeepfake MMS-300M led the [development ranking](/results/audio_combination_s
 **Both combinations took three detectors.** Summing the additional models’ mean inference times on an A100 gives an estimated 116.70 ms extra per Hindi clip and 131.77 ms per Tamil clip, above 29.27 and 31.94 ms for MMS-300M alone. These estimates use all splits and assume sequential inference. We did not time a combined implementation.
 
 We compared 2,531 genuine and 5,582 fake Hindi clips and 1,876 genuine and 4,141 fake Tamil clips. Four evaluation clips were too short. The [full results](/results/audio_combination_rules.csv) include paired intervals for false-alarm changes. Intervals hold the rules and cutoffs fixed. Missing speaker IDs limit precision and both MMS-300M and DF Arena 1B have possible Common Voice overlap. These exploratory comparisons do not establish that the gains or budgets will hold on another collection.
+
+## Simulated sharing
+
+We tested two detectors on the same clips before and after processing. These are offline simulations of operations used in online sharing. We sent no recordings to messaging services and made no measurements of any app.
+
+| Panel | Genuine clips used to set the cutoff | Held-out recordings |
+| --- | --- | --- |
+| AASIST on [Urdu CSALT](https://aclanthology.org/2024.findings-acl.861/) | 200 from five speakers | 120 genuine and 120 synthetic from 12 other speakers, equally split between VITS and Tacotron for the fakes |
+| Xception on [HiDF](https://doi.org/10.1145/3711896.3737399) | 40 videos from the Indian group | 50 other Indian-labelled base videos and the 50 face swaps made from them |
+
+The Indian label refers to the original face. The swapped-in face can belong to another group. HiDF supplies neither language nor the tool used per swap. Both collections allow non-commercial research under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The originals and edited copies stayed private.
+
+We kept the weights and [shared preprocessing](evaluation.md) fixed throughout, including face detection on each version and mean pooling. A score had to exceed the first genuine calibration score that would take false alarms above 5%, counting down from the highest. Ties at that cutoff stayed unflagged. Evaluation clips played no part in the choice.
+
+### What changed
+
+- **Speech.** We used 16 kHz mono with 20 ms Opus frames in Ogg at a constant 32 kb/s for the control or 12 kb/s for one or two passes. The other tests preceded a single control encode. We resampled to 8 kHz and back with soxr or added Gaussian noise at 20 or 10 dB signal-to-noise ratio, scaling the same seeded noise per recording by full-clip RMS.
+- **Video.** We encoded all frames as H.264 with x264, the veryfast preset, YUV 4:2:0 and the source average frame rate. The control used constant rate factor (CRF) 18. Heavier compression used CRF 36 once or twice. The spatial test halved both dimensions with bilinear scaling before the control encode. Xception sees only the picture.
+- **Pairing.** The second pass encoded the decoded first pass. Each other condition started with the unchanged recording. We counted a flip only when both versions scored, and counted failures over all attempted clips. The 95% intervals use 2,000 paired bootstrap draws of speakers or source videos with the cutoff held fixed. They describe this small panel and omit uncertainty in calibration.
+
+### Urdu speech
+
+**The aggregate hides opposite changes by generator.** After adding noise at 10 dB and encoding, AASIST caught 43 of 60 VITS clips, up from 24. It caught 20 of 59 Tacotron clips, down from 48. Against the matched 32 kb/s control, detection rose by 30.0 percentage points for VITS (95% interval 5.0 to 55.0) and fell by 52.5 points for Tacotron (41.7 to 63.6). The recordings differ between generators, so this comparison alone cannot explain why.
+
+Each row compares the processed version with the original. A flip in either direction counts once. The last column instead shows the net change in detection, in percentage points.
+
+| Processing | False alarms / 120 | Real flips | Fakes caught / 119 | Fake flips | Detection change (95% interval) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 13 | | 72 | | |
+| Opus 32 kb/s control | 13 | 0 | 76 | 6 | +3.4 (0.0 to 6.9) |
+| Opus 12 kb/s | 14 | 1 | 91 | 23 | +16.0 (6.6 to 26.5) |
+| Opus 12 kb/s twice | 15 | 2 | 94 | 28 | +18.5 (6.7 to 29.7) |
+| 8 kHz round trip + control | 19 | 6 | 95 | 23 | +19.3 (7.6 to 32.5) |
+| Noise at 20 dB + control | 6 | 9 | 60 | 30 | −10.1 (−21.8 to 2.5) |
+| Noise at 10 dB + control | 7 | 16 | 63 | 61 | −7.6 (−21.0 to 5.1) |
+
+One Tacotron recording failed in every version. All other clips scored throughout. The 10 dB treatment flipped 51.3% of decisions on scored fakes (41.7% to 60.8%). At 12 kb/s the second pass changed 13 decisions compared with the first, with only three more fakes caught overall. The 8 kHz round trip added six false alarms compared with the control, a rise of 5.0 points (0.8 to 10.8).
+
+### Face swaps
+
+**Heavy compression erased the few detections Xception made.** It caught eight of 50 swaps on the original videos and six after the control encode. At CRF 36 it caught none, a drop of 12 points relative to the control (4 to 22). Halving the dimensions instead added seven detections and four false alarms relative to the control. Every video scored in every condition.
+
+| Processing | False alarms / 50 | Real flips | Swaps caught / 50 | Fake flips | Detection change in points vs original (95% interval) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 0 | | 8 | | |
+| H.264 CRF 18 control | 0 | 0 | 6 | 2 | −4 (−10 to 0) |
+| H.264 CRF 36 | 0 | 0 | 0 | 8 | −16 (−26 to −6) |
+| H.264 CRF 36 twice | 1 | 1 | 0 | 8 | −16 (−26 to −6) |
+| Half width and height + control | 4 | 4 | 13 | 5 | +10 (2 to 20) |
+
+The 5% calibration limit gave 13 false alarms in 120 unprocessed genuine speech clips and none in 50 genuine videos. Both runs reproduced the original positive and failure counts from archived scores. Xception’s calibration cutoff differed from the archive by 0.00010. These small panels test sensitivity at one cutoff per detector. A zero count leaves uncertainty about future recordings, even when every bootstrap draw is zero. The panels use different detectors and datasets, so they cannot establish that one medium is more robust.
+
+[All paired counts, changes and intervals](/results/sharing.json) · [Reproduction instructions](/results/README.md#simulated-sharing)
 
 ## Audio in the wild on Deepfake-Eval-2024
 
