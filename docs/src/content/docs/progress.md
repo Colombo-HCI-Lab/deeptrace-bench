@@ -244,4 +244,4 @@ The scoring is finished, so what's left is agreeing on how to report it:
 4. **Test the remaining gaps** on independent footage with repeated recordings under different lighting and compression. Compare the same people across conditions. For FTCN, compare continuous subpixel stabilization with an equally resampled control and test both real and fake videos.
 5. **DF-Platter and ILLUSION**, only if the data arrives by 2027-01-10.
 
-Two later phases build on this one: **fine-tuned baselines** (E6) on [identity-safe splits](evaluation.md#fine-tuning-splits), which wait on choosing the models and training data, and **deeptrace's own data** (E7), once collection starts.
+**Fine-tuned baselines** (E6) need a choice of models and training data for [identity-safe splits](evaluation.md#fine-tuning-splits). **[Deeptrace recordings in circulation](evaluation.md#south-asian-recordings-in-circulation)** (E7) need enough authorized, independently verified recordings and genuine controls.

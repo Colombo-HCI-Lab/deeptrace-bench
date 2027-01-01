@@ -230,6 +230,38 @@ A video evalset is probed on its picture instead, from eight evenly spread frame
 
 Unreadable clips are counted by status. Per-item features stay in the store (`DTB_ROOT/shortcut/<evalset>/`); `--publish` writes the aggregates to `results/shortcut/<evalset>.json`.
 
+## South Asian recordings in circulation
+
+E7 asks how often a frozen detector flags manipulated and genuine recordings that reached South Asian audiences. This is the proposed protocol. No E7 sample has been frozen. [Deepfake-Eval-2024](results.md#audio-in-the-wild-on-deepfake-eval-2024) remains an international comparison because it lacks regional evidence for individual recordings.
+
+### Selecting recordings
+
+| Check | Evidence needed before inclusion |
+| --- | --- |
+| Circulation | A Deeptrace `found_in_wild` item with a traceable post, platform, capture date and original or archive reference. Match the exact file and hash to the post. Check that a linked video is the version described, since a fact-check may also link the genuine source. Exclude material made for the study. |
+| Region | Evidence in the post, local reporting or corroborated event context that the intended audience is in Afghanistan, Bangladesh, Bhutan, India, Maldives, Nepal, Pakistan or Sri Lanka. Record the evidence privately. Language, appearance and the location of a fact-checker alone cannot establish this. |
+| Language | At least one reviewer who understands the speech verifies it by listening. Keep mixed speech separate, preserve all supported language codes and leave unknown or absent speech out of single-language comparisons. Captions alone do not establish spoken language. |
+| Permissions | Document the basis for collection, platform permissions, ethics coverage, consent where required, permitted storage and processing sites, and permission to report aggregates. Apply the [participant data policy](data_policy.md#data-collected-through-deeptrace). Public availability alone is insufficient. Exclude withdrawals, minors, sexual content, high privacy risk and unresolved clearance. Recheck before scoring and release. |
+| Genuine controls | Verify each unchanged recording against an attributable original or independent corroboration. Prefer the source recording of the fake. Otherwise match within language, platform, capture setting, duration and compression as closely as possible. Record remaining differences. Keep ordinary edits and misleading captions in separate controls. Silence about AI in a fact-check cannot establish authenticity. |
+
+Two reviewers who did not collect the item independently assess picture and speech, blind to detector outputs, lead categories and each other's answers. Record evidence for each track. Use `real`, `fake`, `unsure` or `absent`, plus the supported AI manipulation types. A cloned voice over unchanged footage is fake for audio and real for video. A third reviewer examines disagreements against the source and records a reason. Preserve original decisions and count disagreements and unresolved tracks separately. Exclude unresolved tracks and claims based only on reviewer impressions. A joint test needs both tracks present and resolved, with either manipulated track making the clip positive.
+
+For a localized edit, record the track and evidence-backed start and end in seconds from the beginning of the submitted version. Keep uncertain boundaries unknown. A missing interval does not imply full-length manipulation. Score the complete circulating version without selecting windows from the labels.
+
+### Checking the sample before scoring
+
+With authorized access to a pinned v4 research table on the Hub, run `uv run scripts/audit_deeptrace.py REPO REVISION` with the full commit hash. The [audit](/scripts/audit_deeptrace.py) reads one CSV and file metadata only. Keep its counts private for review. It checks filename and SHA-256 against the file inventory, detects missing fields and invalid intervals, and counts per-track agreement by distinct reviewer IDs. Counts describe the input, including items later excluded. IDs alone cannot establish independent review or permission.
+
+1. Collapse identical files. Link original posts, source recordings, pairs, reposts, crops, re-encodes and edits across platforms. Review perceptual matches and shared excerpts privately where authorized. The audit follows exact hashes, URL matches, `pair_id` and supplied near-duplicate groups transitively. Missing links can hide overlap.
+2. Reserve genuine calibration recordings (`val`) separately from evaluation (`test`). Join source groups through known subject and source identities across languages and tracks. Keep each connected group on one side. Resolve every detected crossing before freezing. Report unknown identities and incomplete source coverage. Zero detected crossings with missing IDs or split assignments cannot establish independence.
+3. Freeze a versioned private manifest, label decisions, exclusions, source groups, matches, splits, detector roster, weight hashes and preprocessing before looking at scores. Apply the [contamination checks](#contamination-verdicts). Record counts from leads through inclusion by platform, language, region and manipulation. Report inaccessible posts, substitutions, unmatched controls and gaps in reviewer coverage. Fact-check selection, surviving posts and language coverage limit generalization. The sample cannot estimate prevalence.
+
+### Reporting E7
+
+Use the [strict cutoff rule](#transferring-audio-cutoffs) at the benchmark's 5% false-alarm reference on genuine calibration scores only. Freeze one cutoff per detector and input task across evaluation groups. Never choose a cutoff from the evaluation labels. Report the achieved calibration rate and the held-out false-alarm rate separately.
+
+For each supported language and manipulation type, show clips and distinct sources, failures by class, detected fakes over scored fakes and false alarms over scored matched controls. Identify reused controls and count each clip once in totals. Before scoring, count independent groups on each side of each planned comparison. For E7 we propose applying the [small-group threshold](#metrics) to independent groups as well as clips. With fewer than 30 groups per class before or after failures, limit that comparison to coverage counts. This screening rule does not guarantee precision. For 95% percentile intervals, use 2,000 bootstrap draws with seed 0. Resample connected source and identity groups with replacement, keeping related clips together. Draw calibration and evaluation groups separately, re-estimate the cutoff on each calibration draw and use the same held-out draws across detectors. Report unstable or undefined estimates as such. Release only reviewed, non-identifying aggregates under the [data policy](data_policy.md).
+
 ## Fine-tuning splits
 
 `splits.identity_safe_split` links items sharing a `subject_id` or `source_subject_id` and keeps each linked group in one split, so no face or voice is on both sides. Seed and code are in git; assignments in `DTB_ROOT/splits/`.
