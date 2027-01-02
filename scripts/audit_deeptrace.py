@@ -12,7 +12,8 @@ from pathlib import PurePosixPath
 
 import requests
 from huggingface_hub import HfApi, get_token, hf_hub_url
-from scipy.cluster.hierarchy import DisjointSet
+
+from deeptrace_bench.eval.circulation import source_groups
 
 REGION = {"AF", "BD", "BT", "IN", "LK", "MV", "NP", "PK"}
 TRACKS = ("audio", "video")
@@ -77,31 +78,6 @@ def valid_spans(row: Row) -> bool:
         return True
     except (ValueError, KeyError, TypeError):
         return False
-
-
-def source_groups(rows: list[Row], *, identities: bool = False) -> list[set[str]]:
-    """Link exact copies, shared posts, originals and declared pairs transitively."""
-    groups = DisjointSet(row["item_id"] for row in rows)
-    seen = {}
-    for row in rows:
-        item = row["item_id"]
-        digest = row["file_hash_sha256"].lower()
-        keys = [
-            ("url", row["found_url"]),
-            ("url", row["original_source_url"]),
-            # A fake's pair_id points to the real item, which has no pair_id itself.
-            ("item", item),
-            ("item", row["pair_id"]),
-            ("near", row.get("near_duplicate_group")),
-        ]
-        if identities:
-            keys.extend(("subject", row.get(k)) for k in ("subject_id", "source_subject_id"))
-        if re.fullmatch("[0-9a-f]{64}", digest):
-            keys.append(("sha256", digest))
-        for key in keys:
-            if key[1]:
-                groups.merge(item, seen.setdefault(key, item))
-    return groups.subsets()
 
 
 def audit(rows: list[Row], files: set[tuple[str, str]]) -> dict[str, int]:
