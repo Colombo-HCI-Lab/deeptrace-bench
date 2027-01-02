@@ -7,14 +7,16 @@ const { grids } = Astro.props;
 ---
 <section id="all-runs" class="block">
   <header>
-    <h2>Compare detectors</h2>
-    <p>Compare detectors down one column to keep the test set fixed. Scroll sideways to see more tests. Select a score for its 95% interval, detection rate, sample size and warnings.</p>
+    <h2>Full results grid</h2>
+    <p>Each column covers one test set. Use the explorer to compare matching configurations. Scroll sideways to see more tests. Select a score for its 95% interval, detection rate, sample size and warnings.</p>
   </header>
   <slot />
+  <div id="grid-tools"></div>
   <div class="metric-row" hidden>
     <div class="toggle" role="group" aria-label="Metric">
       <button type="button" data-metric="auc" aria-pressed="true">AUC</button>
       <button type="button" data-metric="eer" aria-pressed="false">EER</button>
+      <button type="button" data-metric="coverage" aria-pressed="false">Coverage</button>
     </div>
     <div class="scale" aria-label="Colour scale">
       <div class="track"></div>

@@ -9,6 +9,7 @@ import { buildResults } from "../lib/guide";
 import { WRITEUPS } from "../lib/links.mjs";
 import ResearchReport from "../components/ResearchReport.astro";
 import Compare from "../components/Compare.astro";
+import Explorer from "../components/Explorer.astro";
 
 const R = buildResults((await getEntry("docs", "results"))!.body ?? "");
 ---
@@ -23,9 +24,10 @@ const R = buildResults((await getEntry("docs", "results"))!.body ?? "");
       <div class="kicker">The benchmark</div>
       <h1>Results</h1>
       <p class="lede">
-        Jump to <a href="#grid-speech">speech</a>, <a href="#grid-faces">faces and audio-visual clips</a> or the <a href="#findings">main findings</a>. The evaluation rules are provisional. Check the <a href="#read-this-first">limits</a> before quoting a score.
+        Jump to the <a href="#explorer">explorer</a>, <a href="#grid-speech">speech</a>, <a href="#grid-faces">faces and audio-visual clips</a> or the <a href="#findings">main findings</a>. The evaluation rules are provisional. Check the <a href="#read-this-first">limits</a> before quoting a score.
       </p>
     </header>
+    <Explorer />
     <Compare grids={R.grids}>
       <details id="reading-the-numbers" class="guide">
         <summary>How to read the scores</summary>

@@ -1,0 +1,20 @@
+---
+import "../styles/explorer.css";
+---
+<section id="explorer" class="block">
+  <header><h2>Explore results</h2></header>
+  <div id="bench-tools" class="bench">
+    <p>Use the <a href="#all-runs">full results grid</a> below for all published comparisons.</p>
+  </div>
+</section>
+<script>
+  import { explore } from "../lib/explorer/explore";
+  import { gridFilters } from "../lib/explorer/grid";
+  const root = document.getElementById("bench-tools")!;
+  fetch(import.meta.env.BASE_URL.replace(/\/$/,"") + "/explorer.json")
+    .then(response => response.json()).then(data => { root.replaceChildren(); explore(root, data); gridFilters(data); })
+    .catch(error => {
+      console.error(error);
+      root.prepend("The interactive explorer could not load. ");
+    });
+</script>

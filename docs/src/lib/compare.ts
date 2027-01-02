@@ -7,7 +7,13 @@ function setupDetails(section: HTMLElement) {
     button.type = "button";
     button.setAttribute("aria-haspopup", "dialog");
     button.append(...cell.childNodes);
-    if (!button.textContent) button.setAttribute("aria-label", cell.title);
+    if (cell.matches(".g-run")) {
+      const status = document.createElement("span");
+      status.className = "coverage";
+      status.textContent = cell.dataset.summary ? "run" : "no file";
+      button.append(status);
+    }
+    button.setAttribute("aria-label", cell.title);
     cell.append(button);
     button.addEventListener("click", () => {
       const lines = cell.title.split("\n");
@@ -38,5 +44,12 @@ export function setupComparison() {
     const labels = value === "eer" ? ["100% error", "50%", "0% perfect"] : ["0 backwards", "0.5 chance", "1 perfect"];
     section.querySelectorAll(".ticks span").forEach((span, i) => { span.textContent = labels[i]; });
   }
-  for (const button of buttons) button.addEventListener("click", () => metric(button.dataset.metric!));
+  const initial = new URLSearchParams(location.search).get("grid");
+  metric(initial === "eer" || initial === "coverage" ? initial : "auc");
+  for (const button of buttons) button.addEventListener("click", () => {
+    const url = new URL(location.href);
+    url.searchParams.set("grid", button.dataset.metric!);
+    history.replaceState(null,"",url);
+    metric(button.dataset.metric!);
+  });
 }

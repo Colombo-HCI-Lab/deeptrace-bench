@@ -68,7 +68,7 @@ interface Group {
 }
 // The grid's row groups. Speech is grouped by what each detector was trained on (the three tiers
 // results.md describes), faces by what each detector looks at, since nearly all trained on FF++.
-const SPEECH: Group[] = [
+export const SPEECH: Group[] = [
   { label: "Fails", title: "Trained only on English spoofing data (ASVspoof 2019), no pretrained front end", kind: "bad", models: ["aasist", "aasist_l"] },
   {
     label: "Uneven",
@@ -83,7 +83,7 @@ const SPEECH: Group[] = [
     models: ["antideepfake_w2v_small", "antideepfake_mms_300m", "df_arena_500m", "df_arena_1b"],
   },
 ];
-const FACES: Group[] = [
+export const FACES: Group[] = [
   { label: "Foundation", title: "Vision foundation models, lightly tuned on FF++", kind: "mid", models: ["gend", "gend_pe_l", "effort", "forensics_adapter"] },
   { label: "Temporal", title: "Face or mouth clips over time, trained on FF++", kind: "mid", models: ["realforensics", "ftcn", "lipforensics", "fakestormer"] },
   {
@@ -309,7 +309,7 @@ const COL_ORDER = [
   "bd_grf6",
 ];
 // Extra column labels for sets outside the shared evaluation list.
-const GRID_NAMES: Record<string, [string, string]> = {
+export const GRID_NAMES: Record<string, [string, string]> = {
   ...EV,
   fakeavceleb_audio: ["FakeAVCeleb audio", "English"],
   fakeavceleb_video: ["FakeAVCeleb video", "English"],

@@ -83,3 +83,6 @@ logs/
 # The site in docs/ (Astro)
 node_modules/
 .astro/
+
+# Playwright browser checks
+/docs/test-results/
